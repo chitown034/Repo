@@ -647,7 +647,7 @@ function atCountry(c){
    <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
      <div class="stat" style="--tc:var(--c-atlas)"><b>${c.pop>=1?(c.pop>=100?Math.round(c.pop):c.pop.toFixed(1)):(c.pop*1000).toFixed(c.pop<0.01?1:0)}</b><span>${c.pop>=1?"million people":"thousand people"}</span><small>#${rankOf(c,"pop")} of ${L.atlas.length}</small></div>
      <div class="stat" style="--tc:var(--c-atlas)"><b>${fmtN(c.area)}</b><span>km² area</span><small>#${rankOf(c,"area")} of ${L.atlas.length}</small></div>
-     <div class="stat" style="--tc:var(--c-atlas)"><b>${fmtN(Math.round(dens))}</b><span>people per km²</span><small>world ≈ 63</small></div></div>
+     <div class="stat" style="--tc:var(--c-atlas)"><b>${fmtN(Math.round(dens))}</b><span>people per km²</span><small>world land average ≈ 60</small></div></div>
    <p style="font-size:1.08rem;max-width:68ch">${rich(c.fact)}</p>
    <div class="box"><h4>Fact file</h4><dl class="kv"><dt>Capital</dt><dd>${esc(c.cap)}</dd><dt>Languages</dt><dd>${esc((c.lang||[]).join(", "))}</dd><dt>Currency</dt><dd>${esc(c.cur)}</dd><dt>Government</dt><dd>${esc(c.gov)}</dd>${c.indep?`<dt>Independence</dt><dd>${esc(c.indep)}</dd>`:""}<dt>Highest point</dt><dd>${esc(c.hi||"")}</dd><dt>Calling code</dt><dd class="mono">${esc(c.call||"")}</dd><dt>Internet domain</dt><dd class="mono">${esc(c.tld||"")}</dd><dt>Drives on the</dt><dd>${esc(c.drive||"")}</dd></dl></div>
    ${art?`<div class="sub"><h3><a href="#encyclopedia--${slug(art.t)}">Read the encyclopedia article on ${esc(art.t)} →</a></h3></div>`:""}
