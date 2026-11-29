@@ -1,8 +1,9 @@
 (function(){
 "use strict";
 const L = window.LEX || {};
-["dict","thes","rhymes","idioms","wordorigins","roots","loans","ency","almanac","anniv"].forEach(k=>{ if(!Array.isArray(L[k])) L[k]=[]; });
+["dict","thes","rhymes","idioms","wordorigins","roots","loans","ency","almanac","anniv","atlas","usage","lists","yir","woty","intl"].forEach(k=>{ if(!Array.isArray(L[k])) L[k]=[]; });
 
+const EDITION_LONG="29 November 2026";
 /* ---------- helpers ---------- */
 const $ = (s,el=document)=>el.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -49,8 +50,12 @@ const SECTIONS = [
   {id:"rhymes", label:"Rhymes", count:()=>L.rhymes.length},
   {id:"origins", label:"Origins", count:()=>L.idioms.length+L.wordorigins.length},
   {id:"roots", label:"Roots & Affixes", count:()=>L.roots.length},
+  {id:"usage", label:"Usage Guide", count:()=>L.usage.length},
+  {id:"lists", label:"Lists & Tables", count:()=>L.lists.length},
+  {id:"atlas", label:"World Atlas", count:()=>L.atlas.length},
+  {id:"review", label:"2026 in Review", count:()=>L.yir.length},
   {id:"almanac", label:"Almanac 2027", count:()=>null}
-];
+].filter(s=>s.id==="overview"||s.id==="almanac"||s.count()>0);
 const LEVELS = ["","Everyday","Common","Educated","Advanced"];
 
 /* ---------- bookmarks & history ---------- */
@@ -74,7 +79,7 @@ function chipWords(list, pref){ return (list||[]).map(w=>`<a href="${wordLink(w,
 /* ---------- rail ---------- */
 function drawRail(active){
   $("#rail").innerHTML = SECTIONS.map(s=>{ const c=s.count(); return `<a class="tab${s.id===active?" on":""}" href="#${s.id}" style="--tc:var(--c-${s.id})">${esc(s.label)}${c!=null?`<span class="ct num">${fmtN(c)}</span>`:""}</a>`; }).join("")
-   + `<div class="foot">2027 edition. Content reviewed November 2026; dates for future events follow organisers’ announcements and may change.</div>`;
+   + `<div class="foot">2027 edition. Content current to ${EDITION_LONG}; dates for future events follow organisers’ announcements and may change.</div>`;
   const on=$("#rail .tab.on"); if(on && window.innerWidth<=860) on.scrollIntoView({block:"nearest",inline:"center"});
 }
 function sectionHead(id, title, text){
@@ -99,7 +104,7 @@ function route(){
   drawRail(sec);
   const sameSec = current.sec===sec;
   current={sec,item};
-  ({overview:viewOverview,encyclopedia:viewEncy,dictionary:viewDict,thesaurus:viewThes,rhymes:viewRhymes,origins:viewOrigins,roots:viewRoots,almanac:viewAlmanac})[sec](main,item,sameSec);
+  ({overview:viewOverview,encyclopedia:viewEncy,dictionary:viewDict,thesaurus:viewThes,rhymes:viewRhymes,origins:viewOrigins,roots:viewRoots,usage:viewUsage,lists:viewLists,atlas:viewAtlas,review:viewReview,almanac:viewAlmanac})[sec](main,item,sameSec);
   if(!sameSec) window.scrollTo({top:0});
   if(pendingSearch){ runSearch(pendingSearch,true); $("#q").focus(); }
 }
@@ -118,8 +123,8 @@ function viewOverview(main){
   const loanWords = L.loans.reduce((a,l)=>a+(l.words||[]).length,0);
   const next = nextAlmanac();
 
-  let html = `<div class="sh" style="--sc:var(--c-encyclopedia)"><div><div class="eyebrow">Lexicon 2027 · six reference books in one</div><h1>Encyclopedia, dictionary, thesaurus, rhymes and origins</h1></div>
-  <p>Look up a word, find a better one, make it rhyme, learn where it came from, then read the article. Everything links to everything else.</p></div>`;
+  let html = `<div class="sh" style="--sc:var(--c-encyclopedia)"><div><div class="eyebrow">Lexicon 2027 · current to ${esc(EDITION_LONG)}</div><h1>Encyclopedia, dictionary, thesaurus, rhymes and origins</h1></div>
+  <p>Look up a word, find a better one, make it rhyme, learn where it came from, then read the article, check a country or catch up on 2026. Everything links to everything else.</p></div>`;
 
   html += `<div class="ov-hero">`;
   if(w){ html += `<article class="card wotd"><div class="eyebrow">Word of the day</div>
@@ -138,8 +143,12 @@ function viewOverview(main){
     ["thesaurus",L.thes.length,"thesaurus entries",fmtN(synTotal)+" synonyms"],
     ["rhymes",L.rhymes.length,"rhyme families",fmtN(rhymeWords)+" rhyming words"],
     ["origins",L.idioms.length+L.wordorigins.length,"origin stories",fmtN(loanWords)+" loanwords traced"],
-    ["roots",L.roots.length,"roots & affixes",L.roots.filter(r=>r.kind==="root").length+" roots"]
-  ];
+    ["roots",L.roots.length,"roots & affixes",L.roots.filter(r=>r.kind==="root").length+" roots"],
+    ["usage",L.usage.length,"usage notes",L.usage.filter(u=>u.kind==="Confused words").length+" confusable pairs"],
+    ["lists",L.lists.length,"lists & tables",fmtN(L.lists.reduce((a,l)=>a+l.rows.length,0))+" rows"],
+    ["atlas",L.atlas.length,"countries & territories",fmtN(Math.round(L.atlas.reduce((a,c)=>a+c.pop,0)))+" million people"],
+    ["review",L.yir.length,"events of 2026","to "+EDITION_LONG]
+  ].filter(t=>t[1]>0);
   html += `<div class="stats">`+tiles.map(t=>`<a class="stat" href="#${t[0]}" style="--tc:var(--c-${t[0]})"><b>${fmtN(t[1])}</b><span>${t[2]}</span><small>${t[3]}</small></a>`).join("")+`</div>`;
 
   html += `<div class="charts">`;
@@ -154,6 +163,10 @@ function viewOverview(main){
     <form class="card" id="ovBuild" style="--sc:var(--c-roots)"><div class="eyebrow">Word builder</div><div class="field" style="margin-top:8px"><input class="in" id="ovBuildIn" placeholder="e.g. biography" style="flex:1"><button class="btn">Break it down</button></div></form>
   </div>`;
 
+  if(L.yir.length){ const latest=L.yir.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6); const w26=L.woty.filter(w=>w.year===2026);
+    html += `<section class="card" style="margin-top:16px;border-top:5px solid var(--c-review)"><div class="eyebrow" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Latest from 2026 in review · as of ${esc(EDITION_LONG)}</span><a href="#review">All ${L.yir.length} events →</a></div>
+      ${w26.length?`<div class="chips" style="margin:10px 0 4px">${w26.map(w=>`<a class="chip" href="#review" title="${esc(w.note)}"><b>${esc(w.word)}</b> <span class="n">${esc(w.pub)} word of the year</span></a>`).join("")}</div>`:""}
+      <div class="evlist">${latest.map(e=>`<div class="ev"><div class="dt"><b>${+e.d.slice(8)} ${MONTHS[+e.d.slice(5,7)-1].slice(0,3)}</b>2026</div><div><h4>${esc(e.t)} <span class="catdot" style="--dc:${YCAT_C[e.cat]||"var(--ink-3)"}">${esc(e.cat)}</span></h4><p>${rich(e.sum)}</p></div></div>`).join("")}</div></section>`; }
   if(art){ html += `<a class="card" href="#encyclopedia--${slug(art.t)}" style="display:block;margin-top:16px;text-decoration:none;color:inherit;border-left:5px solid var(--c-encyclopedia)"><div class="eyebrow">From the encyclopedia · ${esc(art.cat)}</div><h3 style="font-size:1.5rem;margin:6px 0">${esc(art.t)}</h3><p class="muted" style="margin:0;max-width:70ch">${rich(art.sum)}</p></a>`; }
 
   const list=(arr,t)=> arr.length? `<section class="card"><div class="eyebrow" style="margin-bottom:8px">${t}</div><div class="chips">${arr.map(s=>`<a class="chip" href="${esc(s.h)}">${esc(s.label)} <span class="n">${esc(s.kind)}</span></a>`).join("")}</div></section>`:"";
@@ -240,7 +253,7 @@ function encyArticle(a){
   const dictHits = L.dict.filter(d=>d.w.length>4 && new RegExp("\\b"+d.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(a.t+" "+a.sum)).slice(0,6);
   return `<article class="reader"><div class="eyebrow" style="color:var(--sc)">${esc(a.cat)}${typeof a.yr==="number"?" · key date "+yearStr(a.yr):""}</div>
    <h2 class="hw">${esc(a.t)}</h2>
-   <div class="rowmeta">${starBtn(h,a.t,"article")}<span class="tiny muted mono">${words} words · ${Math.max(1,Math.round(words/230))} min read</span></div>
+   <div class="rowmeta">${starBtn(h,a.t,"article")}${a.upd?`<span class="upd">Updated ${esc(fmtDate(a.upd,true))} 2026</span>`:""}<span class="tiny muted mono">${words} words · ${Math.max(1,Math.round(words/230))} min read</span></div>
    <p class="lede">${rich(a.sum)}</p>
    <div class="art"><div class="body">${(a.body||[]).map(p=>`<p>${rich(p)}</p>`).join("")}</div>
    <aside class="factbox"><h4>Key facts</h4><dl>${(a.facts||[]).map(f=>`<div><dt>${esc(f[0])}</dt><dd>${rich(f[1])}</dd></div>`).join("")}</dl></aside></div>
@@ -493,7 +506,7 @@ function viewRoots(main,item){
 }
 
 /* ===================== ALMANAC ===================== */
-const CATC={Sky:"var(--c-rhymes)",Holiday:"var(--c-dictionary)",Sport:"var(--c-thesaurus)",Civic:"var(--c-encyclopedia)",Culture:"var(--c-origins)","US federal":"var(--c-almanac)",Clocks:"var(--ink-3)"};
+const CATC={"World days":"var(--c-review)",Sky:"var(--c-rhymes)",Holiday:"var(--c-dictionary)",Sport:"var(--c-thesaurus)",Civic:"var(--c-encyclopedia)",Culture:"var(--c-origins)","US federal":"var(--c-almanac)",Clocks:"var(--ink-3)"};
 const ds=(y,m,d)=>`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 function nthDow(y,m,dow,n){ // n>0 nth, n=-1 last
   if(n>0){ const f=new Date(Date.UTC(y,m-1,1)).getUTCDay(); return 1+((dow-f+7)%7)+(n-1)*7; }
@@ -507,6 +520,7 @@ function computedEvents(){
   ev.push({d:ds(Y,11,nthDow(Y,11,0,1)),t:"US & Canada: clocks go back",cat:"Clocks",note:"Daylight saving time ends at 2:00 a.m. local time."});
   ev.push({d:ds(Y,3,nthDow(Y,3,0,-1)),t:"EU & UK: clocks go forward",cat:"Clocks",note:"Summer time begins at 01:00 UTC."});
   ev.push({d:ds(Y,10,nthDow(Y,10,0,-1)),t:"EU & UK: clocks go back",cat:"Clocks",note:"Summer time ends at 01:00 UTC."});
+  (L.intl||[]).forEach(x=>{ if(x&&x.m&&x.d) ev.push({d:ds(Y,x.m,x.d),t:x.t,cat:"World days",note:(x.note||"")+(x.by?" ("+x.by+")":"")}); });
   ev.push({d:ds(Y,5,nthDow(Y,5,0,2)),t:"Mother’s Day (US, Canada, many others)",cat:"Holiday",note:""});
   ev.push({d:ds(Y,6,nthDow(Y,6,0,3)),t:"Father’s Day (US, UK, Canada, many others)",cat:"Holiday",note:""});
   return ev;
@@ -554,6 +568,148 @@ function evRow(e){
   return `<div class="ev"><div class="dt">${e.month?`<b>${MONTHS[parseD(e.d).getMonth()].slice(0,3)}</b>month`:`<b>${parseD(e.d).getDate()} ${MONTHS[parseD(e.d).getMonth()].slice(0,3)}</b>${parseD(e.d).toLocaleDateString("en-GB",{weekday:"long"})}`}</div><div><h4>${esc(e.t)} <span class="catdot" style="--dc:${CATC[e.cat]||"var(--ink-3)"}">${esc(e.cat)}</span></h4>${range?`<p class="mono tiny">${esc(range)}</p>`:""}${e.note?`<p>${esc(e.note)}</p>`:""}</div></div>`;
 }
 
+/* ===================== 2026 IN REVIEW ===================== */
+const YCAT_C = {"World":"var(--c-encyclopedia)","Politics & Elections":"var(--c-almanac)","Sport":"var(--c-thesaurus)","Science & Space":"var(--c-rhymes)","Technology & AI":"var(--c-atlas)","Business & Economy":"var(--c-usage)","Disasters & Climate":"var(--c-dictionary)","Culture & Entertainment":"var(--c-origins)","Deaths":"var(--ink-3)"};
+let revState={cat:"",month:"",q:""};
+function viewReview(main){
+  const ev=L.yir.slice().sort((a,b)=>a.d.localeCompare(b.d));
+  const cats=Object.keys(YCAT_C).filter(c=>ev.some(e=>e.cat===c));
+  const w26=L.woty.filter(w=>w.year===2026);
+  const pubs=[...new Set(L.woty.map(w=>w.pub))];
+  const years=[...new Set(L.woty.map(w=>w.year))].sort((a,b)=>b-a);
+  main.innerHTML = sectionHead("review","2026 in review",`${fmtN(ev.length)} events from 1 January to ${esc(EDITION_LONG)}, each checked against a published source and linked to it. The year’s Words of the Year are below.`)
+  + (w26.length?`<section class="card" style="border-top:5px solid var(--c-review);margin-bottom:16px"><div class="eyebrow" style="margin-bottom:10px">Words of the Year 2026</div><div class="woty">${w26.map(w=>`<div><span class="tiny muted" style="font-family:var(--f-ui)">${esc(w.pub)}</span><b>${esc(w.word)}</b><p>${rich(w.note)}</p>${w.src?`<a class="tiny" href="${esc(w.src)}" target="_blank" rel="noopener">Source ↗</a>`:""}</div>`).join("")}</div></section>`:"")
+  + `<div class="field" style="margin-bottom:10px"><input class="in" id="revQ" placeholder="Filter events" value="${esc(revState.q)}" style="flex:1;min-width:180px">
+     <select class="in" id="revM" aria-label="Month"><option value="">All months</option>${MONTHS.slice(0,11).map((m,i)=>`<option value="${String(i+1).padStart(2,"0")}" ${revState.month===String(i+1).padStart(2,"0")?"selected":""}>${m}</option>`).join("")}</select></div>
+     <div class="chips" id="revC" style="margin-bottom:14px"><button class="chip${!revState.cat?" on":""}" data-c="">All<span class="n">${ev.length}</span></button>${cats.map(c=>`<button class="chip${revState.cat===c?" on":""}" data-c="${esc(c)}"><span class="catdot" style="--dc:${YCAT_C[c]}">${esc(c)}</span><span class="n">${ev.filter(e=>e.cat===c).length}</span></button>`).join("")}</div>
+     <div class="two"><section class="card" id="revList"></section><div class="stack"><section class="card chart"><h3>Events by month</h3><div class="cap">Stacked by category</div><div id="revChart"></div></section>
+     ${years.length?`<section class="card"><div class="eyebrow" style="margin-bottom:8px">Words of the Year, ${years[years.length-1]}–${years[0]}</div><div class="tblwrap" style="border:0"><table class="t"><thead><tr><th>Year</th>${pubs.map(p=>`<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>${years.map(y=>`<tr><td class="mono">${y}</td>${pubs.map(p=>{const w=L.woty.find(x=>x.year===y&&x.pub===p);return `<td title="${w?esc(w.note):""}">${w?esc(w.word):"<span class='muted'>–</span>"}</td>`;}).join("")}</tr>`).join("")}</tbody></table></div></section>`:""}</div></div>`;
+  const draw=()=>{ const q=norm(revState.q);
+    const arr=ev.filter(e=>(!revState.cat||e.cat===revState.cat)&&(!revState.month||e.d.slice(5,7)===revState.month)&&(!q||norm(e.t).includes(q)||norm(e.sum).includes(q)));
+    let html="",last="";
+    arr.forEach(e=>{ const m=+e.d.slice(5,7); if(m!==last){ html+=`<h3 class="mhead">${MONTHS[m-1]} 2026</h3>`; last=m; }
+      html+=`<div class="ev" id="y-${slug(e.d+"-"+e.t).slice(0,60)}"><div class="dt"><b>${+e.d.slice(8)} ${MONTHS[m-1].slice(0,3)}</b>${new Date(e.d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long"})}</div><div><h4>${hl(e.t,revState.q)} <span class="catdot" style="--dc:${YCAT_C[e.cat]||"var(--ink-3)"}">${esc(e.cat)}</span></h4><p>${rich(e.sum)}</p>${e.src?`<p class="tiny"><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(hostOf(e.src))} ↗</a></p>`:""}</div></div>`; });
+    $("#revList").innerHTML=html||`<div class="empty">No matching events.</div>`;
+  };
+  $("#revQ").oninput=e=>{revState.q=e.target.value; draw();};
+  $("#revM").onchange=e=>{revState.month=e.target.value; draw();};
+  $("#revC").onclick=e=>{const b=e.target.closest("[data-c]"); if(!b) return; revState.cat=b.dataset.c; [...$("#revC").children].forEach(x=>x.classList.toggle("on",x===b)); draw();};
+  draw();
+  // stacked monthly chart
+  const W=420,H=200,pl=26,pb=26,pt=12, mons=11, bw=(W-pl-4)/mons;
+  const per=MONTHS.slice(0,11).map((_,i)=>{ const o={}; ev.filter(e=>+e.d.slice(5,7)===i+1).forEach(e=>o[e.cat]=(o[e.cat]||0)+1); return o; });
+  const max=Math.max(1,...per.map(o=>Object.values(o).reduce((a,b)=>a+b,0))); const nice=Math.max(4,Math.ceil(max/4)*4);
+  const y=v=>pt+(H-pt-pb)*(1-v/nice);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Events per month in 2026">`;
+  [0,nice/2,nice].forEach(v=>{ s+=`<line x1="${pl}" x2="${W-2}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${pl-5}" y="${y(v)+4}" text-anchor="end">${v}</text>`; });
+  per.forEach((o,i)=>{ let acc=0; const x=pl+i*bw+3; cats.forEach(c=>{ const v=o[c]||0; if(!v) return; s+=`<rect x="${x}" y="${y(acc+v)}" width="${bw-6}" height="${y(acc)-y(acc+v)}" fill="${YCAT_C[c]}"><title>${MONTHS[i]}: ${c} ${v}</title></rect>`; acc+=v; }); s+=`<text x="${x+(bw-6)/2}" y="${H-pb+14}" text-anchor="middle">${MONTHS[i].slice(0,1)}</text>`; });
+  s+=`</svg><div class="legend" style="margin-top:8px">${cats.map(c=>`<span style="--lc:${YCAT_C[c]}">${esc(c)}</span>`).join("")}</div>`;
+  $("#revChart").innerHTML=s;
+}
+function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return "source"; } }
+
+/* ===================== WORLD ATLAS ===================== */
+let atState={reg:"",q:"",sort:"n"};
+const atSlug=()=>new Map(L.atlas.map(c=>[slug(c.n),c]));
+function fmtPop(m){ if(m>=1) return (m>=100?Math.round(m):m.toFixed(1))+" million"; const k=m*1000; return k>=1? Math.round(k)+" thousand" : Math.round(m*1e6)+" people"; }
+function viewAtlas(main,item,same){
+  const map=atSlug(); const c=item?map.get(item):null;
+  if(!same || !$("#atList")){
+    const regs=[...new Set(L.atlas.map(x=>x.reg))].sort();
+    main.innerHTML = sectionHead("atlas","World atlas",`${fmtN(L.atlas.length)} countries and territories with capital, population, area, languages, currency, government, highest point and a notable fact. Populations are rounded mid-2020s estimates.`)
+    + `<div class="chips" id="atR" style="margin-bottom:12px"><button class="chip${!atState.reg?" on":""}" data-r="">World<span class="n">${L.atlas.length}</span></button>${regs.map(r=>`<button class="chip${atState.reg===r?" on":""}" data-r="${esc(r)}">${esc(r)}<span class="n">${L.atlas.filter(x=>x.reg===r).length}</span></button>`).join("")}</div>
+      <div class="split"><aside class="list"><div class="lh"><input class="in" id="atQ" placeholder="Country or capital" value="${esc(atState.q)}"><select class="in" id="atS" aria-label="Sort"><option value="n">Sort A–Z</option><option value="pop">Most populous</option><option value="area">Largest area</option><option value="dens">Most densely populated</option></select></div><div class="lb" id="atList"></div><div class="cnt" id="atCnt"></div></aside><div id="atRead"></div></div>`;
+    $("#atS").value=atState.sort;
+    $("#atR").onclick=e=>{const b=e.target.closest("[data-r]"); if(!b) return; atState.reg=b.dataset.r; [...$("#atR").children].forEach(x=>x.classList.toggle("on",x===b)); drawAtList(); if(!current.item) $("#atRead").innerHTML=atWorld();};
+    $("#atQ").oninput=e=>{atState.q=e.target.value; drawAtList();};
+    $("#atS").onchange=e=>{atState.sort=e.target.value; drawAtList();};
+  }
+  drawAtList();
+  $("#atRead").innerHTML = c? atCountry(c) : atWorld();
+  if(c){ pushRecent("#atlas--"+slug(c.n),c.n,"country"); if(window.innerWidth<=860) $("#atRead").scrollIntoView({behavior:"smooth"}); }
+}
+function atSorted(arr){ const k=atState.sort; return arr.slice().sort(k==="pop"?(a,b)=>b.pop-a.pop: k==="area"?(a,b)=>b.area-a.area: k==="dens"?(a,b)=>(b.pop/b.area)-(a.pop/a.area): (a,b)=>a.n.localeCompare(b.n)); }
+function drawAtList(){
+  const q=norm(atState.q);
+  const arr=atSorted(L.atlas.filter(x=>(!atState.reg||x.reg===atState.reg)&&(!q||norm(x.n).includes(q)||norm(x.cap).includes(q)||norm(x.official||"").includes(q))));
+  const val=x=> atState.sort==="pop"?fmtPop(x.pop).replace(" million"," M").replace(" thousand"," k"): atState.sort==="area"?fmtN(x.area)+" km²": atState.sort==="dens"?fmtN(Math.round(x.pop*1e6/x.area))+"/km²": x.reg;
+  $("#atList").innerHTML=arr.map((x,i)=>`<a href="#atlas--${slug(x.n)}" class="${slug(x.n)===current.item?"on":""}"><span>${atState.sort!=="n"?`<span class="mono tiny muted">${i+1}.</span> `:""}${hl(x.n,atState.q)}</span><small>${esc(val(x))}</small></a>`).join("")||`<div class="empty">No match.</div>`;
+  $("#atCnt").textContent=arr.length+" of "+L.atlas.length+" countries and territories";
+}
+function rankOf(c,key){ return L.atlas.slice().sort((a,b)=>b[key]-a[key]).indexOf(c)+1; }
+function atCountry(c){
+  const dens=c.pop*1e6/c.area; const h="#atlas--"+slug(c.n);
+  const art=encyBy.get(norm(c.n));
+  const neighbours=L.atlas.filter(x=>x!==c&&x.sub===c.sub).slice(0,10);
+  return `<article class="reader"><div class="eyebrow" style="color:var(--sc)">${esc(c.reg)} · ${esc(c.sub||"")}</div><h2 class="hw">${esc(c.n)}</h2>
+   ${c.official&&c.official!==c.n?`<p class="lede" style="margin:4px 0 12px">${esc(c.official)}</p>`:""}
+   <div class="rowmeta">${starBtn(h,c.n,"country")}${c.un?`<span class="kind">UN member since ${c.un}</span>`:`<span class="kind">Not a UN member state</span>`}<span class="kind mono">${esc(c.iso)}</span></div>
+   <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+     <div class="stat" style="--tc:var(--c-atlas)"><b>${c.pop>=1?(c.pop>=100?Math.round(c.pop):c.pop.toFixed(1)):(c.pop*1000).toFixed(c.pop<0.01?1:0)}</b><span>${c.pop>=1?"million people":"thousand people"}</span><small>#${rankOf(c,"pop")} of ${L.atlas.length}</small></div>
+     <div class="stat" style="--tc:var(--c-atlas)"><b>${fmtN(c.area)}</b><span>km² area</span><small>#${rankOf(c,"area")} of ${L.atlas.length}</small></div>
+     <div class="stat" style="--tc:var(--c-atlas)"><b>${fmtN(Math.round(dens))}</b><span>people per km²</span><small>world ≈ 63</small></div></div>
+   <p style="font-size:1.08rem;max-width:68ch">${rich(c.fact)}</p>
+   <div class="box"><h4>Fact file</h4><dl class="kv"><dt>Capital</dt><dd>${esc(c.cap)}</dd><dt>Languages</dt><dd>${esc((c.lang||[]).join(", "))}</dd><dt>Currency</dt><dd>${esc(c.cur)}</dd><dt>Government</dt><dd>${esc(c.gov)}</dd>${c.indep?`<dt>Independence</dt><dd>${esc(c.indep)}</dd>`:""}<dt>Highest point</dt><dd>${esc(c.hi||"")}</dd><dt>Calling code</dt><dd class="mono">${esc(c.call||"")}</dd><dt>Internet domain</dt><dd class="mono">${esc(c.tld||"")}</dd><dt>Drives on the</dt><dd>${esc(c.drive||"")}</dd></dl></div>
+   ${art?`<div class="sub"><h3><a href="#encyclopedia--${slug(art.t)}">Read the encyclopedia article on ${esc(art.t)} →</a></h3></div>`:""}
+   ${neighbours.length?`<div class="sub"><h3>Also in ${esc(c.sub)}</h3><div class="chips">${neighbours.map(x=>`<a class="chip" href="#atlas--${slug(x.n)}">${esc(x.n)}</a>`).join("")}</div></div>`:""}</article>`;
+}
+function atWorld(){
+  const arr=L.atlas.filter(x=>!atState.reg||x.reg===atState.reg);
+  const pop=arr.reduce((a,x)=>a+x.pop,0), area=arr.reduce((a,x)=>a+x.area,0);
+  const byReg={}; L.atlas.forEach(x=>{ byReg[x.reg]=byReg[x.reg]||{p:0,a:0,n:0}; byReg[x.reg].p+=x.pop; byReg[x.reg].a+=x.area; byReg[x.reg].n++; });
+  const rr=Object.entries(byReg).sort((a,b)=>b[1].p-a[1].p); const maxP=rr.length?rr[0][1].p:1;
+  const top=(k,n)=>arr.slice().sort((a,b)=>b[k]-a[k]).slice(0,n);
+  return `<article class="reader"><div class="eyebrow" style="color:var(--sc)">${atState.reg?esc(atState.reg):"The world"} at a glance</div><h2 class="hw" style="font-size:clamp(1.8rem,4vw,2.6rem)">${atState.reg?esc(atState.reg):"Earth"}</h2>
+   <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="stat" style="--tc:var(--c-atlas)"><b>${fmtN(Math.round(pop))}</b><span>million people</span><small>sum of entries</small></div><div class="stat" style="--tc:var(--c-atlas)"><b>${fmtN(Math.round(area/1e3))}k</b><span>km² of land and water</span></div><div class="stat" style="--tc:var(--c-atlas)"><b>${arr.length}</b><span>countries & territories</span></div></div>
+   <div class="charts" style="margin-top:6px"><section class="chart"><h3>Population by region</h3><div class="cap">Millions, rounded</div><div class="hbar" style="--bc:var(--c-atlas)">${rr.map(([r,v])=>`<div class="r"><span>${esc(r)}</span><div class="t"><i style="width:${(v.p/maxP*100).toFixed(1)}%"></i></div><b>${fmtN(Math.round(v.p))}</b></div>`).join("")}</div></section>
+   <section class="chart"><h3>Most populous</h3><div class="cap">Millions</div><div class="hbar" style="--bc:var(--c-atlas)">${(()=>{const t=top("pop",10);const m=t.length?t[0].pop:1;return t.map(x=>`<div class="r"><span><a href="#atlas--${slug(x.n)}">${esc(x.n)}</a></span><div class="t"><i style="width:${(x.pop/m*100).toFixed(1)}%"></i></div><b>${fmtN(Math.round(x.pop))}</b></div>`).join("");})()}</div></section>
+   <section class="chart"><h3>Largest by area</h3><div class="cap">Thousand km²</div><div class="hbar" style="--bc:var(--c-atlas)">${(()=>{const t=top("area",10);const m=t.length?t[0].area:1;return t.map(x=>`<div class="r"><span><a href="#atlas--${slug(x.n)}">${esc(x.n)}</a></span><div class="t"><i style="width:${(x.area/m*100).toFixed(1)}%"></i></div><b>${fmtN(Math.round(x.area/1000))}</b></div>`).join("");})()}</div></section></div>
+   <p class="tiny muted" style="font-family:var(--f-ui);margin:14px 0 0">Pick a country from the list for its full fact file. Population figures are rounded estimates for the mid-2020s, mostly from the UN World Population Prospects 2024.</p></article>`;
+}
+
+/* ===================== USAGE GUIDE ===================== */
+let usState={kind:"",q:""};
+function viewUsage(main,item){
+  const kinds=["Confused words","Grammar","Punctuation","Spelling","Style & tone"].filter(k=>L.usage.some(u=>u.kind===k));
+  main.innerHTML = sectionHead("usage","Usage guide",`${fmtN(L.usage.length)} notes on words people mix up, grammar, punctuation, spelling and style, each with right and wrong examples and a memory aid. Where authorities disagree, the note says so.`)
+  + `<div class="field" style="margin-bottom:10px"><input class="in" id="usQ" placeholder="Search, e.g. affect, comma, who" value="${esc(usState.q)}" style="flex:1;min-width:180px"></div>
+     <div class="chips" id="usK" style="margin-bottom:14px"><button class="chip${!usState.kind?" on":""}" data-k="">All<span class="n">${L.usage.length}</span></button>${kinds.map(k=>`<button class="chip${usState.kind===k?" on":""}" data-k="${esc(k)}">${esc(k)}<span class="n">${L.usage.filter(u=>u.kind===k).length}</span></button>`).join("")}</div><div class="ocards" id="usCards"></div>`;
+  if(item){ usState.q=""; usState.kind=""; }
+  const draw=()=>{ const q=norm(usState.q); const arr=L.usage.filter(u=>(!usState.kind||u.kind===usState.kind)&&(!q||norm(u.t).includes(q)||norm(u.rule).includes(q))).sort((a,b)=>a.t.localeCompare(b.t));
+    $("#usCards").innerHTML=arr.map(u=>`<article class="ocard" id="o-${slug(u.t)}"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h3>${hl(u.t,usState.q)}</h3><span class="kind">${esc(u.kind)}</span></div><p class="o">${rich(u.rule)}</p>
+      ${(u.right||[]).map(x=>`<p class="ex-ok">${rich(x)}</p>`).join("")}${(u.wrong||[]).map(x=>`<p class="ex-bad">${rich(x)}</p>`).join("")}
+      ${u.tip?`<p class="tip">${rich(u.tip)}</p>`:""}</article>`).join("")||`<div class="empty">No matching notes.</div>`; };
+  $("#usQ").oninput=e=>{usState.q=e.target.value; draw();};
+  $("#usK").onclick=e=>{const b=e.target.closest("[data-k]"); if(!b) return; usState.kind=b.dataset.k; [...$("#usK").children].forEach(x=>x.classList.toggle("on",x===b)); draw();};
+  draw();
+  if(item){ const el=document.getElementById("o-"+item); if(el){ el.classList.add("hl"); setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),40); const u=L.usage.find(x=>slug(x.t)===item); if(u) pushRecent("#usage--"+item,u.t,"usage"); } }
+}
+
+/* ===================== WORD LISTS ===================== */
+let lsQ="";
+function viewLists(main,item,same){
+  const t=item? L.lists.find(l=>l.id===item||slug(l.title)===item):null;
+  if(!same || !$("#lsList")){
+    main.innerHTML = sectionHead("lists","Lists & tables",`${fmtN(L.lists.length)} reference tables, ${fmtN(L.lists.reduce((a,l)=>a+l.rows.length,0))} rows in all: the periodic table with name origins, alphabets, units, irregular verbs, collective nouns, phobias, countries, planets and more.`)
+    + `<div class="split"><aside class="list"><div class="lb" id="lsList"></div></aside><div id="lsRead"></div></div>`;
+  }
+  const cats=[...new Set(L.lists.map(l=>l.cat))];
+  const show=t||L.lists[0];
+  $("#lsList").innerHTML=cats.map(c=>`<div class="lg">${esc(c)}</div>`+L.lists.filter(l=>l.cat===c).map(l=>`<a href="#lists--${esc(l.id)}" class="${show&&l.id===show.id?"on":""}"><span>${esc(l.title)}</span><small>${l.rows.length}</small></a>`).join("")).join("");
+  if(!show){ $("#lsRead").innerHTML=`<div class="reader empty">No tables loaded.</div>`; return; }
+  lsQ="";
+  $("#lsRead").innerHTML=`<article class="reader"><div class="eyebrow" style="color:var(--sc)">${esc(show.cat)}</div><h2 class="hw" style="font-size:clamp(1.7rem,3.6vw,2.5rem)">${esc(show.title)}</h2>
+    <div class="rowmeta">${starBtn("#lists--"+show.id,show.title,"table")}<span class="tiny muted mono">${show.rows.length} rows</span></div>
+    ${show.intro?`<p class="lede" style="margin:12px 0">${rich(show.intro)}</p>`:""}
+    <input class="in" id="lsQ" placeholder="Filter rows" style="width:100%;margin-bottom:10px">
+    <div class="tblwrap" style="max-height:70vh"><table class="t"><thead><tr>${show.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody id="lsBody"></tbody></table></div>
+    ${show.note?`<p class="tiny muted" style="font-family:var(--f-ui);margin:10px 0 0">${rich(show.note)}</p>`:""}</article>`;
+  const draw=()=>{ const q=norm(lsQ); $("#lsBody").innerHTML=show.rows.filter(r=>!q||r.some(c=>norm(c).includes(q))).map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' class="el" style="font-size:.98rem"':""}>${dictBy.has(norm(c))&&i<2?`<a href="#dictionary--${slug(c)}">${esc(c)}</a>`:rich(c)}</td>`).join("")}</tr>`).join(""); };
+  $("#lsQ").oninput=e=>{lsQ=e.target.value; draw();};
+  draw();
+  if(t){ pushRecent("#lists--"+t.id,t.title,"table"); if(window.innerWidth<=860) $("#lsRead").scrollIntoView({behavior:"smooth"}); }
+}
+
 /* ===================== GLOBAL SEARCH ===================== */
 let sIdx=-1, sItems=[];
 function searchAll(q){
@@ -566,9 +722,13 @@ function searchAll(q){
   L.idioms.forEach(x=>add("Phrase origins",x.p,x.m,"#origins--"+slug(x.p),score(x.p)));
   L.wordorigins.forEach(x=>add("Word stories",x.w,x.story,"#origins--"+slug(x.w),score(x.w)));
   L.roots.forEach(r=>add("Roots & affixes",r.r,r.meaning+" · "+r.src,"#roots--"+slug((r.ex||[])[0]||r.r),Math.min(score(r.r.replace(/-/g,"")),score(r.meaning)+1)));
+  L.atlas.forEach(c=>add("World atlas",c.n,"Capital "+c.cap+" · "+c.reg,"#atlas--"+slug(c.n),Math.min(score(c.n),score(c.cap)+1)));
+  L.usage.forEach(u=>add("Usage guide",u.t,u.rule,"#usage--"+slug(u.t),score(u.t)===9&&u.t.split(/\s*\/\s*/).some(x=>norm(x)===q)?0:score(u.t)));
+  L.lists.forEach(l=>add("Lists & tables",l.title,l.rows.length+" rows","#lists--"+l.id,score(l.title)));
+  L.yir.forEach(e=>add("2026 in review",e.t,e.d+" · "+e.sum,"#review",Math.min(score(e.t),q.length>3&&norm(e.sum).includes(q)?4:9)));
   const f=rhymeOf.get(q); if(f) out.push({grp:"Rhymes",label:"Rhymes for “"+q+"”",desc:f.sound+" · "+(f.one||[]).slice(0,6).join(", "),href:"#rhymes--"+slug(q),s:0});
   else if(q.length>1) out.push({grp:"Rhymes",label:"Find rhymes for “"+q+"”",desc:"Rhyming dictionary",href:"#rhymes--"+slug(q),s:5});
-  const order=["Dictionary","Thesaurus","Encyclopedia","Phrase origins","Word stories","Rhymes","Roots & affixes"];
+  const order=["Dictionary","Thesaurus","Encyclopedia","World atlas","Usage guide","Phrase origins","Word stories","Rhymes","Roots & affixes","Lists & tables","2026 in review"];
   out.sort((a,b)=>a.s-b.s||order.indexOf(a.grp)-order.indexOf(b.grp)||a.label.length-b.label.length);
   const per={}; return out.filter(x=>(per[x.grp]=(per[x.grp]||0)+1)<=5).sort((a,b)=>order.indexOf(a.grp)-order.indexOf(b.grp)||a.s-b.s);
 }

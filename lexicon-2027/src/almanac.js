@@ -2,7 +2,7 @@ window.LEX = window.LEX || {};
 /* 2027 almanac. Fixed-date entries only; rule-based holidays (US federal, DST) are computed in app.js.
    Religious dates for Jewish and Islamic calendars were checked against the ICU calendars
    (Islamic dates follow Umm al-Qura and can shift by a day with local moon sighting).
-   Sports, expo and election dates were checked against organisers' announcements as of November 2026. */
+   Sports, expo and election dates were re-checked against organisers' announcements on 29 November 2026. */
 LEX.almanac = [
   // Astronomy
   { d:"2027-01-03", end:"2027-01-04", t:"Quadrantid meteor shower peak", cat:"Sky", note:"Best seen from the Northern Hemisphere before dawn." },
@@ -47,19 +47,20 @@ LEX.almanac = [
   { d:"2027-06-19", end:"2027-07-17", t:"Africa Cup of Nations", cat:"Sport", note:"Co-hosted by Kenya, Uganda and Tanzania, the first AFCON held in East Africa since 1976." },
   { d:"2027-06-24", end:"2027-07-25", t:"FIFA Women’s World Cup", cat:"Sport", note:"Brazil hosts the first women’s World Cup in South America; the opener and final are at the Maracanã in Rio de Janeiro. 32 teams, the last edition before expansion to 48." },
   { d:"2027-07-23", end:"2027-08-08", t:"Pan American Games", cat:"Sport", note:"Lima, Peru, which also hosted in 2019. Dates moved a week later in January 2026." },
-  { d:"2027-09-01", t:"World Athletics Championships (September)", cat:"Sport", note:"Beijing hosts in September 2027, returning to the Bird’s Nest stadium used in 2008 and 2015.", month:true },
+  { d:"2027-09-10", end:"2027-09-19", t:"World Athletics Championships", cat:"Sport", note:"Beijing, returning to the Bird’s Nest stadium used in 2008 and 2015. Thirteen sessions over ten days; dates revised from 11–19 September at the organisers’ request." },
   { d:"2027-09-17", end:"2027-09-19", t:"Ryder Cup", cat:"Sport", note:"Adare Manor, County Limerick, Ireland. Practice and ceremonies from 13 September." },
   { d:"2027-10-01", end:"2027-11-13", t:"Rugby World Cup", cat:"Sport", note:"Australia hosts the first 24-team men’s tournament: 52 matches in seven cities. Opens in Perth; final at Stadium Australia, Sydney." },
   { d:"2027-10-02", end:"2027-11-21", t:"ICC Men’s Cricket World Cup", cat:"Sport", note:"One-day internationals in South Africa, Zimbabwe and Namibia." },
-  { d:"2027-12-23", end:"2028-01-21", t:"AFC Asian Cup (reported)", cat:"Sport", note:"Saudi Arabia. Originally set for January–February 2027; reported in November 2026 as moved to these dates." },
+  { d:"2027-12-23", end:"2028-01-21", t:"AFC Asian Cup", cat:"Sport", note:"Saudi Arabia. Originally set for 7 January – 5 February 2027; the AFC moved it on 3 November 2026, citing regional conflict and travel disruption. The new dates await FIFA approval." },
 
   // Civic & culture
   { d:"2027-04-18", t:"French presidential election, first round", cat:"Civic", note:"Run-off on 2 May 2027. The sitting president’s term ends on 14 May." },
   { d:"2027-05-02", t:"French presidential election, run-off", cat:"Civic", note:"" },
   { d:"2027-08-10", t:"Kenya general election", cat:"Civic", note:"Presidential, parliamentary and county elections on one day, as set by the IEBC." },
-  { d:"2027-01-15", t:"Nigeria general elections (early 2027)", cat:"Civic", note:"INEC’s timetable was revised during 2026; reports differ between mid-January and late February for the presidential vote.", month:true },
+  { d:"2027-01-16", t:"Nigeria presidential and National Assembly elections", cat:"Civic", note:"Moved forward from 20 February under INEC’s revised timetable of February 2026, after the Electoral Act 2026 replaced the 2022 law." },
+  { d:"2027-02-06", t:"Nigeria governorship and state assembly elections", cat:"Civic", note:"Rescheduled from 6 March under the same revised INEC timetable." },
   { d:"2027-05-15", end:"2027-08-15", t:"Expo 2027 Belgrade", cat:"Culture", note:"A specialised world expo on the theme ‘Play for Humanity: Sport and Music for All’, beside Belgrade’s airport in Serbia." },
-  { d:"2027-08-01", t:"World Youth Day, Seoul (August)", cat:"Culture", note:"The Catholic youth gathering comes to South Korea for the first time.", month:true }
+  { d:"2027-08-03", end:"2027-08-08", t:"World Youth Day, Seoul", cat:"Culture", note:"The Catholic youth gathering comes to South Korea for the first time; Pope Leo XIV announced the dates in August 2025." }
 ];
 
 /* Anniversaries falling in 2027 (year of the original event) */

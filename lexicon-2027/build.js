@@ -6,6 +6,7 @@ const app=fs.readFileSync(path.join(root,"src/app.js"),"utf8");
 const files = sample ? ["sample/sample.js"] :
   fs.readdirSync(path.join(root,"data")).filter(f=>f.endsWith(".js")).sort().map(f=>"data/"+f);
 files.push("src/almanac.js");
+const ei=process.argv.indexOf("--extra"); if(ei>0) files.push(path.relative(root,process.argv[ei+1]));
 const safe=s=>s.replace(/<\/(script)/gi,"<\\/$1");
 const data=files.map(f=>`<script>/* ${f} */\n${safe(fs.readFileSync(path.join(root,f),"utf8"))}\n</script>`).join("\n");
 const out=tpl.replace("<!--DATA-->",()=>data).replace("<!--APP-->",()=>safe(app));
