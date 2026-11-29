@@ -325,6 +325,22 @@ select.otp-sel{width:auto;max-width:100%;font-size:.84rem;padding:6px 10px;color
  .hero-s{padding:20px}
 }
 @media (prefers-reduced-motion: reduce){.side{transition:none}}
+.asof{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.asof summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none}
+.asof summary::-webkit-details-marker{display:none}
+.asof-tag{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--good)}
+.asof ul{margin-top:8px}
+.bt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.bt{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.bt .k{font-size:.8rem;color:var(--muted)} .bt b{font-size:1.6rem;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.bt .s{font-size:.8rem;color:var(--muted);flex:1}
+.bh{display:flex;align-items:center;gap:10px} .bh .ic-l{color:var(--accent);padding:6px;width:34px;height:34px;border-radius:10px;background:var(--accent-soft)}
+.bl{display:flex;flex-direction:column}
+.bi{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.bi:first-child{border-top:0}
+.bd{font-size:.78rem;font-weight:600;color:var(--accent);padding-top:2px}
+.bi b{display:block;margin-bottom:2px} .bi p{color:var(--ink);margin-bottom:2px}
+@media (max-width:640px){.bi{grid-template-columns:1fr}}
 </style>
 
 <div class="shell">
@@ -610,7 +626,7 @@ function defaults(){return{
  ...EXTRA_DEFAULTS4(),
  ...EXTRA_DEFAULTS5(),
  ...EXTRA_DEFAULTS7(),
- calc:{price:1800000,sde:520000,down:10,seller:10,rate:10.5,years:10,srate:6,syears:7,mgr:90000,closing:3}
+ calc:{price:1800000,sde:520000,down:10,seller:10,rate:10,years:10,srate:6,syears:7,mgr:90000,closing:3}
 };}
 function load(){try{const r=localStorage.getItem(LS);if(r){return Object.assign(defaults(),JSON.parse(r));}}catch(e){}return defaults();}
 let S=load();
@@ -965,13 +981,13 @@ function EXTRA_DEFAULTS(){return{
   {ex:true,sop:"Lead intake and follow-up",venture:"All",owner:"EA",status:"Drafted",reviewed:""},
   {ex:true,sop:"Monthly close",venture:"HoldCo",owner:"Bookkeeper",status:"Not started",reviewed:""}],
  calcs:{
-  rent:{price:410000,down:0,ff:2.15,rate:6.25,years:30,tax:4200,ins:1800,other:150,rents:1650,full:3500,vac:5,capex:8,mgmt:0,alt:1900},
+  rent:{price:410000,down:0,ff:2.15,rate:7,years:30,tax:4200,ins:1800,other:150,rents:1650,full:3500,vac:5,capex:8,mgmt:0,alt:1900},
   rate:{dl:45,fringe:30,oh:20,ga:12,fee:8,hours:1880},
   mlo:{units:6,avg:350000,bps:200,split:70,exp:2500},
   payout:{assets:1000000,income:50000,grants:30000,admin:8000},
   pst:{total:900000,pub:420000},
   equip:{cost:150000,income:400000,rate:32},
-  lever:{price:1000000,cf:200000,eq:10,rate:10.5,years:10,tax:30},
+  lever:{price:1000000,cf:200000,eq:10,rate:10,years:10,tax:30},
   idea:{}
  }
 };}
@@ -1636,7 +1652,7 @@ Object.assign(BLANK,{incentives:{program:"",agency:"",type:"Grant",venture:"All"
 Object.assign(CALCS,{
  equip:{title:"Equipment write-off: Section 179 vs. bonus vs. regular",fields:[["cost","Equipment cost",1000],["income","Business taxable income before this",1000],["rate","Combined tax rate %",1]],
   out:c=>{const s179=Math.min(c.cost,2500000,Math.max(0,c.income));const bonus=c.cost;const macrs=c.cost*0.20;const t=c.rate/100;
-   return out([["Section 179 year-1 deduction (limited to income)",fullMoney(s179)],["Tax saved with 179",fullMoney(s179*t),1],["100% bonus year-1 deduction (can create a loss)",fullMoney(bonus)],["Tax saved with bonus",fullMoney(bonus*t),1],["Regular 5-year MACRS year-1 (~20%)",fullMoney(macrs)],["Tax saved, regular",fullMoney(macrs*t)],["Cash freed in year 1 vs. regular",fullMoney((bonus-macrs)*t)]])+`<p class="small muted">Assumes 5-year property and the 2025+ limits ($2.5M Section 179 cap, phase-out from $4M, both indexed). Deductions taken now are recaptured as ordinary income if you sell the equipment for more than its tax basis. State rules may differ.</p>`;}},
+   return out([["Section 179 year-1 deduction (limited to income)",fullMoney(s179)],["Tax saved with 179",fullMoney(s179*t),1],["100% bonus year-1 deduction (can create a loss)",fullMoney(bonus)],["Tax saved with bonus",fullMoney(bonus*t),1],["Regular 5-year MACRS year-1 (~20%)",fullMoney(macrs)],["Tax saved, regular",fullMoney(macrs*t)],["Cash freed in year 1 vs. regular",fullMoney((bonus-macrs)*t)]])+`<p class="small muted">Assumes 5-year property and the 2026 limits ($2.56M Section 179 cap, phase-out from about $4.09M; 2027 cap $2.64M, both indexed). Deductions taken now are recaptured as ordinary income if you sell the equipment for more than its tax basis. State rules may differ.</p>`;}},
  lever:{title:"The advantage of business debt",fields:[["price","Purchase price",1000],["cf","Annual cash flow before debt",1000],["eq","Your equity %",1],["rate","Loan rate %",.05],["years","Loan term (yrs)",1],["tax","Tax rate %",1]],
   out:c=>{const t=c.tax/100;const allCash=c.cf*(1-t);const eq=c.price*c.eq/100;const loan=c.price-eq;const pay=pmt(loan,c.rate,c.years)*12;const int=loan*c.rate/100;const prin=pay-int;const tax=Math.max(0,c.cf-int)*t;const after=c.cf-pay-tax;
    return out([["All-cash: cash invested",fullMoney(c.price)],["All-cash: after-tax cash flow",fullMoney(allCash)],["All-cash return",(c.price?allCash/c.price*100:0).toFixed(1)+"%",1],["Financed: your cash invested",fullMoney(eq)],["Annual debt payment",fullMoney(pay)],["Year-1 interest (deductible)",fullMoney(int)],["Tax saved by the interest deduction",fullMoney(int*t)],["After-tax cash flow after debt",fullMoney(after)],["Cash-on-cash return",(eq?after/eq*100:0).toFixed(1)+"%",1],["Plus year-1 loan paydown (equity you build)",fullMoney(prin)],["Total year-1 return on your cash",(eq?(after+prin)/eq*100:0).toFixed(1)+"%",1],["Debt service coverage",(pay?c.cf/pay:0).toFixed(2)+"x"]])+`<p class="small muted">Debt keeps 100% of the ownership with you and multiplies returns only when cash flow comfortably covers payments. SBA loans usually require a personal guarantee. Interest deductions can be limited for larger businesses (Section 163(j)).</p>`;}}
@@ -1675,7 +1691,7 @@ VIEWS.incentives=()=>`
  ${staticTable(["Loan","Best for","Max amount","Typical term","Notes"],[["SBA 7(a)","Buying a business, working capital, equipment, partner buyouts, refinancing","$5M","Up to 10 yrs (25 yrs with real estate)","Main loan for acquisitions; variable or fixed rate with SBA-capped spreads"],["SBA Express","Faster, smaller loans and lines of credit","$500k","Up to 10 yrs (7 for lines)","Lender decides faster; veteran-owned businesses have had upfront fee relief"],["SBA 504","Owner-occupied real estate and long-life equipment","CDC portion often up to $5M–$5.5M per project","10, 20 or 25 yrs fixed","Bank ~50%, CDC ~40%, you ~10% down"],["CAPLines","Seasonal, contract and working capital lines","$5M","Up to 10 yrs","Useful for government contract working capital"],["Export loans","Businesses selling overseas","Varies by program","Varies","Export Express and Export Working Capital"],["Microloans","Startups and small working-capital needs","$50k","Up to 7 yrs","Through nonprofit lenders; includes counseling"],["Military Reservist EIDL","Business hurt when an essential employee is called up","$2M","Up to 30 yrs","Disaster-loan program; low fixed rate"]],true)}
  <div class="cols" style="margin-top:14px">
   <div class="panel sec"><h3>Here's how to get an SBA loan</h3>${stepList(["Check basics: for-profit US business, operating in an eligible industry, owners meet SBA's citizenship and residency rules (tightened in SBA SOP 50 10 8.1), and you can't get reasonable credit elsewhere","Know your numbers: credit score, personal financial statement, 3 years of tax returns, and projected debt coverage of at least 1.15x (most lenders want 1.25x+)","Prepare the package: SBA Form 1919, SBA Form 413, business plan, projections, use of proceeds, resumes, and the purchase agreement or LOI for acquisitions","Use SBA Lender Match and talk to 2–3 SBA Preferred Lenders (PLP lenders can approve in-house)","Compare rate, fees, term, prepayment penalty, collateral and guarantee requirements","Expect a personal guarantee from every 20%+ owner","Close, then keep financials current; most loans require annual statements"])}</div>
-  <div class="panel sec"><h3>2025–2026 rule changes to know</h3>${ul(["SOP 50 10 8 (effective June 1, 2025) restored a 10% minimum equity injection for startups and complete changes of ownership","A seller note can count toward that injection only if it's on full standby (no payments) for the life of the SBA loan, and generally for no more than half of it","Citizenship and residency requirements were tightened in the later 8.1 revision; check the current SOP before applying","Veteran-owned (51%+) Express loans have had upfront guaranty fees waived; confirm the current fiscal-year fee notice"])}<p class="small muted">Sources summarize these rules differently. Have your lender confirm against the current SOP 50 10 text.</p></div>
+  <div class="panel sec"><h3>2025–2026 rule changes to know</h3>${ul(["SOP 50 10 8.1 took effect Oct 1, 2026 for loans numbered on or after that date: tighter citizenship and residency rules, more weight on real buyer equity and post-closing liquidity, and updated underwriting above and below $350k","Cumulative 7(a) + 504 limit is now $10M per business; a single 7(a) loan is still capped at $5M","Veterans buying an existing business with 7(a) may fund the 10% down payment from permitted outside sources through FY2027 (SBA release 26-117)","FY2027: 0% upfront guaranty fee on 7(a) loans of $700k or less to manufacturers, certain food supply-chain and rural businesses (approved Oct 1, 2026–Sept 30, 2027)","SOP 50 10 8 (effective June 1, 2025) restored a 10% minimum equity injection for startups and complete changes of ownership","A seller note can count toward that injection only if it's on full standby (no payments) for the life of the SBA loan, and generally for no more than half of it","Citizenship and residency requirements were tightened in the later 8.1 revision; check the current SOP before applying","Veteran-owned (51%+) Express loans have had upfront guaranty fees waived; confirm the current fiscal-year fee notice"])}<p class="small muted">Sources summarize these rules differently. Have your lender confirm against the current SOP 50 10 text.</p></div>
  </div></div>
 
  <div class="sec"><div class="eyebrow">Part 6</div><h3>QSBS: a tax strategy that rewards early investors (Section 1202)</h3>
@@ -1688,7 +1704,7 @@ VIEWS.incentives=()=>`
 
  <div class="sec"><div class="eyebrow">Part 7</div><h3>Writing off business equipment immediately</h3>
  <div class="cols">
-  <div class="panel sec"><h3>Section 179</h3>${ul(["Deduct the full cost of qualifying equipment and software in the year it's placed in service","2025+ limit: $2.5M a year, reduced dollar-for-dollar once purchases exceed $4M (both indexed)","Deduction can't exceed your business taxable income (unused amounts carry forward)","Covers new and used equipment, off-the-shelf software, and some building improvements (roofs, HVAC, fire and security systems on nonresidential property)","Heavy SUVs have a separate, lower Section 179 cap","You choose which assets to expense"])}</div>
+  <div class="panel sec"><h3>Section 179</h3>${ul(["Deduct the full cost of qualifying equipment and software in the year it's placed in service","Limit: $2,560,000 for 2026 and $2,640,000 for 2027 (IRS, Nov 5, 2026), reduced dollar-for-dollar once purchases exceed the indexed phase-out threshold (about $4.09M for 2026); SUV limit $33,100 in 2027","Deduction can't exceed your business taxable income (unused amounts carry forward)","Covers new and used equipment, off-the-shelf software, and some building improvements (roofs, HVAC, fire and security systems on nonresidential property)","Heavy SUVs have a separate, lower Section 179 cap","You choose which assets to expense"])}</div>
   <div class="panel sec"><h3>100% bonus depreciation</h3>${ul(["Permanently restored at 100% for qualified property acquired after January 19, 2025","No dollar cap and no income limit; it can create a loss","Applies automatically unless you elect out by asset class","Works for new and used property","Cost segregation studies on rentals can move parts of a building into 5-, 7- and 15-year property that qualifies"])}</div>
   <div class="panel sec"><h3>Use it across ventures</h3>${ul(["Acquisitions: allocate purchase price to equipment, vehicles and machines (laundromat machines, HVAC trucks)","Real estate: cost segregation plus bonus on rentals","AI company: computers, servers and software","HoldCo: office build-out and furniture","Watch for depreciation recapture when you sell equipment","Ask your CPA whether your state follows bonus depreciation"])}</div>
  </div>
@@ -2130,7 +2146,7 @@ const AGENTS=[
   quick:["Draft next week's content calendar across my ventures","Write a LinkedIn post about getting VetCert certified"]},
  {id:"alexandra",name:"Alexandra",role:"Chief Compliance Officer",lane:"Certifications, SBA rules, GovCon, charity and lending compliance",keys:["certs","deadlines","risks","loans","incentives"],
   voice:"Cites the specific rule, sharp about compliant-but-aggressive structuring, never a rule-reciter who defaults to no. Says plainly when something needs real counsel.",
-  method:"VetCert (13 CFR 128): veteran owns 51%+ directly and controls the company; flag any structure that puts it under the HoldCo; SDVOSB needs a VA or DoD service-connected disability determination. 8(a): one-time 9-year program, audited and changed in 2026, check current 13 CFR 124.103. SBA SOP 50 10 8: 10% equity injection on startups and changes of ownership; seller note counts only on full standby. GovCon: limitations on subcontracting, ostensible subcontractor rule, CMMC. Nonprofit excess benefit; foundation self-dealing and ~5% payout; RIA Marketing Rule; RESPA Section 8 and TRID on the mortgage side.",
+  method:"VetCert (13 CFR 128): veteran owns 51%+ directly and controls the company; flag any structure that puts it under the HoldCo; SDVOSB needs a VA or DoD service-connected disability determination. 8(a): one-time 9-year program; since Sept 10, 2026 new applicants must prove social disadvantage with evidence (no presumption). FY2027 veteran-owned contracting goal is 10%. SBA SOP 50 10 8.1 (Oct 1, 2026) and SOP 50 10 8: 10% equity injection on startups and changes of ownership; seller note counts only on full standby. GovCon: limitations on subcontracting, ostensible subcontractor rule, CMMC. Nonprofit excess benefit; foundation self-dealing and ~5% payout; RIA Marketing Rule; RESPA Section 8 and TRID on the mortgage side.",
   quick:["Audit my certification and compliance gaps","Check my HoldCo structure against VetCert rules"]},
  {id:"derek",name:"Derek",role:"Chief Technology Officer",lane:"Automations, workflows, sync, connectors",keys:["tasks","auto","sops","meta"],
   voice:"Precise about status: \"connected and proven\", \"connected but blocked\", \"not connected\", never \"should work\".",
@@ -2424,7 +2440,7 @@ const NEGOT=[
 const CREDITS=[
  ["R&D credit (Section 41)","Up to roughly 14% of qualified research spending above a base (simplified method)","AI Company","Startups can apply up to $500k a year against payroll taxes"],
  ["R&D expensing (Section 174A)","Deduct domestic R&D costs immediately (from 2025)","AI Company","Restored by the 2025 tax law"],
- ["Section 179 / 100% bonus depreciation","Write off equipment in year one","Acquisitions, trades, AI hardware","$2.5M Section 179 limit; bonus permanent for property acquired after Jan 19, 2025"],
+ ["Section 179 / 100% bonus depreciation","Write off equipment in year one","Acquisitions, trades, AI hardware","$2.56M (2026) and $2.64M (2027) Section 179 limit; bonus permanent for property acquired after Jan 19, 2025"],
  ["Work Opportunity Tax Credit","Credit for hiring veterans and other target groups (up to $9,600 for some disabled veterans)","Any venture hiring","Lapsed Dec 31, 2025; a bill would restore it retroactively. Keep filing Form 8850 within 28 days of hire"],
  ["Employer childcare credit (45F)","Credit for childcare you provide or pay for employees; expanded for 2026 and later","Ventures with staff","Expanded by the 2025 tax law"],
  ["Paid family & medical leave credit (45S)","Credit for paid leave you provide","Ventures with staff","Made permanent by the 2025 tax law"],
@@ -3059,7 +3075,7 @@ const FUND=[
  ["SBA Surety Bond Guarantee","Bond guarantee","SBA","Guarantees bid, performance and payment bonds on contracts up to $9M ($14M on federal contracts with CO certification)","Small contractors that can't get bonded in the standard market","Lets a new SDVOSB bid bonded construction and service work","GB","https://www.sba.gov/funding-programs/surety-bonds","Apply through an SBA-authorized surety agent."],
  ["DoD Office of Strategic Capital credit program","Loan","Department of Defense","First round: direct loans $10M–$150M for equipment and facilities in 31 critical technology areas","U.S. companies, including first-time defense suppliers","Pairs well with SBIR work and defense-tech manufacturing","AGH","https://www.cto.mil/osc/","First-round appropriations ran through Sept 26, 2026; check OSC for the next notice."],
  ["Defense Production Act Title III","Grant / purchase commitment","DoD Industrial Base Policy","Awards to build domestic capacity for critical materials and components","Manufacturers in defense supply chains","Teaming with primes improves odds","GH","https://www.businessdefense.gov","Watch SAM.gov and the Industrial Base Policy office for open calls."],
- ["SBIR / STTR (all agencies)","Grant / contract","DoD, NIH, NSF, DOE, NASA, DHS and others","Phase I ~$50k–$300k; Phase II ~$750k–$2M+; Phase III unlimited and can be sole-sourced","U.S. small businesses (STTR requires a research institution partner)","Your AI company's main non-dilutive path into defense","AGN","https://www.sbir.gov","Reauthorized April 13, 2026 through Sept 30, 2031 (P.L. 119-83); some agencies are still restarting solicitations."],
+ ["SBIR / STTR (all agencies)","Grant / contract","DoD, NIH, NSF, DOE, NASA, DHS and others","Phase I ~$50k–$300k; Phase II ~$750k–$2M+; Phase III unlimited and can be sole-sourced","U.S. small businesses (STTR requires a research institution partner)","Your AI company's main non-dilutive path into defense","AGN","https://www.sbir.gov","Reauthorized April 13, 2026 through Sept 30, 2031 (P.L. 119-83). DoD releases topics monthly (DPA27BZ02 opens Dec 2, closes Jan 6, 2027); NIH and NASA slower to restart."],
  ["AFWERX / SpaceWERX","Contract / matching funds","Air Force & Space Force","Open topics, TACFI and STRATFI matching awards for companies with outside investment","SBIR companies with Air Force or Space Force customers","Veteran founders often know the end users, a real edge in pitches","AG","https://afwerx.com","STRATFI/TACFI match private or program dollars; plan the investor side early."],
  ["Army Applications Laboratory & xTech","Contract / prize","U.S. Army","Prize pools and follow-on contracts","Startups and small businesses","Fast way for a veteran-led startup to get Army pilots","AG","https://aal.army","Watch xTech competitions for open calls."],
  ["DARPA","Contract","DARPA","Research contracts and OTAs for breakthrough technology","Companies, universities and small businesses","Small Business Programs Office helps first-time performers","A","https://www.darpa.mil","Broad Agency Announcements are posted on SAM.gov."],
@@ -3172,7 +3188,7 @@ function guideHTML(k){const g=GUIDE[k];if(!g)return `<p>No guide for this page y
 
 /* ---------- glossary ---------- */
 const GLOSS=[
- ["8(a) Business Development Program","SBA program for socially and economically disadvantaged owners; gives set-aside and sole-source access for up to nine years. Under audit and rule changes in 2026.","certs"],
+ ["8(a) Business Development Program","SBA program for socially and economically disadvantaged owners; gives set-aside and sole-source access for up to nine years. Since Sept 10, 2026, new applicants must prove social disadvantage with evidence; bias based on sex or disability can qualify.","certs"],
  ["Accredited investor","An investor who meets SEC income or net-worth tests (e.g., $200k income or $1M net worth excluding home). Required for most private placements.","deals"],
  ["Add-on (tuck-in) acquisition","A smaller company bought and folded into an existing platform.","deals"],
  ["Asset purchase","Buying a company's chosen assets rather than its shares, leaving most liabilities behind.","deals"],
@@ -3241,7 +3257,7 @@ const GLOSS=[
  ["SBIR / STTR","Federal R&D funding for small businesses; reauthorized through September 30, 2031.","fundfind"],
  ["SDE","Seller's discretionary earnings: profit plus owner pay and perks; used to value small businesses.","acquisitions"],
  ["SDVOSB","Service-disabled veteran-owned small business: at least 51% owned and controlled by service-disabled veterans, certified through SBA VetCert.","certs"],
- ["Section 179","Immediate expensing of equipment, up to $2.5M with a $4M phase-out threshold after the 2025 law.","incentives"],
+ ["Section 179","Immediate expensing of equipment: $2.56M for 2026 and $2.64M for 2027, phased out above an indexed threshold.","incentives"],
  ["Seller note","Part of the purchase price the seller lends to the buyer.","deals"],
  ["Set-aside","A contract competition limited to a certain type of small business.","govcon"],
  ["Size standard","The revenue or employee cap that defines 'small' for a NAICS code.","govcon"],
@@ -3299,7 +3315,7 @@ function sideHTML(cur){const tab=cur.startsWith("v-")?"ventures":cur;let open=0;
  return `<a class="side-brand" href="#start"><span class="logo">★</span><span><b>Venture Command Center</b><small>HoldCo · ${VENTURES.length} ventures · Veteran-owned</small></span></a>
  <button class="side-search" id="sideSearch">${ic("search","ic-s")}<span>Search</span><kbd>${IS_MAC?"⌘K":"Ctrl K"}</kbd></button>
  <nav class="side-nav" aria-label="Sections">${pins.length?grp("Pinned",pins):""}${navGroups().map(([g,ks])=>grp(g,ks,g==="Ventures"?vents:"")).join("")}</nav>
- <div class="side-foot"><span id="sideSync"></span></div>`;}
+ <div class="side-foot"><span id="sideSync"></span><br><a href="#briefing" class="small">Info current as of Nov 29, 2026</a></div>`;}
 function tabbarHTML(cur){const g=groupOf(cur);const T=[["overview","Home","house",cur==="overview"||cur==="start"],["actions","Today","check",cur==="actions"],["@Capital","Capital","dollar",g==="Capital"],["@Government","GovCon","flag",g==="Government"],["@browse","Browse","grid",false]];
  return T.map(([k,l,i,on])=>k[0]==="@"?`<button class="${on?"on":""}" data-tbar="${k.slice(1)}" ${on?'aria-current="page"':""}>${ic(i,"ic-t")}<span>${l}</span></button>`:`<a href="#${k}" class="${on?"on":""}" ${on?'aria-current="page"':""}>${ic(i,"ic-t")}<span>${l}</span></a>`).join("");}
 function crumbHTML(cur){const g=groupOf(cur);const v=cur.startsWith("v-")?VENTURES.find(x=>"v-"+x.id===cur):null;
@@ -3350,6 +3366,124 @@ document.addEventListener("click",e=>{if(e.target.id==="scrim")closeSide();});
 const _ovShell=VIEWS.overview;
 VIEWS.overview=()=>{const hr=new Date().getHours();const gr=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
  return `<div class="greet"><div><div class="eyebrow">Welcome back</div><h2>${gr}</h2></div><div class="greet-q">${[["actions","check","Today's tasks"],["radar","radar","Contract feed"],["deals","arrows","Deal Playbook"],["fundfind","search","Funding Finder"]].filter(x=>VIEWS[x[0]]).map(([k,i,l])=>`<a class="qa" href="#${k}">${ic(i,"ic-l")}<span>${l}</span></a>`).join("")}</div></div>`+_ovShell();};
+
+
+/* =========================================================
+   ROUND 11: TODAY'S BRIEFING + "CURRENT AS OF" NOTES ON EVERY PAGE (as of Nov 29, 2026)
+   ========================================================= */
+const ASOF="November 29, 2026";
+const BRIEF_TILES=[
+ ["Fed funds target","3.75%–4.00%","Held Oct 28 (10–2; two members wanted a hike). Raised in September, first hike in 3 years. A December hike is possible.","https://www.wafb.com/2026/10/28/federal-reserve-keeps-interest-rates-unchanged-ahead-midterms-despite-elevated-inflation/"],
+ ["Prime rate (est.)","≈7.00%","By convention, Fed upper bound + 3 points. SBA 7(a) loans over $350k can be priced up to prime + 3% ≈ 10%. Confirm with your lender.",""],
+ ["30-year mortgage","7.28%","Freddie Mac, week of Nov 19 (7.11% a week earlier; 6.26% a year ago). 15-year: 6.45% (Nov 12).","https://www.freddiemac.com/pmms"],
+ ["Existing-home median","$416,700","October, +0.4% year over year. Sales fell to 3.75M a year, the slowest pace since 2010. November report due Dec 9.","https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report"],
+ ["Small-business sale price","$350,000","Q3 median, +17% year over year; 2,132 sales (−7%). Cash-flow multiples ≈2.3× (smaller) to ≈3.7× (larger deals).","https://smallbiztrends.com/small-business-sales-fall-7-as-median-sale-prices-jump-17/"],
+ ["Federal funding","Through Dec 11","Stopgap CR (P.L. 119-103). Another short CR is likely, but a lapse from Dec 12 is possible.","https://www.akingump.com/en/insights/blogs/the-approps-drop/the-midterms-reset-the-fy27-appropriations-endgame"],
+ ["VA disability COLA","+3.6%","Effective Dec 1, 2026 (first paid in January). 100%, no dependents: about $4,080/month (estimate until VA posts tables).","https://www.legion.org/information-center/news/veterans-benefits/2026/october/disabled-veterans-military-retirees-on-track-for-36-percent-benefit-increase-in-2027"],
+ ["Section 179 limit","$2.64M (2027)","$2.56M for 2026. SUV limit $33,100 in 2027. 100% bonus depreciation remains permanent.","https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"],
+ ["Veteran contracting goal","10% (FY2027)","Doubled from 5% on Nov 9. SBA approved 18,000+ veteran certifications in FY2026.","https://www.crowell.com/en/insights/client-alerts/sba-announces-doubling-veteran-contracting-target-to-10-for-fy-2027-but-questions-remain"]];
+const BRIEF_AREAS=[
+ ["SBA loans & capital","dollar",[
+  ["Oct 1, 2026","SOP 50 10 8.1 is in effect","Applies to loans numbered on or after Oct 1. Tighter citizenship and residency rules, more weight on the buyer's real equity and post-closing cash, updated underwriting above and below $350k.","https://colemanreport.com/this-just-in-sba-releases-sop-50-10-8-1-effective-october-1-2026/"],
+  ["FY2027","Veterans may fund the 10% down payment from outside sources","For veterans buying an existing business with 7(a), through FY2027 (SBA release 26-117). Ask your lender which sources qualify.","https://www.sba.gov/?p=37418"],
+  ["2026","Cumulative 7(a) + 504 limit doubled to $10M","One business can now carry up to $10M across both programs; a single 7(a) loan is still capped at $5M.","https://www.sba.gov/article/2026/07/07/small-businesses-now-eligible-10-million-sba-financing"],
+  ["Oct 1, 2026–Sept 30, 2027","0% upfront fee on some 7(a) loans","Loans of $700k or less to manufacturers (NAICS 31–33), certain food supply-chain businesses and rural businesses. Standard fees otherwise (2%–3% of the guaranteed portion up to $700k).","https://colemanreport.com/sba-hot-topic-tuesday-grocery-manufacturing-and-rural-businesses-get-new-fy-2027-fee-relief/"],
+  ["Proposal","FY2027 budget request would defund SBDCs and SCORE","Only a proposal; Congress decides. Use your SBDC, SCORE mentor and VBOC now and keep APEX Accelerator relationships.","https://colemanreport.com/sbas-2027-proposed-budget-supports-40-billion-in-7a-16-5-billion-for-504-eliminates-sbdc-score/"],
+  ["Now","Higher rates change deal math","Underwrite acquisitions at ≈10% and stress-test DSCR at +1 point. Seller notes at 5–8% are now cheaper than bank debt; push for more seller financing."," "]]],
+ ["Government contracting","flag",[
+  ["Nov 9, 2026","FY2027 veteran-owned contracting goal doubled to 10%","Goals don't create set-asides on their own, but agencies will look for VOSB/SDVOSB vendors. Keep VetCert current and market to small business offices now.","https://www.crowell.com/en/insights/client-alerts/sba-announces-doubling-veteran-contracting-target-to-10-for-fy-2027-but-questions-remain"],
+  ["2026","VetCert is fast again","SBA reports average processing of about 12 days. Certification lasts three years; a missed renewal can interrupt set-aside eligibility.","https://www.sba.gov/article/2025/11/11/sba-clears-vetcert-program-backlog-put-veteran-entrepreneurs-first"],
+  ["Pending","Proposed SDVOSB size safeguard","Comments closed Sept 21, 2026 (Docket SBA-2026-0199). Watch for the final rule.","https://www.militarytimes.com/opinion/2026/09/10/should-500m-companies-compete-with-service-disabled-veteran-owned-small-businesses/"],
+  ["Sept 10, 2026","New 8(a) social-disadvantage test","New and pending individually owned applicants must prove social disadvantage with evidence; the presumption is gone. Current participants are not affected. Bias based on sex or disability can qualify.","https://www.federalregister.gov/documents/2026/08/11/2026-16370/reforms-to-13-cfr-124103-to-remove-sbas-8a-programs-rebuttable-presumption-of-social-disadvantage"],
+  ["Ongoing","FAR overhaul: Part 19 \"Small Business\"","Being applied through agency class deviations. The rule of two doesn't apply to individual orders (contracting officer discretion), and size status is set at the contract level.","https://www.hklaw.com/en/insights/publications/2025/09/a-new-era-for-small-business-key-takeaways-from-the-far"],
+  ["Dec 11, 2026","Shutdown risk","If funding lapses Dec 12, expect stop-work orders and slower payments. Keep 60–90 days of payroll in cash or on a line of credit.","https://www.steptoe.com/en/news-publications/the-topline-steptoe-appropriations-newsletter-november-13-2026.html"],
+  ["FY2027 request","Defense money is moving to AI, autonomy and Golden Dome","Requested: about $1.5T total, ≈$58.5B AI, $53.6B drones/autonomy, $17.9B Golden Dome. Requests, not enacted; Congress is reshaping them.","https://www.arrow.com/globalecs/immixgroup/government-sales-insider/cyber-ai-and-autonomous-systems-top-white-house-FY2027-defense-budget/"]]],
+ ["Research & innovation funding","sparkle",[
+  ["Apr 13, 2026","SBIR/STTR reauthorized through Sept 30, 2031","DoD restarted right away with monthly topic releases. NIH and NASA have been slower; NASA is moving to a BAA with timing TBD.","https://www.afrl.af.mil/News/Article/4473004/afwerx-spacewerx-open-new-sbirsttr-solicitations-following-reauthorization/"],
+  ["Dec 2, 2026–Jan 6, 2027","DoD topics DPA27BZ02 open","Pre-released Nov 3. Talk to topic authors before Dec 2, when the window for questions narrows.","https://www.darpa.mil/work-with-us/communities/small-business/sbir-sttr-topics"],
+  ["Watch","DoD Office of Strategic Capital","First-round loan money ran through Sept 26, 2026; no new round confirmed yet.","https://www.cto.mil/osc/"]]],
+ ["Tax","percent",[
+  ["Nov 5, 2026","2027 inflation adjustments released","Section 179 $2.64M; standard deduction $33,200 married filing jointly, $16,600 single.","https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"],
+  ["Jan 1, 2027","New Opportunity Zones take effect","More than 6,500 newly designated tracts for 10 years. Original zones stay eligible through 2028.","https://irs.gov/newsroom/treasury-irs-announce-opportunity-zones-designations-for-over-6500-communities-across-america"],
+  ["2026 tax year","New charitable deduction rules","Non-itemizers: up to $1,000 ($2,000 joint) for cash gifts (not DAFs). Itemizers: only gifts above 0.5% of AGI count. Corporations: only above 1% of taxable income.","https://tax.thomsonreuters.com/news/how-the-obbb-impacts-year-end-charitable-giving/"],
+  ["Lapsed","WOTC still expired","Not renewed for 2026. A bill (H.R. 6231 / S. 3265) would restore it retroactively through 2030. Keep filing Form 8850 for new hires within 28 days so you can claim it if it returns.","https://www.shrm.org/topics-tools/news/employers-advised-stay-the-course-wotc-expires"],
+  ["Uncertain","Year-end tax package","Prospects for extenders look slim in the lame-duck session; items may slide into 2027.","https://kpmg.com/us/en/articles/2026/capitol-hill-weekly-november-16.html"]]],
+ ["Real estate & mortgage","house",[
+  ["October 2026","Slowest home sales since 2010","Prices are flat (+0.4%) while sales fall. Buyers have leverage: ask for concessions, rate buydowns and seller financing.","https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report"],
+  ["Pending","FHFA 2027 conforming loan limits","Expected any day. 2026 baseline is $832,750; several lenders already lend to $845k–$850k.","https://www.fhfa.gov/CLL"],
+  ["Now","Assumable VA and FHA loans are valuable","With rates above 7%, a seller's 3%–5% loan is worth real money. Target listings with assumable loans.","https://www.freddiemac.com/pmms"]]],
+ ["Nonprofit & foundation","gift",[
+  ["Aug 2025, still in force","Tighter federal grant oversight (EO 14332)","Senior appointees review funding announcements and awards; new grants can include termination for convenience. Expect delays and diversify funding.","https://www.whitehouse.gov/presidential-actions/2025/08/improving-oversight-of-federal-grantmaking/"],
+  ["By Dec 31","Year-end giving under the new rules","Run a small-donor campaign (non-itemizers can now deduct cash gifts). Big donors may bunch gifts to clear the 0.5% floor.","https://tax.thomsonreuters.com/news/obbb-charitable-deduction-rules-reshape-giving-strategies/"],
+  ["Dec 1","Veteran clients' income rises 3.6%","Update budgets and eligibility screens that use VA income.","https://www.legion.org/information-center/news/veterans-benefits/2026/october/disabled-veterans-military-retirees-on-track-for-36-percent-benefit-increase-in-2027"]]]];
+const BRIEF_DATES=[
+ ["2026-12-01","VA disability COLA +3.6% takes effect (first paid in January)","Military Family Office"],
+ ["2026-12-02","DoD SBIR/STTR topics DPA27BZ02 open (close Jan 6, 2027)","AI Company"],
+ ["2026-12-09","NAR November existing-home sales report","Real Estate"],
+ ["2026-12-11","Federal funding expires; plan for a possible shutdown on Dec 12","Gov Contracts & Grants"],
+ ["2026-12-31","Year-end charitable gifts and campaigns (new 0.5% floor and non-itemizer deduction)","Foundation"],
+ ["2026-12-31","Place Section 179 / bonus depreciation property in service for 2026","Acquisition HoldCo"],
+ ["2027-01-01","New Opportunity Zone designations take effect","Real Estate"],
+ ["2027-01-06","DoD SBIR/STTR DPA27BZ02 topics close","AI Company"],
+ ["2027-09-30","FY2027 SBA fee relief and veteran down-payment flexibility end","Buy a Business"],
+ ["2028-12-31","Original Opportunity Zone tracts stop qualifying","Real Estate"]];
+const BRIEF_PENDING=["FHFA 2027 conforming loan limits (expected late November)","VA's official 2027 compensation tables","Whether Congress extends funding past Dec 11 or a shutdown starts","WOTC renewal and any year-end tax package","Final SDVOSB size rule (Docket SBA-2026-0199)","Next DoD Office of Strategic Capital funding round","December Federal Reserve decision"];
+const CURRENT_V={
+ mfo:["Rates are 3.75%–4.00% with a possible December hike: review clients' cash ladders and short-term Treasuries","VA disability pay rises 3.6% on Dec 1; update client budgets","Year-end: charitable bunching above the new 0.5% AGI floor; 2027 Section 179 limit is $2.64M","New Opportunity Zones (Jan 1, 2027) give clients new places to defer gains"],
+ ai:["DoD SBIR/STTR topics DPA27BZ02 open Dec 2 and close Jan 6, 2027; contact topic authors now","FY2027 request prioritizes AI (≈$58.5B), autonomy ($53.6B) and Golden Dome ($17.9B)","Possible shutdown Dec 12 could delay awards; keep runway for 90+ days"],
+ re:["30-year rates ≈7.28% and sales at a 16-year low: negotiate concessions, buydowns and seller financing","Hunt for assumable VA/FHA loans","New Opportunity Zone tracts start Jan 1, 2027; check the new map before buying","FHFA 2027 loan limits pending (2026: $832,750)"],
+ mlo:["Market rates ≈7.28%: lead with buydowns, assumptions and ARMs; build a refinance list for when rates fall","FHFA 2027 limits are pending; several lenders already lend to $845k–$850k","Veterans receiving disability pay are exempt from the VA funding fee: a selling point"],
+ foundation:["2026 is the first year of the 0.5% AGI floor for itemized gifts and 1% floor for corporate gifts","Program-related investments (PRIs) count toward the 5% payout","Federal grant partners face stricter oversight (EO 14332); expect slower federal co-funding"],
+ nonprofit:["Run a year-end small-donor campaign: non-itemizers can deduct up to $1,000/$2,000 in cash gifts for 2026","Watch for VA SSVF, GPD and DOL HVRP notices; a December shutdown could delay them","Clients' VA income rises 3.6% on Dec 1"],
+ research:["SBIR/STTR reauthorized through Sept 30, 2031; DoD releases topics monthly","NIH and NASA solicitations are slower to restart","Federal grants now get senior political review; build extra time into timelines"],
+ govcon:["FY2027 veteran-owned contracting goal doubled to 10%","Funding runs out Dec 11; prepare for stop-work orders","VetCert averages about 12 days; renew before your 3-year anniversary","FAR Part 19 changes are applied through class deviations; read each solicitation's clauses"],
+ buyabiz:["SOP 50 10 8.1 applies to loans numbered from Oct 1, 2026","Veterans may fund the 10% down payment from outside sources through FY2027","Median Main Street sale price $350k (+17%); underwrite at ≈10% interest","0% SBA upfront fee for manufacturing, food supply-chain and rural deals up to $700k"],
+ holdco:["SBA cumulative limit is now $10M per business (7(a) + 504)","With bank debt near 10%, push for larger seller notes and earn-outs","Manufacturing acquisitions qualify for FY2027 fee relief","2027 Section 179 limit $2.64M; bonus depreciation stays at 100%"]};
+const CURRENT={
+ overview:["Rates: Fed 3.75%–4.00%, prime ≈7.00%, 30-year mortgage ≈7.28%","Federal funding runs out Dec 11; VA COLA +3.6% Dec 1","See Today's Briefing for every change and the next 10 key dates"],
+ actions:["Add the briefing's 10 key dates as tasks with one click on Today's Briefing"],
+ funding:["SBA SOP 50 10 8.1 in effect since Oct 1, 2026; $10M cumulative 7(a)+504 limit","Veterans buying a business may use outside sources for the 10% down payment through FY2027","Prime ≈7.00%: SBA loans over $350k price up to ≈10%"],
+ fundfind:["SBIR/STTR: DoD topics DPA27BZ02 open Dec 2–Jan 6","SSBCI money can reach states until March 11, 2028","Office of Strategic Capital: no new round confirmed after Sept 26, 2026"],
+ deals:["With senior debt near 10%, seller notes (5–8%), earn-outs and assumable loans rank higher on cost","Use the 'Least of my cash' preset with the veteran down-payment flexibility in mind"],
+ incentives:["2027: Section 179 $2.64M (2026: $2.56M); 100% bonus depreciation permanent","New Opportunity Zones effective Jan 1, 2027","WOTC remains lapsed; year-end extenders look unlikely"],
+ scale:["Revenue-based financing and leases look relatively cheaper while bank rates are high","Stress-test every plan at +1 point on interest"],
+ programs:["8(a): new social-disadvantage evidence test since Sept 10, 2026","FY2027 veteran contracting goal 10%","Proposed SDVOSB size safeguard rule pending"],
+ acquisitions:["Q3 median sale price $350k (+17%), volume −7%: quality businesses still get competitive bids","SOP 50 10 8.1 emphasizes real equity and post-closing liquidity"],
+ elite:["FY2027 defense request: ≈$1.5T, with AI, autonomy and Golden Dome as top priorities (requested, not enacted)"],
+ industries:["Defense AI, autonomy, counter-drone, cyber and missile-defense supply chains have the strongest FY2027 tailwinds"],
+ govcon:["Funding runs out Dec 11; FY2027 veteran goal 10%; VetCert ≈12-day processing","FAR Part 19 rewrite applied through class deviations"],
+ radar:["Expect fewer new notices if funding lapses Dec 12; keep bidding on open ones"],
+ certs:["8(a) applicants now need evidence of social disadvantage (since Sept 10, 2026)","VetCert certifications last 3 years; renew on time"],
+ grants:["Federal grants face senior appointee review (EO 14332); add 30–60 days to timelines","SBIR/STTR reauthorized through 2031"],
+ finance:["Plan 60–90 days of cash in case a shutdown delays government payments","Interest costs: prime ≈7.00%"],
+ legal:["New federal grants may include termination-for-convenience terms; read award conditions carefully"],
+ wealth:["2026 charitable floors: 0.5% of AGI (itemizers), 1% (corporations); 2027 standard deduction $33,200 joint","VA COLA +3.6% from Dec 1"],
+ operator:["WOTC lapsed: keep filing Form 8850 within 28 days of hire in case it's restored retroactively"],
+ calculators:["Today's rates: SBA acquisition loans ≈10%, 30-year mortgage ≈7.28%. Use 'Apply today's rates' on Today's Briefing"],
+ marketing:["Year-end: veteran-owned positioning matters more with the FY2027 10% veteran contracting goal"],
+ ventures:["Each venture page now has its own 'current as of' notes"]};
+function asofBox(items){return `<details class="asof" open><summary><span class="asof-tag">${ic("info","ic-s")} Current as of ${ASOF}</span><a class="small" href="#briefing">Today's Briefing ›</a></summary>${ul(items)}</details>`;}
+VIEWS.briefing=()=>`
+ <div class="sec"><div class="eyebrow">As of ${ASOF}</div><h2>Today's Briefing</h2><p class="lede">What changed in rates, SBA lending, government contracting, research funding, tax, real estate and nonprofit funding, what it means for your ventures, and the dates coming up. Each item links to its source.</p></div>
+ <div class="bt-grid">${BRIEF_TILES.map(t=>`<div class="bt"><span class="k">${h(t[0])}</span><b>${h(t[1])}</b><span class="s">${h(t[2])}</span>${t[3]?`<a class="small" href="${h(t[3])}" target="_blank" rel="noopener">Source ›</a>`:`<span class="small muted">Estimate</span>`}</div>`).join("")}</div>
+ <div class="btn-row"><button class="btn primary" id="briefTasks">${ic("check","ic-s")} Add key dates to Action Center</button><button class="btn" id="briefRates">${ic("calc","ic-s")} Apply today's rates to calculators</button></div>
+ ${BRIEF_AREAS.map(([t,i,items])=>`<div class="panel sec"><h3 class="bh">${ic(i,"ic-l")} ${h(t)}</h3><div class="bl">${items.map(x=>`<div class="bi"><span class="bd">${h(x[0])}</span><div><b>${h(x[1])}</b><p class="small">${h(x[2])}</p>${x[3]&&x[3].trim()?`<a class="small" href="${h(x[3])}" target="_blank" rel="noopener">Source ›</a>`:""}</div></div>`).join("")}</div></div>`).join("")}
+ <div class="sec"><h3>What it means for each venture</h3><div class="grp-grid">${VENTURES.map(v=>`<div class="grp"><a class="grp-h" href="#v-${v.id}" style="text-decoration:none;color:inherit">${ic(NAV_ICON.ventures,"ic-l")}<div><b>${h(v.name)}</b><small>Open venture ›</small></div></a>${ul(CURRENT_V[v.id]||[])}</div>`).join("")}</div></div>
+ <div class="cols">
+  <div class="panel sec"><h3>Key dates</h3><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>What</th><th>Venture</th></tr></thead><tbody>${BRIEF_DATES.map(d=>`<tr><td class="num small">${h(d[0])}</td><td class="small">${h(d[1])}</td><td class="small muted">${h(d[2])}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="panel sec"><h3>Not confirmed yet</h3><p class="small muted">Watch these; the dashboard will need updating when they land.</p>${ul(BRIEF_PENDING)}</div>
+ </div>`;
+TABS.push(["briefing","Today's Briefing"]);
+NAVG[0][1].splice(1,0,"briefing");
+NAV_ICON.briefing="radar";
+GUIDE.briefing=["Everything that changed as of "+ASOF+": rates, SBA lending, contracting, research funding, tax, real estate and nonprofit funding, with what it means for each venture.",["Scan the tiles for today's numbers","Read the section for each area you work in","Add the key dates to your Action Center and apply today's rates to the calculators"],["overview","actions","calculators"]];
+const _shellAsof=renderShell;
+renderShell=function(){const cur=curKey();const view=document.querySelector("#app .view");
+ if(view&&!view.querySelector(".asof")){const items=cur.startsWith("v-")?CURRENT_V[cur.slice(2)]:CURRENT[cur];if(items&&items.length){const first=view.firstElementChild;const at=(first&&first.classList.contains("greet"))?first:first;if(at)at.insertAdjacentHTML("afterend",asofBox(items));else view.insertAdjacentHTML("afterbegin",asofBox(items));}}
+ _shellAsof();};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="briefTasks"){let n=0;BRIEF_DATES.forEach(([due,title,venture])=>{if(due<TODAY())return;if(S.tasks.some(t=>t.title===title))return;S.tasks.push({id:uid(),title,venture,due,status:"Open",prio:"P2",recur:"None",source:"briefing"});n++;});save();toast(n?`Added ${n} dated tasks`:"These dates are already in your Action Center");}
+ if(b.id==="briefRates"){S.calc.rate=10;if(S.calcs){if(S.calcs.lever)S.calcs.lever.rate=10;if(S.calcs.rent)S.calcs.rent.rate=7;if(S.calcs.lease)S.calcs.lease.rate=10;}save();toast("Calculators set: SBA ≈10%, VA mortgage ≈7%, leases ≈10%");}});
 
 /* =========================================================
    ROUTER + EVENTS
