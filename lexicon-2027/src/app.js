@@ -520,7 +520,7 @@ function computedEvents(){
   ev.push({d:ds(Y,11,nthDow(Y,11,0,1)),t:"US & Canada: clocks go back",cat:"Clocks",note:"Daylight saving time ends at 2:00 a.m. local time."});
   ev.push({d:ds(Y,3,nthDow(Y,3,0,-1)),t:"EU & UK: clocks go forward",cat:"Clocks",note:"Summer time begins at 01:00 UTC."});
   ev.push({d:ds(Y,10,nthDow(Y,10,0,-1)),t:"EU & UK: clocks go back",cat:"Clocks",note:"Summer time ends at 01:00 UTC."});
-  (L.intl||[]).forEach(x=>{ if(x&&x.m&&x.d) ev.push({d:ds(Y,x.m,x.d),t:x.t,cat:"World days",note:(x.note||"")+(x.by?" ("+x.by+")":"")}); });
+  (L.intl||[]).forEach(x=>{ if(x&&x.m&&x.d&&!L.almanac.some(a=>a.d===ds(Y,x.m,x.d)&&norm(a.t).startsWith(norm(x.t)))) ev.push({d:ds(Y,x.m,x.d),t:x.t,cat:"World days",note:(x.note||"")+(x.by?" ("+x.by+")":"")}); });
   ev.push({d:ds(Y,5,nthDow(Y,5,0,2)),t:"Mother’s Day (US, Canada, many others)",cat:"Holiday",note:""});
   ev.push({d:ds(Y,6,nthDow(Y,6,0,3)),t:"Father’s Day (US, UK, Canada, many others)",cat:"Holiday",note:""});
   return ev;
