@@ -27,10 +27,8 @@ LEX.almanac = [
   { d:"2027-02-06", t:"Lunar New Year: Year of the Goat", cat:"Holiday", note:"The Fire Goat (dīng wèi) year runs until 25 January 2028. The new moon falls close to midnight Beijing time, so a few calendars list 7 February." },
   { d:"2027-02-08", t:"Ramadan begins (approx.)", cat:"Holiday", note:"1 Ramadan 1448 AH by the Umm al-Qura calendar; local moon sighting can shift it by a day." },
   { d:"2027-02-10", t:"Ash Wednesday", cat:"Holiday", note:"Start of Lent in Western Christianity." },
-  { d:"2027-02-14", t:"Valentine’s Day", cat:"Holiday", note:"" },
   { d:"2027-02-20", t:"Lantern Festival", cat:"Holiday", note:"15th day of the first lunar month, closing the New Year season." },
   { d:"2027-03-09", t:"Eid al-Fitr (approx.)", cat:"Holiday", note:"End of Ramadan, 1 Shawwal 1448 AH." },
-  { d:"2027-03-17", t:"St Patrick’s Day", cat:"Holiday", note:"" },
   { d:"2027-03-28", t:"Easter Sunday (Western)", cat:"Holiday", note:"Good Friday falls on 26 March." },
   { d:"2027-04-22", t:"Passover begins", cat:"Holiday", note:"15 Nisan 5787; observance starts at sundown on 21 April." },
   { d:"2027-05-02", t:"Easter Sunday (Orthodox)", cat:"Holiday", note:"" },
@@ -39,7 +37,6 @@ LEX.almanac = [
   { d:"2027-10-02", t:"Rosh Hashanah (5788)", cat:"Holiday", note:"Begins at sundown on 1 October." },
   { d:"2027-10-11", t:"Yom Kippur", cat:"Holiday", note:"Begins at sundown on 10 October." },
   { d:"2027-10-29", t:"Diwali (approx.)", cat:"Holiday", note:"Date depends on the regional Hindu calendar." },
-  { d:"2027-10-31", t:"Halloween", cat:"Holiday", note:"" },
   { d:"2027-12-25", t:"Christmas Day", cat:"Holiday", note:"Hanukkah also begins at sundown on 24 December (25 Kislev 5788)." },
   { d:"2027-12-31", t:"New Year’s Eve", cat:"Holiday", note:"" },
 
