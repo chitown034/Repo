@@ -213,7 +213,7 @@ PAGE.scenario={ html:()=>`
   ${sel("occ","Occupancy",[["primary","Primary residence"],["second","Second home"],["investment","Investment"]],"primary")}
   ${numf("price","Purchase price ($)",650000,1000)}
   ${sel("down","Down payment",[["0","0%"],["3","3%"],["3.5","3.5%"],["5","5%"],["10","10%"],["15","15%"],["20","20%"],["25","25%+"]],"5")}
-  ${sel("area","Area loan limit",[["baseline","Baseline $832,750"],["sandiego","San Diego $1,104,000"],["high","High-cost ceiling $1,249,125"]],"baseline")}
+  ${sel("area","Area loan limit",[["baseline","Baseline $855,400 (2027)"],["sandiego","San Diego $1,143,100 (2027)"],["high","High-cost ceiling $1,283,100 (2027)"]],"baseline")}
   ${sel("property","Property type",[["sfr","Single-family"],["condo","Condo (warrantable)"],["condo-nw","Condo (non-warrantable)"],["multi","2–4 unit"],["mfg","Manufactured home"],["rural","Rural (USDA-eligible)"]],"sfr")}
   ${sel("state","State",["CA","NV","AZ","IL","FL","Other"],"CA")}
   ${sel("dti","Est. back-end DTI",[["36","≤36%"],["43","37–43%"],["47","44–50%"],["52",">50%"]],"43")}
@@ -247,7 +247,7 @@ PAGE.programs={ html:()=>`
 <div class="grid g2">
  <div class="card"><h3>2027 conforming &amp; 2026 FHA limits</h3><table><tbody>
   <tr><td>Conforming baseline / ceiling (2027)</td><td><b>${money(LIMITS.baseline)}</b> / <b>${money(LIMITS.ceiling)}</b> <span class="tag good">FHFA Nov 24, 2026</span> <span class="sm mut">2026: ${money(LIMITS.baseline2026)} / ${money(LIMITS.ceiling2026)}</span></td></tr>
-  <tr><td>San Diego / Riverside</td><td>${money(LIMITS.sandiego)} <span class="tag warn">2026 — 2027 pending FHFA county file</span> / ${money(LIMITS.baseline)}</td></tr>
+  <tr><td>San Diego / Riverside</td><td>${money(LIMITS.sandiego)} <span class="tag good">2027 · FHFA county file</span> <span class="sm mut">2026: ${money(LIMITS.sandiego2026||1104000)}</span> / ${money(LIMITS.baseline)}</td></tr>
   <tr><td>FHA floor / ceiling</td><td>${money(LIMITS.fhaFloor)} / ${money(LIMITS.fhaCeiling)} <span class="tag good">confirmed</span></td></tr>
   <tr><td>FHA annual MIP</td><td>Unchanged since ML 2023-05 <span class="tag good">confirmed</span></td></tr>
   <tr><td>VA funding fee</td><td>2.15% first / 3.30% subsequent (&lt;5% down); IRRRL 0.50% <span class="tag good">confirmed</span></td></tr>
