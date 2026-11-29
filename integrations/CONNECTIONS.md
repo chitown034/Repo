@@ -680,3 +680,16 @@ Read from the Command Deck documents (runnerStatus, whatsappKapso) and ListConne
 | WhatsApp (Kapso) | line connected; Pabbly app built and tested 2026-10-31; webhook paste and Mac sign-in still pending (doc dated 2026-10-31) | STEVEN-STEPS step 5 | Steven |
 | claude.ai connectors (ListConnectors) | connected: Gmail, Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7 and the authless travel/shopping tools. Needs reconnect: Candid, Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb, Distribb. Not connected: Higgsfield | reconnect Candid in claude.ai Settings → Connectors (Turo is optional) | Steven |
 | Fieldy meetings layer | reconnected; daily digest ran 2026-11-22 (0 new meetings) | — | — |
+
+## Connection status — checked live, 2026-11-29 07:00 UTC (Steven: "fix all connections and things not working")
+
+Read from ListConnectors, the Command Deck documents (runnerStatus, whatsappKapso, feed freshness over all 216 state documents) and the connectors themselves. No keys, no numbers.
+
+| Connection | Status today | Fix | Who |
+|---|---|---|---|
+| Mac runner | last report 2026-11-18T05:07Z (11 days). Every Mac-written deck feed has been frozen since then: calendar, weather, rates, Lofty leads, lead response/triage, ISA line, toolkit, routine health, second-brain mirror, twin and Vanessa briefs, strategy | run the connect-all paste on the Mac (one paste) | Steven |
+| Cloud stand-in while the Mac is down | weather (AccuWeather), calendar (Google Calendar), rates (web), Fieldy card re-written from the cloud 2026-11-29; Apple Health + Strava already cloud-owned and current | a daily cloud fallback scheduled task for weather + calendar was blocked by the permission check; it waits on Steven's OK. Root cause found: the cloud weather writer (trig_017Mzz…) only fills weather via Open-Meteo, which fresh sandboxes block, so weather froze with the Mac | Steven (OK) · Vanessa |
+| claude.ai connectors | connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7, AccuWeather, Spiral and the authless travel/shopping tools. Needs reconnect: Candid, Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb, Distribb. Not connected: Higgsfield | claude.ai Settings → Connectors → Candid → Reconnect; Lofty → finish Connect (sign-in) | Steven |
+| WhatsApp (Kapso) | unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
+| Fieldy | connected; no recordings since 2026-10-30 (pendant/app not recording) | turn on the pendant or the desktop app | Steven |
+| Strava | connected; newest activity 2026-09-12 (no new uploads) | phone toggle: Apple Health / Fitbod → Strava | Steven |
