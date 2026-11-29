@@ -1,6 +1,6 @@
 {
- "ts": "2026-11-22T22:48:05Z",
- "date": "2026-11-22",
+ "ts": "2026-11-29T22:48:05Z",
+ "date": "2026-11-29",
  "lenses": [
   {
    "key": "harness",
@@ -12,21 +12,21 @@
     "routines_failing": 10,
     "mac_tasks": 60,
     "mac_tasks_failing": 0,
-    "connectors": 64,
+    "connectors": 65,
     "connectors_reconnect": 1,
-    "connectors_attention": 47,
-    "skills": 49,
+    "connectors_attention": 46,
+    "skills": 60,
     "skills_no_frontmatter": 0,
     "hooks_missing": 0,
     "router_ok": true,
     "doctor_ok": true,
     "kill_switch": "off",
     "breakers_open": 0,
-    "traced_runs_7d": 5,
+    "traced_runs_7d": 3,
     "traced_failures_7d": 0,
     "retry_policy": "2 retries \u2192 re-route \u2192 Needs-Steven",
     "budget": "\u22648 parallel \u00b7 cap 12 \u00b7 \u22644 web/wave",
-    "self_tests": "doctor PASS \u00b7 gold 33/34 \u00b7 routing 23/23"
+    "self_tests": "doctor PASS \u00b7 gold 36/37 \u00b7 routing 23/23"
    },
    "proposals": [
     {
@@ -58,16 +58,16 @@
    "key": "graph",
    "label": "Graph engineering",
    "about": "the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages",
-   "score": 82,
+   "score": 81,
    "metrics": {
-    "nodes": 789,
-    "links": 1035,
-    "file_nodes": 165,
+    "nodes": 806,
+    "links": 1060,
+    "file_nodes": 170,
     "orphans": 0,
     "components": 1,
-    "largest_component": 165,
+    "largest_component": 170,
     "dead_links": 0,
-    "undated_pages": 18,
+    "undated_pages": 20,
     "idle_agents": 159,
     "agents_pending_install": 122,
     "single_points_of_failure": 1
@@ -97,8 +97,8 @@
     },
     {
      "kind": "undated",
-     "title": "Date-stamp 18 wiki/project/context page(s)",
-     "why": "a page without a date cannot say how fresh it is: context/banned-words.md, wiki/ai-team/engineering-core.md, wiki/clients/index.md",
+     "title": "Date-stamp 20 wiki/project/context page(s)",
+     "why": "a page without a date cannot say how fresh it is: context/banned-words.md, wiki/ai-team/engineering-core.md, wiki/ai-team/tech-stack.md",
      "plan": [
       "add 'as of YYYY-MM-DD' to each page's header",
       "bin/brain reindex"
@@ -160,17 +160,17 @@
    "key": "loop",
    "label": "Loop engineering",
    "about": "whether the system gets better: loop run history, trend, regressions, untested pages",
-   "score": 52,
+   "score": 58,
    "metrics": {
-    "runs_last_7_days": 7,
-    "bench": "33/34",
-    "bench_trend_7d": 3,
+    "runs_last_7_days": 13,
+    "bench": "36/37",
+    "bench_trend_7d": 6,
     "route": "23/23",
-    "tune_proposals": 2,
+    "tune_proposals": 0,
     "untested_wiki_pages": 29,
     "stale_pages": 20,
-    "gaps": 1,
-    "decisions_learned_30d": 8,
+    "gaps": 0,
+    "decisions_learned_30d": 3,
     "rejections_30d": 0,
     "weights_moved": 2,
     "synonyms_learned": 0,
@@ -206,7 +206,7 @@
     {
      "kind": "bench_misses",
      "title": "Fix the 1 gold question(s) the brain misses",
-     "why": "bench 33/34, trend +3 this week",
+     "why": "bench 36/37, trend +6 this week",
      "plan": [
       "bin/brain loop \u2192 the failing questions",
       "write the answer into the routed page; reindex; re-run"
@@ -215,20 +215,9 @@
      "effort": 2
     },
     {
-     "kind": "tune_unjudged",
-     "title": "Judge 2 tune proposal(s) \u2014 promote or reject",
-     "why": "the loop proposes, nobody decides: proposals pile up",
-     "plan": [
-      "docs/reports/BRAIN-LOOP.md \u2192 Next fixes",
-      "promote the ones the holdout passes; log the rest as rejected"
-     ],
-     "impact": 2,
-     "effort": 1
-    },
-    {
      "kind": "untested_pages",
      "title": "Guard 29 wiki page(s) with gold questions",
-     "why": "untested: wiki/ai-team/toolkit.md, wiki/ai-team/model-tiering-dispatch.md, wiki/mortgage-programs/refi-review-prep.md",
+     "why": "untested: wiki/ai-team/tech-stack.md, wiki/real-estate-playbooks/buyer-process.md, wiki/real-estate-playbooks/drip-and-text-follow-up.md",
      "plan": [
       "one question per page in brain/bench/questions.json",
       "bin/brain loop \u2192 count rises"
@@ -239,5 +228,5 @@
    ]
   }
  ],
- "seconds": 0.8
+ "seconds": 1.1
 }
