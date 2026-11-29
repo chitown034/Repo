@@ -1,6 +1,6 @@
 # Integrations: connections register, Pabbly workflows, per-integration READMEs
 
-Second Brain export for NotebookLM · as of 2026-11-22 · bundle `12-integrations`.
+Second Brain export for NotebookLM · as of 2026-11-29 · bundle `12-integrations`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -682,6 +682,30 @@ Read from the Command Deck documents (runnerStatus, whatsappKapso) and ListConne
 | claude.ai connectors (ListConnectors) | connected: Gmail, Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, Strava, Composio, Inkbox, Candid, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7. Needs reconnect: TidyCal, Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb. Not connected: Higgsfield | reconnect TidyCal and Lofty in claude.ai Settings → Connectors | Steven |
 | Fieldy meetings layer (weekly layers sync, 2026-11-16 UTC) | stale: last digest 2026-11-12; the Fieldy connector asks for sign-in again, so the daily digest has not run since | Steven reconnects Fieldy in claude.ai connector settings; the next daily run catches up | Steven |
 
+## Connection status — daily rebuild, 2026-11-23 11:40 UTC (6D Brain routine, 7-day re-check)
+
+Read from the Command Deck documents (runnerStatus, whatsappKapso) and ListConnectors. No keys, no numbers.
+
+| Connection | Status today | Fix | Who |
+|---|---|---|---|
+| Mac runner | last synced 2026-11-18T05:07Z (5 days, no newer report). Last-run refused/error: brain-learn-daily (refused), brain-weekly-verify (refused), feeds-market-close (refused), nightly-self-test (error), r9-feed-freshness-sweep (error), revenue-scan-weekly (refused), weekly-self-update (error) | run the connect-all paste on the Mac so the runner reports again | Steven |
+| WhatsApp (Kapso) | line connected; Pabbly app built and tested 2026-10-31; webhook paste and Mac sign-in still pending (doc dated 2026-10-31) | STEVEN-STEPS step 5 | Steven |
+| claude.ai connectors (ListConnectors) | connected: Gmail, Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7 and the authless travel/shopping tools. Needs reconnect: Candid, Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb, Distribb. Not connected: Higgsfield | reconnect Candid in claude.ai Settings → Connectors (Turo is optional) | Steven |
+| Fieldy meetings layer | reconnected; daily digest ran 2026-11-22 (0 new meetings) | — | — |
+
+## Connection status — checked live, 2026-11-29 07:00 UTC (Steven: "fix all connections and things not working")
+
+Read from ListConnectors, the Command Deck documents (runnerStatus, whatsappKapso, feed freshness over all 216 state documents) and the connectors themselves. No keys, no numbers.
+
+| Connection | Status today | Fix | Who |
+|---|---|---|---|
+| Mac runner | last report 2026-11-18T05:07Z (11 days). Every Mac-written deck feed has been frozen since then: calendar, weather, rates, Lofty leads, lead response/triage, ISA line, toolkit, routine health, second-brain mirror, twin and Vanessa briefs, strategy | run the connect-all paste on the Mac (one paste) | Steven |
+| Cloud stand-in while the Mac is down | weather (AccuWeather), calendar (Google Calendar), rates (web), Fieldy card re-written from the cloud 2026-11-29; Apple Health + Strava already cloud-owned and current | a daily cloud fallback scheduled task for weather + calendar was blocked by the permission check; it waits on Steven's OK. Root cause found: the cloud weather writer (trig_017Mzz…) only fills weather via Open-Meteo, which fresh sandboxes block, so weather froze with the Mac | Steven (OK) · Vanessa |
+| claude.ai connectors | connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7, AccuWeather, Spiral and the authless travel/shopping tools. Needs reconnect: Candid, Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb, Distribb. Not connected: Higgsfield | claude.ai Settings → Connectors → Candid → Reconnect; Lofty → finish Connect (sign-in) | Steven |
+| WhatsApp (Kapso) | unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
+| Fieldy | connected; no recordings since 2026-10-30 (pendant/app not recording) | turn on the pendant or the desktop app | Steven |
+| Strava | connected; newest activity 2026-09-12 (no new uploads) | phone toggle: Apple Health / Fitbod → Strava | Steven |
+
 
 ---
 
@@ -828,6 +852,55 @@ That pulls PyTorch, Transformers and friends, several GB, and is only needed to 
 - A lesson's `outputs/` skill or agent is **not** installed automatically. Adopting one is a proposal that goes through
   the code-validation gate like any other code.
 - The Claude certification track (`certifications/claude/`) is the useful starting point for Steven.
+
+
+---
+
+<!-- source file: integrations/airllm/README.md -->
+# FILE: integrations/airllm/README.md
+
+# AirLLM — big open models on the Mac, one layer at a time (added 2026-11-23)
+
+Source: https://github.com/lyogavin/airllm (Apache-2.0), commit `7f7b518` (2026-11-23), PyPI `airllm==4.0.0`.
+Steven, 2026-11-23: "install https://github.com/lyogavin/airllm.git".
+
+**What it does.** Runs large open models (Llama 3.x, Qwen3, DeepSeek and more on a CUDA PC; Llama-style models only on a
+Mac) with very little memory by loading one layer at a time from disk. No quantization needed. The trade is speed: a
+70B model answers in minutes, not seconds, so it suits overnight or batch drafts, not chat.
+
+**Where it sits.** A second engine for the brain's **local tier**, next to Bonsai 27B through OmniRoute
+(`integrations/omniroute/README.md`). Same rule as Bonsai: **off until proven on the Mac**, and the PII gate does not
+route client data to it until a proven run is recorded here. It never calls a cloud model and has no cloud fallback.
+Owner: Derek (CTO), with Nadia for model choice.
+
+**Install (Steven's Mac, Apple silicon).**
+
+```bash
+cd ~/Repo && git pull
+bash integrations/airllm/install.sh          # ~/airllm/.venv with airllm 4.0.0 + mlx + torch
+bash integrations/airllm/install.sh smoke    # downloads TinyLlama 1.1B (~2.2 GB) and answers one question
+bash integrations/airllm/install.sh status
+```
+
+Then any Llama-style model: `~/airllm/.venv/bin/python ~/airllm/ask.py --model <hf-repo-or-path> "question"`.
+Gated models (Meta Llama, some Mistral) need your own `huggingface-cli login` first; the script never reads a key.
+
+**Disk.** The first run splits the model into per-layer files under `~/airllm/layers`, roughly the model's own size
+again (8B ≈ 16 GB, 70B ≈ 140 GB). `install.sh status` shows it; delete a model's folder there to reclaim it.
+
+**Proven in the cloud session (2026-11-24).** Installed in the orchestrator's cloud machine (4 CPUs, no GPU):
+`airllm 4.0.0` in a venv, TinyLlama 1.1B downloaded and split, and asked in TinyLlama's chat format — it answered
+"The capital of the United States is Washington, D.C." Two things learned there: `ask.py --device auto` now falls back
+to CPU (float32) when no GPU exists, and in that cloud environment Hugging Face downloads need `HF_HUB_DISABLE_XET=1`
+(the newer transfer host is not on its allowlist). Re-installed from the repo source (commit `7f7b518`) the same day; `pip check` clean; upstream tests that apply to a
+CPU machine pass (18 passed, 3 Mac-only skipped; `test_automodel`/`test_compression` need CUDA and import a name the
+package no longer exports). The Mac run is still to be proven.
+
+**Guardrails (CLAUDE.md HALT).** Answers are drafts; never a rate quote, an eligibility call or a client send.
+
+## On the Command Deck (2026-11-24)
+
+The **Local models — Bonsai and AirLLM** card (Orchestration, above the engineering card) shows both engines: cloud vs Mac install status, the proof facts, the Mac install paste and the PII rule. It reads the deck doc `state/localModels`; update that doc (not the page) when the Mac install lands or the fail-closed test passes (`piiRoute`).
 
 
 ---
@@ -2835,6 +2908,25 @@ discovery on), and `curl :20128/v1/models` to prove it. Its safety box matches o
 guard the key, skip providers flagged "avoid", free limits move, keep client work on providers you trust (that is
 the PII gate in `claude-auto.sh`). `omniroute doctor` is the first thing to run when it misbehaves.
 
+**Second local engine (2026-11-23).** AirLLM (`integrations/airllm/README.md`) can run larger Llama-style models on the
+Mac layer by layer — slow, for batch drafts. Same rule as Bonsai: off until proven; not a PII route before then.
+
+**Bonsai 2 27B proven on the cloud machine (2026-11-24).** PrismML's llama.cpp fork (`PrismML-Eng/llama.cpp` @ `d12ca13`,
+built from source for CPU — GitHub release downloads are blocked in the cloud environment) served
+`Ternary-Bonsai-2-27B-PQ2_0.gguf` (7,206,168,928 bytes, matching Hugging Face's listed size) on `127.0.0.1:8080` only
+(checked in `/proc/net/tcp`). Test question answered: "The capital of the United States is Washington, D.C." at
+about 2.2 tokens/s on 4 CPUs with no GPU. This proves the runtime and the model file, not the Mac and not the
+OmniRoute `local` combo's fail-closed test; the PII route still waits for the Mac proof in §"Prove it on the Mac". The
+cloud install lives in the session's scratch space and goes away when the cloud machine is reclaimed.
+Verified the same day: SHA-256 `3907dc1658db1f78a9826bf8d5bcb8dc65db0d466388937af57f2294fae62ec1` matches Hugging Face's
+listing, and PrismML's own `scripts/smoke_local_api.py` (text + native tool loop, reasoning medium, 20K context) passed
+both cases.
+
+
+## On the Command Deck (2026-11-24)
+
+The **Local models — Bonsai and AirLLM** card (Orchestration, above the engineering card) shows both engines: cloud vs Mac install status, the proof facts, the Mac install paste and the PII rule. It reads the deck doc `state/localModels`; update that doc (not the page) when the Mac install lands or the fail-closed test passes (`piiRoute`).
+
 
 ---
 
@@ -3548,6 +3640,45 @@ path is confirmed on that first run; if TidyCal answers 404, say so and the step
 
 **What it feeds:** the morning brief and the Inbox & Meetings card (today's bookings), the Fieldy digest (a booking
 with a recording), and the sphere list (contacts). Nothing is written back.
+
+
+---
+
+<!-- source file: integrations/trader-skill/README.md -->
+# FILE: integrations/trader-skill/README.md
+
+# The Trader skill pack (installed 2026-11-23)
+
+Source: https://github.com/Jakeschincariol/trader-skill (MIT, LICENSE here), pinned at commit `5189e79` (v1.0,
+2026-10-14). Steven, 2026-11-23: "install this skill". The 11 skills live in `.claude/skills/trader-*` and reach the
+Mac with the normal brain sync. Their own test suite (175 tests, offline fixtures) passed at the pinned commit before
+install.
+
+| Skill | Job | Network it reads |
+|---|---|---|
+| trader-copycat | rebuild an investor's portfolio from their 13F | SEC EDGAR, OpenFIGI |
+| trader-news | headlines and 8-Ks for held stocks | news feeds, SEC |
+| trader-budget | size positions to a budget, cash buffer, cap | none |
+| trader-pelosi | House members' trade disclosures (PTRs) | House Clerk (needs `pdftotext`) |
+| trader-analyst | reported numbers from SEC XBRL | SEC |
+| trader-screener | screen against your own rules | none |
+| trader-risk | block any order over your limits | none |
+| trader-broker | render an approved order as a ticket and record the yes | none — never places orders |
+| trader-tax | lots, gains/losses, harvesting, wash sales | none |
+| trader-alerts | price targets, stops, the NYSE calendar | Yahoo Finance, Stooq |
+| trader-rebalance | back to target weights past a drift band | none |
+
+**Seats.** James (wealth) owns the equity side, with Apex for trading discipline, both under Vanessa. Marcus sees
+anything touching the net-worth numbers.
+
+**Guardrails (CLAUDE.md HALT).** Paper only. No brokerage connector (Alpaca, IBKR) is connected by an agent or from a
+cloud session; connecting one, entering keys, or going live is Steven's own act on his Mac. `trader-broker` carries a
+standing-rules block saying so, and no scheduled task calls it. Nothing here is investment advice.
+
+**Before first use (Steven).** SEC asks each script to identify itself: put your own name and e-mail in
+`trader/config.json` (`"sec_user_agent": "Name email"`) or the `SEC_USER_AGENT` environment variable on the Mac. The
+skills write their working files to a `trader/` folder in the project where they run. `trader-pelosi` needs
+`pdftotext` (Homebrew `poppler`).
 
 
 ---

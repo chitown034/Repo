@@ -1,6 +1,6 @@
 # AI team: org chart, seats, pods, toolkit, push-button system
 
-Second Brain export for NotebookLM · as of 2026-11-22 · bundle `04-wiki-ai-team`.
+Second Brain export for NotebookLM · as of 2026-11-29 · bundle `04-wiki-ai-team`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -394,6 +394,7 @@ Words in the request pull in the seat. The seat with the most matching words lea
 | Bennett | daily flow, action inbox, what needs me, power hour, call list, who should i call, quick capture, lead router, route lead | `wiki/ai-team/desk-seats.md` |
 | Hollis | sellbird, partner prospecting, find attorneys, find builders, cold email partners, outreach engine, prospect list | `integrations/sellbird/` |
 | Atlas | harness, graph, loop engineering, loops, engineering core, trace, ai calls, broken links, orphans, relationship map, who is connected, is the system improving, feedback loop | `wiki/ai-team/engineering-core.md` |
+| Remy | tech stack, virtual tour, 3d tour, matterport, chatbot, inquiry, e-sign, esign, signature, docusign, skyslope upload, zipform, brbc, skool, social schedule, content calendar, new followers, welcome dm, client portal, status page, drive folder, doc vault, predictive, readiness, project board, kanban, shopping list, make a list, autopilot chain, gbots | `wiki/ai-team/tech-stack.md` |
 | Isabel | loan processing, processor, conditions, underwriting conditions, document checklist, voe, vod, application date, loan estimate, le deadline, appraisal order, intent to proceed | `wiki/mortgage-programs/` |
 | Reyes | closing disclosure, cd timing, trid, consummation, rate lock, lock expiration, funding, rescission, signing appointment, clear to close | `wiki/mortgage-programs/` |
 
@@ -861,6 +862,37 @@ Command Center. Three parts:
 
 Orchestrator jobs: loop cycle every 6 h, graph sweep daily. Two health checks, an `engineering` block in the Command
 Deck metrics, and the Vanessa tool `engineering_core`.
+
+## Remy — Digital Operations Lead (tech stack and agent autopilots)
+
+Added 2026-11-23. Reports to Derek; member of the Automation & AI and Growth & Marketing pods. Runs Growth → Tech Stack
+10 + Agent Autopilots in the Broker Command Center, built from a Club Wealth mastermind list of ten tools and a
+member's GBots examples (buyer rep in zipForm → signatures → SkySlope; daily content into Skool; personal replies to
+new followers; a talk turned into a shopping list). See `wiki/ai-team/tech-stack.md`. Nothing is sent, signed or
+posted without Steven's click. Vanessa tool: `tech_stack`.
+
+## Offer Comparison — upload and compare (Marguerite, with Bianca and Alexandra)
+
+Updated 2026-11-25. Broker Command Center → Offer Comparison (the old Offer Comparison page and the Offer Analyzer are
+now one page). Offers come in as PDF (text or scanned), photos, Word .docx, email .eml, .txt, or text pasted from an
+email or portal message, by upload, drag-and-drop or paste; Claude reads each into its own column. Side by side: net to
+seller, strength score, price, financing, proof, deposit, contingencies, appraisal gap, credits, buyer-broker
+compensation asked, close, rent-back, COP, escalation, expiration and red flags. A comparison can start with no listing
+on file (address, list price, commission). Seller outputs: a print-ready comparison file (print or save as PDF), a Gmail
+draft to the seller, or copied text. Every extracted number is checked against the signed offer before advising. Vanessa
+tool: `offer_comparison`.
+
+## Broker Command Center — Apple-style shell and everyday tools (2026-11-25)
+
+Owner: Derek (dashboard), with Marcus for the Mileage Log. The dashboard now follows Apple platform conventions:
+system font, grouped sidebar with collapsible sections, Favorites and Recent, large page titles, translucent bars,
+segmented tabs, capsule buttons, true-black dark mode, and an iOS-style tab bar on phones (Today, Clients, Tasks,
+Search, More). New everyday tools: ⌘K or / searches pages, clients, listings, deals, tasks and actions; N opens Quick
+Add (lead, task, note filed by Vanessa, mileage trip); A opens Alerts (signals plus the Daily Flow inbox); G then
+H/F/C/T/O/M jumps to Today, Daily Flow, Clients, Tasks, Offers, Mileage; ? lists the shortcuts. Home opens on a Today
+summary (greeting, the next four things that need Steven, overdue/due-today/new-lead/open-escrow counts). Mileage Log
+(Broker section) records business trips at the IRS standard rate, 72.5¢/mi for 2026 (Notice 2026-10), with CSV export
+and the Vanessa tool `mileage_log`.
 
 
 ---
@@ -1357,6 +1389,7 @@ shows the same.
 
 - `wiki/ai-team/model-tiering-dispatch.md` — which model each layer of this chart runs on, and the parallel-dispatch limits.
 - `wiki/ai-team/tool-integration-status.md` — connector, skill, and proposed-tool status by seat.
+- **Trader skill pack** (under James for equities, Apex for discipline; paper only, added 2026-11-23) — 11 skills: 13F copycat, Congress trades, news, budget sizing, screener, risk, broker tickets (never an order), tax lots, alerts, rebalance. `integrations/trader-skill/`.
 - `wiki/ai-team/mentors-and-benches.md` — Maxwell, Apex, James, Kevin and what a "bench" actually is.
 - `wiki/ai-team/bot-crew.md` — The Bot Crew: every seat above as a chat card, pods as runnable workflows.
 
@@ -1572,6 +1605,66 @@ page itself (redundancy of the map, not only the data). Each becomes a dated ent
 
 ---
 
+<!-- source file: wiki/ai-team/tech-stack.md -->
+# FILE: wiki/ai-team/tech-stack.md
+
+# Tech Stack 10 + Agent Autopilots
+
+Owner: Remy (Digital Operations Lead, reports to Derek). Where: Broker Command Center → Growth → Tech Stack 10 + Agent
+Autopilots. Vanessa tool: `tech_stack` (scorecard, inquiries, esign, content, readiness, portal, sweep).
+
+Source: a Club Wealth Real Estate Agent Mastermind post listing ten tools with savings claims (50% less admin, 15 h a
+week from 3D tours, 70% of inquiries handled by chatbots, and so on). Those percentages are the post's marketing claims,
+not measurements. The dashboard measures each tool on Steven's own data instead.
+
+## The ten tools, as measured
+
+| # | Tool | Measured as | Seat |
+|---|---|---|---|
+| 1 | CRM mastery | % of open clients with a next step; automated tasks completed | Quincy |
+| 2 | Virtual tours | % of active listings with a 3D/video tour link; remote showings logged | Showing Coordinator, Tariq |
+| 3 | AI inquiry desk (chatbot) | % of inquiries answered within 1 hour | Priya |
+| 4 | Predictive analytics | clients scoring ≥ 60/100 readiness to transact in ~90 days | Ansel |
+| 5 | Cloud storage (Doc Vault) | % of open clients with a linked Drive folder | Nova |
+| 6 | E-signatures | median hours from sent to signed | Carmen |
+| 7 | AI lead scoring | the top 10% by Daily Flow fit × urgency | Bennett |
+| 8 | Social scheduling | posts queued for the next 7 days (socials + Skool) | Tariq |
+| 9 | Project board | overdue tasks; kanban Today / This week / Later / Waiting | Owen |
+| 10 | Client portals | % of active clients sent a status page this week | Sterling |
+
+Readiness is a transparent point score (pre-approval, signed BRBC, timeline, recency, stage, showings, tier). It is a
+ranking aid, not a prediction about any person.
+
+## Autopilots
+
+- **A. Buyer rep → signatures → SkySlope.** Copies a BRBC data sheet for zipForm (with the California 3-month limit on
+  residential buyer agreements, Civ. Code §1670.50, flagged to confirm), opens an e-signature envelope, creates the
+  zipForm and Drive-folder tasks. Unsigned after 48 h → reminder (Carmen). Signed → the client's agreement flag is set
+  and a SkySlope task asks to start the file and upload the signed PDF from email.
+- **B. Daily content → socials + Skool.** Vanessa drafts seven days across Facebook, Instagram, LinkedIn, YouTube, Google
+  Business Profile and each Skool community from real listings, closings and areas. Every post runs the harness
+  fair-housing and rate check. Today's posts show in the Daily Flow inbox. Posting is by hand or Meta Business Suite.
+- **C. New followers → personal welcomes.** Pasted follower names become short personal DM drafts, logged so no one is
+  welcomed twice.
+- **D. Notes or a talk → a list.** Notes or a transcript (Fieldy, webinar, mastermind call) become action items, a
+  shopping list, tools to evaluate or people to follow up with; items can become tasks.
+- **E. Inquiry → answer → route.** A pasted email, text, Zillow or DM is classified, answered from the FAQ first, never
+  with rates, approval odds or legal advice, then matched or created as a client and sent through the Lead Router.
+- **F. Listing live → tour → matched buyers.** Buyers within ±15% of the price get a 3D-tour Gmail draft.
+
+zipForm, SkySlope, DocuSign, Skool, Facebook and Instagram have no connector in the dashboard, so those steps are
+checklists and drafts. Gmail drafts use the dashboard's Gmail connector.
+
+## Loops and routines
+
+Daily orchestrator job: tech-stack sweep (e-sign reminders, missing Drive folders, listings without a tour, a thin
+content week). Four loops join the Engineering Core: inquiry response (≥ 80% within 1 h, Priya), signature turnaround
+(median ≤ 24 h, Carmen), virtual-tour coverage (100%, Tariq), content cadence (≥ 5 posts queued, Tariq). Two health
+checks: no envelope waiting more than 3 days; every active listing has a tour link.
+
+
+---
+
 <!-- source file: wiki/ai-team/third-party-packs.md -->
 # FILE: wiki/ai-team/third-party-packs.md
 
@@ -1714,7 +1807,7 @@ claims it; the status words come from `integrations/CONNECTIONS.md` (connectors)
 
 ## Counts
 
-toolkit: 49 skills · 7 Claude mods (plugins) · 53 connectors (3 ok, 50 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
+toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
 
 ## Vanessa — Chief of Staff / orchestrator
 
@@ -1737,15 +1830,14 @@ toolkit: 49 skills · 7 Claude mods (plugins) · 53 connectors (3 ok, 50 need at
 - `Zoho CRM` — *attention*: self-client keys prompt in the paste; API 403 until the profile tick
 - `TidyCal` — *attention*: token prompt in the paste + read-only proof call
 - `Arive` — *attention*: credentials prompt in the paste; no call yet
-- `Mac runner` — *attention*: synced 2026-11-12T01:07:13Z, logged in. Last-run refused/error: brain-weekly-verify (refused), fabric-deck-sync (refused), loop-engineering-weekly (error), mortgage-desk-weekly (refused), ops-knowledg
+- `Mac runner` — *attention*: last report 2026-11-18T05:07Z (11 days). Every Mac-written deck feed has been frozen since then: calendar, weather, rates, Lofty leads, lead response/triage, ISA line, toolkit, routine health, second-
 - `Kapso WhatsApp` — *pending*: number connected; deck doc last synced 2026-10-31 23:55 UTC; Pabbly triggers wait on the Kapso webhook paste; Mac sign-in and Keychain keys pending
 - `Jarvis = Vanessa` — *attention*: scripted (engine, recorded voice, persona, brain in memory) in fix-mine 3b + connect-all 6a/6b
 - `Jarvis knows the Second Brain` — *attention*: ready — the same script indexes the brain's pages (no client pages, no meeting digests, no findings) into Jarvis memory; the 6D layers row shows "speaks as Vanessa" + the page count once run
-- `WhatsApp (Kapso)` — *pending*: number …5223 assigned; nothing reads it — runner tasks kapso-inbox-sync / vanessa-whatsapp-inbox not registered; Kapso MCP sign-in pending; keys in the Keychain (connect report #3)
+- `WhatsApp (Kapso)` — *pending*: unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending
 - `Discord #vanessa` — *attention*: bot token prompt in the paste; bot not yet created
 - `Vanessa's voice note after each text` — *attention*: not yet delivering — voiceReplyQueue held only the Sep 12 test item until the cloud sweep queued the first real one (00:28 UTC); the Mac's voice-reply-render runs ok every 10 min but needs the Inkbox 
 - `SkySlope` — *attention*: four keys prompt in the paste + GET /api/users/me proof
-- `Cloud sweep (iMessage text + voice queue, deck chat box, Discord #vanessa)` — *attention*: hourly at :17, 24/7 (was 6 AM–10 PM PT)
 - `Mac pollers overnight (vanessa-imessage-inbox, vanessa-discord-inbox, voice-reply-render, ` — *attention*: stop between 10 PM and 7 AM PT until the window is widened
 - `Hume AI` — *attention*: not connected; Vanessa's voice is the recorded Magica set. A key can be stored (paste step 4) for a later EVI proposal; it spends money per call → HALT until Steven says so
 
@@ -1842,9 +1934,11 @@ toolkit: 49 skills · 7 Claude mods (plugins) · 53 connectors (3 ok, 50 need at
 
 **Skills**
 - `tax-assessor-agent`: Property tax lookup for San Diego and Riverside County: reads PUBLIC assessor and tax-collector pages with read-only browser tools and writes a one-page Property Tax Sheet (APN, assessed values, exemptions to verify, Pro
+- `trader-budget`: >-
+- `trader-tax`: >-
 
 **Connectors**
-- `claude.ai connectors (ListConnectors)` — *ok*: connected: Gmail, Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, Strava, Composio, Inkbox, Candid, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7. Needs reconnect: TidyCal,
+- `claude.ai connectors` — *ok*: connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7, Acc
 
 **MCP servers**
 - `Composio (cloud)` — *attention*: Zoho CRM, Google Docs, GitHub tool calls through Composio · connected — Zoho 403 until the API box is ticked
@@ -1962,6 +2056,15 @@ toolkit: 49 skills · 7 Claude mods (plugins) · 53 connectors (3 ok, 50 need at
 - `reverse-engineering`: Reverse-engineering capability (REA) — gated. Describes morluto/rea (MIT, MCP server via npx rea-agents setup, 6.x) and the rules for when Steven's agents may use it and when not. Use when a seat proposes analysing a bin
 - `sellbird-setup`: Finish installing Sellbird (github.com/ethanplusai/sellbird) on Steven's Mac for partner prospecting, using the configuration in integrations/sellbird/. Use when Steven says 'finish setting up Sellbird', 'set up Sellbird
 - `source-driven-development`: Grounds every implementation decision in official documentation. Use when you want to verify an approach against the official docs before implementing it, or when you want authoritative, source-cited code free from outda
+- `trader-alerts`: >-
+- `trader-analyst`: >-
+- `trader-broker`: >-
+- `trader-copycat`: >-
+- `trader-news`: >-
+- `trader-pelosi`: >-
+- `trader-rebalance`: >-
+- `trader-risk`: >-
+- `trader-screener`: >-
 
 **Claude mods (plugins)**
 - `brain-reflect`: /remember saves a standing rule into the second brain (bin/brain remember), refusing contact details and numbers.
@@ -1980,7 +2083,7 @@ toolkit: 49 skills · 7 Claude mods (plugins) · 53 connectors (3 ok, 50 need at
 - `EVRoutes · Turo connectors` — *reconnect*: "needs reconnect" on claude.ai (EVRoutes also failed to connect in this session)
 - `Four http_api Sunday routines` — *attention*: still enabled
 - `GitHub repo visibility` — *attention*: public
-- `Fieldy meetings layer (weekly layers sync, 2026-11-16 UTC)` — *attention*: stale: last digest 2026-11-12; the Fieldy connector asks for sign-in again, so the daily digest has not run since
+- `Fieldy` — *ok*: connected; no recordings since 2026-10-30 (pendant/app not recording)
 - `Notion `brain-learn-daily` rows` — *attention*: resume with Mac 1's runner (signed in 2026-10-23); directory page written 2026-10-23
 - `Jarvis · Laya · Orca (Mac 1)` — *attention*: installed, tested, Orca on the Repo folder; phone pairing is Steven's
 - `Jarvis · Laya · Orca (Mac 2)` — *attention*: partially set — engine unproven; runner not yet imported
@@ -1997,10 +2100,12 @@ toolkit: 49 skills · 7 Claude mods (plugins) · 53 connectors (3 ok, 50 need at
 - `Laya routes, Orca launches the AI team` — *attention*: installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the proof
 - `6D Brain shows all of it` — *attention*: the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it
 - `Command Deck chat box` — *attention*: works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13
+- `Cloud stand-in while the Mac is down` — *attention*: weather (AccuWeather), calendar (Google Calendar), rates (web), Fieldy card re-written from the cloud 2026-11-29; Apple Health + Strava already cloud-owned and current
 - `Night-time answer latency` — *attention*: up to 60 minutes until the Mac window is widened, then 10 minutes
 - `AnyDesk` — *attention*: install scripted (connect-all 6d)
 - `MyFitnessPal · Strava · BodyPark` — *attention*: all three flow through Apple Health → Health Auto Export → the cloud Health daily sync (Strava also by connector)
 - `Pabbly Connect` — *attention*: workflows written (integrations/pabbly/WORKFLOWS.md); built in Pabbly's editor, not by a script
+- `Strava` — *ok*: connected; newest activity 2026-09-12 (no new uploads)
 
 **MCP servers**
 - `playwright` — *ok*: browser automation for sites with no API · installed

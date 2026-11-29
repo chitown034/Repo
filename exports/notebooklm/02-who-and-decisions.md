@@ -1,6 +1,6 @@
 # Who Steven is, standing decisions, remembered facts
 
-Second Brain export for NotebookLM · as of 2026-11-22 · bundle `02-who-and-decisions`.
+Second Brain export for NotebookLM · as of 2026-11-29 · bundle `02-who-and-decisions`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -1069,6 +1069,31 @@ through Apple Health and the same export file once Steven switches the nutrition
 - **Verified.** Cloud sandbox: installer end to end, "sending PAUSED · approval on · LinkedIn off", dashboard serves on
   127.0.0.1:5555. **Owner.** Victor (use), Alexandra (compliance draft), Derek (install). **Status.** Steven runs the
   installer on the Mac.
+
+## 2026-11-24 — AirLLM and Bonsai installed and answering on the cloud machine
+- **Decision.** Steven: "install AIRLLM to this computer and bonsal", then "install on this machine". Both were installed
+  on the orchestrator's cloud machine: AirLLM 4.0.0 (TinyLlama test answered) and Bonsai 2 27B on PrismML's llama.cpp
+  fork built from source (answered at ~2.2 tokens/s, loopback only).
+- **Network.** Steven's cloud environment now allows Hugging Face (huggingface.co and its download hosts) and GitHub/astral
+  hosts for these installs; GitHub release downloads stayed blocked, so the fork was built from source.
+- **Limits.** Cloud proof only: the Mac install and the PII route's fail-closed test are still to be done. The cloud
+  install is in scratch space and does not survive the machine being reclaimed.
+
+## 2026-11-23 — AirLLM added to the local tier (Mac, off until proven)
+- **Decision.** Steven: "install https://github.com/lyogavin/airllm.git". AirLLM (Apache-2.0, `airllm==4.0.0`, commit
+  `7f7b518`) runs large open models layer by layer from disk. It joins Bonsai 27B as a local-tier engine on the Mac.
+- **How.** `integrations/airllm/install.sh` (Apple silicon only; venv `~/airllm/.venv`; `smoke` uses TinyLlama 1.1B) and
+  `ask.py`. Nothing was run from the cloud (no GPU or Apple silicon there).
+- **Guardrails.** Off until a proven Mac run is recorded; the PII gate does not route to it before then; no cloud
+  fallback; drafts only. Owner Derek, model choice Nadia.
+
+## 2026-11-23 — The Trader skill pack installed (paper only, under James and Apex)
+- **Decision.** Steven: "install this skill https://github.com/Jakeschincariol/trader-skill.git". Its 11 skills
+  (copycat, news, budget, pelosi, analyst, screener, risk, broker, tax, alerts, rebalance) are in
+  `.claude/skills/trader-*`, pinned at `5189e79`; the pack's 175 tests passed before install.
+- **Guardrails.** Paper only; no broker connector is connected by an agent; `trader-broker` gains a standing-rules block
+  (tickets and a recorded yes, never an order) and no routine calls it. Steven adds his own SEC user agent on the Mac.
+- **Where.** `integrations/trader-skill/README.md`; seats James (equities) and Apex (discipline) under Vanessa.
 
 ## 2026-11-22 — Weekly improvements gain harness, graph and loop engineering lenses
 - **Decision.** Steven: "add Harness engineering, graph engineering and loop engineering to weekly improvements." The weekly

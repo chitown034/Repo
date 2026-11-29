@@ -1,8 +1,155 @@
 # Dashboard operations: panels, DB docs, Mac tasks, routines
 
-Second Brain export for NotebookLM · as of 2026-11-22 · bundle `07-wiki-dashboard-ops`.
+Second Brain export for NotebookLM · as of 2026-11-29 · bundle `07-wiki-dashboard-ops`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
+
+
+---
+
+<!-- source file: wiki/dashboard-ops/briefing-2026-11-29.md -->
+# FILE: wiki/dashboard-ops/briefing-2026-11-29.md
+
+# Market & Policy Briefing — Sunday, November 29, 2026
+
+Broker Command Center → Overview → Market & Policy Briefing (also stored as state/briefing; a newer copy there replaces the built-in one). Every figure is from published reports as summarized on this date; confidence labels as shown.
+
+Rates eased to 7.21% on Freddie Mac’s survey, but a Fed rate hike on December 9 is almost fully priced in. Sales are at 15-year lows nationally and down sharply in Southern California; San Diego prices are still rising while Riverside County softens. The 2027 loan limits are out and several California laws start January 1.
+
+## Rates
+
+| Item | Value | Detail | Confidence |
+|---|---|---|---|
+| Freddie Mac 30-yr | 7.21% | Nov 25 · prior week 7.28% · year ago 6.23% | confirmed |
+| Freddie Mac 15-yr | 6.54% | Nov 25 · prior week 6.66% · year ago 5.51% | confirmed |
+| Mortgage News Daily 30-yr | 7.29% | Nov 27 · FHA 6.97% · VA 6.99% · jumbo 7.40% · 15-yr 6.93% | single-source |
+| 10-yr Treasury | ≈4.93% | Nov 27 (early close) · up about 8 bp on the day · 2-yr ≈4.70% | confirmed |
+| MBA 30-yr contract rate | 7.38% | Week ending Nov 20 · applications +6.1% · purchase +10% · refi +1% | confirmed |
+
+## Stocks (Nov 27)
+
+- Dow 50,774.94 — +591.99 (+1.18%) · Nov 27 half day
+- S&P 500 7,297.49 — +1.60% · week +5.6%, best since April 2025
+- Nasdaq 24,129.50 — +543.70 (+2.31%) · week ≈ +6.7%
+
+## Fed and inflation
+
+| Item | Detail | Confidence |
+|---|---|---|
+| Fed funds target | 3.75%–4.00% (held Oct 28; two dissents favored a hike) | confirmed |
+| Next FOMC decision | Wednesday, December 9, 2026 (meeting Dec 8–9) | confirmed |
+| Market expectation | A 25 bp hike to 4.00%–4.25% is priced near 99% (CME FedWatch); cut odds near zero | confirmed (direction) |
+| October minutes (Nov 18) | “Almost all” officials judged further increases likely appropriate; some floated a December move larger than 25 bp. Next minutes Dec 30. | confirmed |
+| October CPI (Nov 10) | Headline +0.4% month over month, core +0.3%. BLS published no 12-month change because October 2025 prices were never collected during the shutdown; outside estimates put headline near 4%. | confirmed (monthly) · estimate (yearly) |
+| October PCE | 3.8% headline, 3.3% core | confirmed |
+| Next CPI | Thursday, December 10, 8:30 a.m. ET (November data) | confirmed |
+
+## Housing — United States
+
+| Item | Detail | Confidence |
+|---|---|---|
+| Existing-home sales (Oct) | 3.75 million annual pace, −5.5% from September, −8.8% from a year ago; lowest since August 2010 | confirmed |
+| Median existing-home price | $416,700, +0.4% year over year | confirmed |
+| Inventory | 1.59 million homes · 5.1 months’ supply · 35 days on market | confirmed |
+| Pending home sales (Oct) | Index 63.0, a record low: −4.7% month over month, −16.7% year over year; West −6.9%. Next release Dec 17. | confirmed |
+
+## Housing — California
+
+| Item | Detail | Confidence |
+|---|---|---|
+| Statewide median (C.A.R., Oct) | $886,760, −1.4% from September, about flat year over year | confirmed |
+| Sales pace | 246,830 annualized, −12.7% year over year, near a three-year low; Southern California sales −18.9% | confirmed |
+| Time on market | 29 days statewide median | single-source |
+
+## Local markets
+
+| Area | Median | Detail | Also reported | Confidence |
+|---|---|---|---|---|
+| San Diego County | $1,037,000 | C.A.R. single-family median, Oct · +5.3% YoY · sales −22% | SDAR: all types $915,000 (+4.2%), detached $1,065,000 (+6.5%), 42 days | single-source |
+| Riverside County | ≈$610,000 | C.A.R. single-family median, Oct · −3.9% YoY · 41 days · sales ≈ −21% | Another summary cites $620,000 | confirmed (price) |
+| Temecula | $724,996 | Redfin median sale price, Oct · −0.69% YoY | Days on market reports conflict (40 to 85 days) | single-source |
+| Murrieta | $645K–$693K | No single October citywide figure; ZIP 92562 $654.8K (−5.8% YoY) | Pull the Southwest Riverside County MLS figure for client use | conflicting |
+
+## Loan limits and credit
+
+| Item | Detail | Confidence |
+|---|---|---|
+| 2027 conforming baseline (one unit) | $855,400 (from $832,750) · Riverside County and most of the country | confirmed |
+| 2027 high-cost ceiling | $1,283,100 (from $1,249,125) · Los Angeles and Orange counties | confirmed |
+| San Diego County 2027 | $1,143,100 reported (from $1,104,000); confirm on FHFA’s county file before quoting | single-source |
+| FHA 2027 limits | Not published yet (last year’s letter came Dec 11). By formula about $556,010 floor / $1,283,100 ceiling: an estimate, not HUD’s figure. 2026 limits ($541,287 / $1,249,125) apply until then. | pending |
+| FHA premiums | Unchanged: 1.75% upfront, 0.55% annual for most loans | confirmed |
+| Credit scores | FHA Mortgagee Letter 2026-11: VantageScore 4.0 and FICO 10T accepted for case numbers from Jan 1, 2027. Fannie and Freddie accept VantageScore 4.0 since Sept 9, 2026; a single pricing grid for both scores is expected. Tri-merge stays. | confirmed (FHA) · pending (GSE grid) |
+| Effective | Conforming limits apply to loans Fannie Mae and Freddie Mac acquire from Jan 1, 2027; many lenders accept them now | confirmed |
+
+## California law and property tax
+
+| Item | Detail | Confidence |
+|---|---|---|
+| Housing package (Jan 1, 2027) | AB 1751: by-right approval for townhome ownership projects up to 150 units. AB 1815: limits local rules on factory-built and modular homes. SB 1014: infrastructure cost estimates within 30 days. ADU fee and density bonus changes. Expect more entry-level new construction. | confirmed (bills) · counts vary |
+| SB 255 deed-fraud notices (by Jan 1, 2027) | Every county recorder mails a notice to the signers of a recorded deed or deed of trust within 30 days. Tell sellers and absentee owners to expect it. | confirmed |
+| SB 296 (lien date Jan 1, 2027) | Larger disabled veterans’ exemption: 50% of the first $1M, 100% for low-income households (≤ $83,474). See Benefits Navigator. | confirmed |
+| 2027 disabled veterans’ exemption | $185,889 basic · $278,836 low-income · $83,474 income limit. Low-income claims due Feb 15 each year; 90% if filed by Dec 10. | confirmed |
+| Prop 19 parent-child cap | $1,044,586 for transfers Feb 16, 2025 – Feb 15, 2027; next figure not announced | confirmed |
+| Prop 37 | About 62.5% yes; certification pending (Secretary of State Dec 11). CalHFA has up to a year to launch the new-home second-mortgage program. | pending |
+| DRE continuing education | Unchanged: 45 hours every four years | confirmed |
+
+## Industry, DRE, NAR
+
+| Item | Detail | Confidence |
+|---|---|---|
+| DRE alert (Nov 16) | “Due Diligence in the Age of Seller Impersonation Fraud”: red flags are sellers who only email or text and details that don’t match title. Verify identity on vacant land and absentee listings and document it. | confirmed |
+| NAR litigation | Nov 10: the Tuccori judge questioned the proposed settlements. Nov 17: Zea antitrust suit over Clear Cooperation dismissed with prejudice. Nov 24: 16 MLSs moved to consolidate Compass suits. Written buyer agreement before touring is still required. | single-source each |
+| C.A.R. forms | The June 2026 release added an appraisal-gap term to the RPA, moved FinCEN language into the RPA and revised the BRBC (6/26). A December release has not been confirmed this week. zipForm Standard (desktop) ends Dec 31, 2026. | confirmed (June) · unconfirmed (December) |
+
+## Military and VA
+
+| Item | Detail | Confidence |
+|---|---|---|
+| 2027 BAH | Not published; expected mid-December (Dec 11 last year). Projections of 3.5%–4.2% are guesses. Rate protection continues for members who don’t move. | pending |
+| 2027 military pay raise | Pending the FY27 NDAA: House tiers 7/6/5%, Senate committee 3.6%; the default under law is 3.6%. | pending |
+| VA disability COLA | 3.6% (matching Social Security), effective Dec 1, 2026, first paid in January; confirm the VA COLA bill is enacted | confirmed (rate) |
+| H.R. 9237 VA fees | Passed the House Nov 11: IRRRL fee 0.5% → 1.42%, assumption fee 0.5% → 1.0%. Senate has not acted; the Senate committee chair’s version drops the increases. Not law. | confirmed |
+| VA Partial Claim | Replacement for VASP, live since June 15, 2026: up to 25% of the unpaid balance (30% for COVID-era cases) for veterans behind on payments. | confirmed |
+
+## Key dates
+
+- 2026-12-01: VA disability COLA (3.6%) takes effect
+- 2026-12-08: FOMC meeting begins
+- 2026-12-09: Fed decision, 11 a.m. PT
+- 2026-12-10: November CPI · first property-tax installment delinquent after 5 p.m. · 90% deadline for late low-income DV exemption
+- 2026-12-11: Prop 37 certification (Secretary of State)
+- 2026-12-15: Expected: 2027 BAH and FHA loan limits (mid-December)
+- 2026-12-17: Pending home sales (November)
+- 2026-12-30: FOMC minutes
+- 2026-12-31: zipForm Standard desktop retires
+- 2027-01-01: 2027 loan limits, new California laws, SB 296 lien date, BAH 2027
+- 2027-02-10: Property Tax Postponement window closes
+- 2027-02-15: Homeowners’ and disabled veterans’ exemption claims due
+
+## This week
+
+1. Before Dec 9: talk lock strategy with every buyer closing in December or January; a hike is priced in but the move in mortgage rates is not certain.
+2. Rerun payment scenarios at about 7.2% for active pre-approvals; show the difference a 2027 conforming limit makes for loans between $832,750 and $855,400.
+3. San Diego buyers between $1,104,000 and $1,143,100: plan around the reported 2027 limit, confirmed on FHFA’s county file.
+4. Remind every seller and client with a December tax bill: first installment delinquent after Dec 10.
+5. Disabled-veteran clients: SB 296 starts with the 2027 tax year; file BOE-261-G by Feb 15 (Benefits Navigator → Check a client).
+6. VA IRRRL candidates: review now in case the Senate keeps the fee increase.
+7. Verify seller identity on every vacant-land or absentee listing (DRE alert Nov 16) and note how you did it in the file.
+8. Move off zipForm Standard desktop before Dec 31.
+
+## Sources
+
+- [Freddie Mac PMMS](https://www.freddiemac.com/pmms)
+- [Federal Reserve FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)
+- [BLS CPI](https://www.bls.gov/news.release/cpi.htm)
+- [NAR existing-home sales](https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report)
+- [C.A.R. October 2026](https://www.car.org/aboutus/mediacenter/newsreleases/2026releases/October2026sales)
+- [FHFA via Consumer Finance Monitor](https://www.consumerfinancemonitor.com/2026/11/24/fhfa-announces-2027-conforming-mortgage-loan-limits/)
+- [BOE LTA 2026/019](https://www.boe.ca.gov/proptaxes/pdf/lta26019.pdf)
+- [HousingWire: H.R. 9237](https://www.housingwire.com/articles/house-bill-veterans-act-va-refi-fees/)
+- [DRE](https://www.dre.ca.gov/)
+- [VA Partial Claim](https://news.va.gov/press-room/va-launches-partial-claim-program-to-help-veterans-avoid-home-foreclosure/)
 
 
 ---
