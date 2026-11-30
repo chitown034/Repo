@@ -1,6 +1,6 @@
 # Encyclopedia of the second brain
 
-Generated 2026-11-29 by `bin/brain encyclopedia` from `brain/index.json` — 795 pages, 944 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
+Generated 2026-11-30 by `bin/brain encyclopedia` from `brain/index.json` — 795 pages, 944 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
 
 Jump: [#](#other) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
@@ -602,9 +602,9 @@ Not ingested yet (2026-10-23). This file is written by bin/brain ingest claude-e
 `memory/claude-chats.md` · Memory · newest date stamp 2026-10-23  
 See also: `integrations/MCP-SERVERS.md`, `integrations/pivo/README.md`, `wiki/real-estate-playbooks/showing-operations.md`
 
-### Claude Code sessions — ledger (generated 2026-11-28; newest first)
+### Claude Code sessions — ledger (generated 2026-11-29; newest first)
 Every Claude Code session on Steven's account: title, when, status.  
-`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-11-28  
+`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-11-29  
 Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `memory.md`  
 See also: `docs/inventory/cloud-routines.md`
 
@@ -1477,8 +1477,8 @@ Derek · [ok] connected; no recordings since 2026-10-30 (pendant/app not recordi
 See also: `integrations/CONNECTIONS.md`
 
 ### Fieldy meetings — digest (written daily by the "Fieldy → brain" task)
-Last checked: 2026-11-28  
-`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-11-28  
+Last checked: 2026-11-29  
+`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-11-29  
 Sections: 2026-10-31  
 Linked from: `context/banned-words.md`  
 See also: `routines/fub-removal-2026-09-24.md`, `wiki/mortgage-programs/loan-task-agents.md`
@@ -1657,8 +1657,8 @@ Sections: Why this file exists; The decision Steven owes, before any of this is 
 Linked from: `references/google-drive.md`, `wiki/real-estate-playbooks/ai-search-visibility.md`  
 See also: `docs/SETUP-RUNBOOK.md`, `integrations/notebooklm/README.md`
 
-### Graph engineering — 82/100
-the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages · week of 2026-11-22 · next: Back up 1 single point(s) of failure in the map; Put 159 idle agen  
+### Graph engineering — 81/100
+the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages · week of 2026-11-29 · next: Back up 1 single point(s) of failure in the map; Put 159 idle agen  
 `eng:graph` · Engineering · newest date stamp undated  
 
 ### Growth Hacker
@@ -1688,7 +1688,7 @@ Opus 5.5 · tier 3 · HarmonyOS application development expert specializing in A
 Linked from: `seat:Derek`  
 
 ### Harness engineering — 59/100
-the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors · week of 2026-11-22 · next: Repair 10 cloud routine(s) whose last run failed; Reconnect 1  
+the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors · week of 2026-11-29 · next: Repair 10 cloud routine(s) whose last run failed; Reconnect 1  
 `eng:harness` · Engineering · newest date stamp undated  
 
 ### harness-optimizer
@@ -2148,8 +2148,8 @@ Victor · Sync Lofty (formerly Chime), Steven's real-estate CRM since 2026-09-22
 `skill:lofty-crm-sync` · Skills · newest date stamp undated  
 See also: `wiki/ai-team/toolkit.md`
 
-### Loop engineering — 52/100
-whether the system gets better: loop run history, trend, regressions, untested pages · week of 2026-11-22 · next: Monitor 75 automation loop(s) with no known last run; Teach the ag  
+### Loop engineering — 58/100
+whether the system gets better: loop run history, trend, regressions, untested pages · week of 2026-11-29 · next: Monitor 75 automation loop(s) with no known last run; Teach the ag  
 `eng:loop` · Engineering · newest date stamp undated  
 
 ### loop-engineering
