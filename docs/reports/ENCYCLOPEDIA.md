@@ -1,6 +1,6 @@
 # Encyclopedia of the second brain
 
-Generated 2026-11-30 by `bin/brain encyclopedia` from `brain/index.json` — 795 pages, 944 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
+Generated 2026-12-01 by `bin/brain encyclopedia` from `brain/index.json` — 795 pages, 944 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
 
 Jump: [#](#other) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
@@ -393,7 +393,7 @@ See also: `docs/ROUTINE-SCHEDULE-FIX.md`, `routines/cloud-routine-repairs.md`, `
 Owner: Sofia (CMO) · read by the hook-writer agent.  
 `context/banned-words.md` · Who & why · newest date stamp undated  
 Sections: Sounds AI-written; Advertising red flags (never, any topic); Steven's own (add below)  
-See also: `memory/fieldy-meetings.md`, `wiki/ai-team/five-agents.md`
+See also: `wiki/ai-team/five-agents.md`
 
 ### Behavioral Nudge Engine
 Opus 5.5 · Innovation squad · Behavioral psychology specialist that adapts software interaction cadences and styles to maximize user motivation and success.  
@@ -602,9 +602,9 @@ Not ingested yet (2026-10-23). This file is written by bin/brain ingest claude-e
 `memory/claude-chats.md` · Memory · newest date stamp 2026-10-23  
 See also: `integrations/MCP-SERVERS.md`, `integrations/pivo/README.md`, `wiki/real-estate-playbooks/showing-operations.md`
 
-### Claude Code sessions — ledger (generated 2026-11-29; newest first)
+### Claude Code sessions — ledger (generated 2026-11-30; newest first)
 Every Claude Code session on Steven's account: title, when, status.  
-`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-11-29  
+`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-11-30  
 Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `memory.md`  
 See also: `docs/inventory/cloud-routines.md`
 
@@ -1477,11 +1477,10 @@ Derek · [ok] connected; no recordings since 2026-10-30 (pendant/app not recordi
 See also: `integrations/CONNECTIONS.md`
 
 ### Fieldy meetings — digest (written daily by the "Fieldy → brain" task)
-Last checked: 2026-11-29  
-`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-11-29  
+Last checked: 2026-11-30  
+`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-11-30  
 Sections: 2026-10-31  
-Linked from: `context/banned-words.md`  
-See also: `routines/fub-removal-2026-09-24.md`, `wiki/mortgage-programs/loan-task-agents.md`
+See also: `routines/fub-removal-2026-09-24.md`, `wiki/mortgage-programs/loan-task-agents.md`, `wiki/mortgage-programs/va-eligibility.md`
 
 ### Fieldy · Gmail · Google Calendar · Google Drive · Notion · Slack · Zoom · WhisperAI · Inkb
 Vanessa · [ok] the connector set every cloud routine and the Command Deck page can call · connected (see integrations/CONNECTIONS.md)  
@@ -2286,7 +2285,7 @@ See also: `agent:bookkeeper`, `agent:cfo-marcus`, `agent:commission-tracker`, `a
 
 ### Market & Policy Briefing — Sunday, November 29, 2026
 Broker Command Center → Overview → Market & Policy Briefing (also stored as state/briefing; a newer copy there…  
-`wiki/dashboard-ops/briefing-2026-11-29.md` · Dashboard ops · newest date stamp undated  
+`wiki/dashboard-ops/briefing-2026-11-29.md` · Dashboard ops · newest date stamp 2026-12-01  
 Sections: Rates; Stocks (Nov 27); Fed and inflation; Housing — United States; Housing — California; Local markets; Loan limits and credit; California law and property tax  
 Linked from: `context/competitors.md`  
 See also: `integrations/arive/README.md`, `wiki/real-estate-playbooks/benefits-how-to-apply.md`
@@ -4050,7 +4049,7 @@ See also: `always-on/README.md`
 VA entitlement, COE mechanics, restoration, second-tier (two-VA-loan) use, and funding-fee tiers and exemptions — the…  
 `wiki/mortgage-programs/va-eligibility.md` · Mortgage wiki · newest date stamp undated  
 Sections: Pulling the Certificate of Eligibility; Funding fee tiers; Second-tier entitlement (two active VA loans); Restoration and assumption; See also  
-Linked from: `wiki/mortgage-programs/va-affordability.md`  
+Linked from: `memory/fieldy-meetings.md`, `wiki/mortgage-programs/va-affordability.md`  
 See also: `wiki/mortgage-programs/program-selection.md`, `wiki/real-estate-playbooks/military-relocation.md`
 
 ### Vanessa
