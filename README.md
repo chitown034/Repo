@@ -63,6 +63,10 @@ keyAlias=upload
 keyPassword=...
 ```
 
+## Handoff
+
+Current state, the owner's rules, open items and next steps: [`docs/HANDOFF.md`](docs/HANDOFF.md).
+
 ## Publishing
 
 Step-by-step App Store and Google Play instructions are in [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
