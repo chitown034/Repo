@@ -1,0 +1,170 @@
+# Handoff: Hometown Hero app and Pay It Forward page
+
+Last updated: December 4, 2026.
+
+This document is for whoever picks up this work next, person or AI session. It covers what exists,
+where it lives, what state it's in, the owner's standing rules, and what is still open.
+
+## 1. What this is
+
+Two deliverables for **Active Duty Veteran and Hometown Hero Home-Owners Club, Inc.**, a 501(c)(3)
+nonprofit (EIN 84-3348125) led by Steven Shearrill. Its website is https://www.veteransresourcenetwork.org,
+hosted on SiteFLEX (not in either repository; only the owner can edit it).
+
+| | Repository | Branch | State |
+| --- | --- | --- | --- |
+| **Mobile app** (iPhone + Android, "Hometown Hero") | `chitown034/Repo` | `claude/gracious-bardeen-n4iawi` | Pull request #5 open into `claude/install-codex-plugin-o2qdmp` (the default branch), mergeable, not merged |
+| **Pay It Forward web page** | `chitown034/pay-it-forward` | `main` (GitHub Pages) | Live at https://chitown034.github.io/pay-it-forward/; all work merged; no open pull requests |
+
+## 2. The app (`chitown034/Repo`)
+
+**What it is.** A Flutter rebuild (v2) of the 2021 app, with all website content built in and an
+Apple-style design (large titles, iOS tab bar, grouped lists, dark mode). Five tabs: Home, Benefits,
+Resources, Tools, Contact.
+
+**Key facts**
+
+| | |
+| --- | --- |
+| Framework | Flutter 3.50+, Dart 3.14. Material is `package:material_ui`, Cupertino is `package:cupertino_ui` |
+| Version | `2.0.0+22` in `pubspec.yaml` (build number must beat whatever is live in each store) |
+| Android ID | `com.active_duty.active_dutyMobile` (kept from v1), targets API 36 |
+| iOS bundle ID | `com.activeduty.activedutyMobile`, team `FSUTAP9MFF` (kept from v1), iOS 15+, iPhone and iPad |
+| Tests | 40, `flutter test`; `flutter analyze` clean |
+
+**Where things are**
+
+| Path | What |
+| --- | --- |
+| `lib/ui/apple.dart` | Design system: scaffold, rows, cards, buttons, pickers |
+| `lib/screens/` | Tabs and screens (`home_screen.dart`, `benefits/`, `resources_screen.dart`, `tools/`, `more/`) |
+| `lib/screens/more/refer_screen.dart`, `lib/logic/referral.dart` | Pay It Forward (contacts, messages, send run) |
+| `lib/services/message_composer.dart`, `ios/Runner/AppDelegate.swift`, `android/.../MainActivity.kt` | Native message sheet (iPhone) and SMS intent (Android) |
+| `lib/app/org.dart` | Organization facts (phone, email, hours, links, `benefitCount`) |
+| `assets/content/site.json` | All website pages, converted |
+| `assets/content/benefits.json` | Benefits Finder data (2,357 programs, 52 state guides) |
+| `assets/tools/career_command_center.html` | Career Command Center (runs in a WebView) |
+| `tool/content/` | Website refresh pipeline (see section 4) |
+| `store/` | App Store and Google Play screenshots, Play icon and feature graphic, `LISTING.md` listing text |
+| `docs/PUBLISHING.md` | Step-by-step App Store and Google Play instructions |
+
+**Pay It Forward in the app.** On open it asks for contacts and lists them with checkboxes. Tapping
+"Send to N Friends" opens one 3-way text per friend (friend + sender + Steven, 619-368-7141) with the
+chosen message and the friend's first name. iPhone uses Apple's in-app message sheet and moves to the
+next friend as soon as one is sent; Android opens the texting app and moves on when the user returns.
+
+## 3. The Pay It Forward page (`chitown034/pay-it-forward`)
+
+A single `index.html` (plus `privacy.html`, the privacy policy both stores link to). Same messages as
+the app. People can be picked three ways, in this order: "Choose several contacts", "Open Messages with
+Steven added", and typing a name and number. Up to 20 people; each gets their own 3-way text.
+
+- **Android Chrome:** the browser's contact picker (tick several at once).
+- **iPhone:** Safari cannot open Contacts for a web page, so "Choose several contacts" runs an Apple
+  Shortcut named exactly **Pay It Forward Contacts** (install link in `SHORTCUT_INSTALL` in
+  `index.html`). It opens Contacts with checkboxes, then opens each friend's 3-way text, then returns to
+  the page (`#sent`). Without the Shortcut, iPhones use AutoFill Contact one person at a time.
+- `shortcut/make_shortcut.py` builds the unsigned Shortcut; it must be signed on a Mac
+  (`shortcut/README.md`).
+
+## 4. How to update the app from the website
+
+```bash
+pip install beautifulsoup4
+```
+
+```bash
+tool/content/refresh.sh
+```
+
+```bash
+flutter test
+```
+
+`refresh.sh` downloads every page in the sitemap (plus `terms-and-conditions`,
+`why-do-you-want-this-job`, `veteran-services-by-state`, which the sitemap leaves out), converts them
+(`convert.py`) and reapplies the app's edits (`app_edits.py`): no street address, "Temecula" never as
+the organization's location, footer text removed, sentences split around links rejoined, empty
+headings and menus dropped. Board Members, Testimonials and Home are left mostly untouched because
+their screens read the blocks directly.
+
+**Not covered by `refresh.sh`:** the Benefits Finder data. It lives in the website's
+`veteran-benefits-finder` page as a gzip + base64 `<script id="mpdata">`; inside the decoded HTML is
+`const DB = {...}`. The app keeps `items` (minus the unused `scope` and `src` fields), `states`,
+`contacts` and `asOf`. After updating it, set `Org.benefitCount`; a test fails if they disagree. The
+Career Command Center is the `ccdata` script on `career-command-center`, used as-is.
+
+New pages need a line in `lib/data/catalog.dart` (and county guides in the Home county list).
+
+## 5. The owner's standing rules
+
+- **No street address anywhere** in the app or store listings (a test checks every shipped file).
+- **"Temecula" only as a place name**, never as where the organization is located (the website
+  says "Temecula-based" in several places; `app_edits.py` rewrites those to Southern California).
+- The referral feature is called **Pay It Forward** (it was "Invite Friends").
+- Pay It Forward messages: personal, the friend's first name filled in, **no em dashes**, 300
+  characters or fewer. Four tones (Default, Short, Family, Direct); the app also keeps the original v1
+  "Seminar Invite". Steven's number in every text: 619-368-7141.
+- Design: "like a developer from Apple" on both platforms.
+- Real Estate Careers links to https://stevenshearrill.lpt.com/.
+
+## 6. Status
+
+**Done and pushed**
+- App content matches the website as of December 4, 2026; Benefits Finder 2,357 programs (data checked
+  Nov 30, 2026).
+- Store screenshots, Play graphics, listing text, privacy policy, publishing guide.
+- Google Play bundle for 2.0.0 (22) was built in a cloud session and sent to the owner **unsigned**
+  (built files are not committed; `dist/` is git-ignored).
+
+**Not done / not verified**
+1. **Nothing has run on a real phone.** The Swift message sheet and Kotlin SMS intent were written
+   without Xcode or an Android device; Android does compile, iOS has never been built.
+2. **App Store build:** needs a Mac with Xcode 26+ (`flutter build ipa`, then upload from Xcode's
+   Organizer). No Mac has been connected to a session.
+3. **Google Play upload:** the owner must sign the bundle with the existing upload key (`jarsigner`
+   command in `docs/PUBLISHING.md`, section 3b) and upload in Play Console. If the key is lost, request
+   an upload key reset (section 3a).
+4. **Pull request #5** is not merged.
+5. **iPhone Shortcut:** the first version failed ("an action could not be found"); a corrected version
+   was signed and linked. When the owner tried again the same error appeared, most likely because the
+   old copy was still on the phone under the same name. Unconfirmed: the owner was asked to delete old
+   copies, reinstall from the link, and send a screenshot of "Show" if it fails again.
+6. **Store screenshots** were taken when the Benefits Finder had 2,345 programs and show that number;
+   retake them (or leave them) before the next submission. `LISTING.md` text already says 2,357.
+7. **Website (SiteFLEX) edits** the owner asked about earlier (removing a sunset photo, menu order,
+   Real Estate Careers link, address and Temecula) can only be made by the owner in SiteFLEX. The address
+   is now gone from the site; "Temecula" still appears there.
+8. The 1024-pixel app icon comes from a 560-pixel logo and is slightly soft; a higher-resolution logo
+   from the owner would fix it.
+
+## 7. Next steps, in order
+
+1. Owner: sign and upload the Play bundle to **Internal testing**, install on an Android phone, and test
+   Pay It Forward (contacts, several friends, texts open with names).
+2. Connect a Mac (Claude desktop app › Settings › Claude Code › Remote Control) or run
+   `docs/PUBLISHING.md` section 2 on it: build, TestFlight, test on an iPhone, submit.
+3. Fix anything the device tests find, then merge pull request #5.
+4. Confirm the iPhone Shortcut works after a clean reinstall.
+
+## 8. Notes for cloud sessions
+
+- Flutter is at `/opt/sdk/flutter/bin` (add it to `PATH`). The Android SDK was installed by hand at
+  `/opt/android-sdk` and will not exist in a new container; reinstall the command-line tools from
+  dl.google.com, then `platform-tools`, `platforms;android-36`, `build-tools;36.0.0`, and run
+  `flutter config --android-sdk /opt/android-sdk`.
+- The environment's allowed hosts include the website, dl.google.com and maven.google.com. Maven
+  Central sometimes rate-limits (429s, and false 404s that Gradle then caches as missing); wait, then
+  build with `./gradlew ... --refresh-dependencies`. Redirecting Gradle to a mirror was refused by the
+  session's permission rules.
+- Without `android/key.properties`, release builds fall back to the debug key. For Play, strip the
+  signature (`zip -d app.aab META-INF/ANDROIDD.SF META-INF/ANDROIDD.RSA META-INF/MANIFEST.MF`) and let
+  the owner sign it.
+- Web builds (`flutter build web --release --no-web-resources-cdn`) plus Playwright are the only way
+  to see screens in a cloud container; YouTube thumbnails don't load there.
+- GitHub: the built-in GitHub MCP tools are retired for this organization; use `gh api` (REST only).
+  Force-pushes are refused by the permission rules. For the reused `pay-it-forward` branch after a
+  squash merge: `git checkout -B claude/gracious-bardeen-n4iawi origin/main`, commit,
+  `git fetch origin claude/gracious-bardeen-n4iawi && git merge -s ours --no-edit FETCH_HEAD`, push.
+- Commit and pull request attribution lines come from the session's system reminders; no model names
+  in commits or pushed files.
