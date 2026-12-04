@@ -16,7 +16,7 @@ Shared components live in `lib/ui/apple.dart`.
 | Tab | Contents |
 | --- | --- |
 | **Home** | Hero, quick start guides, featured tools, housing help, videos, official sources, FAQs, Veterans Crisis Line, donate |
-| **Benefits** | Native Benefits Finder: 2,345 federal/state/private benefits, filters, saved list, 52 state guides, VA phone numbers |
+| **Benefits** | Native Benefits Finder: 2,357 federal/state/private benefits, filters, saved list, 52 state guides, VA phone numbers |
 | **Resources** | All ~70 website guides (benefits, careers, interview prep, education, relocation, county resources) with search across 829 resources; includes Real Estate Careers (LPT) |
 | **Tools** | VA loan payment, funding fee, BAH buying power, and combined VA rating calculators (same math as the website); Career Command Center; webinar registration; request forms |
 | **Contact** | Call, email, message form, social links, About us, Board, Testimonials, and *Donate, Pay It Forward & settings* |
@@ -40,7 +40,7 @@ The native pieces are in `ios/Runner/AppDelegate.swift` (`MessageComposerPlugin`
 
 - Android `applicationId`: `com.active_duty.active_dutyMobile`
 - iOS bundle ID: `com.activeduty.activedutyMobile` (team `FSUTAP9MFF`)
-- Version: `2.0.0+21` in `pubspec.yaml`. The build number must be higher than the one live in
+- Version: `2.0.0+22` in `pubspec.yaml`. The build number must be higher than the one live in
   Google Play / App Store Connect; raise it if needed.
 
 ## Build

@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// A federal, state, or private benefit from the Benefits Finder database
-/// (2,345 programs, mirrored from veteransresourcenetwork.org/veteran-benefits-finder).
+/// (about 2,350 programs, mirrored from veteransresourcenetwork.org/veteran-benefits-finder).
 class Benefit {
   Benefit({
     required this.id,

@@ -8,7 +8,7 @@ import '../../ui/apple.dart';
 import 'benefit_detail_screen.dart';
 import 'state_guide_screen.dart';
 
-/// Native Benefits Finder: search 2,345 federal, state, and private benefits.
+/// Native Benefits Finder: search 2,350+ federal, state, and private benefits.
 class BenefitsFinderScreen extends StatefulWidget {
   const BenefitsFinderScreen({super.key, this.standalone = false});
   final bool standalone;

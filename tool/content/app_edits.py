@@ -20,12 +20,23 @@ ORG_LOCATION = [
     ("is a Temecula, California 501(c)(3) nonprofit", "is a Southern California 501(c)(3) nonprofit"),
     ("proud to be a Temecula, California 501(c)(3) nonprofit", "proud to be a Southern California 501(c)(3) nonprofit"),
     ("based in Temecula, California", "based in Southern California"),
+    ("is a Temecula-based 501(c)(3) nonprofit", "is a Southern California 501(c)(3) nonprofit"),
+    ("is a Temecula based 501(c)(3) nonprofit", "is a Southern California 501(c)(3) nonprofit"),
+    ("Temecula and Southern California, including", "Southern California, including"),
+    ("Meetings are by appointment only in Temecula, CA.", "Meetings are by appointment only."),
 ]
 ADDRESS = re.compile(r"41150 Crooked Stick|Temecula, CA 92591", re.I)
 DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
 
+# The website's page-footer disclaimer ("... is a Temecula, CA 501(c)(3) nonprofit and is not affiliated
+# with ... Veterans Affairs."). The app shows its own disclaimer under every page.
+FOOTER_DISCLAIMER = re.compile(
+    r"\s*Active Duty Veteran and Hometown Hero Home-?owners Club, Inc\. is a Temecula.*?Veterans Affairs\.", re.I)
+
+
 def fix_text(s):
+    s = FOOTER_DISCLAIMER.sub("", s)
     for a, b in ORG_LOCATION:
         s = s.replace(a, b)
     return s
@@ -84,17 +95,23 @@ def drop_empty_heading_lists(blocks):
     return out
 
 
-CONTINUES = re.compile(r"^[,.;:)!?]|^(or|and|to|for|at|on|in|with|then|so)\b|^[a-z]")
+CONTINUES = re.compile(r"^[,.;:)!?]|^(or|and|to|for|at|on|in|with|then|so|pages?)\b|^[a-z]")
+# Text that stops mid-sentence right before a link ("on our", "and", "visit the", a comma).
+JOINS = re.compile(r"(\b(and|or|our|the|with|to|on|in|for|of|a|an|your|at|by|from|use|see|visit|try|via|free)|,)$", re.I)
 
 
 def link_descriptions(blocks):
-    """'[Hire Heroes USA] free mock interviews with a career coach' becomes one resource row."""
+    """'[Hire Heroes USA] free mock interviews with a career coach' becomes one resource row,
+    when the link starts its own line (not in the middle of a sentence)."""
     out, i = [], 0
     while i < len(blocks):
         b = blocks[i]
+        prev = out[-1] if out else None
         nxt = blocks[i + 1] if i + 1 < len(blocks) else None
-        if (b.get("t") == "link" and nxt and nxt.get("t") == "text"
-                and re.match(r"^[a-z]", nxt["text"].strip()) and len(nxt["text"].strip()) > 20):
+        mid_sentence = prev is not None and prev.get("t") == "text" and JOINS.search(prev["text"].strip())
+        if (b.get("t") == "link" and nxt and nxt.get("t") == "text" and not mid_sentence
+                and re.match(r"^[a-z]", nxt["text"].strip()) and len(nxt["text"].strip()) > 20
+                and not JOINS.search(nxt["text"].strip())):
             d = nxt["text"].strip()
             out.append({"t": "card", "title": b["text"], "desc": d[0].upper() + d[1:], "url": b["url"]})
             i += 2
@@ -104,30 +121,33 @@ def link_descriptions(blocks):
     return out
 
 
-def merge_link_sentences(blocks):
-    """'Join our free' [VA Home Buying Webinar] ', or' [contact us] becomes one sentence,
+def merge_link_sentences(blocks, loose=True):
+    """'Compare our' [training programs] ',' [certifications] 'pages.' becomes one sentence,
     with the links as buttons right after it."""
     out, i = [], 0
     while i < len(blocks):
-        j = i
-        while (j < len(blocks) and blocks[j].get("t") in ("text", "link")
-               and (j == i or blocks[j]["t"] != blocks[j - 1]["t"])):
+        chain = [blocks[i]] if blocks[i].get("t") in ("text", "link") else []
+        j = i + 1
+        while chain and j < len(blocks):
+            last, nxt = chain[-1], blocks[j]
+            t = last["text"].strip() if last["t"] == "text" else ""
+            if last["t"] == "text" and nxt.get("t") == "link" and (
+                    JOINS.search(t) or (loose and len(t) <= 40 and not re.search(r"[.!?:]$", t))):
+                chain.append(nxt)
+            elif last["t"] == "link" and nxt.get("t") == "text" and CONTINUES.match(nxt["text"].strip()):
+                chain.append(nxt)
+            else:
+                break
             j += 1
-        seg = blocks[i:j]
-        ok = (len(seg) >= 3 and any(b["t"] == "link" for b in seg)
-              and not (seg[0]["t"] == "text" and (re.search(r"[.!?]$", seg[0]["text"].strip())
-                                                  or CONTINUES.match(seg[0]["text"].strip())))
-              and all(len(b["text"].strip()) <= 20 for b in seg[1:] if b["t"] == "text")
-              and any(b["t"] == "text" and CONTINUES.match(b["text"].strip()) for b in seg[1:]))
-        if not ok:
+        if len(chain) < 2 or not any(b["t"] == "link" for b in chain) or not any(b["t"] == "text" for b in chain):
             out.append(blocks[i])
             i += 1
             continue
-        sentence = re.sub(r"\s+([,.;:!?)])", r"\1", " ".join(b["text"].strip() for b in seg))
-        if not re.search(r"[.!?]$", sentence):
+        sentence = re.sub(r"\s+([,.;:!?)])", r"\1", " ".join(b["text"].strip() for b in chain))
+        if not re.search(r"[.!?:]$", sentence):
             sentence += "."
-        out.append({"t": "text", "text": sentence})
-        out.extend(dict(b, text=b["text"][:1].upper() + b["text"][1:]) for b in seg if b["t"] == "link")
+        out.append({"t": "text", "text": sentence[:1].upper() + sentence[1:]})
+        out.extend(dict(b, text=b["text"][:1].upper() + b["text"][1:]) for b in chain if b["t"] == "link")
         i = j
     return out
 
@@ -148,7 +168,7 @@ def drop_empty_headings(blocks):
     return out
 
 
-# Pages whose screens read headings directly (people, quotes, home sections).
+# Pages whose screens read their blocks directly (people, quotes, home sections): left as they are.
 KEEP_HEADINGS = {"board-members", "testimonials", "home"}
 
 
@@ -156,14 +176,15 @@ def main(path):
     site = json.load(open(path, encoding="utf-8"))
     site = walk(site)
     for slug, page in site.items():
-        blocks = compact_hours(page["blocks"])
+        blocks = compact_hours([b for b in page["blocks"] if not (b.get("t") == "text" and not b["text"].strip())])
         if slug.endswith("-county") or slug.startswith("clark-county"):  # county guides only
             blocks = drop_empty_heading_lists(blocks)
-        blocks = drop_stray_letters(merge_link_sentences(link_descriptions(blocks)))
         if slug not in KEEP_HEADINGS:
+            blocks = drop_stray_letters(merge_link_sentences(link_descriptions(blocks)))
             blocks = drop_empty_headings(blocks)
-        page["blocks"] = [b for b in blocks
-                          if not ADDRESS.search(json.dumps(b, ensure_ascii=False))]
+        else:  # only clear mid-sentence links, so company names and phone links stay separate
+            blocks = merge_link_sentences(blocks, loose=False)
+        page["blocks"] = [b for b in blocks if not ADDRESS.search(json.dumps(b, ensure_ascii=False))]
     json.dump(site, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 

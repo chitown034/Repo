@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../../app/org.dart';
 import '../../app/routes.dart';
 import '../../services/links.dart';
 import '../../ui/apple.dart';
@@ -64,7 +65,7 @@ class ToolsScreen extends StatelessWidget {
               icon: CupertinoIcons.checkmark_shield_fill,
               iconColor: Hue.navy,
               title: 'Benefits Finder',
-              subtitle: '2,345 benefits across 52 jurisdictions',
+              subtitle: '${Org.benefitCount} benefits across 52 jurisdictions',
               onTap: () => AppShell.selectTab(context, 1),
             ),
             AppleRow(

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:active_duty/app/org.dart';
 import 'package:active_duty/data/benefits.dart';
 import 'package:active_duty/data/catalog.dart';
 import 'package:active_duty/data/site_content.dart';
@@ -133,7 +134,12 @@ void main() {
 
   group('benefits database', () {
     test('loads all programs and states', () {
-      expect(db.items.length, 2345);
+      expect(db.items.length, 2357);
+      // The count shown on Home and Tools matches the data.
+      expect(
+        Org.benefitCount,
+        db.items.length.toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]},'),
+      );
       expect(db.states.length, 52);
       expect(db.categories, contains('Housing'));
     });

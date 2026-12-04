@@ -335,7 +335,7 @@ class _ToolShelf extends StatelessWidget {
         CupertinoIcons.checkmark_shield_fill,
         Hue.navy,
         'Benefits Finder',
-        '2,345 programs',
+        '${Org.benefitCount} programs',
         () => AppShell.selectTab(context, 1),
       ),
       (

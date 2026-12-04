@@ -20,6 +20,7 @@ CTA = re.compile(r"^(learn more|visit site|open|read|read more|start|go|view|cli
 SITEWIDE = [
     "Verified 501(c)(3) on Candid",
     "Active Duty Veteran and Hometown Hero Home-Owners Club, Inc. is a Temecula",
+    "Hometown Hero Homeowners Club, Inc. is a Temecula, California nonprofit providing",
     "Benefits Finder · Career Command Center",
     "Call Active Duty Veteran And Hometown Hero",
     "Terms and Conditions of Use",

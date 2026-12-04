@@ -12,7 +12,7 @@ Future<void> main() async {
   // Fonts are fetched once and cached; the app falls back to system fonts offline.
   GoogleFonts.config.allowRuntimeFetching = true;
   await Future.wait([Prefs.instance.load(), SiteContent.load()]);
-  // Warm the 2,345-benefit database in the background.
+  // Warm the benefits database in the background.
   BenefitsDb.load();
   runApp(const HeroApp());
 }

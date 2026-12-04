@@ -175,7 +175,7 @@ String titleForSlug(String slug, String fallback) {
     'board-members': 'Board Members',
     'testimonials': 'Testimonials',
     'support-local-charities': 'Support Local Charities',
-    'affiliates': 'Affiliates',
+    'trusted-affiliates': 'Trusted Affiliates',
     'contact-us': 'Contact Us',
     'terms-and-conditions': 'Terms & Conditions',
     'va-home-buying-webinar': 'VA Home Buying Webinar',

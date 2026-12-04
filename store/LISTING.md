@@ -22,7 +22,7 @@ VA home buying and benefits
 **Promotional text** (170 max)
 
 ```
-Free help for veterans, service members, military families, and hometown heroes: VA home buying, 2,345 benefits, career tools, and local resources.
+Free help for veterans, service members, military families, and hometown heroes: VA home buying, 2,357 benefits, career tools, and local resources.
 ```
 
 **Keywords** (100 max, commas, no spaces)
@@ -36,7 +36,7 @@ veteran,VA loan,military,benefits,home buying,BAH,GI Bill,jobs,relocation,VA dis
 ```
 A completely redesigned app.
 • Fresh, iPhone-style design with dark mode
-• Benefits Finder: search 2,345 federal, state, and private benefits
+• Benefits Finder: search 2,357 federal, state, and private benefits
 • VA loan calculators, the Career Command Center, and the free VA home buying webinar
 • Every guide from our website, now built into the app
 • Pay It Forward: pick friends from your contacts and introduce them to Steven with a 3-way text
@@ -51,7 +51,7 @@ Serving those who served.
 Active Duty Veteran and Hometown Hero Home-Owners Club, Inc. is a 501(c)(3) nonprofit that gives active duty service members, veterans, military families, and hometown heroes (firefighters, police officers, EMTs, nurses, and teachers) free education and tools. Everything in the app is free, with no account needed.
 
 BENEFITS FINDER
-Search 2,345 federal, state, and private benefits by state, category, and level. Save the ones that matter to you.
+Search 2,357 federal, state, and private benefits by state, category, and level. Save the ones that matter to you.
 
 VA HOME BUYING
 • VA loan payment, funding fee, and BAH buying power calculators
@@ -91,7 +91,7 @@ Forms (contact, webinar registration) open the user's email app with their messa
 **Short description** (80 max)
 
 ```
-Free VA home buying help, 2,345 benefits, and career tools for veterans.
+Free VA home buying help, 2,357 benefits, and career tools for veterans.
 ```
 
 **Full description:** use the Apple description above.
@@ -99,7 +99,7 @@ Free VA home buying help, 2,345 benefits, and career tools for veterans.
 **Release notes** (500 max)
 
 ```
-A completely redesigned app: new design with dark mode, Benefits Finder with 2,345 benefits, VA loan calculators, Career Command Center, every guide from our website, Pay It Forward to introduce friends with a 3-way text, and office hours and FAQs on the Contact tab.
+A completely redesigned app: new design with dark mode, Benefits Finder with 2,357 benefits, VA loan calculators, Career Command Center, every guide from our website, Pay It Forward to introduce friends with a 3-way text, and office hours and FAQs on the Contact tab.
 ```
 
 ## Images in this folder

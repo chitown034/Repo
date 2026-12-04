@@ -59,7 +59,7 @@ class MoreScreen extends StatelessWidget {
                 onTap: () => donate(context),
               ),
               nav(CupertinoIcons.gift_fill, Hue.pink, 'Support Local Charities', 'app://support-local-charities'),
-              nav(CupertinoIcons.hand_raised_fill, Hue.orange, 'Affiliates', 'app://affiliates'),
+              nav(CupertinoIcons.hand_raised_fill, Hue.orange, 'Trusted Affiliates', 'app://trusted-affiliates'),
             ],
           ),
         ),
