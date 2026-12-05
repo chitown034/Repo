@@ -177,7 +177,8 @@ certificate, and uploads it to App Store Connect. It then shows up in TestFlight
 
 A run takes about 15 to 25 minutes. When it finishes, the build appears in App Store Connect ›
 **TestFlight** after Apple's processing (10 to 30 minutes, with an email). Continue with step 2d.
-GitHub counts Mac minutes at ten times the Linux rate against your plan's included Actions minutes.
+Builds are free while the repository is public; for a private repository GitHub counts Mac minutes
+at ten times the Linux rate against your plan's included minutes.
 
 If the run fails at "Sign and upload", open the run's log: a "Cloud signing permission error" means
 the key isn't Admin, and "bundle version must be higher" means you need a higher build number.
