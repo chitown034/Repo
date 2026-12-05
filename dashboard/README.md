@@ -8,7 +8,12 @@ and the acquisition HoldCo.
 Metal 3D Printing page (as of Dec 5, 2026): what's new in Army/Marine/Navy/DLA point-of-need metal printing, the AI
 layer, SDVOSB/8(a)/HUBZone/MBE/state status strategy, partners, contract paths, printing technology and finishing
 equipment with planning costs, standards and rules (AS9100, ISO/ASTM 52920/52930, ITAR, CMMC, Sec. 849), a 58-item
-master checklist, budget by stage, a print-cell economics calculator and a part opportunity pipeline.
+master checklist, budget by stage, a print-cell economics calculator and a part opportunity pipeline, plus contracting
+thresholds, a materials guide, part-criticality ladder, first-part criteria, pricing build-up and bid tips, a 36-month
+roadmap, SBIR concepts, market players, veteran hiring programs, outreach email templates and a weekly rhythm.
+
+Capability Statement page: one-page statement builder for any venture (prefilled for the metal 3D printing company),
+audience presets, live preview, readiness checks, print/save PDF, HTML download, copy as text and optional AI tailoring.
 
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,

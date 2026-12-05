@@ -3495,7 +3495,7 @@ const AM_V={id:"am3d",name:"AI Metal 3D Printing",type:"Defense manufacturing ·
  defaults:{stage:"Idea",health:"warn",owner:"Founder",next:"Start VetCert, SAM/CAGE, JCP (DD 2345) and ITAR registration; sign one partner print bureau"},
  kpis:[["parts","Part numbers you can legally print (TDPs owned or furnished)",50,""],["subs","Active subcontracts and teaming agreements",5,""],["rev","Annual revenue",2000000,"$"],["rd","Non-dilutive R&D won (SBIR, OTA, America Makes)",1500000,"$"],["units","Parts delivered",1000,""],["fpy","First-pass inspection yield (%)",95,""]],
  phases:[
-  ["Foundation (months 0–3)",["Form the operating LLC directly 51%+ owned and controlled by you (protects SDVOSB eligibility); EIN and business bank account","SAM.gov registration (UEI + CAGE) with NAICS 332710, 332999, 333519, 336413, 541330 and 541715","VetCert SDVOSB application (averaging about 12 days)","Joint Certification Program (DD Form 2345) so you can download export-controlled drawings from DLA","ITAR registration with the State Department's DDTC (required to manufacture defense articles, even without exporting)","NIST SP 800-171 self-assessment, System Security Plan and SPRS score","Capability statement: 'mil-spec metal parts at the point of need'","DIBBS account plus saved searches for DLA additive manufacturing candidate parts","Meet your APEX Accelerator and state Manufacturing Extension Partnership (MEP) center"]],
+  ["Foundation (months 0–3)",["Form the operating LLC directly 51%+ owned and controlled by you (protects SDVOSB eligibility); EIN and business bank account","SAM.gov registration (UEI + CAGE) with NAICS 332710, 332999, 336413, 336992, 336611, 541330, 541380 and 541715","VetCert SDVOSB application (averaging about 12 days)","Joint Certification Program (DD Form 2345) so you can download export-controlled drawings from DLA","ITAR registration with the State Department's DDTC (required to manufacture defense articles, even without exporting)","NIST SP 800-171 self-assessment, System Security Plan and SPRS score","Capability statement: 'mil-spec metal parts at the point of need' (draft ready in the Capability Statement page)","DIBBS account plus saved searches for DLA additive manufacturing candidate parts","Meet your APEX Accelerator and state Manufacturing Extension Partnership (MEP) center"]],
   ["Prove it without a factory (months 3–9)",["Teaming agreement with an AS9100 metal 3D printing bureau to make your first orders","Win first DIBBS awards on simple parts (brackets, housings, sensor mounts, small mechanical parts)","Submit SBIR/STTR proposals on expeditionary repair, AI scan-to-CAD or AI qualification topics","Join America Makes (members can bid on project calls)","Build the AI part-triage tool: rank part numbers (NSNs) by printability, backorders and margin","Write an ISO 9001 quality manual, then move to AS9100D","Apply to the SBA and DoD Mentor-Protégé programs with a larger 3D printing firm or prime"]],
   ["Build the shop (months 9–18)",["Lease 3,000–6,000 sq ft of light-industrial space with 3-phase power, argon supply and a pad for a 20-ft container","Buy or lease the first cell: wire-fed metal printer (laser or arc) + 5-axis CNC + blue-light scanner + CMM","Finance with SBA 504/7(a) (FY2027: 0% upfront fee for manufacturers on loans up to $700k) and Section 179","NFPA 484 combustible-metal safety program and fire marshal sign-off","Qualify machine, material and process to ISO/ASTM 52920 / 52930 and AWS D20.1","AS9100D certification audit","Navy NAVSUP AM Source Approval Request (SAR) and DLA source approval for your first printed parts","CMMC Level 2 readiness (Phase 2 paused July 2026, but primes still flow down DFARS 252.204-7012)"]],
   ["Deploy (months 18–36)",["Containerized field print cell (printer + CNC + scanner + inspection + generator + climate control)","Train-the-trainer course for soldiers, Marines and sailors; veteran field service reps on rotation","Subcontract to a primary contractor supporting deployed forces for exercise support (start with Pacific exercises)","SBIR Phase II, then Phase III sole-source for the cell and the software","Digital parts library: TDPs in a secure government cloud vault mapped to Army, Navy and Marine part numbers","Prototype work through consortium Other Transaction Agreements (OTAs)"]],
@@ -3657,7 +3657,7 @@ const AM_CF=[["capex","Equipment + install ($)"],["rate","Loan rate (%)"],["year
 VIEWS.metalam=()=>{const st=(k,items)=>{const n=items.filter((_,i)=>S.checks[`amneed:${k}:${i}`]).length;return [n,items.length];};
  let tn=0,tt=0;AM_NEED.forEach(([g,it],k)=>{const [a,b]=st(k,it);tn+=a;tt+=b;});
  return `<div class="sec"><div class="eyebrow">New venture · as of ${AM_ASOF}</div><h2>AI Metal 3D Printing</h2><p class="lede">Be the go-to source for mil-spec metal parts when deployed units can't wait for the supply chain. Start as a service-disabled veteran-owned subcontractor with AI tools and partner capacity, then field your own deployable print cells.</p>
- <div class="btn-row"><a class="btn" href="#v-am3d">Open the venture plan ›</a><a class="btn ghost" href="#fundfind">Funding Finder ›</a><a class="btn ghost" href="#certs">Certifications ›</a></div></div>
+ <div class="btn-row"><a class="btn" href="#v-am3d">Open the venture plan ›</a><a class="btn ghost" href="#fundfind">Funding Finder ›</a><a class="btn ghost" href="#capstmt">Capability statement ›</a><a class="btn ghost" href="#certs">Certifications ›</a></div></div>
  <div class="callout navy"><b>The positioning in one line:</b> "We print, finish and certify mil-spec metal parts at the point of need, and we're the SDVOSB subcontractor that helps primes and depots meet their small-business goals while doing it."</div>
  <div class="sec"><h3>What's new (checked ${AM_ASOF})</h3><div class="grp-grid">${AM_NOW.map(([t,d,u])=>`<div class="grp"><b>${h(t)}</b><p class="small" style="margin:6px 0">${h(d)}</p><a class="small" href="${h(u)}" target="_blank" rel="noopener">Source ›</a></div>`).join("")}</div></div>
  <div class="cols">
@@ -3677,6 +3677,7 @@ VIEWS.metalam=()=>{const st=(k,items)=>{const n=items.filter((_,i)=>S.checks[`am
  <div class="cols">${AM_NEED.map(([g,it],k)=>{const [a,b]=st(k,it);return `<div class="panel phase"><div class="phase-h"><h3 style="font-size:1.05rem">${h(g)}</h3><span class="pill ${a===b?"good":""}">${a}/${b}</span></div>${phaseList(`amneed:${k}`,it)}</div>`;}).join("")}</div></div>
  <div class="sec"><h3>Budget by stage (planning estimates)</h3>${staticTable(["Stage","What it covers","Rough cost"],[["Asset-light start (months 0–9)","Registrations, quality manual, scanner, software, cyber enclave, partner printing, proposals","≈$75k–$250k"],["Own shop (months 9–18)","Wire-fed printer, CNC, CMM, furnace, safety, lease improvements","≈$1.5M–$4M (lease or finance most of it)"],["Field print cell (months 18–36)","Containerized printer + CNC + scanner + inspection + power","≈$1M–$3M per cell"]],true)}</div>
  <div class="sec"><h3>Print cell economics</h3><div class="panel"><div class="calc">${AM_CF.map(([k,l])=>`<label class="lbl">${h(l)}<input class="field" type="number" id="amc-${k}" data-amc="${k}" value="${h(S.calcs.am[k])}"></label>`).join("")}</div><div id="amcOut" style="margin-top:12px">${amCalc()}</div><p class="small muted">Lenders look for a DSCR of about 1.25x or higher. SBA rates are near 10% today.</p></div></div>
+ ${amMore()}
  <div class="sec"><h3>Track your part opportunities</h3>${table("amparts",VTRACK.am3d.cols,{sum:VTRACK.am3d.sum})}</div>
  <div class="sec"><h3>Sources</h3><ul class="plain">${AM_SRC.map(([t,u])=>`<li class="small"><a href="${h(u)}" target="_blank" rel="noopener">${h(t)}</a></li>`).join("")}</ul><p class="small muted">General information, not legal, tax or export-control advice. Confirm rules with counsel, your APEX Accelerator and the official source before acting.</p></div>`;};
 document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.amc)return;S.calcs.am[t.dataset.amc]=+t.value||0;const o=document.getElementById("amcOut");if(o)o.innerHTML=amCalc();persistLocal();queueCloudWrite();});
@@ -3685,6 +3686,247 @@ TABS.splice(TABS.findIndex(t=>t[0]==="industries")+1,0,["metalam","Metal 3D Prin
 ICP.cube="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5";NAV_ICON.metalam="cube";
 GUIDE.metalam=["Full playbook for the AI metal 3D printing venture: what's changed, the AI moat, status strategy, partners, contract paths, equipment, standards, a master checklist and print-cell economics.",["Work the master checklist top to bottom","Line up one print-bureau partner before buying machines","Log every part opportunity in the pipeline"],["govcon","certs","fundfind"]];
 (function(){const add=[["2026-12-18","FY2026 NDAA Sec. 849: DoD ban on 3D printers from China, Russia, Iran and North Korea takes effect","AI Metal 3D Printing"],["2027-02-03","DoD SBIR/STTR FY2027 Release 3 closes (opened Jan 6; topic-author Q&A until Jan 5)","AI Metal 3D Printing"]];for(const a of add){if(!BRIEF_DATES.some(b=>b[1]===a[1]))BRIEF_DATES.push(a);}BRIEF_DATES.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);BRIEF_PENDING.push("FY2027 NDAA conference: right to repair (default government purpose rights for technical data)","When CMMC Phase 2 resumes","Award of the Army's expeditionary metal AM solicitation (Campbell, Hood, Bragg)");})();
+
+/* =========================================================
+   ROUND 13: CAPABILITY STATEMENT BUILDER + DEEPER METAL 3D PRINTING PLAYBOOK
+   ========================================================= */
+(function(){const e7=EXTRA_DEFAULTS7;EXTRA_DEFAULTS7=function(){return Object.assign(e7(),{caps:{sel:"am3d",p:{}}});};if(!S.caps||typeof S.caps!=="object")S.caps={sel:"am3d",p:{}};if(!S.caps.p)S.caps.p={};})();
+const CS_NAICS={
+ am3d:["332710 Machine Shops","332999 All Other Miscellaneous Fabricated Metal Product Manufacturing","336413 Other Aircraft Parts and Auxiliary Equipment Manufacturing","336992 Military Armored Vehicle, Tank, and Tank Component Manufacturing","336611 Ship Building and Repairing","541330 Engineering Services","541380 Testing Laboratories and Services","541715 R&D in the Physical, Engineering, and Life Sciences"],
+ ai:["541511 Custom Computer Programming Services","541512 Computer Systems Design Services","541519 Other Computer Related Services","541715 R&D in the Physical, Engineering, and Life Sciences","518210 Computing Infrastructure, Data Processing and Web Hosting"],
+ govcon:["541611 Administrative Management and General Management Consulting","541330 Engineering Services","541519 Other Computer Related Services","561210 Facilities Support Services","541990 All Other Professional, Scientific, and Technical Services"],
+ research:["541715 R&D in the Physical, Engineering, and Life Sciences","541720 Research and Development in the Social Sciences and Humanities","541690 Other Scientific and Technical Consulting Services"],
+ mfo:["523940 Portfolio Management and Investment Advice","541611 Administrative Management and General Management Consulting"],
+ re:["531110 Lessors of Residential Buildings and Dwellings","531390 Other Activities Related to Real Estate","531311 Residential Property Managers"],
+ mlo:["522310 Mortgage and Nonmortgage Loan Brokers"],
+ nonprofit:["813219 Other Grantmaking and Giving Services","624229 Other Community Housing Services","624310 Vocational Rehabilitation Services"],
+ foundation:["813211 Grantmaking Foundations"],
+ buyabiz:["[Depends on the business you acquire]"],
+ holdco:["551112 Offices of Other Holding Companies"]};
+const AM_AUD={
+ "General (all buyers)":"",
+ "Army":"For the Army: point-of-need metal parts and repairs for aviation and ground fleets, plus field print cells, training and parts libraries for installations such as Fort Campbell, Fort Hood and Fort Bragg.",
+ "Marine Corps":"For the Marine Corps: parts libraries, operator training and reach-back engineering for mobile machine shops (AIMMS) and MEF maintenance units.",
+ "Navy":"For the Navy: printed ship and submarine parts using approved material-process combinations, NAVSUP source approvals, and surge capacity for shipyards and Fleet Readiness Centers.",
+ "DLA":"For DLA: a qualified small-business source for 3D-printed NSNs on DIBBS; DLA-furnished technical data printed, finished, inspected and certified.",
+ "Air Force":"For the Air Force: reverse engineering and printing of obsolete aircraft and support-equipment parts for the air logistics complexes.",
+ "Prime contractor":"For primes: SDVOSB subcontracting credit plus specialty capacity in reverse engineering, metal printing, finishing and field service.",
+ "Field logistics contractor":"For contractors supporting deployed forces: a deployable print-machine-inspect cell with trained veteran operators and a secure parts library."};
+const GEN_AUD={"General (all buyers)":"","Federal agency":"For federal agencies: a service-disabled veteran-owned small business that counts toward your SDVOSB and veteran-owned goals.","Prime contractor":"For primes: SDVOSB subcontracting credit with a responsive, accountable small-business team.","State & local":"For state and local buyers: a certified disabled veteran-owned business (where your state certification applies).","Commercial":"For commercial clients: veteran discipline and clear reporting."};
+function csDraft(id){const v=VENTURES.find(x=>x.id===id)||VENTURES[0];const d=DETAIL[v.id]||{};
+ const base={company:"[Your Company] LLC",tagline:v.type,initials:"YC",focus:"",aud:"General (all buyers)",address:"[City, State]",contact:"[Your name], Founder & CEO",phone:"[Direct phone]",email:"[Monitored email]",web:"[Website]",uei:"[UEI]",cage:"[CAGE]",
+  overview:v.mission,
+  competencies:(d.rev||[]).join("\n"),
+  differentiators:"Service-disabled veteran-owned small business (SDVOSB): counts toward federal and prime SDVOSB goals\nVeteran leadership: mission focus, discipline and clear reporting\nOne accountable point of contact from kickoff to delivery",
+  past:"[Relevant experience: your military service — years, specialty, leadership roles]\n[Commercial or state/local work that matches what you sell]\n[First federal award or subcontract once you have it]",
+  naics:(CS_NAICS[v.id]||[]).join("\n"),psc:"[PSC codes that match your services]",
+  certs:"SDVOSB (SBA VetCert) — [pending; list only once certified]\nVOSB\nSmall business under the NAICS codes listed",
+  quality:"[Licenses, insurance, quality system or security registrations you actually hold]",
+  equipment:"",vehicles:"[Contract vehicles, schedules or teaming agreements]",updated:TODAY()};
+ if(id!=="am3d")return base;
+ return Object.assign(base,{company:"[Your Company] Additive",tagline:"Mil-spec metal parts at the point of need",initials:"YA",
+  overview:"Service-disabled veteran-owned small business that reverse-engineers, 3D prints, finishes and certifies mil-spec metal parts for Army, Marine Corps, Navy, Air Force and DLA sustainment, in U.S. facilities and in deployable print cells at the point of need. Our AI tools find printable parts, rebuild designs from 3D scans, and produce the build records and quality paperwork that speed approval.",
+  competencies:"Metal additive manufacturing: wire-laser DED, wire-arc (WAAM) hybrid and cold spray; laser powder bed fusion through qualified partners\nReverse engineering and technical data packages: 3D scanning, scan-to-CAD, drawings and model-based definition\nFinishing and inspection: 5-axis machining, heat treatment, CMM and blue-light inspection, AS9102 first-article reports\nExpeditionary print cells: containerized print-machine-inspect cells, operator training, veteran field service representatives\nDigital parts libraries: secure TDP vaults mapped to NSNs, with build records and full traceability\nAI for sustainment: part triage, scan-to-CAD, in-process defect detection and automated quality documentation",
+  differentiators:"Service-disabled veteran-owned: counts toward agency and prime SDVOSB goals\nBuilt for austere, disconnected sites: technical data stays inside the cell\nAI-generated qualification evidence shortens approval for printed parts\nU.S. and allied printers only (FY2026 NDAA Sec. 849 compliant)\nOne accountable team from scan to certified part",
+  past:"[Relevant experience: your military service — years, specialty, maintenance or logistics leadership]\n[Teaming partner past performance — list only with their written permission]\n[First DIBBS award, SBIR or commercial job once you have it]",
+  psc:"R425 Engineering and Technical Support\nFederal Supply Class per part (from each NSN)",
+  certs:"SDVOSB (SBA VetCert) — [pending; list only once certified]\nVOSB\nSmall business under all NAICS codes listed\n[HUBZone — only if your shop location qualifies]",
+  quality:"ISO 9001 quality system — [in progress]; AS9100D — [planned]\nITAR registered with DDTC — [pending]\nJCP certified (DD Form 2345) — [pending]\nNIST SP 800-171 assessed, SPRS score on file — [pending]\nNFPA 484 combustible-metal safety program",
+  equipment:"[Owned equipment, or 'Partner capacity: AS9100 laser powder bed fusion, 5-axis CNC, CMM']\nBlue-light 3D scanning and reverse-engineering software\n[Wire-fed metal printer and 5-axis CNC — when acquired]",
+  vehicles:"DLA DIBBS (CAGE [ ])\n[SBIR/STTR awards]\n[Prime subcontracts and teaming agreements]\nOpen to SBA Mentor-Protégé joint ventures"});}
+function csProfile(id){S.caps.p=S.caps.p||{};if(!S.caps.p[id])S.caps.p[id]=csDraft(id);return S.caps.p[id];}
+const CS_LIST=["competencies","differentiators","past","naics","psc","certs","quality","equipment","vehicles"];
+const CS_FIELDS=[["company","Company name",0],["tagline","Tagline",0],["initials","Logo initials (2–3 letters)",0],["overview","Company overview (2–4 sentences)",4],["competencies","Core competencies (one per line, 4–8)",6],["differentiators","Differentiators (one per line, 3–6)",5],["past","Past performance / relevant experience (one per line)",4],["naics","NAICS codes (one per line)",5],["psc","PSC / FSC codes",2],["certs","Certifications & socioeconomic status",4],["quality","Quality, security & compliance",4],["equipment","Equipment & capacity",3],["vehicles","Contract vehicles & teaming",3],["uei","UEI",0],["cage","CAGE code",0],["contact","Point of contact (name, title)",0],["phone","Direct phone",0],["email","Monitored email",0],["web","Website",0],["address","City, State",0]];
+const CS_CSS=`.cs-doc{background:#fff;color:#1b1f24;font:12px/1.45 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;border:1px solid #d8dde3;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);max-width:820px}
+.cs-hd{display:flex;justify-content:space-between;gap:16px;align-items:center;background:#0b2545;color:#fff;padding:18px 22px}
+.cs-brand{display:flex;gap:12px;align-items:center;min-width:0}
+.cs-logo{width:46px;height:46px;border-radius:10px;background:#c9a227;color:#0b2545;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.cs-name{font-size:20px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}.cs-tag{opacity:.85;font-size:12.5px}
+.cs-title{text-align:right;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;flex:none}
+.cs-focus{background:#eef3f9;border-bottom:1px solid #d8dde3;padding:8px 22px;font-size:12px;color:#0b2545}
+.cs-body{display:grid;grid-template-columns:1.6fr 1fr}
+.cs-main{padding:16px 22px;min-width:0}.cs-side{padding:16px 18px;background:#f6f8fa;border-left:1px solid #e3e7eb;min-width:0}
+.cs-doc h4{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#0b2545;margin:13px 0 5px;border-bottom:2px solid #c9a227;padding-bottom:2px;display:inline-block}
+.cs-doc .cs-main>h4:first-child,.cs-doc .cs-side>h4:first-child{margin-top:0}
+.cs-doc ul{margin:0;padding-left:16px}.cs-doc li{margin:2px 0;overflow-wrap:anywhere}.cs-doc p{margin:0}
+.cs-kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.cs-kv b{color:#0b2545}
+.cs-ft{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;background:#0b2545;color:#fff;padding:10px 22px;font-size:11.5px}
+.cs-ft span{overflow-wrap:anywhere}
+.cs-ph{background:#fff3c4;color:#6b5200;border-radius:3px;padding:0 2px}
+@media (max-width:640px){.cs-body{grid-template-columns:1fr}.cs-side{border-left:0;border-top:1px solid #e3e7eb}.cs-hd{flex-wrap:wrap}.cs-title{text-align:left}}
+@media print{.cs-doc{max-width:none;box-shadow:none;border:0;border-radius:0;font-size:10.3px;line-height:1.38}.cs-hd{padding:12px 18px}.cs-name{font-size:18px}.cs-focus{padding:6px 18px}.cs-main{padding:11px 18px}.cs-side{padding:11px 14px}.cs-doc h4{margin:8px 0 3px}.cs-doc li{margin:1px 0}.cs-ft{padding:8px 18px}.cs-body{grid-template-columns:1.6fr 1fr!important}.cs-side{border-left:1px solid #e3e7eb!important;border-top:0!important}.cs-ph{background:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:letter;margin:.4in}}`;
+(function(){const s=document.createElement("style");s.id="csStyle";s.textContent=CS_CSS+`
+.cs-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.cs-prev{position:sticky;top:72px}
+.cs-ed .lbl{display:block;margin-bottom:10px}.cs-ed textarea.field{min-height:0;font-size:.9rem}
+.cs-lint li{display:flex;gap:8px;align-items:flex-start}.cs-lint .ok{color:var(--good)}.cs-lint .no{color:var(--warn)}
+@media screen{#csPrintRoot{display:none}}
+@media print{body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#csPrintRoot){display:none!important}#csPrintRoot{display:block!important}}
+.am-mail pre{white-space:pre-wrap;font:inherit;font-size:.86rem;margin:8px 0;background:var(--fill);padding:10px 12px;border-radius:10px;overflow-wrap:anywhere}
+@media (max-width:1100px){.cs-wrap{grid-template-columns:1fr}.cs-prev{position:static}}`;document.head.appendChild(s);})();
+function csTxt(s){return h(s||"").replace(/\[([^\]]*)\]/g,'<span class="cs-ph">[$1]</span>');}
+function csLines(s){return String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);}
+function csUl(s){const L=csLines(s);return L.length?`<ul>${L.map(x=>`<li>${csTxt(x)}</li>`).join("")}</ul>`:"";}
+function csDocHTML(p){const sec=(t,b)=>b?`<h4>${t}</h4>${b}`:"";
+ return `<div class="cs-doc" id="csDoc"><div class="cs-hd"><div class="cs-brand"><div class="cs-logo">${h((p.initials||"").slice(0,3).toUpperCase())}</div><div style="min-width:0"><div class="cs-name">${csTxt(p.company)}</div><div class="cs-tag">${csTxt(p.tagline)}</div></div></div><div class="cs-title">Capability Statement<br>${h(p.updated||TODAY())}</div></div>
+ ${p.focus?`<div class="cs-focus">${csTxt(p.focus)}</div>`:""}
+ <div class="cs-body"><div class="cs-main">${sec("Company overview",p.overview?`<p>${csTxt(p.overview)}</p>`:"")}${sec("Core competencies",csUl(p.competencies))}${sec("Differentiators",csUl(p.differentiators))}${sec("Past performance &amp; experience",csUl(p.past))}</div>
+ <div class="cs-side">${sec("Company data",`<div class="cs-kv"><b>UEI</b><span>${csTxt(p.uei)}</span><b>CAGE</b><span>${csTxt(p.cage)}</span></div>`)}${sec("NAICS",csUl(p.naics))}${sec("PSC / FSC",csUl(p.psc))}${sec("Certifications",csUl(p.certs))}${sec("Quality &amp; compliance",csUl(p.quality))}${sec("Equipment &amp; capacity",csUl(p.equipment))}${sec("Contract vehicles",csUl(p.vehicles))}</div></div>
+ <div class="cs-ft"><span><b>${csTxt(p.contact)}</b></span><span>${csTxt(p.phone)}</span><span>${csTxt(p.email)}</span><span>${csTxt(p.web)}</span><span>${csTxt(p.address)}</span></div></div>`;}
+function csLint(p){const all=CS_FIELDS.map(f=>p[f[0]]||"").join(" ");const ph=(all.match(/\[[^\]]*\]/g)||[]).length;const words=all.split(/\s+/).filter(Boolean).length;const comp=csLines(p.competencies).length,dif=csLines(p.differentiators).length,naics=csLines(p.naics).length;
+ const sup=/world[- ]class|best[- ]in[- ]class|best of breed|cutting[- ]edge|unparalleled|industry[- ]leading|leading provider|second to none/i.exec(all);
+ return [[ph===0,ph?`${ph} placeholder${ph>1?"s":""} still in [brackets] (highlighted in yellow)`:"No placeholders left"],[!/\[/.test(p.uei+p.cage)&&!!p.uei&&!!p.cage,"UEI and CAGE filled in (from SAM.gov)"],[/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email||""),"Direct, monitored email address"],[comp>=4&&comp<=8,`Core competencies: ${comp} (aim for 4–8)`],[dif>=3&&dif<=6,`Differentiators: ${dif} (aim for 3–6)`],[naics>=1,`NAICS codes listed: ${naics}`],[!sup,sup?`Remove the superlative "${sup[0]}"; buyers skip them`:"No empty superlatives"],[!/pending|planned|in progress/i.test(p.certs||""),"Certifications show only what you hold (edit any 'pending' lines before sending)"],[words<=520,`About ${words} words (keep under ~520 to fit one page)`]];}
+function csLintHTML(p){return `<ul class="plain cs-lint">${csLint(p).map(([ok,t])=>`<li><span class="${ok?"ok":"no"}">${ok?"✓":"!"}</span><span class="small">${h(t)}</span></li>`).join("")}</ul>`;}
+function csAudOpts(id){return id==="am3d"?AM_AUD:GEN_AUD;}
+VIEWS.capstmt=()=>{const id=S.caps.sel&&VENTURES.some(v=>v.id===S.caps.sel)?S.caps.sel:"am3d";S.caps.sel=id;const p=csProfile(id);const aud=csAudOpts(id);
+ return `<div class="sec"><div class="eyebrow">Government · marketing</div><h2>Capability Statement</h2><p class="lede">A one-page résumé for your company that contracting officers, small-business offices and primes expect. Pick a venture, edit the draft on the left, and the page on the right updates as you type. Print it to PDF or download it to send.</p></div>
+ <div class="btn-row"><select class="field" id="csSel" style="max-width:280px">${VENTURES.map(v=>`<option value="${v.id}" ${v.id===id?"selected":""}>${h(v.name)}</option>`).join("")}</select>
+ <select class="field" id="csAud" style="max-width:240px" aria-label="Audience">${Object.keys(aud).map(k=>`<option ${k===p.aud?"selected":""}>${h(k)}</option>`).join("")}</select>
+ <button class="btn" id="csPrint">Print / save PDF</button><button class="btn ghost" id="csDl">Download HTML</button><button class="btn ghost" id="csCopy">Copy as text</button>${CAP.sample&&!CAP.aiOff?`<button class="btn ghost" id="csAI">AI: tailor to audience</button>`:""}${p._undo?`<button class="btn ghost" id="csUndo">Undo AI changes</button>`:""}<button class="btn ghost" id="csReset">Reset to draft</button></div>
+ <div class="cs-wrap"><div class="panel cs-ed">
+  <label class="lbl">Focus line for this audience (optional)<textarea class="field" rows="2" data-cs="focus">${h(p.focus)}</textarea></label>
+  ${CS_FIELDS.map(([k,l,r])=>r?`<label class="lbl">${h(l)}<textarea class="field" rows="${r}" data-cs="${k}">${h(p[k])}</textarea></label>`:`<label class="lbl">${h(l)}<input class="field" data-cs="${k}" value="${h(p[k])}"></label>`).join("")}
+  <label class="lbl">Date shown<input class="field" type="date" data-cs="updated" value="${h(p.updated)}"></label>
+ </div>
+ <div class="cs-prev"><div id="csOut">${csDocHTML(p)}</div>
+  <div class="panel sec" style="margin-top:14px"><h3>Ready to send?</h3><div id="csLint">${csLintHTML(p)}</div></div></div></div>
+ <div class="cols">
+  <div class="panel sec"><h3>What buyers look for</h3>${ul(["One page, scannable in 30 seconds: bullets, short sentences, no superlatives","UEI, CAGE, NAICS and PSC codes they can check in SAM.gov","Socioeconomic status they can count toward goals (SDVOSB, VOSB, HUBZone)","Proof: past performance or relevant experience with numbers","A real person's direct phone and monitored email"])}</div>
+  <div class="panel sec"><h3>How to use it</h3>${ul(["Tailor one version per agency or prime; use the audience menu as a start","Send as a PDF, never an editable file","Attach it to Sources Sought and RFI responses","Bring it to small-business office meetings and industry days","Give it to primes' small-business liaison officers","Post it on your website and update it every quarter or after each win"])}</div>
+  <div class="panel sec"><h3>If you're new (no federal past performance)</h3>${ul(["List relevant military experience: specialty, years, scale of what you led","Add commercial or state and local work that matches","Use a teaming partner's past performance only with written permission and say whose it is","Replace these as soon as you win a DIBBS award, SBIR or subcontract","Never list a certification you don't hold yet; misrepresenting status can bring penalties"])}</div>
+ </div>
+ <p class="small muted">Your edits save automatically and sync with your other devices. Placeholders in [brackets] are highlighted until you replace them.</p>`;};
+function csRe(){const y=window.scrollY;route();window.scrollTo(0,y);}
+function csRefresh(){const p=csProfile(S.caps.sel);const o=document.getElementById("csOut");if(o)o.innerHTML=csDocHTML(p);const l=document.getElementById("csLint");if(l)l.innerHTML=csLintHTML(p);}
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.cs)return;const p=csProfile(S.caps.sel);p[t.dataset.cs]=t.value;csRefresh();persistLocal();queueCloudWrite();});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="csSel"){S.caps.sel=t.value;persistLocal();queueCloudWrite();csRe();}
+ if(t.id==="csAud"){const p=csProfile(S.caps.sel);p.aud=t.value;p.focus=csAudOpts(S.caps.sel)[t.value]||"";persistLocal();queueCloudWrite();csRe();}});
+function csPrintPrep(force){if(!force&&curKey()!=="capstmt")return;let r=document.getElementById("csPrintRoot");if(!r){r=document.createElement("div");r.id="csPrintRoot";document.body.appendChild(r);}r.innerHTML=csDocHTML(csProfile(S.caps.sel)).replace('id="csDoc"','');}
+window.addEventListener("beforeprint",()=>csPrintPrep(false));
+window.addEventListener("afterprint",()=>{const r=document.getElementById("csPrintRoot");if(r)r.remove();});
+function csText(p){const L=x=>csLines(x).map(s=>"• "+s).join("\n");return [p.company,p.tagline,"CAPABILITY STATEMENT · "+(p.updated||TODAY()),p.focus,"","COMPANY OVERVIEW",p.overview,"","CORE COMPETENCIES",L(p.competencies),"","DIFFERENTIATORS",L(p.differentiators),"","PAST PERFORMANCE & EXPERIENCE",L(p.past),"","COMPANY DATA","UEI: "+p.uei+"   CAGE: "+p.cage,"NAICS:\n"+L(p.naics),"PSC/FSC:\n"+L(p.psc),"CERTIFICATIONS:\n"+L(p.certs),"QUALITY & COMPLIANCE:\n"+L(p.quality),"EQUIPMENT & CAPACITY:\n"+L(p.equipment),"CONTRACT VEHICLES:\n"+L(p.vehicles),"","CONTACT: "+[p.contact,p.phone,p.email,p.web,p.address].join(" · ")].filter(x=>x!=null).join("\n");}
+document.addEventListener("click",async e=>{const b=e.target.closest("#csPrint,#csDl,#csCopy,#csReset,#csAI,#csUndo");if(!b)return;const id=S.caps.sel,p=csProfile(id);
+ if(b.id==="csPrint"){try{csPrintPrep(true);window.print();}catch(_){toast("Printing isn't available here; use Download HTML and print from your browser.");}}
+ if(b.id==="csDl"){const slug=(String(p.company||"company").replace(/\[|\]/g,"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"company");await saveFile(slug+"-capability-statement.html",`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(String(p.company||"").replace(/\[|\]/g,""))} — Capability Statement</title><style>body{margin:24px;background:#eef1f4}@media print{body{margin:0;background:#fff}}${CS_CSS}</style></head><body>${csDocHTML(p)}</body></html>`);}
+ if(b.id==="csCopy"){try{await navigator.clipboard.writeText(csText(p));toast("Copied as text");}catch(_){toast("Couldn't copy here");}}
+ if(b.id==="csReset"){if(!confirm("Replace this venture's statement with the original draft? Your edits will be lost."))return;S.caps.p[id]=csDraft(id);persistLocal();queueCloudWrite();csRe();toast("Draft restored");}
+ if(b.id==="csUndo"&&p._undo){Object.assign(p,p._undo);delete p._undo;persistLocal();queueCloudWrite();csRe();toast("AI changes undone");}
+ if(b.id==="csAI"){b.disabled=true;b.textContent="Tailoring…";try{const r=await CAP.sample.json(`You edit federal capability statements for a service-disabled veteran-owned small business. Rewrite the overview, core competencies and differentiators for this audience: ${p.aud}${p.focus?" ("+p.focus+")":""}.
+Rules: plain, specific language; no superlatives; keep any [bracketed placeholders]; do not invent certifications, past performance, customers, contract numbers or capabilities not already listed; 2–4 sentence overview; 4–8 competencies; 3–6 differentiators; each bullet under 25 words.
+Reply with only JSON: {"overview": string, "competencies": [strings], "differentiators": [strings]}
+Current overview: ${String(p.overview).slice(0,1200)}
+Current competencies: ${csLines(p.competencies).join(" | ").slice(0,1800)}
+Current differentiators: ${csLines(p.differentiators).join(" | ").slice(0,1200)}`,{modelTier:"quick"});
+  if(r&&typeof r.overview==="string"&&Array.isArray(r.competencies)&&Array.isArray(r.differentiators)){p._undo={overview:p.overview,competencies:p.competencies,differentiators:p.differentiators};p.overview=r.overview.slice(0,1200);p.competencies=r.competencies.map(String).slice(0,8).join("\n");p.differentiators=r.differentiators.map(String).slice(0,6).join("\n");persistLocal();queueCloudWrite();csRe();toast("Tailored. Review every line before sending.");}
+  else toast("Couldn't read the answer. Try again.");}catch(err){toast(aiErr(err));b.disabled=false;b.textContent="AI: tailor to audience";}}});
+TABS.push(["capstmt","Capability Statement"]);
+(function(){const g=NAVG.find(x=>x[0]==="Government");if(g&&!g[1].includes("capstmt"))g[1].splice(g[1].indexOf("certs")+1,0,"capstmt");})();
+ICP.doc="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7";NAV_ICON.capstmt="doc";
+GUIDE.capstmt=["Build a one-page capability statement for any venture, prefilled for the metal 3D printing company, with a live preview, readiness checks, print to PDF and download.",["Pick the venture and audience","Replace every [placeholder] and remove 'pending' lines","Print to PDF and send with your outreach"],["govcon","certs","metalam"]];
+
+/* ---------- deeper metal 3D printing playbook ---------- */
+const AM_THRESH=[["Micro-purchase threshold","$15,000 (since Oct 1, 2025)","Units and offices can buy on a government purchase card; great for first printed parts and tooling"],["Simplified acquisition threshold","$350,000 (since Oct 1, 2025)","Buys between $15k and $350k are generally set aside for small businesses when two or more can compete (the 'rule of two')"],["SDVOSB sole-source","Multi-million ceilings, higher for manufacturing (FAR 19.1406)","An agency can award directly to a certified SDVOSB when it doesn't expect two to compete"],["Limitation on subcontracting (supplies)","50% of what the government pays, excluding materials","On set-aside supply awards, you or other SDVOSBs must keep at least half"],["Nonmanufacturer rule","Applies to set-aside supply contracts","Printing the part yourself makes you the manufacturer; reselling requires a waiver or a small-business maker"]];
+const AM_MAT=[
+ ["316L stainless","Brackets, fittings, marine hardware, housings","Powder bed, DED, cold spray","ASTM F3184 (powder bed). Forgiving first material; good corrosion resistance."],
+ ["17-4PH stainless","High-strength brackets, pump and valve parts, tooling","Powder bed, DED","Properties depend heavily on heat treatment."],
+ ["Inconel 718 / 625","Hot-section, exhaust and high-temperature parts","Powder bed, DED","ASTM F3055 (718), F3056 (625). Specialty metal under DFARS 252.225-7009."],
+ ["Ti-6Al-4V","Lightweight aerospace brackets and fittings","Powder bed, wire DED","ASTM F2924 / F3001. Specialty metal; needs inert atmosphere; HIP is common."],
+ ["Aluminum (AlSi10Mg, 6061 by cold spray)","Housings, covers, heat sinks, vehicle parts","Powder bed, cold spray","ASTM F3318 (AlSi10Mg). Cold spray rebuilds corroded aluminum parts."],
+ ["Copper-nickel (70/30, 90/10)","Shipboard piping, valves, heat exchangers","Cold spray, DED, powder bed","Listed among DLA's printed-part materials; core Navy alloy."],
+ ["Nickel-aluminum bronze (NAB)","Navy valves, pump impellers, propulsion parts","Wire DED / WAAM, powder bed","Check the Navy's August 2026 material-process tables before substituting."],
+ ["Carbon and low-alloy steel (e.g., ER70S-6 wire, 4340)","Ground-vehicle brackets, fixtures, structural parts","WAAM, wire DED","Cheapest wire; fastest deposition; machine to final size."],
+ ["Cobalt-chrome","Wear surfaces, valve seats","Powder bed, DED","Listed among DLA's printed-part materials."],
+ ["Tool steels (H13, maraging)","Dies, molds, tooling","Powder bed, DED","Tooling is a fast way to show value with little approval burden."]];
+const AM_CRIT=[
+ ["Critical Safety Item (CSI)","Flight controls, landing gear, rotor and drive parts: failure could cause loss of life or aircraft","Engineering support activity (design authority)","Not until you have years of qualified data"],
+ ["SUBSAFE / Level I (Navy)","Submarine pressure-boundary and similar parts","NAVSEA","Only with Grade A materials and approved processes"],
+ ["Critical Application Item (CAI)","Failure would seriously degrade the mission","Engineering support activity plus source approval","After you qualify the process"],
+ ["Non-critical functional parts","Brackets, housings, covers, knobs, handles, mounts","Buying activity with a TDP; first article","Start here"],
+ ["Tooling, jigs, fixtures, gauges","Tools to make or maintain parts","Depot or unit engineering","Fastest wins; often no part approval"],
+ ["Temporary field repairs","Keep a deadlined vehicle moving until the real part arrives","Unit command per service policy and engineering guidance","Great in exercises; document everything"]];
+const AM_FIRST=["Backordered or long lead time (90+ days)","Obsolete or single-source (diminishing manufacturing sources)","Low quantity (1–50 a year)","Fits your build volume","Simple, common material (316L, 17-4, aluminum, Cu-Ni, carbon steel)","Government owns or furnishes the technical data","Non-critical","High unit price compared with your cost to print","Repeat demand across services"];
+const AM_PRICE=[
+ ["Engineering (one-time)","Scanning, CAD, build prep and qualification hours × engineering rate, spread over the quantity","High on first orders"],
+ ["Machine time","Build hours × machine rate (roughly $75–$250 an hour by process)","25–45%"],
+ ["Material","Kg deposited × price plus scrap; wire costs less than powder; titanium and Inconel cost far more than steel","5–20%"],
+ ["Post-processing","Heat treat, HIP, support removal, machining hours","15–35%"],
+ ["Inspection & paperwork","CMM or scan inspection, first article, certificate of conformance, test coupons","5–15%"],
+ ["Packaging & marking","Military packaging (MIL-STD-2073) and marking (MIL-STD-129 / -130)","2–5%"],
+ ["Overhead, G&A, profit","Indirect rates on labor; profit often ~10–15% on fixed-price government work","Varies"]];
+const AM_BIDTIPS=["Check the award history on DIBBS before you price","Quote delivery you can meet; DLA weighs delivery as well as price","First-article testing adds weeks and cost; price it separately when allowed","If an item requires an approved source, file a source approval request first","Watch FOB origin versus destination for shipping cost","Read every drawing note: material spec, heat treat, finish and inspection level"];
+const AM_ROAD=[
+ ["Q1 2027","VetCert, SAM/CAGE, JCP and ITAR filed; capability statement; partner print bureau signed; SBIR Release 3 proposal (closes Feb 3)","$25k–$75k startup budget; no revenue yet"],
+ ["Q2 2027","5+ DIBBS quotes and 1–2 awards; America Makes membership; ISO 9001 manual; mentor-protégé application","$10k–$75k revenue"],
+ ["Q3 2027","SBIR Phase I (target); scanner and software; SPRS score; first prime subcontract","$150k–$300k including SBIR"],
+ ["Q4 2027","Lease the shop; order first wire-fed printer and CNC (Section 179: $2.64M limit for 2027); NFPA 484 program","$250k–$500k annual run rate"],
+ ["H1 2028","AS9100D certification; NAVSUP source approval; qualify 316L and Cu-Ni processes; Phase II proposal","$0.75M–$1.5M run rate"],
+ ["H2 2028","Phase II award ($1M–$2M); field-cell prototype; exercise demo with a prime","$1.5M–$3M run rate"],
+ ["2029","Phase III or OTA for field cells; 2–3 cells deployed; software licensing; consider buying a machine shop","$3M–$8M"]];
+const AM_SBIR=["AI scan-to-CAD for obsolete ground-vehicle parts in austere environments","In-process defect detection and digital build records for wire-fed metal printing in the field","AI-generated qualification packages for printed Cu-Ni and NAB Navy parts","Offline AI assistant for soldier-operated metal print cells","Cold-spray repair of corroded aluminum and steel parts at the point of need","Printability triage across DLA backorders using supply data and part geometry","Secure digital parts library with role-based access for disconnected print cells","Hybrid print-and-machine toolpaths that cut finishing time on large wire-arc parts"];
+const AM_COMP=[
+ ["Velo3D","U.S. powder-bed printers; DLA (≈$9.8M) and Navy (≈$6M) contracts in 2026","Customer or partner: their machines, your SDVOSB production and field service"],
+ ["Nikon AM / Nikon AM Synergy","Large-format powder bed; Navy MIB-funded machine; DLA JAMA","Partner for big powder-bed parts"],
+ ["Phillips Federal","Hybrid wire-arc and machining cells for Army machine shop sets","Training, field service and parts libraries for fielded units"],
+ ["SPEE3D","Deployable cold-spray printers used in joint exercises","U.S. operator, integrator and field-service partner"],
+ ["Formalloy","DED systems and parts; DLA JAMA IDIQ (≈$9.8M ceiling)","Subcontractor or teaming partner"],
+ ["DMG MORI Federal Services","Hybrid machine tools; DLA JAMA IV","Partner"],
+ ["Applied Rapid Technologies","Prime contract in DLA's JAMA program","Teaming partner"],
+ ["Depot and OEM in-house labs","Their own printers and engineers","Offer surge capacity, reverse engineering and SDVOSB credit"]];
+const AM_WORK=[
+ ["DoD SkillBridge","Transitioning service members work with you for up to 180 days while still paid by DoD","Apply to be an approved provider; the Air Force tightened approvals Mar 31, 2026 and the Army is moving its program fully under SkillBridge"],
+ ["VA VR&E (Chapter 31)","Training and employment help for veterans with service-connected disabilities, including on-the-job training","Recruit through VR&E counselors; your own self-employment track may also apply"],
+ ["GI Bill on-the-job training and apprenticeship","Veterans get a housing allowance while they train with you","Your program needs state approving agency approval"],
+ ["Registered Apprenticeship","Structured machinist and AM technician programs; state grants","apprenticeship.gov"],
+ ["WIOA on-the-job training","Workforce boards reimburse part of a new hire's wages during training","Ask your local workforce board"],
+ ["Credentials","SME additive manufacturing certification, NIMS machining, AWS welding (for wire-arc), ASNT NDT","Use them as hiring and training standards"],
+ ["MEP centers and community colleges","Quality systems, CMMC readiness, AM labs and training","Low or no cost"],
+ ["WOTC hiring credit","Credit for hiring veterans","Expired; renewal pending (H.R. 6231 / S. 3265). Don't count on it."]];
+const AM_MAIL=[
+ ["Prime small-business liaison","SDVOSB metal additive manufacturing partner for [program]","Hello [Name],\n\nI'm the founder of [Company], a service-disabled veteran-owned small business that reverse-engineers, 3D prints, finishes and certifies mil-spec metal parts, including at the point of need.\n\nCould we take 20 minutes to talk about which parts or programs at [Prime] face long lead times or obsolescence, and how we could support your small-business subcontracting goals? Our capability statement is attached.\n\nUEI [ ] · CAGE [ ]\n\nThank you,\n[Your name]\n[Phone]"],
+ ["Print bureau partner","Teaming on DLA printed parts","Hello [Name],\n\n[Company] is a service-disabled veteran-owned small business pursuing DLA and depot orders for 3D-printed metal parts. We bring part triage, reverse engineering, SDVOSB set-aside access and customer relationships; we're looking for an AS9100 metal printing partner for production while we build our own capacity.\n\nWould you be open to a teaming agreement and NDA so we can quote a few parts together?\n\n[Your name]\n[Phone]"],
+ ["SBIR topic author (pre-release only)","Question on topic [topic number]","Hello [Name],\n\nWe're preparing a proposal for [topic number], [title]. Two quick questions:\n1) Which part families or materials matter most for the Phase I demonstration?\n2) Would a deployable (containerized) approach be in scope, or should we focus on depot use?\n\nThank you,\n[Your name], [Company] (SDVOSB)"],
+ ["DLA small business specialist","Introduction: SDVOSB source for 3D-printed spare parts","Hello [Name],\n\n[Company] is a service-disabled veteran-owned small business that prints, finishes and certifies metal spare parts. We're JCP-certified [or pending] and bidding on DIBBS additive manufacturing candidates.\n\nCould you point us to buyers or upcoming buys where a small-business printed-parts source would help? Capability statement attached.\n\n[Your name]\n[Phone]"]];
+const AM_RHYTHM=[["Monday","DIBBS, SAM.gov and DSIP scan; AI triage; bid/no-bid"],["Tuesday","Quotes, proposals and SBIR writing"],["Wednesday","Partner, prime and customer meetings"],["Thursday","Production and quality review: yield, nonconformances, machine uptime"],["Friday","Cash, pipeline and KPIs; ITAR access log and cyber checks"]];
+function amMore(){return `
+ <div class="sec"><h3>Thresholds and rules that shape every bid</h3>${staticTable(["Rule","Current figure","Why it matters"],AM_THRESH,true)}<p class="small muted">Check the current SDVOSB sole-source ceilings on acquisition.gov's threshold page before quoting them.</p></div>
+ <div class="sec"><h3>Materials guide</h3>${staticTable(["Material","Typical military uses","Processes","Specs and notes"],AM_MAT,true)}</div>
+ <div class="sec"><h3>Part criticality: what you can print, and when</h3>${staticTable(["Level","Examples","Who approves","When to pursue"],AM_CRIT,true)}</div>
+ <div class="cols">
+  <div class="panel sec"><h3>How to pick your first parts</h3>${ul(AM_FIRST)}<p class="small muted">Score candidates in the pipeline below; aim for parts that hit six or more.</p></div>
+  <div class="panel sec"><h3>Bid tips for DIBBS and depots</h3>${ul(AM_BIDTIPS)}</div>
+ </div>
+ <div class="sec"><h3>How to price a printed part</h3>${staticTable(["Cost element","How to estimate","Typical share"],AM_PRICE,true)}</div>
+ <div class="sec"><h3>36-month roadmap (planning estimates)</h3>${staticTable(["When","Milestones","Revenue or funding target"],AM_ROAD,true)}</div>
+ <div class="cols">
+  <div class="panel sec"><h3>SBIR/STTR concepts to match to open topics</h3>${ul(AM_SBIR)}<p class="small muted">Match each to a real open topic and talk to the topic author during pre-release. Release 3 Q&A runs until Jan 5; proposals are due Feb 3, 2027.</p></div>
+  <div class="panel sec"><h3>Weekly operating rhythm</h3>${staticTable(["Day","Focus"],AM_RHYTHM,true)}</div>
+ </div>
+ <div class="sec"><h3>Who else is in the market (2026 reporting)</h3>${staticTable(["Company","What they do","How you position"],AM_COMP,true)}<p class="small muted">Most are better partners than rivals: you bring SDVOSB credit, AI tools and field service.</p></div>
+ <div class="sec"><h3>Hiring and training veterans</h3>${staticTable(["Program","What it gives you","Notes"],AM_WORK,true)}</div>
+ <div class="sec"><h3>Outreach templates</h3><div class="grp-grid">${AM_MAIL.map(([t,s,b],i)=>`<div class="grp am-mail"><b>${h(t)}</b><div class="small muted">Subject: ${h(s)}</div><pre>${h(b)}</pre><div class="btn-row" style="margin:0"><button class="btn ghost" data-ammail="${i}">Copy</button>${CAP.mcp?`<button class="btn ghost" data-amgmail="${i}">Draft in Gmail</button>`:""}</div></div>`).join("")}</div><p class="small muted">Replace every [placeholder]. Attach your <a href="#capstmt">capability statement</a> as a PDF.</p></div>`;}
+document.addEventListener("click",async e=>{const c=e.target.closest("[data-ammail],[data-amgmail]");if(!c)return;const m=AM_MAIL[+(c.dataset.ammail||c.dataset.amgmail)];if(!m)return;
+ if(c.dataset.ammail!=null){try{await navigator.clipboard.writeText("Subject: "+m[1]+"\n\n"+m[2]);toast("Copied");}catch(_){toast("Couldn't copy here");}}
+ else{await gmailDraft("",m[1],m[2]);}});
+GLOSS.push(
+ ["Capability statement","A one-page company résumé for government buyers: overview, core competencies, differentiators, past performance, codes and contact.","capstmt"],
+ ["TDP (technical data package)","The drawings, models, specs and inspection requirements needed to make a part. You need rights to it, or a government-furnished copy, to print a part legally.","metalam"],
+ ["NSN (National Stock Number)","The 13-digit number DoD uses to identify a supply item. DIBBS solicitations are listed by NSN.","metalam"],
+ ["DIBBS","DLA Internet Bid Board System: where DLA posts spare-parts solicitations and takes quotes.","metalam"],
+ ["JCP (Joint Certification Program)","U.S./Canada certification (DD Form 2345) needed to access export-controlled military technical data.","metalam"],
+ ["Source approval request (SAR)","A package proving you can make a specific part to spec, so a buying office approves you as a source.","metalam"],
+ ["Critical safety item (CSI)","A part whose failure could cause loss of life, an aircraft or major equipment. Needs design-authority approval and strict controls.","metalam"],
+ ["Engineering support activity (ESA)","The service organization with engineering authority over a weapon system's parts; it approves substitutions such as printed parts.","metalam"],
+ ["DED (directed energy deposition)","Metal printing that melts wire or powder with a laser, arc or beam as it's deposited. Good for repairs and larger parts.","metalam"],
+ ["WAAM (wire-arc additive manufacturing)","DED using a welding arc and wire; fast and low-cost for large steel and aluminum parts.","metalam"],
+ ["Laser powder bed fusion (L-PBF)","Metal printing that melts thin layers of powder with a laser; high precision, but needs a controlled shop.","metalam"],
+ ["Cold spray","Builds metal parts by firing powder at supersonic speed so particles bond without melting; fast and deployable.","metalam"],
+ ["HIP (hot isostatic pressing)","Heat plus high gas pressure that closes internal pores in printed metal parts.","metalam"],
+ ["First article inspection (FAI)","Full inspection and documentation of the first part made, often per AS9102, before production is approved.","metalam"],
+ ["SPRS score","Your NIST SP 800-171 self-assessment score, posted in DoD's Supplier Performance Risk System.","metalam"],
+ ["CUI (controlled unclassified information)","Sensitive government information, such as export-controlled drawings, that must be protected under NIST SP 800-171.","metalam"],
+ ["Simplified acquisition threshold (SAT)","$350,000 since Oct 1, 2025. Buys below it use simpler procedures and are generally reserved for small businesses.","govcon"],
+ ["Micro-purchase threshold","$15,000 since Oct 1, 2025. Buys below it can be made with a government purchase card.","govcon"]);
+GLOSS.sort((a,b)=>a[0].localeCompare(b[0]));
 
 /* =========================================================
    ROUTER + EVENTS
