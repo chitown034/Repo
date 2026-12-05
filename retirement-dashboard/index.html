@@ -460,6 +460,7 @@ kbd{white-space:nowrap}
 .ye.na{opacity:.75}
 @media (max-width:560px){ .ye{grid-template-columns:auto minmax(0,1fr)} .ye-d{grid-column:2; flex-direction:row; gap:8px} .ye > span:last-child{grid-column:2} }
 #tdMktOut .btn{margin-top:6px}
+.cal ul{list-style:none;margin:6px 0 0;padding:0}.cal li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35}.cal li b{min-width:20px;color:var(--muted);font-variant-numeric:tabular-nums}.cal li a{color:inherit;text-decoration:none}.cal li a:hover{color:var(--acc,#007AFF)}
 </style>
 
 <header class="top">
@@ -627,6 +628,7 @@ kbd{white-space:nowrap}
     <!-- TODAY -->
     <section class="view" id="v-today" aria-labelledby="h-td">
       <div class="view-head"><div><span class="eyebrow">Plan</span><h2 id="h-td">Rates &amp; rules today</h2><span class="pill good" id="tdAsOf" style="margin-top:6px;display:inline-block"></span></div><p>Where markets stand, every 2026 to 2027 change in tax, Social Security, Medicare, retirement accounts, estate and veterans' rules, what changes for your household on January 1, and the year-end deadlines that remain.</p></div>
+      <div class="card"><div class="card-head"><h3>What's new since November 29</h3><p>Items that moved from estimate or pending to final, and this week's market news.</p></div><div class="cat-grid" id="tdNew"></div></div>
       <div class="card"><div class="card-head"><h3>Market snapshot</h3><p>Latest published readings; dates shown on each card.</p></div><div class="kpis" id="tdMkt"></div></div>
       <div class="grid g2">
         <div class="card"><div class="card-head"><h3>30-year mortgage rate</h3><p>Freddie Mac weekly average: up a full point from a year ago.</p></div><div class="chart"><canvas id="chTdMort" aria-label="30-year mortgage rate, recent weeks"></canvas></div></div>
@@ -636,10 +638,14 @@ kbd{white-space:nowrap}
         <div class="card" id="tdYou"></div>
         <div class="card"><div class="card-head"><h3>Yearly effect of the 2027 changes</h3><p>Your household, first year.</p></div><div class="chart"><canvas id="chTdYou" aria-label="Yearly effect of 2027 changes"></canvas></div></div>
       </div>
-      <div class="card"><div class="card-head"><h3>Every 2026 → 2027 change</h3><p>Final figures from IRS Rev. Proc. 2026-35 and Notice 2026-66, SSA's October 14 announcement, CMS's November 17 release and VA. Estimates and pending items are marked.</p></div>
+      <div class="card"><div class="card-head"><h3>Your 2027 tax playbook</h3><p>From your plan's projected 2027 year, in 2027 dollars, using the published 2027 tables. Each line shows where you sit against a threshold and what to do about it.</p></div>
+        <div class="kpis" id="tdPlayK"></div><div class="tbl-wrap"><table id="tdPlay"></table></div></div>
+      <div class="card"><div class="card-head"><h3>Every 2026 → 2027 change</h3><p>Final figures from IRS Rev. Proc. 2026-35 and Notice 2026-66, SSA's October 14 announcement, CMS's November 17 release, FHFA (November 24), HUD (December 2) and VA. Estimates and pending items are marked.</p></div>
         <div class="chips" id="tdCats" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"></div>
         <div class="tbl-wrap" style="max-height:520px"><table id="tdTable"></table></div></div>
       <div class="card"><div class="card-head"><h3>Year-end deadlines</h3><p id="tdYeHead"></p></div><div class="ye-list" id="tdYe"></div></div>
+      <div class="card"><div class="card-head"><h3>Your 2027 money calendar</h3><p id="tdCalNote"></p></div><div class="cat-grid" id="tdCal"></div></div>
+      <div class="card"><div class="card-head"><h3>2027 payment dates</h3><p>When each month's benefit arrives. SSI, VA compensation and military retired pay are paid on the 1st, or the business day before when the 1st falls on a weekend or holiday, so some months get two payments.</p></div><div class="tbl-wrap"><table id="tdPay"></table></div></div>
       <div class="card"><div class="card-head"><h3>What we're watching</h3><p>Announcements still to come that could change your numbers.</p></div><div class="cat-grid" id="tdWatch"></div></div>
       <div class="card"><div class="card-head"><h3>Sources</h3></div><ul class="small" style="margin:0;padding-left:18px;line-height:1.8">
         <li><a href="https://www.ssa.gov/cola/factsheets/2027.html" target="_blank" rel="noopener">SSA 2027 COLA fact sheet</a> (Oct 14, 2026)</li>
@@ -647,12 +653,18 @@ kbd{white-space:nowrap}
         <li><a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" target="_blank" rel="noopener">IRS Notice 2026-66: 2027 retirement plan limits</a> (Nov 12, 2026)</li>
         <li><a href="https://www.journalofaccountancy.com/news/2026/jun/hsa-inflation-adjusted-maximum-contribution-amounts-for-2027-announced.html" target="_blank" rel="noopener">2027 HSA limits</a> (Rev. Proc. 2026-24)</li>
         <li><a href="https://www.moaa.org/content/publications-and-media/news-articles/2026-news-articles/benefits/what-youll-pay-for-medicare-part-b-in-2027/" target="_blank" rel="noopener">2027 Medicare Part B premium and deductible</a> (CMS, Nov 17, 2026)</li>
-        <li><a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac Primary Mortgage Market Survey</a> (Nov 25, 2026)</li>
+        <li><a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac Primary Mortgage Market Survey</a> (Dec 3, 2026)</li>
+        <li><a href="https://www.fhfa.gov/news/news-release" target="_blank" rel="noopener">FHFA 2027 conforming loan limits</a> (Nov 24, 2026) · <a href="https://www.nahb.org/blog/2026/11/conforming-loan-limits" target="_blank" rel="noopener">NAHB summary</a></li>
+        <li><a href="https://www.hud.gov/hud-partners/single-family-mortgagee-letters" target="_blank" rel="noopener">HUD/FHA 2027 loan limits and HECM maximum claim</a> (Dec 2, 2026)</li>
+        <li><a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener">November 2026 jobs report</a> (Dec 4, 2026)</li>
+        <li><a href="https://fred.stlouisfed.org/series/DFII10" target="_blank" rel="noopener">FRED 10-year TIPS real yield</a> (Dec 2, 2026)</li>
+        <li><a href="https://www.ssa.gov/oact/cola/SSI.html" target="_blank" rel="noopener">SSA SSI federal payment amounts</a> (2027)</li>
+        <li><a href="https://kff.org/medicare/medicare-advantage-2027-spotlight-a-first-look-at-plan-premiums-benefits-and-out-of-pocket-limits/" target="_blank" rel="noopener">KFF Medicare Advantage 2027 spotlight</a> (Dec 1, 2026)</li>
         <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm" target="_blank" rel="noopener">Federal Reserve FOMC statement</a> (Oct 28, 2026)</li>
         <li><a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener">BLS Consumer Price Index</a> (Oct 2026 release, Nov 10)</li>
         <li><a href="https://treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/" target="_blank" rel="noopener">TreasuryDirect I bond rates</a> (Nov 1, 2026)</li>
         <li><a href="https://www.moaa.org/content/publications-and-media/news-articles/2026-news-articles/finance/ndaa-and-military-pay-house-and-senate-versions-differ-on-your-2027-raise/" target="_blank" rel="noopener">MOAA: House and Senate 2027 pay raise versions</a></li>
-      </ul><p class="small muted" style="margin-top:8px">Market figures move daily; check the source before acting. Medicare's extra-at-65 deduction and IRMAA tiers 3 and 4 are indexed estimates until published.</p></div>
+      </ul><p class="small muted" style="margin-top:8px">Market figures move daily; check the source before acting. Still pending: the final military pay raise and 2027 BAH tables. Payment dates assume federal holidays as published.</p></div>
     </section>
 
     <!-- ADVISOR -->
@@ -1667,7 +1679,7 @@ kbd{white-space:nowrap}
       <div id="meBody"></div>
     </section>
 
-    <p class="disclaimer">Educational planning model, not tax, legal or investment advice. Tax law reflects the 2025 reconciliation act (TCJA rates made permanent, the $6,000 senior deduction for 2025–2028, new Trump Accounts) and 2027 IRS/SSA/CMS/VA figures as announced through November 29, 2026 (2026 figures where 2027 is not yet published); limits change every fall, so confirm current numbers at irs.gov and ssa.gov. State taxes are simplified. Annuity, pension and insurance prices are actuarial approximations; real quotes differ.</p>
+    <p class="disclaimer">Educational planning model, not tax, legal or investment advice. Tax law reflects the 2025 reconciliation act (TCJA rates made permanent, the $6,000 senior deduction for 2025–2028, new Trump Accounts) and 2027 IRS/SSA/CMS/VA figures as announced through December 5, 2026 (2026 figures where 2027 is not yet published, such as military pay and BAH); limits change every fall, so confirm current numbers at irs.gov and ssa.gov. State taxes are simplified. Annuity, pension and insurance prices are actuarial approximations; real quotes differ.</p>
   </main>
 </div>
 <nav class="tabbar" aria-label="Quick navigation">
@@ -1712,7 +1724,7 @@ const STATES = {
   MN:{name:'Minnesota', rate:.068, ssExempt:false},
   custom:{name:'Custom flat rate', rate:0}
 };
-/* 2027 law: IRS Rev. Proc. 2026-35 (Nov 5, 2026); CMS 2027 Medicare (Nov 17, 2026). Extra-at-65 amounts and IRMAA tiers 3-4 are indexed estimates until published. */
+/* 2027 law: IRS Rev. Proc. 2026-35 (Nov 5, 2026); CMS 2027 Medicare (Nov 17, 2026). All IRMAA tiers official (CMS table). */
 const TAX27 = {
   br: { single: [[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[Infinity,.37]],
         mfj:    [[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[Infinity,.37]] },
@@ -1721,7 +1733,7 @@ const TAX27 = {
   senior: 6000, seniorPhase: { single: 75000, mfj: 150000 },
   niit: { single: 200000, mfj: 250000 },
   ssThresh: { single: [25000, 34000], mfj: [32000, 44000] },
-  irmaa: { single: [112000,141000,176000,211000,500000], mfj: [224000,282000,352000,422000,750000],
+  irmaa: { single: [112000,141000,177000,212000,500000], mfj: [224000,282000,354000,424000,750000],
            partB: [209.40,293.10,418.80,544.40,670.00,711.80], partD: [0,15.40,39.70,64.00,88.30,96.40] },
   estate: 15480000, gift: 20000
 };
@@ -1924,7 +1936,7 @@ const OTHER_INS = [
 /* ---------- Benefits catalog ---------- */
 const BENEFITS = [
  {n:'SSDI', tag:'Income', amt:'Your PIA, no reduction', elig:'Enough work credits (generally 20 in last 40 quarters) and a disability expected to last 12+ months or end in death that prevents substantial gainful activity ($1,770/mo in 2027; $2,950 if blind)', note:'5-month waiting period, Medicare after 24 months of benefits, converts to retirement at FRA. Trial work months over $1,210 let you test working.'},
- {n:'SSI', tag:'Income', amt:'Up to $1,029/mo individual, about $1,544 couple (2027)', elig:'Age 65+, blind or disabled with limited income and resources ($2,000 / $3,000)', note:'Usually brings Medicaid. ABLE accounts shelter up to $100,000.'},
+ {n:'SSI', tag:'Income', amt:'Up to $1,029/mo individual, $1,544 couple (2027)', elig:'Age 65+, blind or disabled with limited income and resources ($2,000 / $3,000)', note:'Usually brings Medicaid. ABLE accounts shelter up to $100,000.'},
  {n:'Social Security survivor benefits', tag:'Family', amt:'Widow(er) 71.5–100% of the deceased\'s benefit; children 75%', elig:'Spouse 60+ (50+ if disabled), any age caring for a child under 16, children under 18', note:'A survivor can take survivor benefits early and switch to their own at 70, or the reverse.'},
  {n:'Social Security spousal & child benefits', tag:'Family', amt:'Up to 50% of the worker\'s PIA each, subject to the family maximum', elig:'Spouse 62+ or caring for a child; children under 18 (19 in school) or disabled before 22', note:'Divorced spouses qualify after a 10-year marriage.'},
  {n:'Childhood disability benefits (DAC)', tag:'Family', amt:'50% of parent\'s PIA while parent lives, 75% after death', elig:'Disabled before 22 and unmarried', note:'Brings Medicare; pair with an ABLE account and special-needs trust.'},
@@ -2072,7 +2084,7 @@ const ELITE = [
  {n:'Bond tent / rising equity glide path', fit: () => true, how:'Hold more bonds and cash in the 5 years before and after retirement, then glide back toward stocks. It shrinks sequence risk when the portfolio is largest.', num:'See the sequence-of-returns chart on the Investing tab.', risk:'Lower expected growth during the tent years.'},
  {n:'Floor and upside (liability matching)', fit: () => true, how:'Cover essential spending with Social Security, pensions, SPIAs and a TIPS ladder; invest everything else for growth and wants.', num:'War-game COA 3 tests a 30% annuity floor with Roth conversions.', risk:'Annuities are irreversible; TIPS ladders are taxable in taxable accounts.'},
  {n:'QLAC longevity hedge', fit: s => s.bPre > 400000, how:'Move up to about $210,000 of IRA money into a deferred income annuity starting at 80–85. It shrinks RMDs and insures the tail of a long life.', num:'A 65-year-old can buy roughly $4–5 of age-85 income per $1 more cheaply than buying it at 85.', risk:'Lost if you die early unless a return-of-premium feature is added.'},
- {n:'Qualified charitable distributions + DAF', fit: s => ageOn(s.birth) >= 60, how:'From 70½ give from the IRA (up to about $111,000 in 2026) so RMDs never hit AGI; before that, bunch gifts into a donor-advised fund in high-income years.', num:'A $20,000 QCD in the 22% bracket saves $4,400 federal tax plus any IRMAA and SS tax effects.', risk:'Must go directly from IRA trustee to charity.'},
+ {n:'Qualified charitable distributions + DAF', fit: s => ageOn(s.birth) >= 60, how:'From 70½ give from the IRA (up to $114,000 in 2027; $111,000 in 2026) so RMDs never hit AGI; before that, bunch gifts into a donor-advised fund in high-income years.', num:'A $20,000 QCD in the 22% bracket saves $4,400 federal tax plus any IRMAA and SS tax effects.', risk:'Must go directly from IRA trustee to charity.'},
  {n:'Charitable remainder trust', fit: s => s.bTax > 500000, how:'Give appreciated assets to a CRUT, sell inside the trust tax-free, take 5–8% a year for life, and leave the remainder to charity.', num:'Pairs with life insurance in an ILIT ("wealth replacement") so heirs are not shortchanged.', risk:'Irrevocable; setup and annual costs.'},
  {n:'Exchange fund', fit: s => s.bTax > 1000000, how:'Contribute a concentrated stock position to a pooled partnership and receive a diversified interest without selling.', num:'Typically requires 7-year holding and accredited/qualified-purchaser status.', risk:'Illiquid; fees; still owes tax on eventual sale (unless held until death).'},
  {n:'Direct indexing with tax-loss harvesting', fit: s => s.bTax > 250000, how:'Own the index\'s stocks directly and harvest losses on individual names to offset gains elsewhere.', num:'Studies estimate 1–2% a year of "tax alpha" early on, fading over time.', risk:'Losses run out as positions appreciate; complexity.'},
@@ -2575,12 +2587,13 @@ function project(s, o={}){
     row.ss = ss; row.ssSp = ssSp; row.pension = pension; row.annuity = annuity;
     if (!retired){
       const sal = disabled ? 0 : s.salary * Math.pow(1 + s.salGrowth/100, yi - 1);
-      const lim401 = (24500 + (age >= 60 && age <= 63 ? 11250 : age >= 50 ? 8000 : 0)) * idx;
+      const k27 = year >= 2027 ? idx/(1 + s.infl/100) : idx; // 2027 published limits, then indexed
+      const lim401 = (year >= 2027 ? 25500 + (age >= 60 && age <= 63 ? 11750 : age >= 50 ? 8500 : 0) : 24500 + (age >= 60 && age <= 63 ? 11250 : age >= 50 ? 8000 : 0)) * k27;
       const def = Math.min(sal*s.k401/100, lim401), rothPart = def*s.rothShare/100;
       const match = sal*s.match/100;
       const iraLim = (7500 + (age >= 50 ? 1100 : 0))*idx;
       const ira = sal > 0 ? Math.min(s.ira*idx, iraLim) : 0;
-      const hsa = (sal > 0 && age < 65) ? Math.min(s.hsa*idx, (mfj ? 8750 : 4400)*idx + (age >= 55 ? 1000 : 0)) : 0;
+      const hsa = (sal > 0 && age < 65) ? Math.min(s.hsa*idx, (year >= 2027 ? (mfj ? 9000 : 4500) : (mfj ? 8750 : 4400))*k27 + (age >= 55 ? 1000 : 0)) : 0;
       const taxC = sal > 0 ? s.taxableC*idx : 0;
       const extra = (disabled ? 0 : (ss + ssSp + pension + annuity) * 0.8) + rentCash*0.8 + evIn - evExp;
       B.pre *= 1+r; B.roth *= 1+r; B.hsa *= 1+r; B.tax *= 1+r;
@@ -3180,7 +3193,7 @@ function renderTaxes(){
     ['Tax-gain harvesting at 0%', 'Consider', `Long-term gains are taxed at 0% up to ${fmt(TAX27.lt[fil][0])} of taxable income in 2027 (${fil === 'mfj' ? 'joint' : 'single'}). Sell and rebuy winners to reset basis for free in low-income years.`],
     ['Tax-loss harvesting', 'Consider', 'Sell losers in taxable accounts to offset gains plus $3,000 of ordinary income per year; carry the rest forward. Avoid buying the same security within 30 days (wash sale).'],
     ['Asset location', 'Applies to you', 'Bonds and REITs in pre-tax accounts, highest-growth stocks in Roth, broad index funds and munis in taxable. Same portfolio, less tax drag.'],
-    ['Qualified charitable distributions', age >= 68 ? 'Applies to you' : 'Later', 'From 70½, give up to about $111,000 a year (2026; indexed for 2027) straight from an IRA to charity. It counts toward RMDs and never shows up in AGI, which also helps IRMAA and SS taxation.'],
+    ['Qualified charitable distributions', age >= 68 ? 'Applies to you' : 'Later', 'From 70½, give up to $114,000 a year (2027; $111,000 in 2026) straight from an IRA to charity. It counts toward RMDs and never shows up in AGI, which also helps IRMAA and SS taxation.'],
     ['Bunch deductions with a donor-advised fund', 'Consider', 'Give several years of donations in one year to itemize, take the standard deduction in the others. Itemized gifts face a 0.5%-of-AGI floor (since 2026); non-itemizers can deduct up to $1,000 ($2,000 joint) of cash gifts.'],
     ['Senior deduction, 2025–2028', age >= 61 ? 'Applies to you' : 'Not now', '$6,000 extra per person 65+, phasing out above $75,000 MAGI ($150,000 joint). Keep MAGI under the phase-out in these years with Roth or taxable withdrawals.'],
     ['Avoid the Social Security tax torpedo', ret.some(x => x.marg > x.bracket + .04) ? 'Applies to you' : 'Consider', 'In the phase-in zone each IRA dollar makes 50–85¢ of Social Security taxable. Draw down pre-tax money before claiming, or keep income below the zone.'],
@@ -3339,7 +3352,7 @@ function hecmCalc(s, age){
   const yrsTo = Math.max(0, age - ageOn(s.birth));
   const home = +s.adHome * Math.pow(1 + s.adHomeG/100, yrsTo);
   const mort = Math.max(0, +s.adMort * (1 - yrsTo/Math.max(1, +s.mpYrs)));
-  const maxClaim = Math.min(home, 1249125);
+  const maxClaim = Math.min(home, 1283100); // 2027 HECM maximum claim amount
   const pl = maxClaim * plf(age, +s.hcRate);
   const mip = maxClaim * .02, orig = Math.min(6000, Math.max(2500, Math.min(200000, home)*.02 + Math.max(0, home - 200000)*.01)), closing = 4000;
   const costs = mip + orig + closing;
@@ -4500,7 +4513,7 @@ function renderMilitary(){
 /* ---------- LEARN CONTENT: page help, glossary, roadmap ---------- */
 const PAGE_HELP = {
   overview: { q:'Will the money last, and what drives the answer?', steps:['Press <b>Edit plan</b> (or E) and replace the example household with your own numbers, or run <b>Set up</b> for a five-step guided version.','Read the cards across the top: the odds of success, money at retirement, and when, if ever, savings run short.','The balances chart shows which tax bucket you live on each year; the income chart shows where each year\'s paycheck comes from.','Work through "What to act on", then open the ledger to check any single year.'], tip:'Use the Today\'s $ / Future $ switch in the header. Today\'s dollars compare directly with prices you know now.', rel:['cockpit','advisor','investing'] },
-  today: { q:'What changed in markets and the rules, and what do I need to do before year end?', steps:['Check the market snapshot: mortgage rates, the Fed, Treasury and TIPS yields, I bonds, inflation and stocks, each with its date.','Read what today\'s markets mean for you: inflation versus your assumption, TIPS ladders, annuity pricing, cash and debt.','See what changes for your household on January 1, 2027, with the yearly dollar effect.','Filter the full 2026 → 2027 table by category, then work through the year-end deadlines and tick them off.'], tip:'Items marked Pending or Estimate will be updated as agencies publish them. The Sources card links to each official release.', rel:['taxes','social-security','healthcare'] },
+  today: { q:'What changed in markets and the rules, and what do I need to do before year end?', steps:['Check the market snapshot: mortgage rates, the Fed, Treasury and TIPS yields, I bonds, inflation and stocks, each with its date.','Read what today\'s markets mean for you: inflation versus your assumption, TIPS ladders, annuity pricing, cash and debt.','See what changes for your household on January 1, 2027, with the yearly dollar effect.','Use your 2027 tax playbook: bracket room for Roth conversions, 0% gains room, IRMAA headroom and contribution limits from your own plan.','Filter the full 2026 → 2027 table by category, then work through the year-end deadlines and tick them off.','Plan the year with the 2027 money calendar and payment dates.'], tip:'Items marked Pending or Estimate will be updated as agencies publish them. The Sources card links to each official release.', rel:['taxes','social-security','healthcare'] },
   cockpit: { q:'How does the whole family balance sheet hold up under stress?', steps:['Pick a lens (as entered, survivor, crash, long-term care, longevity to 100) to re-run the plan under that stress.','Use the Sankey for any year to follow every dollar from source to spending, taxes and savings.','Check goals funded in priority order: essentials, taxes, lifestyle, wishes, legacy.','Size your cash and bond buckets with the liquidity ladder.'], tip:'If the survivor lens fails while the base plan passes, look at pension survivor options, Social Security claiming for the higher earner, and life insurance.', rel:['wealth','insurance','overview'] },
   advisor: { q:'What should I change, and how robust is the plan to everything that could happen?', steps:['Read the written assessment and scorecard.','The lever table shows how much each change (work longer, spend less, claim later, convert to Roth) moves the odds.','Run the 200-scenario war-game: 5 market regimes × 4 lifespans × 10 life events, each tried with 4 courses of action.','Check the reverse-mortgage and securities-line analyzers if home equity or a large taxable account can add flexibility.'], tip:'Choose the course of action that wins in most scenarios, not the one with the best average.', rel:['overview','taxes','investing'] },
   planner: { q:'Where does my paycheck go today, and what one-time events change the plan?', steps:['Enter monthly spending by category; take-home pay is computed from salary, taxes, FICA and payroll savings.','Add debts and compare avalanche (highest rate first) with snowball (smallest balance first).','Add life events such as an inheritance, home sale, wedding, parent care or long-term care. They flow into every projection.','Choose a spending shape (flat or the "retirement smile") and any part-time income.'], tip:'Aim for 3 to 6 months of essential spending in cash while working; 1 to 2 years once retired.', rel:['overview','cockpit','tools'] },
@@ -4579,8 +4592,13 @@ const GLOSSARY = [
  ['Federal funds rate','The overnight rate the Federal Reserve targets. It sets the tone for cash, CD and money-market yields. Held at 3.75–4.00% on October 28, 2026.','today'],
  ['CPI','Consumer Price Index: the government\'s main inflation gauge. Headline CPI rose 3.7% in the 12 months to September 2026.','today'],
  ['I bond','A Treasury savings bond paying a fixed rate plus inflation. Bonds bought November 2026 to April 2027 earn 5.51%, with a 1.40% fixed rate for life. Limit $10,000 per person per year.','today'],
- ['Real yield','The yield after inflation, shown by TIPS. Near 2.6% for 10 years and 3.1% for 30 years in November 2026, the highest in about two decades.','today'],
- ['Conforming loan limit','The largest mortgage Fannie Mae and Freddie Mac can buy: $832,750 for one unit in most areas in 2026. The 2027 limit is pending.','today'],
+ ['Real yield','The yield after inflation, shown by TIPS. Near 2.9% for 10 years in early December 2026, close to the 2008 record of 3.15%.','today'],
+ ['Conforming loan limit','The largest mortgage Fannie Mae and Freddie Mac can buy: $855,400 for one unit in most areas in 2027 ($832,750 in 2026), up to $1,283,100 in high-cost areas.','today'],
+ ['Maximum claim amount','The home value a reverse mortgage (HECM) is based on: the lesser of appraised value, sale price or the national limit of $1,283,100 in 2027.','advisor'],
+ ['Nonfarm payrolls','The monthly count of jobs added or lost, from the BLS jobs report on the first Friday of each month. November 2026: −6,000.','today'],
+ ['Maximum out-of-pocket (MOOP)','The yearly cap on in-network costs in a Medicare Advantage plan. Original Medicare has no cap without Medigap.','healthcare'],
+ ['Part D base premium','The national base beneficiary premium ($41.33 a month in 2027) used to set Part D late-enrollment penalties and IRMAA.','healthcare'],
+ ['Charitable gift annuity','A contract that pays you lifetime income in exchange for a gift to charity. A one-time QCD of up to $57,000 (2027) can fund one.','tools'],
  ['Required beginning date','April 1 of the year after you reach RMD age, the deadline for your first RMD. Waiting means two RMDs in that year.','taxes'],
  ['Medicare Annual Enrollment','October 15 to December 7 each year: switch Medicare Advantage or Part D plans for the next year.','healthcare'],
  ['SALT cap','The limit on deducting state and local taxes when you itemize: $40,804 in 2027, reduced for incomes above $500,000.','tools'],
@@ -4921,7 +4939,7 @@ function renderMethodology(){
    ['ss','Social Security', `<p>Benefits start from the full-retirement-age amount you enter (PIA). Claiming early reduces it by 5/9 of 1% per month for the first 36 months and 5/12 of 1% after; waiting past full retirement age adds 2/3 of 1% per month to 70. Spousal benefits are up to half the worker's PIA; a survivor keeps the larger check. Benefits grow with your COLA assumption, and an optional cut models a trust-fund shortfall.</p>`],
    ['rmd','Required distributions', `<p>Required minimum distributions start at 73, or 75 for anyone born in 1960 or later, dividing the prior year-end pre-tax balance by the IRS Uniform Lifetime Table factor. Each RMD is taxed as ordinary income in the year it is taken, whether or not you need it for spending.</p>`],
    ['other','Annuities, pensions, insurance and benefits', `<ul><li>Annuity prices and life expectancy use a Gompertz mortality curve close to annuitant tables; annuity quotes include a 4% expense load.</li><li>Pension options use standard actuarial reductions; the lump-sum test solves for the interest rate that equates the lump sum with the stream of payments.</li><li>Life insurance illustrations use typical cost-of-insurance curves; IUL is tested at the illustrated rate, at 4.5%, and on simulated markets with the cap and floor applied.</li><li>VA compensation uses rates effective December 1, 2026 (3.6% COLA); SSDI and SSI use 2027 SSA figures; military pay uses the rates you enter.</li><li>Rental properties amortize each loan monthly, depreciate the building over 27.5 years and apply passive-loss rules.</li></ul>`],
-   ['limits','What the model simplifies', `<ul><li>Returns are smooth on the average path; real markets are not. Use the Monte Carlo and war-game for risk.</li><li>No alternative minimum tax, no itemized deductions beyond what pages model, and state taxes are approximate.</li><li>Fund-level cost basis is tracked as one pool per taxable account, not by lot.</li><li>Laws change. Tax law, contribution limits, Medicare premiums and benefit rates are as published for 2027 through November 29, 2026; see Rates &amp; rules today for pending items.</li><li>This is an educational model, not tax, legal or investment advice.</li></ul>`],
+   ['limits','What the model simplifies', `<ul><li>Returns are smooth on the average path; real markets are not. Use the Monte Carlo and war-game for risk.</li><li>No alternative minimum tax, no itemized deductions beyond what pages model, and state taxes are approximate.</li><li>Fund-level cost basis is tracked as one pool per taxable account, not by lot.</li><li>Laws change. Tax law, contribution limits, Medicare premiums and benefit rates are as published for 2027 through December 5, 2026; see Rates &amp; rules today for pending items.</li><li>This is an educational model, not tax, legal or investment advice.</li></ul>`],
    ['sources','Data sources', `<p>IRS Rev. Proc. 2026-35 (2027 tax tables) and Notice 2026-66 (2027 plan limits); the 2025 reconciliation act; SSA 2027 fact sheet (COLA 3.6%, wage base $192,300); CMS 2027 Medicare premiums and deductibles; VA compensation effective December 1, 2026; DFAS military pay; IRS Uniform Lifetime Table; S&P 500 total returns 1996–2025 for history-based tools.</p>`]
   ];
   $('#meToc').innerHTML = sec.map(([id, h]) => `<a class="chip" href="#methodology" data-me="${id}" style="text-decoration:none">${h}</a>`).join('');
@@ -4980,17 +4998,30 @@ function shellInit(){
 /* ---------- RATES & RULES TODAY (data as of Nov 29, 2026) ---------- */
 const ASOF = '2026-11-29';
 const MKT = [
-  { k:'m30', l:'30-year mortgage', v:7.21, f:'%', s:'Freddie Mac, Nov 25, 2026', prev:6.23, prevL:'a year ago' },
-  { k:'m15', l:'15-year mortgage', v:6.54, f:'%', s:'Freddie Mac, Nov 25, 2026', prev:6.66, prevL:'prior week' },
-  { k:'ff', l:'Fed funds target', text:'3.75–4.00%', s:'Held Oct 28 after a September hike' },
-  { k:'t10', l:'10-year Treasury', v:5.03, f:'%', s:'Close Oct 28, 2026; near 5% since' },
-  { k:'tips', l:'10-year TIPS real yield', v:2.62, f:'%', s:'Nov 2, 2026; 30-year 3.06%' },
+  { k:'m30', l:'30-year mortgage', v:7.21, f:'%', s:'Freddie Mac, Dec 3, 2026', prev:6.19, prevL:'a year ago' },
+  { k:'m15', l:'15-year mortgage', v:6.50, f:'%', s:'Freddie Mac, Dec 3, 2026', prev:6.54, prevL:'prior week' },
+  { k:'ff', l:'Fed funds target', text:'3.75–4.00%', s:'Fed meets Dec 8–9; a hike is widely expected' },
+  { k:'t10', l:'10-year Treasury', v:5.02, f:'%', s:'Dec 4, 2026; down from 5.07% before the jobs report' },
+  { k:'tips', l:'10-year TIPS real yield', v:2.91, f:'%', s:'Dec 2, 2026; near the 2008 record of 3.15%' },
   { k:'ib', l:'I bond rate', v:5.51, f:'%', s:'1.40% fixed (highest since 2006), Nov 2026–Apr 2027' },
-  { k:'cpi', l:'Inflation (CPI)', v:3.7, f:'%', s:'12 months to Sept; core 2.6%; Oct +0.4% m/m' },
-  { k:'spx', l:'S&P 500', text:'≈7,324', s:'Nov 18 close, about +7% year to date' }
+  { k:'cpi', l:'Inflation (CPI)', v:3.7, f:'%', s:'12 months to Sept; core 2.6%; Oct +0.4% m/m; Nov data Dec 10' },
+  { k:'jobs', l:'Unemployment rate', v:4.0, f:'%', s:'November; payrolls −6,000, wages +3.0% a year' },
+  { k:'spx', l:'S&P 500', text:'7,297', s:'Dec 4 close (−1.5% that day), about +6% year to date' }
 ];
 const MKT_HIST = { // weekly Freddie Mac 30-year average
-  labels:['Nov 26 ’25','Aug 27','Oct 22','Oct 29','Nov 12','Nov 19','Nov 25 ’26'], m30:[6.23, 6.66, 7.32, 7.24, 7.11, 7.28, 7.21] };
+  labels:['Dec 4 ’25','Aug 27','Oct 22','Oct 29','Nov 12','Nov 19','Nov 25','Dec 3 ’26'], m30:[6.19, 6.66, 7.32, 7.24, 7.11, 7.28, 7.21, 7.21] };
+
+/* What changed since the Nov 29 update */
+const NEWS = [
+  ['Final', 'Conforming loan limit: $855,400', 'FHFA set the 2027 one-unit limit at $855,400 (+2.7%), higher than lenders expected; high-cost areas go to $1,283,100. Bigger loans get conforming rates instead of jumbo pricing.', 'rentals'],
+  ['Final', 'Reverse-mortgage (HECM) limit: $1,283,100', 'HUD raised the HECM maximum claim amount from $1,249,125 for FHA case numbers from January 1, 2027. The Home equity tool now uses it.', 'advisor'],
+  ['Final', 'QCD limit: $114,000 per IRA owner', 'Up from $111,000. The one-time gift to a charitable gift annuity or trust rises to $57,000 and counts toward the limit.', 'tools'],
+  ['Final', 'All six 2027 IRMAA tiers', 'Tiers 3 and 4 now end at $177,000 and $212,000 single ($354,000 and $424,000 joint), slightly above the indexed estimates. The engine uses the official table.', 'healthcare'],
+  ['Final', 'Extra standard deduction at 65 and SSI couple rate', '$2,100 single or $1,700 per married person at 65+; SSI couple maximum $1,544 a month. Both were estimates and are now confirmed.', 'taxes'],
+  ['Market', 'November jobs: −6,000; unemployment 4.0%', 'Payrolls fell for the first time this cycle and earlier months were revised down 78,000. Stocks dropped 1.5% on Dec 4; the 10-year yield eased to about 5.0%.', 'investing'],
+  ['Market', 'TIPS real yields climbed to 2.9%', 'The 10-year real yield hit 2.91% on Dec 2, up from 2.62% a month ago. TIPS ladders and annuities now pay more guaranteed income per dollar.', 'investing'],
+  ['Next', 'Fed decision Dec 9, November CPI Dec 10', 'A rate increase is widely expected. It would lift money-market, CD and annuity rates and could push mortgage rates higher.', 'investing']
+];
 
 /* 2026 -> 2027 changes. st: F final, E estimate, P pending */
 const CHG = [
@@ -5003,11 +5034,15 @@ const CHG = [
  ['Social Security','SGA if blind','$2,830/mo','$2,950/mo','F','benefits'],
  ['Social Security','Trial work month','$1,210','$1,270','F','benefits'],
  ['Social Security','SSI federal maximum, individual','$994/mo','$1,029/mo','F','benefits'],
- ['Social Security','SSI federal maximum, couple','$1,491/mo','≈$1,544/mo','E','benefits'],
+ ['Social Security','SSI federal maximum, couple','$1,491/mo','$1,544/mo','F','benefits'],
+ ['Social Security','SSI resource limit, individual / couple','$2,000 / $3,000','$2,000 / $3,000 (not indexed)','F','benefits'],
  ['Taxes','Standard deduction, single','$16,100','$16,600','F','taxes'],
  ['Taxes','Standard deduction, joint','$32,200','$33,200','F','taxes'],
- ['Taxes','Extra deduction at 65+, single / joint','$2,050 / $1,650','≈$2,100 / $1,700','E','taxes'],
- ['Taxes','Senior deduction (65+, through 2028)','$6,000','$6,000','F','taxes'],
+ ['Taxes','Extra deduction at 65+, single / per married person','$2,050 / $1,650','$2,100 / $1,700','F','taxes'],
+ ['Taxes','Standard deduction, head of household','$24,150','$24,925','F','taxes'],
+ ['Taxes','Senior deduction (65+, through 2028)','$6,000','$6,000; phases out above $75,000 / $150,000 MAGI','F','taxes'],
+ ['Taxes','Net investment income tax starts (not indexed)','$200,000 / $250,000','$200,000 / $250,000','F','taxes'],
+ ['Taxes','Social Security taxable above (not indexed)','$25,000 / $32,000','$25,000 / $32,000','F','taxes'],
  ['Taxes','12% bracket ends, single / joint','$50,400 / $100,800','$52,025 / $104,050','F','taxes'],
  ['Taxes','22% bracket ends, single / joint','$105,700 / $211,400','$109,125 / $218,250','F','taxes'],
  ['Taxes','24% bracket ends, single / joint','$201,775 / $403,550','$208,325 / $416,650','F','taxes'],
@@ -5030,10 +5065,18 @@ const CHG = [
  ['Medicare','Part B standard premium','$202.90/mo','$209.40/mo','F','healthcare'],
  ['Medicare','Part B deductible','$283','$292','F','healthcare'],
  ['Medicare','Part A hospital deductible','$1,736','$1,776','F','healthcare'],
+ ['Medicare','Hospital days 61–90 coinsurance','$434/day','$444/day','F','healthcare'],
+ ['Medicare','Lifetime reserve days coinsurance','$868/day','$888/day','F','healthcare'],
+ ['Medicare','Skilled nursing days 21–100','$217/day','$222/day','F','healthcare'],
  ['Medicare','Part D out-of-pocket cap','$2,100','$2,400','F','healthcare'],
  ['Medicare','Part D maximum deductible','$615','$700','F','healthcare'],
+ ['Medicare','Part D base beneficiary premium','$38.99/mo','$41.33/mo','F','healthcare'],
+ ['Medicare','Average Advantage in-network out-of-pocket limit','≈$5,275','≈$5,811 (KFF)','E','healthcare'],
  ['Medicare','IRMAA starts above (single / joint)','$109,000 / $218,000','$112,000 / $224,000','F','healthcare'],
  ['Medicare','IRMAA tier 2 ends (single / joint)','$137,000 / $274,000','$141,000 / $282,000','F','healthcare'],
+ ['Medicare','IRMAA tier 3 ends (single / joint)','$171,000 / $342,000','$177,000 / $354,000','F','healthcare'],
+ ['Medicare','IRMAA tier 4 ends (single / joint)','$205,000 / $410,000','$212,000 / $424,000','F','healthcare'],
+ ['Medicare','IRMAA top tier starts (single / joint)','$500,000 / $750,000','$500,000 / $750,000','F','healthcare'],
  ['Medicare','Highest Part B with IRMAA','$689.90/mo','$711.80/mo','F','healthcare'],
  ['Estate & gifts','Estate and lifetime gift exemption','$15,000,000','$15,480,000','F','wealth'],
  ['Estate & gifts','Annual gift exclusion','$19,000','$20,000','F','wealth'],
@@ -5042,9 +5085,12 @@ const CHG = [
  ['Veterans & military','Military retired pay and SBP COLA','2.8%','3.6%','F','military'],
  ['Veterans & military','Basic pay raise (Jan 2027)','3.8%','House 5–7% tiered vs. Senate 3.6%','P','military'],
  ['Veterans & military','BAH rates','2026 table','Published mid-December','P','military'],
- ['Housing','Conforming loan limit (1 unit)','$832,750','Pending (lenders using $845K–$850K)','P','rentals'],
- ['Housing','HECM reverse-mortgage limit','$1,249,125','Pending (follows FHFA)','P','advisor'],
- ['Charity','QCD annual limit','$111,000','Indexed; pending','P','tools']
+ ['Housing','Conforming loan limit (1 unit)','$832,750','$855,400','F','rentals'],
+ ['Housing','High-cost area ceiling (1 unit)','$1,249,125','$1,283,100','F','rentals'],
+ ['Housing','HECM reverse-mortgage maximum claim','$1,249,125','$1,283,100','F','advisor'],
+ ['Charity','QCD annual limit (per IRA owner)','$111,000','$114,000','F','tools'],
+ ['Charity','One-time QCD to gift annuity or trust','$55,000','$57,000','F','tools'],
+ ['Charity','Cash gifts: AGI limit / itemizer floor','60% / 0.5% of AGI','60% / 0.5% of AGI','F','tools']
 ];
 
 function daysTo(d){ const t = new Date(d + 'T23:59:00'); return Math.ceil((t - NOW) / 864e5); }
@@ -5063,8 +5109,12 @@ function yeItems(){
    ['2026-12-31', 'Max out workplace plan deferrals', 'Only payroll contributions by Dec 31 count for 401(k), 403(b), 457 and TSP: $24,500 plus catch-ups for 2026.', !retired, 'accounts'],
    ['2026-12-31', 'Spend or roll over FSA money', 'Check your plan for a grace period (to Mar 15) or carryover (up to the plan limit).', !retired, 'planner'],
    ['2026-12-31', 'Update withholding and 2027 deferral %', `Raise 401(k) deferrals to reach $25,500 in 2027${a0 >= 49 ? ' plus the $8,500 catch-up' : ''}. Adjust withholding on IRA and pension income for 2027.`, true, 'accounts'],
+   ['2026-12-31', 'Take inherited-IRA distributions', 'Beneficiaries under the 10-year rule whose original owner had started RMDs must take an annual distribution; the IRS waiver ended after 2024.', true, 'taxes'],
+   ['2026-12-31', 'Fund 529s for a state tax deduction', 'Most states with a 529 deduction require contributions by Dec 31. Five-year superfunding allows $95,000 per donor in 2026.', true, 'accounts'],
+   ['2026-12-31', 'Appeal IRMAA if your income dropped', 'If SSA used 2025 income and you since retired, married, divorced or lost a pension, file Form SSA-44 so 2027 premiums use your lower income.', a0 >= 63 || (mfj && sa >= 63), 'healthcare'],
    ['2027-01-01', '2027 limits, COLA and Medicare premiums take effect', 'Social Security +3.6%, Part B $209.40, new brackets and deductions.', true, 'today'],
    ['2027-01-15', 'Q4 2026 estimated tax payment due', 'Especially after large conversions, gains or business-sale income. The marketplace open-enrollment window also closes in most states.', true, 'taxes'],
+   ['2027-03-31', 'Medicare General Enrollment Period ends', 'Missed Part B at 65 without employer coverage? Enroll Jan 1–Mar 31; coverage starts the next month and a 10%-per-year late penalty may apply.', on65, 'healthcare'],
    ['2027-03-31', 'Medicare Advantage open enrollment ends', 'Advantage members can switch plans or return to Original Medicare once, Jan 1–Mar 31.', on65, 'healthcare'],
    ['2027-04-01', 'First-RMD deadline for those who reached RMD age in 2026', 'Delaying the first RMD to April means two RMDs in 2027.', a0 === rmdAge, 'taxes'],
    ['2027-04-15', 'Fund 2026 IRAs and HSAs; file 2026 return', 'IRA and Roth IRA ($7,500 + $1,100 at 50+) and HSA contributions for 2026 can still be made until the filing deadline.', true, 'accounts']
@@ -5073,22 +5123,23 @@ function yeItems(){
 
 function renderToday(){
   const c = COL(), P = PLAN, a0 = ageOn(S.birth), mfj = S.filing === 'mfj', sa = mfj ? ageOn(S.spBirth) : 0, fil = mfj ? 'mfj' : 'single';
-  $('#tdAsOf').textContent = 'Updated November 29, 2026';
+  $('#tdAsOf').textContent = 'Updated December 5, 2026';
   kpis('tdMkt', MKT.map(m => ({ l:m.l, text: m.text || (m.v.toFixed(2).replace(/0$/, '') + m.f), s: m.s + (m.prev !== undefined ? ` · ${m.prev}% ${m.prevL}` : '') })));
   chart('chTdMort', { type:'line', data:{ labels: MKT_HIST.labels, datasets:[ Object.assign(line('30-year fixed', MKT_HIST.m30, c.tax, {borderWidth:2.5, pointRadius:3}), {}) ] }, options: (() => { const o = baseOpts({ xType:'category', legend:false, tip: v => v.toFixed(2) + '%' }); o.scales.y.ticks = { callback: v => v + '%' }; o.scales.y.min = 6; return o; })() });
 
   // What markets mean for you
-  const yrs = Math.max(1, S.le - S.retireAge), rr = .028, pay = rr / (1 - Math.pow(1 + rr, -yrs));
+  const yrs = Math.max(1, S.le - S.retireAge), rr = .029, pay = rr / (1 - Math.pow(1 + rr, -yrs));
   const q5 = annuityQuote(Object.assign({}, S, { anRate: 5.25, anType:'c10', anCola:0, anDefer:0, anPremium:100000 }), Math.max(60, S.retireAge));
   const q4 = annuityQuote(Object.assign({}, S, { anRate: 4.0, anType:'c10', anCola:0, anDefer:0, anPremium:100000 }), Math.max(60, S.retireAge));
   const out = [];
   if (+S.infl < 3.2) out.push(insight('warn', 'INFLATION', `Prices rose 3.7% in the 12 months to September, above your plan's ${S.infl}% assumption. Test a higher rate: <button type="button" class="btn" data-td-infl="3.5">Try 3.5% inflation</button>`));
   else out.push(insight('good', 'INFLATION', `Your ${S.infl}% inflation assumption is in line with or above recent CPI (3.7% headline, 2.6% core).`));
-  out.push(insight('acc', 'TIPS', `Real yields near 2.6% (10-year) to 3.1% (30-year) mean a Treasury TIPS ladder can pay about <b>${pct(pay,1)}</b> of its cost each year, rising with inflation, for ${yrs} years (age ${S.retireAge} to ${S.le}), with no market risk. That compares with the classic 4% rule.`));
+  out.push(insight('acc', 'TIPS', `Real yields near 2.9% (10-year, Dec 2) mean a Treasury TIPS ladder can pay about <b>${pct(pay,1)}</b> of its cost each year, rising with inflation, for ${yrs} years (age ${S.retireAge} to ${S.le}), with no market risk. That compares with the classic 4% rule.`));
   out.push(insight('acc', 'ANNUITIES', `Higher rates raise guaranteed income. At about 5.25% pricing, $100,000 buys roughly <b>${fmt(q5.annual)}/yr</b> for life (10-year certain) at ${Math.max(60, S.retireAge)}, versus ${fmt(q4.annual)} at 4% pricing. Locking part of essential spending into a SPIA or MYGA is cheaper than it has been in years.`));
   out.push(insight('', 'CASH', 'Money-market funds and short Treasuries pay close to the 3.75–4.00% fed funds range. I bonds pay 5.51% now with a 1.40% fixed rate for life of the bond ($10,000 per person per year).'));
-  out.push(insight('', 'DEBT', `With 30-year mortgages at 7.21%, paying down any loan above about 6.5% is a guaranteed return that beats bonds after tax. Reverse-mortgage (HECM) and securities-based lines of credit cost more when rates are high, which lowers HECM borrowing limits.`));
-  out.push(insight('warn', 'STOCKS', 'The S&P 500 is up about 7% for the year but fell about 3% in November as the 10-year Treasury yield rose above 5%. Near retirement, keep 1 to 2 years of spending in cash and bonds so you are not forced to sell after a drop.'));
+  out.push(insight('', 'DEBT', `With 30-year mortgages at 7.21%, paying down any loan above about 6.5% is a guaranteed return that beats bonds after tax. Reverse-mortgage (HECM) and securities-based lines of credit cost more when rates are high, which lowers HECM borrowing limits, even though the 2027 home-value cap rises to $1,283,100. The 2027 conforming limit of $855,400 keeps more loans out of jumbo pricing.`));
+  out.push(insight('warn', 'STOCKS', 'The S&P 500 closed at 7,297 on Dec 4, about 6% up for the year after a weak November and a 1.5% drop on the jobs report and an AI-stock sell-off. Near retirement, keep 1 to 2 years of spending in cash and bonds so you are not forced to sell after a drop.'));
+  out.push(insight(a0 < S.retireAge ? 'warn' : '', 'JOBS', `Payrolls fell 6,000 in November and unemployment is 4.0%. ${a0 < S.retireAge ? 'If you are still working, keep 6 months of expenses liquid and run the Advisor\'s early-retirement and layoff scenarios.' : 'A softer job market usually pulls bond yields down, which raises bond prices but lowers future annuity and CD rates.'}`));
   $('#tdMktOut').innerHTML = out.join('');
 
   // Jan 1 changes for this household
@@ -5124,14 +5175,14 @@ function renderToday(){
   $('#tdYe').innerHTML = ye.map(([d, t, why, applies, pg]) => { const n = daysTo(d); const done = !!S.ye[t]; const dt = new Date(d + 'T12:00:00');
     return `<label class="ye ${applies ? '' : 'na'} ${done ? 'done' : ''}"><input type="checkbox" data-ye="${esc(t)}" ${done ? 'checked' : ''}><span class="ye-d"><b>${dt.toLocaleDateString('en-US', {month:'short', day:'numeric'})}</b><span class="${n < 0 ? 'muted' : n <= 14 ? 'due' : 'muted'}">${n < 0 ? 'Passed' : n === 0 ? 'Today' : n + ' days'}</span></span><span><b>${esc(t)}</b>${applies ? '' : ' <span class="pill">May not apply</span>'}<br><span class="small">${why}</span> <a class="small" href="#${pg}">Open ›</a></span></label>`; }).join('');
 
+  renderTdNew(); renderPlaybook(); renderCalendar();
   // Watch list
   $('#tdWatch').innerHTML = [
-    ['Military pay raise', 'The House bill gives E-5 and below 7%, E-6 to O-3 6% and O-4 and above 5%; the Senate funds 3.6% across the board. The final NDAA is expected before year end.', 'military'],
-    ['2027 BAH rates', 'Housing allowance tables are usually published in mid-December. Update your BAH on the Military page when they post.', 'military'],
-    ['Conforming and HECM loan limits', 'FHFA has not posted the 2027 conforming limit (2026: $832,750); several lenders already lend to $845,000–$850,000. HUD sets the HECM limit (2026: $1,249,125) right after.', 'advisor'],
-    ['December Fed meeting and November CPI', 'November inflation data arrives December 10. Futures markets price at least one more rate increase, which would lift cash, CD and annuity yields and mortgage rates.', 'investing'],
-    ['IRMAA upper tiers', 'The first two 2027 tiers ($112,000 and $141,000 single) are confirmed. Tiers 3 and 4 here are indexed estimates until the full CMS table is posted.', 'healthcare'],
-    ['QCD limit', 'The 2026 limit is $111,000; the 2027 figure is indexed and will be confirmed by the IRS.', 'tools'],
+    ['Fed decision, December 9', 'Markets expect a rate increase after the September hike. Cash, CD, money-market and annuity rates would rise; mortgage and HELOC rates could follow.', 'investing'],
+    ['November CPI, December 10', 'The first 12-month inflation reading since September (October had no year-over-year figure because of the 2025 data gap). Above 3.5% would argue for a higher inflation assumption.', 'investing'],
+    ['Military pay raise (final NDAA)', 'The House bill and the President\'s plan give E-5 and below 7%, E-6 to O-3 6% and O-4 and above 5%; the Senate bill gives 3.6% to all. Congress usually finishes the NDAA in December.', 'military'],
+    ['2027 BAH rates', 'Housing allowance tables have come out in mid-December the last two years (Dec 13, 2024 and Dec 11, 2025). Update your BAH on the Military page when they post.', 'military'],
+    ['2027 FHA forward-loan limits', 'HUD has set the HECM cap at $1,283,100; check your county\'s FHA forward-loan limit on HUD\'s lookup before you buy.', 'rentals'],
     ['Social Security trust fund', 'The Trustees project full benefits until the mid-2030s, then roughly 80% unless Congress acts. Test it with the benefit-cut switch in Edit plan.', 'social-security']
   ].map(([t, d, pg]) => `<article class="cat"><h4><span>${t}</span><span class="pill acc">Watching</span></h4><p>${d}</p><a class="small" href="#${pg}">Open ›</a></article>`).join('');
 }
@@ -5139,6 +5190,88 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-td-i
   if (t.dataset.tdInfl){ S.infl = +t.dataset.tdInfl; changed(); }
   if (t.dataset.tdCat){ UI.tdCat = t.dataset.tdCat; uiSave(); renderToday(); } });
 document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.ye !== undefined){ S.ye = S.ye || {}; S.ye[el.dataset.ye] = el.checked; save(); renderToday(); } });
+
+/* ---------- What's new, 2027 tax playbook, 2027 money calendar ---------- */
+function renderTdNew(){
+  const tone = { Final:'good', Market:'warn', Next:'acc' };
+  $('#tdNew').innerHTML = NEWS.map(([tag, t, d, pg]) => `<article class="cat"><h4><span>${t}</span><span class="pill ${tone[tag]}">${tag}</span></h4><p>${d}</p><a class="small" href="#${pg}">Open ›</a></article>`).join('');
+}
+function renderPlaybook(){
+  const r = PLAN.rows.find(x => x.year === 2027), el = $('#tdPlay'); if (!el) return;
+  if (!r){ el.innerHTML = '<p class="muted">Your plan has no 2027 row.</p>'; $('#tdPlayK').innerHTML = ''; return; }
+  const mfj = S.filing === 'mfj', fil = mfj ? 'mfj' : 'single', age = r.age, spA = mfj ? r.spAge : 0;
+  const t = r.taxObj || (() => { const sal = r.salary || 0, defr = Math.min(sal*S.k401/100, 25500 + (age >= 60 && age <= 63 ? 11750 : age >= 50 ? 8500 : 0)), pre = defr*(1 - S.rothShare/100) + (S.iraType === 'trad' ? Math.min(+S.ira, 7500 + (age >= 50 ? 1100 : 0)) : 0) + (age < 65 ? Math.min(+S.hsa, (mfj ? 9000 : 4500) + (age >= 55 ? 1000 : 0)) : 0);
+    return calcTax({ ordinary: Math.max(0, sal - pre), retInc: 0, ltcg: 0, ss: r.ss + r.ssSp, year: 2027, ages: mfj ? [age, spA] : [age], fil, s: S, idx: r.idx }); })();
+  const k = t.k, T = t.T;
+  const oldest = Math.max(age, spA || 0), working = age < S.retireAge;
+  const br = T.br[fil]; let top = Infinity, rate = .37, next = .37;
+  for (let i = 0; i < br.length; i++){ if (t.taxableOrd <= br[i][0]*k){ top = br[i][0]*k; rate = br[i][1]; next = (br[i+1] || br[i])[1]; break; } }
+  const room = Math.max(0, top - t.taxableOrd);
+  const lt0 = T.lt[fil][0]*k - (t.taxableOrd + t.taxableLT);
+  const irTh = T.irmaa[fil].map(x => x*k), magi = t.agi; let irT = 0; irTh.forEach(x => { if (magi > x) irT++; });
+  const ssAll = r.ss + r.ssSp, n65 = (age >= 65 ? 1 : 0) + (mfj && spA >= 65 ? 1 : 0);
+  const effR = t.fed / Math.max(1, t.agi), irCost = irmaaFor(magi, fil, r.idx, Math.max(1, n65), 2027, S).cost;
+  kpis('tdPlayK', [
+    { l:'Projected 2027 AGI', v: t.agi, s: `${working ? 'Wages after pre-tax savings' : 'Retirement income'}; taxable ${fmtK(t.taxableOrd)}` },
+    { l:'Federal income tax', v: t.fed, s: `${pct(effR,1)} of AGI · state ${fmtK(t.state)}` },
+    { l:'Tax bracket', text: pct(rate, 0), s: isFinite(top) ? `${fmtK(room)} of room before ${pct(next,0)}` : 'Top bracket' },
+    { l:'Medicare IRMAA', text: irT ? `Tier ${irT}` : 'None', s: n65 || oldest >= 63 ? (irT ? `${fmtK(magi - irTh[irT-1])} over the tier line` : `${fmtK(irTh[0] - magi)} below the first tier`) : 'Not on Medicare yet' }
+  ]);
+  const rows = [];
+  if (r.pre > 0 && rate <= .24 && isFinite(top)) rows.push(['Roth conversion room', `${fmt(room)} fits in the ${pct(rate,0)} bracket`, `Every dollar converted now at ${pct(rate,0)} avoids tax at your future rate. ${rate <= .12 ? 'The 12% bracket is the cheapest conversion window most retirees ever get.' : 'Compare with the RMD-era rate on the Taxes page.'}${n65 || oldest >= 63 ? ' Check IRMAA headroom first.' : ''}`, 'taxes']);
+  if (lt0 > 0) rows.push(['0% long-term capital gains', `${fmt(lt0)} of gains at 0%`, `Sell and rebuy appreciated holdings to reset basis tax-free (wash-sale rules do not apply to gains). Roth conversions use up the same room.`, 'portfolio']);
+  else rows.push(['Capital gains rate', `${t.taxableOrd + t.taxableLT > T.lt[fil][1]*k ? '20%' : '15%'} on long-term gains`, 'You are above the 0% band; harvest losses to offset gains, and give appreciated shares instead of cash.', 'portfolio']);
+  if (oldest >= 63) rows.push(['IRMAA (2027 income sets 2029 premiums)', irT ? `Tier ${irT}: about ${fmt(irCost)}/yr if repeated` : `${fmt(irTh[0] - magi)} of headroom`, `Thresholds are ${fmtK(irTh[0])} / ${fmtK(irTh[1])} / ${fmtK(irTh[2])} ${mfj ? 'joint' : 'single'} for 2027 and are indexed by 2029. Each tier is a cliff: $1 over costs the whole surcharge.`, 'healthcare']);
+  if (n65){ const ph = mfj ? 150000 : 75000, keep = Math.max(0, 6000 - .06*Math.max(0, magi - ph)); rows.push(['Senior deduction ($6,000 each, 2025–2028)', `${fmt(keep*n65)} kept`, magi > ph ? `Phases out 6% above ${fmtK(ph)} of MAGI; you are ${fmtK(magi - ph)} over.` : `Full deduction; it starts phasing out above ${fmtK(ph)} of MAGI.`, 'taxes']); rows.push(['Extra standard deduction at 65', `${fmt((mfj ? 1700 : 2100)*n65)}`, `On top of the ${mfj ? '$33,200' : '$16,600'} standard deduction.`, 'taxes']); }
+  if (ssAll > 0) rows.push(['Taxable Social Security', `${pct(t.tss / Math.max(1, ssAll), 0)} of ${fmtK(ssAll)} taxed`, 'The $25,000 / $32,000 thresholds are not indexed, so more benefits become taxable every year. Roth and HSA withdrawals do not count toward them.', 'social-security']);
+  { const niTh = mfj ? 250000 : 200000; rows.push(['Net investment income tax (3.8%)', magi > niTh ? `${fmtK(magi - niTh)} over` : `${fmtK(niTh - magi)} below`, 'Not indexed. Applies to the lesser of investment income or MAGI above the line.', 'taxes']); }
+  if (r.rmd > 0) rows.push(['Required minimum distribution', fmt(r.rmd), 'Due by Dec 31, 2027 (April 1, 2028 for a first RMD). Withhold tax from it to cover quarterly estimates.', 'taxes']);
+  if (oldest >= 70) rows.push(['Qualified charitable distributions', 'Up to $114,000 per IRA owner', 'From 70½, gifts straight from the IRA count toward RMDs and stay out of AGI, which also protects IRMAA, the senior deduction and Social Security taxation.', 'tools']);
+  if (working){ const cu = age >= 60 && age <= 63 ? 11750 : age >= 50 ? 8500 : 0; rows.push(['401(k), 403(b), 457, TSP', fmt(25500 + cu), `${cu ? `Includes the ${fmt(cu)} catch-up. ` : ''}If your 2026 FICA wages top $155,000, catch-ups must go to Roth.`, 'accounts']);
+    rows.push(['IRA or Roth IRA', fmt(7500 + (age >= 50 ? 1100 : 0)), 'Backdoor Roth if income is above the Roth limit; deadline April 15, 2028.', 'accounts']);
+    if (age < 65) rows.push(['HSA', fmt((mfj ? 9000 : 4500) + (age >= 55 ? 1000 : 0)), 'Only with an HDHP (deductible at least $1,750 / $3,500). Stops when Medicare starts.', 'accounts']); }
+  rows.push(['Gifts', '$20,000 per recipient', `${mfj ? '$40,000 per couple. ' : ''}Lifetime exemption $15.48M per person; gifts above the annual amount only need Form 709.`, 'wealth']);
+  el.innerHTML = tbl(['Opportunity', 'Your 2027 number', 'What to do', ''], rows.map(x => [`<b>${x[0]}</b>`, x[1], `<span class="small">${x[2]}</span>`, `<a href="#${x[3]}" aria-label="Open ${esc(x[0])}">›</a>`]));
+}
+function prevBiz(d){ const hol = ['2026-12-25','2027-01-01','2027-12-31','2027-07-05','2027-09-06','2027-11-25','2027-12-24']; const iso = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+  while (d.getDay() === 0 || d.getDay() === 6 || hol.includes(iso(d))) d.setDate(d.getDate() - 1); return d; }
+function nthWed(y, m, n){ let c = 0; for (let i = 1; i <= 31; i++){ const d = new Date(y, m, i); if (d.getMonth() !== m) break; if (d.getDay() === 3 && ++c === n) return d; } }
+function renderCalendar(){
+  const el = $('#tdCal'); if (!el) return;
+  const b = parseDate(S.birth), mfj = S.filing === 'mfj', sb = mfj ? parseDate(S.spBirth) : null, nm = mfj ? ['You', 'Spouse'] : ['You'];
+  const wk = b.d <= 10 ? 2 : b.d <= 20 ? 3 : 4, ord = ['', '', '2nd', '3rd', '4th'][wk];
+  const md = d => d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  const ev = Array.from({ length: 12 }, () => []);
+  const add = (m, d, t, pg) => ev[m].push([d, t, pg]);
+  const a27 = 2027 - b.y, sa27 = sb ? 2027 - sb.y : 0, on65 = a27 >= 65 || (sb && sa27 >= 65), retired = ageOn(S.birth) >= S.retireAge;
+  add(0, 1, 'New 2027 limits, brackets, COLA and Medicare premiums take effect', 'today');
+  add(0, 15, 'Q4 2026 estimated tax due; ACA open enrollment ends in most states', 'taxes');
+  if (on65) add(0, 1, 'Medicare Advantage and General Enrollment windows open (to Mar 31)', 'healthcare');
+  add(1, 1, 'Forms 1099-R, SSA-1099 and W-2 due to you', 'taxes');
+  if (on65) add(2, 31, 'Last day to switch Advantage plans or enroll in Part B (General Enrollment)', 'healthcare');
+  add(3, 1, 'First-RMD deadline for anyone who reached RMD age in 2026', 'taxes');
+  add(3, 15, 'File 2026 return; last day for 2026 IRA, Roth IRA and HSA contributions; Q1 2027 estimate', 'taxes');
+  add(4, 1, 'New I bond rate announced (fixed rate resets)', 'investing');
+  add(5, 15, 'Q2 2027 estimated tax due', 'taxes');
+  add(5, 30, 'Mid-year check: re-run bracket room and IRMAA headroom before conversions', 'taxes');
+  add(8, 15, 'Q3 2027 estimated tax due', 'taxes');
+  add(9, 15, '2028 COLA announced (mid-October); extended 2026 returns due; Medicare Annual Enrollment opens', 'social-security');
+  add(10, 1, 'ACA open enrollment begins; I bond rate resets', 'healthcare');
+  add(10, 15, '2028 tax brackets, plan limits and Medicare premiums announced (late Oct to mid-Nov)', 'today');
+  add(11, 7, 'Medicare Annual Enrollment ends', 'healthcare');
+  add(11, 15, 'ACA deadline for January 1, 2028 coverage', 'healthcare');
+  add(11, 31, 'Deadline: RMDs, Roth conversions, gain/loss harvesting, QCDs, annual gifts, 401(k) payroll deferrals', 'taxes');
+  [[b, a27, nm[0]], ...(sb ? [[sb, sa27, nm[1]]] : [])].forEach(([p, a, who]) => {
+    const ms = { 50:'turns 50: catch-up contributions ($8,500 401(k), $1,100 IRA)', 55:'turns 55: HSA catch-up ($1,000); Rule of 55 for 401(k) withdrawals after leaving a job', 60:'turns 60: 401(k) super catch-up ($11,750, ages 60–63)', 62:'turns 62: earliest Social Security (reduced about 30%)', 64:'turns 64: start Medicare planning; ACA subsidies end at 65', 65:'turns 65: Medicare. Initial enrollment runs 3 months before to 3 months after the birthday month', 67:'turns 67: full retirement age; the earnings test ends', 70:'turns 70: maximum Social Security; delay credits stop', 73:'turns 73: RMD age for those born 1951–1959', 75:'turns 75: RMD age for those born 1960 or later' };
+    if (ms[a]) add(p.m, p.d, `${who} ${ms[a]}`, a >= 62 && a <= 70 ? 'social-security' : a >= 73 ? 'taxes' : 'accounts');
+    if (a === 70) add(Math.min(11, p.m + 6), 1, `${who} reaches 70½ in ${new Date(2027, p.m + 6, 1).toLocaleDateString('en-US', {month:'long'})}: QCDs allowed`, 'tools');
+  });
+  const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  el.innerHTML = ev.map((list, m) => `<article class="cat cal"><h4><span>${MN[m]}</span><span class="pill">${md(nthWed(2027, m, wk))}</span></h4><ul>${list.sort((x, y) => x[0] - y[0]).map(([d, t, pg]) => `<li><b>${d}</b><a href="#${pg}">${esc(t)}</a></li>`).join('') || '<li class="muted">No fixed deadlines</li>'}</ul></article>`).join('');
+  $('#tdCalNote').innerHTML = `Pill = your Social Security payment date (${ord} Wednesday, birthday on the ${b.d}${(b.d % 100 >= 11 && b.d % 100 <= 13) ? 'th' : ({1:'st',2:'nd',3:'rd'})[b.d % 10] || 'th'}). Benefits started before May 1997, or paid with SSI, arrive on the 3rd.`;
+  const rows = MN.map((n, m) => { const ssi = prevBiz(new Date(2027, m, 1)); return [n, md(nthWed(2027, m, wk)), `${md(ssi)}${ssi.getMonth() !== m ? ' <span class="pill warn">early</span>' : ''}`]; });
+  $('#tdPay').innerHTML = tbl(['2027 benefit month', 'Social Security (you)', 'SSI, VA and military retired pay'], rows);
+}
 
 /* ---------- BENEFITS ---------- */
 function ssdiCalc(){
