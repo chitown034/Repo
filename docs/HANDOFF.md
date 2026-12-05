@@ -120,8 +120,10 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
 **Not done / not verified**
 1. **Nothing has run on a real phone.** The Swift message sheet and Kotlin SMS intent were written
    without Xcode or an Android device; Android does compile, iOS has never been built.
-2. **App Store build:** needs a Mac with Xcode 26+ (`flutter build ipa`, then upload from Xcode's
-   Organizer). No Mac has been connected to a session.
+2. **App Store build:** either on a Mac with Xcode 26+ (`flutter build ipa`, then upload from Xcode's
+   Organizer), or with the GitHub Actions workflow `.github/workflows/ios-testflight.yml` (GitHub's
+   Macs; needs three App Store Connect API key secrets, see `docs/PUBLISHING.md` section 2f). The
+   workflow has not run yet: it waits for the owner to add the secrets, and it has never been tested.
 3. **Google Play upload:** the owner must sign the bundle with the existing upload key (`jarsigner`
    command in `docs/PUBLISHING.md`, section 3b) and upload in Play Console. If the key is lost, request
    an upload key reset (section 3a).
@@ -142,8 +144,9 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
 
 1. Owner: sign and upload the Play bundle to **Internal testing**, install on an Android phone, and test
    Pay It Forward (contacts, several friends, texts open with names).
-2. Connect a Mac (Claude desktop app › Settings › Claude Code › Remote Control) or run
-   `docs/PUBLISHING.md` section 2 on it: build, TestFlight, test on an iPhone, submit.
+2. Owner adds the App Store Connect API key secrets (`docs/PUBLISHING.md` section 2f); then push a
+   `testflight-*` tag (or use "Run workflow" once merged), fix anything the first run reports, and
+   test the TestFlight build on an iPhone before submitting.
 3. Fix anything the device tests find, then merge pull request #5.
 4. Confirm the iPhone Shortcut works after a clean reinstall.
 

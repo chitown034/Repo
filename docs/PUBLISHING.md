@@ -145,6 +145,43 @@ declare yourself a trader, Apple shows your address on the EU App Store. A free 
 is often not a trader, but choose what's accurate for you. If you must declare, you can avoid
 showing the address by turning off EU countries under **Pricing and Availability**.
 
+### 2f. No Mac? Build on GitHub's Macs instead of steps 2a to 2c
+
+The repository includes an automatic build (`.github/workflows/ios-testflight.yml`) that runs on a
+GitHub-hosted Mac with Xcode 26, signs the app with your team's cloud-managed distribution
+certificate, and uploads it to App Store Connect. It then shows up in TestFlight like any other build.
+
+**One-time setup**
+
+1. In **App Store Connect**, go to **Users and Access** › **Integrations** › **App Store Connect API**
+   (under Team Keys). If asked, request access first; an Account Holder approves it.
+2. Click **+** (Generate API Key). Name it "GitHub builds" and choose **Admin** access. Xcode's
+   automatic signing on another computer needs Admin.
+3. Click **Download** next to the new key. It downloads a file named `AuthKey_XXXXXXXXXX.p8`, and you
+   can only download it once, so keep it safe. Note the **Key ID** in the list and the **Issuer ID**
+   shown above the list.
+4. On GitHub, open the `chitown034/Repo` repository › **Settings** › **Secrets and variables** ›
+   **Actions** › **New repository secret**, and add three secrets:
+   - `APP_STORE_CONNECT_KEY_ID`: the Key ID
+   - `APP_STORE_CONNECT_ISSUER_ID`: the Issuer ID
+   - `APP_STORE_CONNECT_PRIVATE_KEY`: open the `.p8` file in TextEdit or Notepad and paste
+     everything in it, including the `BEGIN` and `END` lines
+
+**Each build**
+
+- After the app's pull request is merged into the default branch: **Actions** tab › **iOS: build and
+  upload to TestFlight** › **Run workflow**. You can type a build number, or leave it empty to use
+  the one in `pubspec.yaml`.
+- Before that, push a tag whose name starts with `testflight-` (for example `testflight-2.0.0-22`) to
+  start the same build.
+
+A run takes about 15 to 25 minutes. When it finishes, the build appears in App Store Connect ›
+**TestFlight** after Apple's processing (10 to 30 minutes, with an email). Continue with step 2d.
+GitHub counts Mac minutes at ten times the Linux rate against your plan's included Actions minutes.
+
+If the run fails at "Sign and upload", open the run's log: a "Cloud signing permission error" means
+the key isn't Admin, and "bundle version must be higher" means you need a higher build number.
+
 ---
 
 ## 3. Google Play
