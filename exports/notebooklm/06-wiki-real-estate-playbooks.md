@@ -1,6 +1,6 @@
 # Real-estate playbooks
 
-Second Brain export for NotebookLM · as of 2026-11-29 · bundle `06-wiki-real-estate-playbooks`.
+Second Brain export for NotebookLM · as of 2026-12-06 · bundle `06-wiki-real-estate-playbooks`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -130,6 +130,8 @@ font, palette (system blue, true-black dark mode) and radii, applied 2026-11-28.
 # FILE: wiki/real-estate-playbooks/buyer-process.md
 
 # Buyer process
+
+_As of 2026-09-27 (date of the last content change)._
 
 The buyer-side path from lead intake through matching, showings, offer, earnest money, contingencies, and close — the sequence the ISA and Steven actually run, stage by stage.
 
@@ -312,6 +314,8 @@ full-context pages, and they stay on the Mac.
 
 # Listing process
 
+_As of 2026-09-27 (date of the last content change)._
+
 The seller-side path from intake through pricing, prep, launch, offer management, and close — Marguerite's (Listing Agent) lane, prepping Steven for the appointment and the file, never taking the listing herself.
 
 ## Intake and consultation flow
@@ -359,6 +363,8 @@ Source: Command Deck, "Real estate transaction — lead to close" card, from The
 # FILE: wiki/real-estate-playbooks/military-relocation.md
 
 # Military relocation
+
+_As of 2026-09-27 (date of the last content change)._
 
 PCS-driven transactions: the ownership-versus-rent question, base-area intelligence, and the dual-licensed referral opportunity that is unique to Steven holding both a real-estate license and a VA-focused MLO license.
 
@@ -610,6 +616,8 @@ No touch carries a rate, a refi suggestion or a home-value figure. The refi list
 
 # Referral & reciprocity
 
+_As of 2026-09-27 (date of the last content change)._
+
 How realtor reciprocal referrals, the referral-partner ledger, and LPT's recruiting/revenue-share pipeline actually run — and the RESPA line that gates all of it.
 
 ## The referral-partner ledger
@@ -799,6 +807,8 @@ check-ins and the ISA call list. Pabbly's drafts are drafts too — the ISA send
 # FILE: wiki/real-estate-playbooks/transaction-stages.md
 
 # Transaction stages
+
+_As of 2026-09-27 (date of the last content change)._
 
 Stage definitions on both sides of a deal — the real-estate closing checklist and the parallel mortgage-file stage table — with the deadline that actually defines each stage, computed from the contract date rather than a template default.
 

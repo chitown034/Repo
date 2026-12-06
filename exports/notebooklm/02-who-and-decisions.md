@@ -1,6 +1,6 @@
 # Who Steven is, standing decisions, remembered facts
 
-Second Brain export for NotebookLM · as of 2026-11-29 · bundle `02-who-and-decisions`.
+Second Brain export for NotebookLM · as of 2026-12-06 · bundle `02-who-and-decisions`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -73,6 +73,8 @@ belongs in the deck or a `wiki/clients/` full-context page — and that page nev
 # FILE: context/banned-words.md
 
 # Banned words — hook-writer never uses these (add your own at the bottom)
+
+_As of 2026-10-31 (date of the last content change)._
 
 Owner: Sofia (CMO) · read by the `hook-writer` agent. Words and phrases that make copy sound AI-written or break
 mortgage/real-estate advertising rules. One per line; case does not matter.

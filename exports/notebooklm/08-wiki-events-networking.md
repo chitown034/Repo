@@ -1,6 +1,6 @@
 # Events and networking
 
-Second Brain export for NotebookLM · as of 2026-11-29 · bundle `08-wiki-events-networking`.
+Second Brain export for NotebookLM · as of 2026-12-06 · bundle `08-wiki-events-networking`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -95,6 +95,8 @@ Written 2026-10-11.
 # FILE: wiki/index.md
 
 # Wiki — L2 index
+
+_As of 2026-09-22 (date of the last content change)._
 
 Five topics. **The index line is the product.** A router reads the one-line summary below, and opens
 the topic page only when that line is not enough. A topic page in turn is an index of its own pages,

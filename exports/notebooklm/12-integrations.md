@@ -1,6 +1,6 @@
 # Integrations: connections register, Pabbly workflows, per-integration READMEs
 
-Second Brain export for NotebookLM · as of 2026-11-29 · bundle `12-integrations`.
+Second Brain export for NotebookLM · as of 2026-12-06 · bundle `12-integrations`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -705,6 +705,20 @@ Read from ListConnectors, the Command Deck documents (runnerStatus, whatsappKaps
 | WhatsApp (Kapso) | unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
 | Fieldy | connected; no recordings since 2026-10-30 (pendant/app not recording) | turn on the pendant or the desktop app | Steven |
 | Strava | connected; newest activity 2026-09-12 (no new uploads) | phone toggle: Apple Health / Fitbod → Strava | Steven |
+
+## Connection status — checked live, 2026-12-06 11:35 UTC (weekly re-check by the 6D daily rebuild)
+
+Read from ListConnectors and the Command Deck documents (runnerStatus, whatsappKapso). No keys, no numbers.
+
+| Connection | Status today | Fix | Who |
+|---|---|---|---|
+| Mac runner | last report still 2026-11-18T05:07Z (~18 days); 7 Mac tasks show error/refused; every Mac-written deck feed frozen since then | run the connect-all paste on the Mac (one paste) | Steven |
+| Cloud stand-in while the Mac is down | Apple Health (Drive export, resumed 2026-12-04, current to 12-04), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud; the weather + calendar fallback task still waits on Steven's OK | allow the fallback scheduled task | Steven (OK) |
+| claude.ai connectors | connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7, AccuWeather, Spiral, Hooked Avatar, Eromify and the authless travel/shopping tools. Needs reconnect: Candid, Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb, Distribb. Not connected: Higgsfield | claude.ai Settings → Connectors → Candid / Turo → Reconnect; Lofty → finish Connect (sign-in) | Steven |
+| Zoho CRM API | connector answers, but the Lofty session still waits on the Zoho API grant (Developer Permissions → API access) | grant in Zoho Setup | Steven |
+| WhatsApp (Kapso) | unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
+| Fieldy | connected; no recordings since 2026-10-30 | turn on the pendant or the desktop app | Steven |
+| Strava | connected; newest activity 2026-09-12 | phone toggle: Apple Health / Fitbod → Strava | Steven |
 
 
 ---

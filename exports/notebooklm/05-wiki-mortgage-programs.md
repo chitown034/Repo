@@ -1,6 +1,6 @@
 # Mortgage programs and guidelines (prep only, never a quote)
 
-Second Brain export for NotebookLM · as of 2026-11-29 · bundle `05-wiki-mortgage-programs`.
+Second Brain export for NotebookLM · as of 2026-12-06 · bundle `05-wiki-mortgage-programs`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -11,6 +11,8 @@ Client pages are never exported; phone numbers and e-mails are masked. Facts car
 # FILE: wiki/mortgage-programs/disclosure-timing.md
 
 # Disclosure timing — TRID, RESPA, Reg Z
+
+_As of 2026-09-27 (date of the last content change)._
 
 The TRID/RESPA/Reg Z timing gates that govern every mortgage file, plus the parallel California real-estate disclosure clock. Alexandra's (CCO) lane — cite the section, don't guess it.
 
@@ -60,6 +62,8 @@ Source: Command Deck, "Compliance quick-reference" card (The Ultimate Mortgage B
 # FILE: wiki/mortgage-programs/fha-usda.md
 
 # FHA and USDA
+
+_As of 2026-09-27 (date of the last content change)._
 
 Where FHA and USDA beat VA for a given borrower, and the specific mechanics that make each one work.
 
@@ -147,6 +151,8 @@ Anything that reads as a decision about a person is not.
 
 # Lender directory notes
 
+_As of 2026-09-27 (date of the last content change)._
+
 How the deck's lender directory groups in practice — by what each lender actually does well — plus the verification flags already found in the deck that a router should repeat rather than silently drop.
 
 ## Agency wholesale generalists
@@ -229,6 +235,8 @@ and Alexandra (compliance). Rate and points are always "enter from lender sheet"
 # FILE: wiki/mortgage-programs/program-selection.md
 
 # Program selection
+
+_As of 2026-09-27 (date of the last content change)._
 
 The decision tree across the deck's loan-program cards, grouped by category, so a scenario routes to the right program family before it routes to a specific lender.
 
@@ -392,6 +400,8 @@ himself. If he wants call scripts afterwards, that is a Harrison + Alexandra dra
 
 # VA affordability
 
+_As of 2026-09-27 (date of the last content change)._
+
 How a VA file actually qualifies on residual income rather than DTI alone: the Six-Step Pre-Approval Analysis, BAH/BAS gross-up, family size, and the active-duty residual-income reduction.
 
 ## The Six-Step Pre-Approval Analysis
@@ -434,6 +444,8 @@ Source: Command Deck, "VA loan specialty — the Six-Step Pre-Approval Analysis"
 # FILE: wiki/mortgage-programs/va-eligibility.md
 
 # VA eligibility
+
+_As of 2026-09-27 (date of the last content change)._
 
 VA entitlement, COE mechanics, restoration, second-tier (two-VA-loan) use, and funding-fee tiers and exemptions — the eligibility gate every VA scenario checklist runs first, before income or credit.
 
