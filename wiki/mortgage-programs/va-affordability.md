@@ -1,5 +1,7 @@
 # VA affordability
 
+_As of 2026-09-27 (date of the last content change)._
+
 How a VA file actually qualifies on residual income rather than DTI alone: the Six-Step Pre-Approval Analysis, BAH/BAS gross-up, family size, and the active-duty residual-income reduction.
 
 ## The Six-Step Pre-Approval Analysis

@@ -1,5 +1,7 @@
 # Task catalog
 
+_As of 2026-09-27 (date of the last content change)._
+
 The Mac's scheduled tasks under `claude-runner` — headless, pre-approved tools — and how to read whether one actually did its job. For the status vocabulary itself see `wiki/dashboard-ops/index.md`'s "one rule."
 
 ## Daily rhythm (PT)

@@ -1,5 +1,7 @@
 # Lender directory notes
 
+_As of 2026-09-27 (date of the last content change)._
+
 How the deck's lender directory groups in practice — by what each lender actually does well — plus the verification flags already found in the deck that a router should repeat rather than silently drop.
 
 ## Agency wholesale generalists

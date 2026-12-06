@@ -1,5 +1,7 @@
 # Military relocation
 
+_As of 2026-09-27 (date of the last content change)._
+
 PCS-driven transactions: the ownership-versus-rent question, base-area intelligence, and the dual-licensed referral opportunity that is unique to Steven holding both a real-estate license and a VA-focused MLO license.
 
 ## The seat that owns this

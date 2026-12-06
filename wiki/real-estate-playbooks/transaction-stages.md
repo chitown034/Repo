@@ -1,5 +1,7 @@
 # Transaction stages
 
+_As of 2026-09-27 (date of the last content change)._
+
 Stage definitions on both sides of a deal — the real-estate closing checklist and the parallel mortgage-file stage table — with the deadline that actually defines each stage, computed from the contract date rather than a template default.
 
 ## The six-phase Transaction Coordinator checklist

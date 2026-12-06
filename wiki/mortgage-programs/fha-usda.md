@@ -1,5 +1,7 @@
 # FHA and USDA
 
+_As of 2026-09-27 (date of the last content change)._
+
 Where FHA and USDA beat VA for a given borrower, and the specific mechanics that make each one work.
 
 ## FHA

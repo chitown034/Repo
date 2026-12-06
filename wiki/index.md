@@ -1,5 +1,7 @@
 # Wiki — L2 index
 
+_As of 2026-09-22 (date of the last content change)._
+
 Five topics. **The index line is the product.** A router reads the one-line summary below, and opens
 the topic page only when that line is not enough. A topic page in turn is an index of its own pages,
 each with a one-line summary — same rule, one level down.

@@ -1,5 +1,7 @@
 # Routine catalog
 
+_As of 2026-09-27 (date of the last content change)._
+
 The cloud routines (claude.ai/code routines) — what they can and cannot write, and the specific belief about them that turned out to be wrong.
 
 ## What changed — read this before assuming a routine can't write

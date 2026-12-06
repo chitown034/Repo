@@ -1,5 +1,7 @@
 # Buyer process
 
+_As of 2026-09-27 (date of the last content change)._
+
 The buyer-side path from lead intake through matching, showings, offer, earnest money, contingencies, and close — the sequence the ISA and Steven actually run, stage by stage.
 
 ## Lead intake and the First-10-Days Sprint

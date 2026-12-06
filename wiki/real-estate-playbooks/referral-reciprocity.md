@@ -1,5 +1,7 @@
 # Referral & reciprocity
 
+_As of 2026-09-27 (date of the last content change)._
+
 How realtor reciprocal referrals, the referral-partner ledger, and LPT's recruiting/revenue-share pipeline actually run — and the RESPA line that gates all of it.
 
 ## The referral-partner ledger

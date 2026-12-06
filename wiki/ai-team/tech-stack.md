@@ -1,5 +1,7 @@
 # Tech Stack 10 + Agent Autopilots
 
+_As of 2026-11-23 (date of the last content change)._
+
 Owner: Remy (Digital Operations Lead, reports to Derek). Where: Broker Command Center → Growth → Tech Stack 10 + Agent
 Autopilots. Vanessa tool: `tech_stack` (scorecard, inquiries, esign, content, readiness, portal, sweep).
 

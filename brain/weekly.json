@@ -1,12 +1,12 @@
 {
- "ts": "2026-11-29T22:48:05Z",
- "date": "2026-11-29",
+ "ts": "2026-12-06T22:48:25Z",
+ "date": "2026-12-06",
  "lenses": [
   {
    "key": "harness",
    "label": "Harness engineering",
    "about": "the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors",
-   "score": 59,
+   "score": 49,
    "metrics": {
     "routines": 72,
     "routines_failing": 10,
@@ -22,13 +22,24 @@
     "doctor_ok": true,
     "kill_switch": "off",
     "breakers_open": 0,
-    "traced_runs_7d": 3,
+    "traced_runs_7d": 0,
     "traced_failures_7d": 0,
     "retry_policy": "2 retries \u2192 re-route \u2192 Needs-Steven",
     "budget": "\u22648 parallel \u00b7 cap 12 \u00b7 \u22644 web/wave",
-    "self_tests": "doctor PASS \u00b7 gold 36/37 \u00b7 routing 23/23"
+    "self_tests": "doctor PASS \u00b7 gold 35/37 \u00b7 routing 23/23"
    },
    "proposals": [
+    {
+     "kind": "tracing_silent",
+     "title": "Start tracing: no automation traced a run this week",
+     "why": "without traces the breaker and budget cannot see anything",
+     "plan": [
+      "every routine ends with bin/brain harness trace <name> ok|fail",
+      "commit brain/harness/trace.jsonl with the run"
+     ],
+     "impact": 3,
+     "effort": 1
+    },
     {
      "kind": "routines_failing",
      "title": "Repair 10 cloud routine(s) whose last run failed",
@@ -58,16 +69,16 @@
    "key": "graph",
    "label": "Graph engineering",
    "about": "the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages",
-   "score": 81,
+   "score": 90,
    "metrics": {
-    "nodes": 806,
-    "links": 1060,
-    "file_nodes": 170,
+    "nodes": 807,
+    "links": 1064,
+    "file_nodes": 171,
     "orphans": 0,
     "components": 1,
-    "largest_component": 170,
+    "largest_component": 171,
     "dead_links": 0,
-    "undated_pages": 20,
+    "undated_pages": 1,
     "idle_agents": 159,
     "agents_pending_install": 122,
     "single_points_of_failure": 1
@@ -97,8 +108,8 @@
     },
     {
      "kind": "undated",
-     "title": "Date-stamp 20 wiki/project/context page(s)",
-     "why": "a page without a date cannot say how fresh it is: context/banned-words.md, wiki/ai-team/engineering-core.md, wiki/ai-team/tech-stack.md",
+     "title": "Date-stamp 1 wiki/project/context page(s)",
+     "why": "a page without a date cannot say how fresh it is: wiki/clients/index.md",
      "plan": [
       "add 'as of YYYY-MM-DD' to each page's header",
       "bin/brain reindex"
@@ -160,17 +171,17 @@
    "key": "loop",
    "label": "Loop engineering",
    "about": "whether the system gets better: loop run history, trend, regressions, untested pages",
-   "score": 58,
+   "score": 54,
    "metrics": {
-    "runs_last_7_days": 13,
-    "bench": "36/37",
-    "bench_trend_7d": 6,
+    "runs_last_7_days": 12,
+    "bench": "35/37",
+    "bench_trend_7d": 2,
     "route": "23/23",
     "tune_proposals": 0,
-    "untested_wiki_pages": 29,
+    "untested_wiki_pages": 27,
     "stale_pages": 20,
     "gaps": 0,
-    "decisions_learned_30d": 3,
+    "decisions_learned_30d": 1,
     "rejections_30d": 0,
     "weights_moved": 2,
     "synonyms_learned": 0,
@@ -205,8 +216,8 @@
     },
     {
      "kind": "bench_misses",
-     "title": "Fix the 1 gold question(s) the brain misses",
-     "why": "bench 36/37, trend +6 this week",
+     "title": "Fix the 2 gold question(s) the brain misses",
+     "why": "bench 35/37, trend +2 this week",
      "plan": [
       "bin/brain loop \u2192 the failing questions",
       "write the answer into the routed page; reindex; re-run"
@@ -216,8 +227,8 @@
     },
     {
      "kind": "untested_pages",
-     "title": "Guard 29 wiki page(s) with gold questions",
-     "why": "untested: wiki/ai-team/tech-stack.md, wiki/real-estate-playbooks/buyer-process.md, wiki/real-estate-playbooks/drip-and-text-follow-up.md",
+     "title": "Guard 27 wiki page(s) with gold questions",
+     "why": "untested: wiki/real-estate-playbooks/referral-reciprocity.md, wiki/real-estate-playbooks/military-relocation.md, wiki/mortgage-programs/va-affordability.md",
      "plan": [
       "one question per page in brain/bench/questions.json",
       "bin/brain loop \u2192 count rises"
@@ -228,5 +239,5 @@
    ]
   }
  ],
- "seconds": 1.1
+ "seconds": 1.2
 }

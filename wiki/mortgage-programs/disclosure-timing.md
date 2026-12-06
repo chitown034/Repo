@@ -1,5 +1,7 @@
 # Disclosure timing — TRID, RESPA, Reg Z
 
+_As of 2026-09-27 (date of the last content change)._
+
 The TRID/RESPA/Reg Z timing gates that govern every mortgage file, plus the parallel California real-estate disclosure clock. Alexandra's (CCO) lane — cite the section, don't guess it.
 
 ## The TRID clock (Reg Z §1026.19)

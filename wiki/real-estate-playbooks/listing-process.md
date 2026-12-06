@@ -1,5 +1,7 @@
 # Listing process
 
+_As of 2026-09-27 (date of the last content change)._
+
 The seller-side path from intake through pricing, prep, launch, offer management, and close — Marguerite's (Listing Agent) lane, prepping Steven for the appointment and the file, never taking the listing herself.
 
 ## Intake and consultation flow

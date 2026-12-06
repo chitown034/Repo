@@ -1,12 +1,12 @@
 # Weekly improvements — harness, graph and loop engineering
 
-Run: 2026-11-29T22:48:05Z · 1.1 s · `bin/brain weekly --write`. Plain code, no model calls. Each proposal is carried into the 6D Brain's Self-improvement lane by `bin/brain recs`; nothing here edits a live prompt or task.
+Run: 2026-12-06T22:48:25Z · 1.2 s · `bin/brain weekly --write`. Plain code, no model calls. Each proposal is carried into the 6D Brain's Self-improvement lane by `bin/brain recs`; nothing here edits a live prompt or task.
 
 | Lens | Score | Last week | What it measures |
 |---|---|---|---|
-| Harness engineering | 59/100 | 59 | the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors |
-| Graph engineering | 81/100 | 81 | the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages |
-| Loop engineering | 58/100 | 56 | whether the system gets better: loop run history, trend, regressions, untested pages |
+| Harness engineering | 49/100 | 49 | the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors |
+| Graph engineering | 90/100 | 81 | the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages |
+| Loop engineering | 54/100 | 52 | whether the system gets better: loop run history, trend, regressions, untested pages |
 
 ## Harness engineering
 
@@ -26,19 +26,22 @@ Run: 2026-11-29T22:48:05Z · 1.1 s · `bin/brain weekly --write`. Plain code, no
 | doctor ok | True |
 | kill switch | off |
 | breakers open | 0 |
-| traced runs 7d | 3 |
+| traced runs 7d | 0 |
 | traced failures 7d | 0 |
 | retry policy | 2 retries → re-route → Needs-Steven |
 | budget | ≤8 parallel · cap 12 · ≤4 web/wave |
-| self tests | doctor PASS · gold 36/37 · routing 23/23 |
+| self tests | doctor PASS · gold 35/37 · routing 23/23 |
 
 Proposals:
 
-1. **Repair 10 cloud routine(s) whose last run failed** — failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck — Elite Affluent Tracker weekly refresh; Command Deck — Next Big Moves weekly review
+1. **Start tracing: no automation traced a run this week** — without traces the breaker and budget cannot see anything
+   - every routine ends with bin/brain harness trace <name> ok|fail
+   - commit brain/harness/trace.jsonl with the run
+2. **Repair 10 cloud routine(s) whose last run failed** — failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck — Elite Affluent Tracker weekly refresh; Command Deck — Next Big Moves weekly review
    - read each routine's last run (list_triggers)
    - fix the prompt's broken step or retire the routine
    - record it in docs/inventory/cloud-routines.md
-2. **Reconnect 1 connector(s)** — needs sign-in: EVRoutes · Turo connectors
+3. **Reconnect 1 connector(s)** — needs sign-in: EVRoutes · Turo connectors
    - Steven: claude.ai Settings → Connectors → reconnect
    - next 6D rebuild re-checks
 
@@ -46,14 +49,14 @@ Proposals:
 
 | Metric | Value |
 |---|---|
-| nodes | 806 |
-| links | 1060 |
-| file nodes | 170 |
+| nodes | 807 |
+| links | 1064 |
+| file nodes | 171 |
 | orphans | 0 |
 | components | 1 |
-| largest component | 170 |
+| largest component | 171 |
 | dead links | 0 |
-| undated pages | 20 |
+| undated pages | 1 |
 | idle agents | 159 |
 | agents pending install | 122 |
 | single points of failure | 1 |
@@ -66,7 +69,7 @@ Proposals:
 2. **Put 159 idle agent(s) to work or park them** — no routine, Mac task, pod, skill or trace calls: a11y-architect, ad-compliance-reviewer, appraisal-manager, borrower-retention-agent, broker-coach-maxwell
    - give each a pod or a routine step, or mark it parked in its manifest
    - bin/brain weekly → idle falls
-3. **Date-stamp 20 wiki/project/context page(s)** — a page without a date cannot say how fresh it is: context/banned-words.md, wiki/ai-team/engineering-core.md, wiki/ai-team/tech-stack.md
+3. **Date-stamp 1 wiki/project/context page(s)** — a page without a date cannot say how fresh it is: wiki/clients/index.md
    - add 'as of YYYY-MM-DD' to each page's header
    - bin/brain reindex
 
@@ -74,15 +77,15 @@ Proposals:
 
 | Metric | Value |
 |---|---|
-| runs last 7 days | 13 |
-| bench | 36/37 |
-| bench trend 7d | 6 |
+| runs last 7 days | 12 |
+| bench | 35/37 |
+| bench trend 7d | 2 |
 | route | 23/23 |
 | tune proposals | 0 |
-| untested wiki pages | 29 |
+| untested wiki pages | 27 |
 | stale pages | 20 |
 | gaps | 0 |
-| decisions learned 30d | 3 |
+| decisions learned 30d | 1 |
 | rejections 30d | 0 |
 | weights moved | 2 |
 | synonyms learned | 0 |
@@ -100,9 +103,9 @@ Proposals:
 2. **Teach the agents from Steven's edits** — rejections feed the recommendation weights, but edits to drafts are not captured yet
    - when Steven edits a draft, save the before/after as a lesson: bin/brain remember "edit lesson: …"
    - bin/brain weekly → edits captured rises
-3. **Fix the 1 gold question(s) the brain misses** — bench 36/37, trend +6 this week
+3. **Fix the 2 gold question(s) the brain misses** — bench 35/37, trend +2 this week
    - bin/brain loop → the failing questions
    - write the answer into the routed page; reindex; re-run
-4. **Guard 29 wiki page(s) with gold questions** — untested: wiki/ai-team/tech-stack.md, wiki/real-estate-playbooks/buyer-process.md, wiki/real-estate-playbooks/drip-and-text-follow-up.md
+4. **Guard 27 wiki page(s) with gold questions** — untested: wiki/real-estate-playbooks/referral-reciprocity.md, wiki/real-estate-playbooks/military-relocation.md, wiki/mortgage-programs/va-affordability.md
    - one question per page in brain/bench/questions.json
    - bin/brain loop → count rises

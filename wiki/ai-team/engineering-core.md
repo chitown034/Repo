@@ -1,5 +1,7 @@
 # Engineering Core — harness, graph and loop engineering
 
+_As of 2026-11-22 (date of the last content change)._
+
 Owner: Atlas (Systems Engineer, reports to Elon). Where: Broker Command Center → System → Engineering Core.
 Vanessa tool: `engineering_core` (actions: loops, graph, harness, connections).
 

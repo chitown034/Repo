@@ -1,5 +1,7 @@
 # Panel map
 
+_As of 2026-09-27 (date of the last content change)._
+
 The Command Deck's fifteen tabs, what each one shows, and which documents feed it — use this to find where a live number would appear before going looking for it in the source.
 
 ## The fifteen tabs (page ids)

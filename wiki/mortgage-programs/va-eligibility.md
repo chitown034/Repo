@@ -1,5 +1,7 @@
 # VA eligibility
 
+_As of 2026-09-27 (date of the last content change)._
+
 VA entitlement, COE mechanics, restoration, second-tier (two-VA-loan) use, and funding-fee tiers and exemptions — the eligibility gate every VA scenario checklist runs first, before income or credit.
 
 ## Pulling the Certificate of Eligibility

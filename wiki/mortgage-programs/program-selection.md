@@ -1,5 +1,7 @@
 # Program selection
 
+_As of 2026-09-27 (date of the last content change)._
+
 The decision tree across the deck's loan-program cards, grouped by category, so a scenario routes to the right program family before it routes to a specific lender.
 
 ## Start here: the default path
