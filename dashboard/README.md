@@ -11,9 +11,21 @@ equipment with planning costs, standards and rules (AS9100, ISO/ASTM 52920/52930
 master checklist, budget by stage, a print-cell economics calculator and a part opportunity pipeline, plus contracting
 thresholds, a materials guide, part-criticality ladder, first-part criteria, pricing build-up and bid tips, a 36-month
 roadmap, SBIR concepts, market players, veteran hiring programs, outreach email templates and a weekly rhythm.
+The page is split into 11 tabs (Overview, Customers & market, Contracts & status, Funding & R&D, Technology & AI,
+Operations & quality, Deploying, People, Money, Legal & risk, Execute). Added: a 16-buyer customer map, demand drivers,
+commercial markets, 2027 events (MILAM Jan 26-28), contract types, DIBBS and capture steps, Sources Sought outline,
+teaming-agreement terms, SBIR/STTR rules, manufacturing institutes, state programs, tax tools, funding stack, AI
+architecture, software stack, field-cell spec, IP strategy, production flow, facility spec, an 18-document quality
+system checklist, NDT/testing methods, EHS, rules for contractors deploying with the force (DFARS 252.225-7040, SPOT,
+Defense Base Act), training curriculum, field service model, deployment kit, cyber for fielded gear, roles and pay
+ranges, team by stage, startup budget, 3-year scenario, indirect rates, getting paid, exit options, a 15-topic legal
+map, insurance, a 12-item risk register and yearly scorecard targets. Tools: part quote calculator, part triage scorer
+(adds to the pipeline) and "Do this month" actions that load into the Action Center. AI Team adds "Forge", an
+additive manufacturing advisor.
 
 Capability Statement page: one-page statement builder for any venture (prefilled for the metal 3D printing company),
-audience presets, live preview, readiness checks, print/save PDF, HTML download, copy as text and optional AI tailoring.
+audience presets, live preview, readiness checks, print/save PDF, HTML download, copy as text and optional AI tailoring, saved
+versions per agency or prime, and a pitch kit (one-liner, 30-second pitch, email signature, LinkedIn headline).
 
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,
