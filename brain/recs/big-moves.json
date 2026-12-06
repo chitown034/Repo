@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-05T14:07:20Z",
- "date": "2026-12-05",
+ "generated": "2026-12-06T14:07:02Z",
+ "date": "2026-12-06",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -69,7 +69,7 @@
    "id": "bm_198db6df26",
    "category": "ops",
    "topic": "",
-   "title": "Wake the Mac runner (down ~17.4 days): run connect-all.sh",
+   "title": "Wake the Mac runner (down ~18.4 days): run connect-all.sh",
    "why": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused",
    "owner": "Derek",
    "executor": "steven",
@@ -113,7 +113,7 @@
    "id": "bm_c46fa76c49",
    "category": "revenue",
    "topic": "",
-   "title": "Decide on the clear-to-close file with no update for 60 days",
+   "title": "Decide on the clear-to-close file with no update for 61 days",
    "why": "cosBrief p1: a loan has read Clear to Close since early October with no logged update; decision card overdue",
    "owner": "Harrison",
    "executor": "steven",
@@ -137,7 +137,7 @@
    "category": "sync",
    "topic": "drive",
    "title": "Resync the Google Drive SECOND BRAIN/ layer",
-   "why": "last stamp 2026-11-23, 12 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 13 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -158,7 +158,7 @@
    "category": "sync",
    "topic": "notebooklm",
    "title": "Resync the NotebookLM notebooks layer",
-   "why": "last stamp 2026-11-23, 12 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 13 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -179,7 +179,7 @@
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 12 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 13 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -196,24 +196,24 @@
    "rank": 9
   },
   {
-   "id": "bm_ffb0d5ec62",
-   "category": "ops",
-   "topic": "drive",
-   "title": "Repair the health sync (no new Health Auto Export since 12/2)",
-   "why": "healthDriveSync status is no-new-export; the iPhone export has not landed in Drive for 3 days",
+   "id": "bm_6b1e5bf84e",
+   "category": "connect",
+   "topic": "jarvis",
+   "title": "Connect 6D Brain shows all of it",
+   "why": "the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
    "effort": 1,
-   "confidence": 0.85,
+   "confidence": 0.8,
    "plan": [
-    "Check Health Auto Export automation on the iPhone is still on and pointed at the Drive folder",
-    "Next daily sync picks the files up; no health number goes anywhere else"
+    "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
+    "\u2014",
+    "Vanessa re-checks the status on the next connect report and closes the item"
    ],
-   "source": "healthDriveSync",
-   "coa": "risk",
+   "source": "toolkit:connector",
    "weight": 1.0,
-   "score": 2.55,
+   "score": 2.4,
    "value": "high",
    "rank": 10
   }
@@ -323,6 +323,29 @@
      "value": "high",
      "rank": 4,
      "coa": "big-move"
+    },
+    {
+     "id": "bm_6b1e5bf84e",
+     "category": "connect",
+     "topic": "jarvis",
+     "title": "Connect 6D Brain shows all of it",
+     "why": "the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.8,
+     "plan": [
+      "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
+      "\u2014",
+      "Vanessa re-checks the status on the next connect report and closes the item"
+     ],
+     "source": "toolkit:connector",
+     "weight": 1.0,
+     "score": 2.4,
+     "value": "high",
+     "rank": 5,
+     "coa": "big-move"
     }
    ]
   },
@@ -358,7 +381,7 @@
      "category": "brain",
      "topic": "",
      "title": "Fix the 1 gold question(s) the brain gets wrong",
-     "why": "bench 36/37 on 2026-12-05",
+     "why": "bench 36/37 on 2026-12-06",
      "owner": "Vanessa",
      "executor": "vanessa",
      "impact": 3,
@@ -430,7 +453,7 @@
      "id": "bm_198db6df26",
      "category": "ops",
      "topic": "",
-     "title": "Wake the Mac runner (down ~17.4 days): run connect-all.sh",
+     "title": "Wake the Mac runner (down ~18.4 days): run connect-all.sh",
      "why": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused",
      "owner": "Derek",
      "executor": "steven",
@@ -453,7 +476,7 @@
      "id": "bm_c46fa76c49",
      "category": "revenue",
      "topic": "",
-     "title": "Decide on the clear-to-close file with no update for 60 days",
+     "title": "Decide on the clear-to-close file with no update for 61 days",
      "why": "cosBrief p1: a loan has read Clear to Close since early October with no logged update; decision card overdue",
      "owner": "Harrison",
      "executor": "steven",
@@ -477,7 +500,7 @@
      "category": "sync",
      "topic": "drive",
      "title": "Resync the Google Drive SECOND BRAIN/ layer",
-     "why": "last stamp 2026-11-23, 12 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 13 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -499,7 +522,7 @@
      "category": "sync",
      "topic": "notebooklm",
      "title": "Resync the NotebookLM notebooks layer",
-     "why": "last stamp 2026-11-23, 12 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 13 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -521,7 +544,7 @@
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 12 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 13 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -537,28 +560,6 @@
      "value": "high",
      "rank": 5,
      "coa": "risk"
-    },
-    {
-     "id": "bm_ffb0d5ec62",
-     "category": "ops",
-     "topic": "drive",
-     "title": "Repair the health sync (no new Health Auto Export since 12/2)",
-     "why": "healthDriveSync status is no-new-export; the iPhone export has not landed in Drive for 3 days",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.85,
-     "plan": [
-      "Check Health Auto Export automation on the iPhone is still on and pointed at the Drive folder",
-      "Next daily sync picks the files up; no health number goes anywhere else"
-     ],
-     "source": "healthDriveSync",
-     "coa": "risk",
-     "weight": 1.0,
-     "score": 2.55,
-     "value": "high",
-     "rank": 6
     }
    ]
   },
@@ -677,7 +678,7 @@
    "ref": "bm_295bee4eb4"
   },
   {
-   "q": "What should I do about: Wake the Mac runner (down ~17.4 days): run connect-all.sh?",
+   "q": "What should I do about: Wake the Mac runner (down ~18.4 days): run connect-all.sh?",
    "a": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused.",
    "action": "Wake the Mac, open Terminal in the Repo folder",
    "coa": "risk",
@@ -716,7 +717,7 @@
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-05: bench 36/37, routes 23/23, 20 stale pages, 29 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2026-12-06: bench 36/37, routes 23/23, 20 stale pages, 29 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
