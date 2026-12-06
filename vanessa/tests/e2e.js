@@ -112,7 +112,11 @@ const STUB=`(()=>{window.__prompts=[];window.__mode="ok";window.__n=0;pbCall=asy
  const WBX=await p.evaluate(async()=>{const r=await PB_TOOLS().find(x=>x.name==="weekly_briefing").execute({});return{n:r.timeline.length,hp:r.timeline.some(e=>/35,500/.test(e.t)),sd:r.timeline.some(e=>/1,143,100/.test(e.w)),pend:r.pending.length,fr:FR_PENDING.every(x=>!/county file/.test(x.t))}});
  ok(WBX.n>=15&&WBX.hp&&WBX.sd,"weekly briefing: "+WBX.n+" dated changes incl. 2027 HPML $35,500 and San Diego $1,143,100");ok(WBX.pend>=5&&WBX.fr,"pending list current; FHFA county file no longer pending");
  await p.evaluate(()=>{location.hash="#briefing"});await p.waitForTimeout(500);ok(await p.evaluate(()=>document.body.innerText.includes("Readiness timeline")),"briefing page renders");
+ /* v148: Local market */
+ const LMX=await p.evaluate(async()=>{const r=await PB_TOOLS().find(x=>x.name==="local_market").execute({});return{ca:!!(r.ca&&r.ca.medianSFR),cty:(r.counties&&Object.keys(r.counties).length)||0,st:Object.keys(r.states||{}).length}});
+ ok(LMX.ca&&LMX.cty>=2&&LMX.st>=4,"local market: CA, both counties and 4 other states loaded");
+ await p.evaluate(()=>{location.hash="#localmkt"});await p.waitForTimeout(500);ok(await p.evaluate(()=>document.body.innerText.includes("Affordability")&&document.body.innerText.includes("Military BAH")),"Local Market page renders");
  /* layout */
- await p.setViewportSize({width:390,height:800});for(const h of["leadflow","agenteng","sellbird","lecd","ccresearch","loanlimits","closings","netsheet","rentbuy","today","lenderatlas","benefits","briefing"]){await p.evaluate(h=>location.hash="#"+h,h);await p.waitForTimeout(500);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no sideways scroll on a phone: "+h)}
+ await p.setViewportSize({width:390,height:800});for(const h of["leadflow","agenteng","sellbird","lecd","ccresearch","loanlimits","closings","netsheet","rentbuy","today","lenderatlas","benefits","briefing","localmkt"]){await p.evaluate(h=>location.hash="#"+h,h);await p.waitForTimeout(500);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no sideways scroll on a phone: "+h)}
  ok(!errs.length,"no page or console errors"+(errs.length?" — "+errs.slice(0,3).join(" | "):""));
  console.log(`\n${pass} passed, ${fail} failed`);await b.close();process.exit(fail?1:0)})();

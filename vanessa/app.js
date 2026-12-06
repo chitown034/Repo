@@ -248,7 +248,7 @@ PAGE.programs={ html:()=>`
  <div class="card"><h3>2027 conforming &amp; 2026 FHA limits</h3><table><tbody>
   <tr><td>Conforming baseline / ceiling (2027)</td><td><b>${money(LIMITS.baseline)}</b> / <b>${money(LIMITS.ceiling)}</b> <span class="tag good">FHFA Nov 24, 2026</span> <span class="sm mut">2026: ${money(LIMITS.baseline2026)} / ${money(LIMITS.ceiling2026)}</span></td></tr>
   <tr><td>San Diego / Riverside</td><td>${money(LIMITS.sandiego)} <span class="tag good">2027 · FHFA county file</span> <span class="sm mut">2026: ${money(LIMITS.sandiego2026||1104000)}</span> / ${money(LIMITS.baseline)}</td></tr>
-  <tr><td>FHA floor / ceiling</td><td>${money(LIMITS.fhaFloor)} / ${money(LIMITS.fhaCeiling)} <span class="tag good">confirmed</span></td></tr>
+  <tr><td>FHA floor / ceiling</td><td>${money(LIMITS.fhaFloor)} / ${money(LIMITS.fhaCeiling)} <span class="tag good">2026</span>${LIMITS.fhaFloor2027?` · <b>${money(LIMITS.fhaFloor2027)} / ${money(LIMITS.fhaCeiling2027)}</b> <span class="tag good">2027 · case #s from Jan 1 (HUD Dec 4)</span>`:""}</td></tr>
   <tr><td>FHA annual MIP</td><td>Unchanged since ML 2023-05 <span class="tag good">confirmed</span></td></tr>
   <tr><td>VA funding fee</td><td>2.15% first / 3.30% subsequent (&lt;5% down); IRRRL 0.50% <span class="tag good">confirmed</span></td></tr>
   <tr><td>USDA guarantee fee FY2027</td><td>1% / 0.35% <span class="tag warn">unconfirmed</span></td></tr>
