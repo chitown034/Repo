@@ -1,6 +1,6 @@
 # Encyclopedia of the second brain
 
-Generated 2026-12-06 by `bin/brain encyclopedia` from `brain/index.json` — 796 pages, 948 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
+Generated 2026-12-07 by `bin/brain encyclopedia` from `brain/index.json` — 796 pages, 950 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
 
 Jump: [#](#other) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
@@ -76,7 +76,6 @@ Linked from: `squad:Marketing`
 How the org chart works as an operating system: Laya picks the lane, Jarvis recalls first, Orca runs the agents side…  
 `wiki/ai-team/agent-os.md` · AI team · newest date stamp 2026-10-22  
 Sections: The four steps for any request; The commands (plain code, no model call); Control from Orca and Jarvis (added 2026-10-12); Agent files — the org chart as 172 launchable seats (added 2026-10-12); Coverage and limits; Seats added after the Mac snapshot  
-Linked from: `wiki/dashboard-ops/freshness-routines.md`  
 See also: `integrations/agent-os/README.md`, `wiki/ai-team/capability-matrix.md`, `wiki/ai-team/model-tiering-dispatch.md`
 
 ### Agent OS — turn it on for Mac 1, Mac 2 and the Alienware
@@ -236,8 +235,8 @@ See also: `integrations/CONNECTIONS.md`
 anydesk-links.py turns a local list of your devices (label + AnyDesk ID) into anydesk: deep links, a markdown table…  
 `integrations/anydesk/README.md` · Integrations · newest date stamp 2026-10-23  
 Sections: Setup (one time); Use; What AnyDesk can and cannot do (stated plainly); Install AnyDesk on every computer (2026-10-22); Setting an unattended-access password (Steven does this himself); Dashboard use  
-Linked from: `docs/CLOUD-WRITE-ARCHITECTURE.md`, `projects/nonprofit.md`, `wiki/ai-team/computer-hub.md`  
-See also: `integrations/alienware/README.md`
+Linked from: `projects/nonprofit.md`, `wiki/ai-team/computer-hub.md`  
+See also: `docs/CLOUD-WRITE-ARCHITECTURE.md`, `integrations/alienware/README.md`
 
 ### apex-trade-journal
 Apex · Apex's one seat tool: a Notion-backed paper-trade journal — log an NQ/ES idea, its thesis, levels, outcome and the lesson, and read back the stats — never an order, never a   
@@ -390,8 +389,8 @@ Sections: Where it runs; Schedule; Model; Tools; Prompt text (paste verbatim int
 See also: `always-on/README.md`, `routines/cloud-routine-repairs.md`, `routines/parallel-csuite-task-cycle.md`
 
 ### Banned words — hook-writer never uses these (add your own at the bottom)
-Owner: Sofia (CMO) · read by the hook-writer agent.  
-`context/banned-words.md` · Who & why · newest date stamp undated  
+_As of 2026-10-31 (date of the last content change)._  
+`context/banned-words.md` · Who & why · newest date stamp 2026-10-31  
 Sections: Sounds AI-written; Advertising red flags (never, any topic); Steven's own (add below)  
 See also: `memory/fieldy-meetings.md`, `wiki/ai-team/five-agents.md`
 
@@ -492,8 +491,8 @@ Opus 5.5 · Executive Office squad · Senior management consulting specialist fo
 Linked from: `squad:Executive Office`  
 
 ### Buyer process
-The buyer-side path from lead intake through matching, showings, offer, earnest money, contingencies, and close — the…  
-`wiki/real-estate-playbooks/buyer-process.md` · Real-estate wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/real-estate-playbooks/buyer-process.md` · Real-estate wiki · newest date stamp 2026-09-27  
 Sections: Lead intake and the First-10-Days Sprint; Consultation and matching; Stage-by-stage ownership; Earnest money — a deadline, not a detail; Wire fraud protocol; See also  
 Linked from: `wiki/ai-team/desk-seats.md`, `wiki/mortgage-programs/disclosure-timing.md`, `wiki/real-estate-playbooks/listing-process.md`  
 See also: `wiki/real-estate-playbooks/index.md`, `wiki/real-estate-playbooks/transaction-stages.md`
@@ -529,7 +528,7 @@ Linked from: `seat:Alexandra`
 Nadia (CAIO, outward disruptor) · run by E9 · Baseline 2026-09-12 · verified 2026-09-22 Reports to: Steven · cc…  
 `docs/CAIO-DISRUPTION-BRIEF.md` · Loop & findings · newest date stamp 2026-09-28  
 Sections: 1. Disruption scanning; 2. Obsolescence flags against the current stack (BRIEF §2 + toolkitSnapshot 2026-09-22); 3. Competitive / capability gap analysis — solo VA-loan MLO + broker, Temecula/San Diego; 4. Weekly Disruptive Recommendation Brief (proposal-only, trust L1); 5. Summary — top three (≤300 words)  
-See also: `docs/inventory/claude-sessions.md`, `docs/inventory/cloud-routines.md`, `projects/usc-pjmt-530.md`
+See also: `docs/ENGINEERING-BRIEF.md`, `docs/inventory/claude-sessions.md`, `docs/inventory/cloud-routines.md`
 
 ### caio-nadia
 Opus 5.5 · tier 1 · Nadia, Chief AI Officer on Steven Shearrill's AI Team — separating where AI genuinely helps a mortgage / real-estate / trading / nonprofit o  
@@ -679,8 +678,8 @@ See also: `docs/inventory/mac-runner-status.md`
 Settled 2026-09-22 by measurement. Finding F-INT-08.  
 `docs/CLOUD-WRITE-ARCHITECTURE.md` · Loop & findings · newest date stamp 2026-09-23  
 Sections: What was assumed; What was measured; What changes; What does not change; How to re-test  
-Linked from: `projects/isa-portal.md`, `routines/pipeline-sync-live.md`, `wiki/dashboard-ops/routine-catalog.md`  
-See also: `integrations/anydesk/README.md`
+Linked from: `integrations/anydesk/README.md`, `projects/isa-portal.md`, `routines/pipeline-sync-live.md`, `wiki/dashboard-ops/routine-catalog.md`  
+See also: `docs/NEEDS-STEVEN-R2.append.md`
 
 ### Cloud Security Architect
 Opus 5.5 · Security squad · Cloud-native security specialist designing zero trust architectures, implementing defense-in-depth across AWS, Azure, and GCP, and securing infrastructu  
@@ -820,7 +819,7 @@ See also: `always-on/README.md`
 You are one engineer on a parallel team refreshing Steven Shearrill's "Command Deck" — a single-file (4 MB, ~25.6k…  
 `docs/ENGINEERING-BRIEF.md` · Loop & findings · newest date stamp 2026-10-05  
 Sections: 0. Paths; 1. Dates (use exactly these); 2. Ground truth (verified live this session unless noted); 3. Second Brain — the five-level mapping (canonical; every engineer uses the same words); 4. New / changed DB documents (code to these exact shapes); 5. Editing rules (all engineers); 6. Findings schema — SCRATCH/audit/findings-.json = array of; 7. Assignments (regions by panel id; base line numbers are a hint only)  
-Linked from: `integrations/CONNECTIONS.md`, `routines/fub-removal-2026-09-24.md`  
+Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `integrations/CONNECTIONS.md`, `integrations/mac-fix-isa-kpi-2026-10-08.md`, `routines/fub-removal-2026-09-24.md`  
 See also: `docs/INTEGRATOR-TODO.md`, `integrations/ai-engineering-from-scratch/README.md`
 
 ### Command Deck — FERS engine + federal salary calculator annual refresh (GS/58 localities/VA
@@ -832,7 +831,7 @@ See also: `always-on/README.md`
 As of 2026-10-12. Steven's rule (2026-10-12): every block refreshes at least once a day, more often where the data…  
 `wiki/dashboard-ops/freshness-routines.md` · Dashboard ops · newest date stamp 2026-10-13  
 Sections: Cloud routines (Claude subscription, WebSearch only, ArtifactData writes; never publish/Edit); ISA Portal mirror (https://claude.ai/code/artifact/4348b34d-afa0-4d2e-8214-29b1319cf041); Mac tasks (the cloud cannot write these); Baked seeds (HTML, refreshed by a session pass, not a routine); Known failure modes  
-See also: `docs/NEEDS-STEVEN.md`, `wiki/ai-team/agent-os.md`, `wiki/mortgage-programs/refi-review-prep.md`
+See also: `docs/NEEDS-STEVEN.md`, `wiki/ai-team/toolkit.md`, `wiki/mortgage-programs/refi-review-prep.md`
 
 ### Command Deck — market close (writer, Claude)
 Derek · cron 20 21 * * 1-5 · on · SUCCEEDED @ 2026-10-19T21:20  
@@ -1243,8 +1242,8 @@ Opus 5.5 · Technology squad · Expert DevOps engineer specializing in infrastru
 Linked from: `squad:Technology`  
 
 ### Disclosure timing — TRID, RESPA, Reg Z
-The TRID/RESPA/Reg Z timing gates that govern every mortgage file, plus the parallel California real-estate disclosure…  
-`wiki/mortgage-programs/disclosure-timing.md` · Mortgage wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/mortgage-programs/disclosure-timing.md` · Mortgage wiki · newest date stamp 2026-09-27  
 Sections: The TRID clock (Reg Z §1026.19); Tolerance buckets; Reg Z LO compensation and anti-steering; RESPA and ECOA; California real-estate disclosures (the parallel clock); VA-specific timing; See also  
 Linked from: `wiki/real-estate-playbooks/benefits-how-to-apply.md`  
 See also: `wiki/mortgage-programs/index.md`, `wiki/real-estate-playbooks/buyer-process.md`, `wiki/real-estate-playbooks/referral-reciprocity.md`
@@ -1386,8 +1385,8 @@ Opus 5.5 · Technology squad · Expert in extracting structured, reasoning-ready
 Linked from: `squad:Technology`  
 
 ### Engineering Core — harness, graph and loop engineering
-Owner: Atlas (Systems Engineer, reports to Elon).  
-`wiki/ai-team/engineering-core.md` · AI team · newest date stamp undated  
+_As of 2026-11-22 (date of the last content change)._  
+`wiki/ai-team/engineering-core.md` · AI team · newest date stamp 2026-11-22  
 Sections: Harness; Graph; Loops  
 See also: `docs/inventory/routine-health.md`, `routines/events-weekly.md`, `wiki/mortgage-programs/refi-review-prep.md`
 
@@ -1462,8 +1461,8 @@ Derek · Evening-tier feeds (builders, offers, PE defense, affluent, city news) 
 See also: `wiki/dashboard-ops/task-catalog.md`
 
 ### FHA and USDA
-Where FHA and USDA beat VA for a given borrower, and the specific mechanics that make each one work.  
-`wiki/mortgage-programs/fha-usda.md` · Mortgage wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/mortgage-programs/fha-usda.md` · Mortgage wiki · newest date stamp 2026-09-27  
 Sections: FHA; USDA; When each beats VA; See also  
 Linked from: `wiki/mortgage-programs/va-affordability.md`  
 See also: `wiki/mortgage-programs/index.md`, `wiki/mortgage-programs/lender-directory-notes.md`, `wiki/mortgage-programs/program-selection.md`
@@ -1659,8 +1658,8 @@ Sections: Why this file exists; The decision Steven owes, before any of this is 
 Linked from: `references/google-drive.md`, `wiki/real-estate-playbooks/ai-search-visibility.md`  
 See also: `docs/SETUP-RUNBOOK.md`, `integrations/notebooklm/README.md`
 
-### Graph engineering — 81/100
-the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages · week of 2026-11-29 · next: Back up 1 single point(s) of failure in the map; Put 159 idle agen  
+### Graph engineering — 90/100
+the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages · week of 2026-12-06 · next: Back up 1 single point(s) of failure in the map; Put 159 idle agen  
 `eng:graph` · Engineering · newest date stamp undated  
 
 ### Growth Hacker
@@ -1689,8 +1688,8 @@ Opus 5.5 · tier 3 · HarmonyOS application development expert specializing in A
 `agent:harmonyos-app-resolver` · AI agents · newest date stamp undated  
 Linked from: `seat:Derek`  
 
-### Harness engineering — 59/100
-the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors · week of 2026-11-29 · next: Repair 10 cloud routine(s) whose last run failed; Reconnect 1  
+### Harness engineering — 49/100
+the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors · week of 2026-12-06 · next: Start tracing: no automation traced a run this week; Repair 1  
 `eng:harness` · Engineering · newest date stamp undated  
 
 ### harness-optimizer
@@ -1987,7 +1986,7 @@ Linked from: `squad:Technology`
 Small, closed vocabularies. A graph with an open vocabulary is a graph nobody can query.  
 `knowledge-graph/schema.md` · Knowledge graph · newest date stamp 2026-09-22  
 Sections: Entity types; Relationship vocabulary; Node shape; Rules  
-Linked from: `AGENTS.md`, `knowledge-graph/README.md`, `wiki/clients/index.md`  
+Linked from: `AGENTS.md`, `knowledge-graph/README.md`, `references/vibe-coding-learning.md`, `wiki/clients/index.md`  
 
 ### kotlin-build-resolver
 Opus 5.5 · tier 3 · Kotlin/Gradle build, compilation, and dependency error resolution specialist.  
@@ -2002,8 +2001,8 @@ Linked from: `seat:Derek`
 ## L
 
 ### L2 index
-Five topics. The index line is the product.  
-`wiki/index.md` · Dashboard ops · newest date stamp undated  
+_As of 2026-09-22 (date of the last content change)._  
+`wiki/index.md` · Dashboard ops · newest date stamp 2026-09-22  
 Sections: What belongs in the wiki; What does NOT belong here; The full-context rule; Adding a page  
 Linked from: `CLAUDE.md`, `wiki/clients/index.md`  
 See also: `vector-index/README.md`
@@ -2067,8 +2066,8 @@ Victor · Must read **Lofty** for the last 24 hours of leads, measure first-resp
 See also: `wiki/dashboard-ops/task-catalog.md`
 
 ### Lender directory notes
-How the deck's lender directory groups in practice — by what each lender actually does well — plus the verification…  
-`wiki/mortgage-programs/lender-directory-notes.md` · Mortgage wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/mortgage-programs/lender-directory-notes.md` · Mortgage wiki · newest date stamp 2026-09-27  
 Sections: Agency wholesale generalists; Non-QM specialists; Investor / DSCR / hard money; Equity, reverse, and niche; Verification flags carried from the deck — repeat these, do not drop them; What "overlay" means here; See also  
 Linked from: `wiki/mortgage-programs/fha-usda.md`  
 See also: `wiki/mortgage-programs/index.md`, `wiki/mortgage-programs/program-selection.md`
@@ -2084,8 +2083,8 @@ Marguerite, Sofia, Bianca, Alexandra · CMA prep, launch checklist, MLS remarks 
 See also: `wiki/ai-team/cross-functional.md`
 
 ### Listing process
-The seller-side path from intake through pricing, prep, launch, offer management, and close — Marguerite's (Listing…  
-`wiki/real-estate-playbooks/listing-process.md` · Real-estate wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/real-estate-playbooks/listing-process.md` · Real-estate wiki · newest date stamp 2026-09-27  
 Sections: Intake and consultation flow; What the pre-listing package and presentation cover; Launch; Offer management; Client experience commitments (seller side); Post-close; See also  
 Linked from: `wiki/ai-team/cross-functional.md`  
 See also: `wiki/real-estate-playbooks/buyer-process.md`, `wiki/real-estate-playbooks/open-house.md`
@@ -2150,8 +2149,8 @@ Victor · Sync Lofty (formerly Chime), Steven's real-estate CRM since 2026-09-22
 `skill:lofty-crm-sync` · Skills · newest date stamp undated  
 See also: `wiki/ai-team/toolkit.md`
 
-### Loop engineering — 58/100
-whether the system gets better: loop run history, trend, regressions, untested pages · week of 2026-11-29 · next: Monitor 75 automation loop(s) with no known last run; Teach the ag  
+### Loop engineering — 54/100
+whether the system gets better: loop run history, trend, regressions, untested pages · week of 2026-12-06 · next: Monitor 75 automation loop(s) with no known last run; Teach the ag  
 `eng:loop` · Engineering · newest date stamp undated  
 
 ### loop-engineering
@@ -2273,7 +2272,8 @@ See also: `integrations/perplexica/README.md`
 Steven, 2026-10-08: "fix anything not working to include ISA kpi and content pipeline automations".  
 `integrations/mac-fix-isa-kpi-2026-10-08.md` · Integrations · newest date stamp 2026-10-08  
 Sections: After you paste the report back  
-Linked from: `integrations/mac-fix-all-2026-10-05.md`, `projects/isa-portal.md`, `references/vibe-coding-learning.md`, `routines/strava-wrap-guard.md`  
+Linked from: `integrations/mac-fix-all-2026-10-05.md`, `projects/isa-portal.md`, `routines/strava-wrap-guard.md`  
+See also: `docs/ENGINEERING-BRIEF.md`
 
 ### Mac: remove Perplexity, run everything on the Claude subscription (2026-10-05)
 Steven, 2026-10-05: "remove everything running on Perplexity and replace with Claude subscription" and "ensure entire…  
@@ -2287,8 +2287,8 @@ Marcus's seat: the agents that report to Marcus
 See also: `agent:bookkeeper`, `agent:cfo-marcus`, `agent:commission-tracker`, `agent:incentives-programs-scout`, `agent:mbs-market-intelligence`, `agent:mortgage-analytics-lead`
 
 ### Market & Policy Briefing — Sunday, December 6, 2026
-Broker Command Center → Overview → Market & Policy Briefing (stored at state/briefing; a newer copy there replaces it).  
-`wiki/dashboard-ops/briefing-2026-12-06.md` · Dashboard ops · newest date stamp undated  
+_As of 2026-12-06 (date of the last content change)._  
+`wiki/dashboard-ops/briefing-2026-12-06.md` · Dashboard ops · newest date stamp 2026-12-06  
 Sections: What changed since Nov 29; Rates and markets; Rates & Fed; Economy & jobs; Housing; Your markets; New construction; Loan limits & credit  
 Linked from: `wiki/dashboard-ops/briefing-2026-11-29.md`  
 See also: `context/competitors.md`, `wiki/events-networking/index.md`
@@ -2402,8 +2402,8 @@ Derek · cron 30 14 * * 1 · on · SUCCEEDED @ 2026-09-21T14:30
 See also: `always-on/README.md`
 
 ### Military relocation
-PCS-driven transactions: the ownership-versus-rent question, base-area intelligence, and the dual-licensed referral…  
-`wiki/real-estate-playbooks/military-relocation.md` · Real-estate wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/real-estate-playbooks/military-relocation.md` · Real-estate wiki · newest date stamp 2026-09-27  
 Sections: The seat that owns this; The VA house-hack mechanism (why PCS and VA eligibility connect); The dual-licensed referral opportunity; Known gap — flag rather than guess; See also  
 Linked from: `wiki/mortgage-programs/va-eligibility.md`  
 See also: `context/about-me.md`, `wiki/mortgage-programs/va-affordability.md`
@@ -2632,7 +2632,7 @@ See also: `docs/NEEDS-STEVEN-R2.append.md`, `docs/ROUTINE-SCHEDULE-FIX.md`
 Written by the Findings Closer after re-verifying every recorded-open finding against the repo as it stands, the live…  
 `docs/NEEDS-STEVEN-R2.append.md` · Loop & findings · newest date stamp 2026-09-23  
 Sections: 1. Corrections to items 0–48; 2. Hand-backs — exact replacements for files this seat may not edit; 3. What this pass did not touch  
-Linked from: `docs/NEEDS-STEVEN-R1.append.md`, `projects/command-deck.md`  
+Linked from: `docs/CLOUD-WRITE-ARCHITECTURE.md`, `docs/NEEDS-STEVEN-R1.append.md`, `projects/command-deck.md`  
 See also: `docs/NEEDS-STEVEN.md`, `docs/OPEN-FINDINGS.md`
 
 ### Needs Steven — the one list (2026-09-22)
@@ -2919,8 +2919,8 @@ Opus 5.5 · Marketing squad · Cross-platform paid social advertising specialist
 Linked from: `squad:Marketing`  
 
 ### Panel map
-The Command Deck's fifteen tabs, what each one shows, and which documents feed it — use this to find where a live…  
-`wiki/dashboard-ops/panel-map.md` · Dashboard ops · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/dashboard-ops/panel-map.md` · Dashboard ops · newest date stamp 2026-09-27  
 Sections: The fifteen tabs (page ids); Panels relevant to this repo's four wikis; How to trace a panel to its data when this table doesn't have it; What this page cannot tell you; See also  
 Linked from: `wiki/ai-team/bot-crew.md`  
 See also: `docs/inventory/process-coverage.md`, `wiki/dashboard-ops/task-catalog.md`
@@ -3091,8 +3091,8 @@ Opus 5.5 · Innovation squad · Holistic product leader who owns the full produc
 Linked from: `squad:Innovation`  
 
 ### Program selection
-The decision tree across the deck's loan-program cards, grouped by category, so a scenario routes to the right program…  
-`wiki/mortgage-programs/program-selection.md` · Mortgage wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/mortgage-programs/program-selection.md` · Mortgage wiki · newest date stamp 2026-09-27  
 Sections: Start here: the default path; Government programs — by borrower situation; Credit-and-income-shaped routes (Non-QM); Property-and-purpose-shaped routes; See also  
 Linked from: `wiki/mortgage-programs/fha-usda.md`, `wiki/mortgage-programs/index.md`, `wiki/mortgage-programs/lender-directory-notes.md`  
 
@@ -3326,8 +3326,8 @@ Linked from: `integrations/api-anything/README.md`
 See also: `CLAUDE.md`, `integrations/agency-agents/README.md`, `integrations/sellbird/README.md`
 
 ### Referral & reciprocity
-How realtor reciprocal referrals, the referral-partner ledger, and LPT's recruiting/revenue-share pipeline actually…  
-`wiki/real-estate-playbooks/referral-reciprocity.md` · Real-estate wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/real-estate-playbooks/referral-reciprocity.md` · Real-estate wiki · newest date stamp 2026-09-27  
 Sections: The referral-partner ledger; Reciprocity, both ways; RESPA §8 — the gate; LPT recruiting and revenue share; Vendor network — the multiple-options rule; See also  
 Linked from: `wiki/mortgage-programs/disclosure-timing.md`  
 See also: `projects/isa-portal.md`, `wiki/mortgage-programs/index.md`
@@ -3441,8 +3441,8 @@ Linked from: `docs/inventory/daily-updates.md`, `wiki/ai-team/toolkit.md`
 See also: `docs/ROUTINE-SCHEDULE-FIX.md`, `docs/inventory/cloud-routines-2026-10.md`
 
 ### Routine catalog
-The cloud routines (claude.ai/code routines) — what they can and cannot write, and the specific belief about them that…  
-`wiki/dashboard-ops/routine-catalog.md` · Dashboard ops · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/dashboard-ops/routine-catalog.md` · Dashboard ops · newest date stamp 2026-09-27  
 Sections: What changed — read this before assuming a routine can't write; What still pins a routine to the Mac; Categories seen in practice; The one rule that matters most; Where the live table actually is; See also  
 Linked from: `README.md`, `wiki/dashboard-ops/connections.md`  
 See also: `docs/CLOUD-WRITE-ARCHITECTURE.md`, `wiki/dashboard-ops/task-catalog.md`
@@ -3754,8 +3754,8 @@ Linked from: `seat:Derek`
 ## T
 
 ### Task catalog
-The Mac's scheduled tasks under claude-runner — headless, pre-approved tools — and how to read whether one actually…  
-`wiki/dashboard-ops/task-catalog.md` · Dashboard ops · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/dashboard-ops/task-catalog.md` · Dashboard ops · newest date stamp 2026-09-27  
 Sections: Daily rhythm (PT); Weekly / monthly / gated rhythm; How to read a task's status — never take "ok" at face value; What pins a task to the Mac specifically; Where the live table actually is; See also  
 Linked from: `mactask:access-audit-monthly`, `mactask:automation-audit-quarterly`, `mactask:automation-audit-weekly`, `mactask:brain-deck-sync`, `mactask:brain-learn-daily`, `mactask:brain-weekly-verify`  
 
@@ -3780,8 +3780,8 @@ Opus 5.5 · tier 3 · Test-Driven Development specialist enforcing write-tests-f
 Linked from: `seat:Derek`  
 
 ### Tech Stack 10 + Agent Autopilots
-Owner: Remy (Digital Operations Lead, reports to Derek).  
-`wiki/ai-team/tech-stack.md` · AI team · newest date stamp undated  
+_As of 2026-11-23 (date of the last content change)._  
+`wiki/ai-team/tech-stack.md` · AI team · newest date stamp 2026-11-23  
 Sections: The ten tools, as measured; Autopilots; Loops and routines  
 See also: `docs/ROUTINE-BUDGET-2026-10-09.md`, `integrations/pivo/README.md`, `routines/isa-escalation-ladder.md`
 
@@ -3975,8 +3975,8 @@ Victor · cron CRON_TZ=America/Los_Angeles 5 6 * * 1-5 · on · SUCCEEDED @ 2026
 See also: `always-on/README.md`
 
 ### Transaction stages
-Stage definitions on both sides of a deal — the real-estate closing checklist and the parallel mortgage-file stage…  
-`wiki/real-estate-playbooks/transaction-stages.md` · Real-estate wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/real-estate-playbooks/transaction-stages.md` · Real-estate wiki · newest date stamp 2026-09-27  
 Sections: The six-phase Transaction Coordinator checklist; Real-estate stage-by-stage ownership; The parallel mortgage-file stage table; Wire fraud protocol; See also  
 Linked from: `wiki/real-estate-playbooks/buyer-process.md`, `wiki/real-estate-playbooks/index.md`  
 See also: `references/drive-second-brain-notes.md`
@@ -4022,7 +4022,7 @@ Linked from: `squad:Marketing`
 Steven's current course in the USC MS Project Management program.  
 `projects/usc-pjmt-530.md` · Projects · newest date stamp 2026-10-19  
 Sections: Deadlines (live doc: uscDeadlines); Why it is in the brain; Where the live data lives  
-Linked from: `context/about-me.md`, `docs/CAIO-DISRUPTION-BRIEF.md`, `wiki/ai-team/five-agents.md`  
+Linked from: `context/about-me.md`, `wiki/ai-team/five-agents.md`  
 See also: `docs/ROUTINE-BUDGET-2026-10-09.md`, `docs/STRESS-TEST-REPORT.md`
 
 ### UX Architect
@@ -4043,8 +4043,8 @@ Linked from: `seat:Derek`
 ## V
 
 ### VA affordability
-How a VA file actually qualifies on residual income rather than DTI alone: the Six-Step Pre-Approval Analysis, BAH/BAS…  
-`wiki/mortgage-programs/va-affordability.md` · Mortgage wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/mortgage-programs/va-affordability.md` · Mortgage wiki · newest date stamp 2026-09-27  
 Sections: The Six-Step Pre-Approval Analysis; Residual income mechanics; Seller concessions and closing costs; Duty-station and BAH considerations; See also  
 Linked from: `wiki/real-estate-playbooks/military-relocation.md`  
 See also: `wiki/mortgage-programs/fha-usda.md`, `wiki/mortgage-programs/index.md`, `wiki/mortgage-programs/va-eligibility.md`
@@ -4055,8 +4055,8 @@ Sofia · cron CRON_TZ=America/Los_Angeles 58 14 * * 0 · on · SUCCEEDED @ 2026-
 See also: `always-on/README.md`
 
 ### VA eligibility
-VA entitlement, COE mechanics, restoration, second-tier (two-VA-loan) use, and funding-fee tiers and exemptions — the…  
-`wiki/mortgage-programs/va-eligibility.md` · Mortgage wiki · newest date stamp undated  
+_As of 2026-09-27 (date of the last content change)._  
+`wiki/mortgage-programs/va-eligibility.md` · Mortgage wiki · newest date stamp 2026-09-27  
 Sections: Pulling the Certificate of Eligibility; Funding fee tiers; Second-tier entitlement (two active VA loans); Restoration and assumption; See also  
 Linked from: `wiki/mortgage-programs/va-affordability.md`  
 See also: `integrations/ticor/README.md`, `wiki/real-estate-playbooks/military-relocation.md`
@@ -4148,7 +4148,7 @@ Two reading resources Steven asked to install on 2026-10-12.
 `references/vibe-coding-learning.md` · Sources · newest date stamp 2026-10-12  
 Sections: awesome-vibe-coding (awesome-vibe-coding/awesome-vibe-coding, CC0, commit 46d0f0d, 2026-08-13); Easy-Vibe (datawhalechina/easy-vibe, CC BY-NC-SA 4.0, commit 130e9b7, 2026-08-25); How the team uses them  
 Linked from: `references/backend-folder-structure.md`, `references/motion-and-claude-repos.md`  
-See also: `integrations/mac-fix-isa-kpi-2026-10-08.md`, `references/vlm-architectures.md`
+See also: `knowledge-graph/schema.md`, `references/vlm-architectures.md`
 
 ### Victor
 Victor's seat: the agents that report to Victor  
