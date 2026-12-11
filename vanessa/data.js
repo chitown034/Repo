@@ -147,49 +147,46 @@ const PROGRAM_LENDER_TAGS = {
   arm_conv:["agency","conv"], arm_fha:["agency","fha"], arm_va:["agency","va"], arm_jumbo:["jumbo","port"], arm_nonqm:["nonqm","dscr"],
 };
 
-/* ---- Market snapshot (Sun Dec 6 2026, from Claude Code web-search summaries of dated sources; the live Claude Code feed
-   (ccfeed/rates) and the relay override these at run time). Sources: Freddie Mac PMMS 12/3; Mortgage News Daily 12/4;
-   Treasury 12/4 (3/7/20-yr not in the summary); BLS jobs 12/4; CME FedWatch/Reuters poll 12/3. Verify before quoting. ---- */
+/* ---- Market snapshot (Fri Dec 11 2026, from Claude Code web-search summaries of dated sources; the live Claude Code feed
+   overrides these at run time). Sources: Fed statement Dec 9; BLS CPI Dec 10; Freddie Mac PMMS Dec 10; Mortgage News Daily Dec 11;
+   Treasury par curve Dec 10; NAR existing-home sales Dec 9. Verify before quoting. ---- */
 const MARKET = {
-  asOf:"Sun Dec 6, 2026 · PMMS 12/3 · MND, UMBS & Treasury 12/4 · jobs 12/4 (verify before quoting)",
-  umbs:{ coupon:"UMBS 6.0", price:99.37, ticks:13, lean:"neutral", conf:0.5 },
-  y2:4.79, y10:5.01, y30:5.38, y10chg:7, pmms30:7.21, pmms15:6.50, vapar30:6.99, mnd30:7.37, fha30:6.97, jumbo30:7.42, mnd15:6.96,
-  mndWeek:[7.31,7.41,7.45,7.44,7.37],
-  fed:{ range:"3.75%–4.00%", last:"Oct 27–28: hold (10–2)", next:"Wed Dec 9, 2:00 pm ET (11 am PT): 25bp hike to 4.00–4.25% ~93% priced; all 93 Reuters-polled economists expect it, 52 see another by ~March · dot plot + Powell 2:30 pm ET" },
-  intraday:[99.64,99.37], intradayLabels:["Close 11/27","Close 12/4"],
-  support:99.0, resistance:99.92,
-  curve:{ labels:["1m","3m","6m","1y","2y","5y","10y","30y"],
-          date:"Dec 4, 2026 (U.S. Treasury; 3/7/20-yr not in the summary)", weekLabel:"vs Nov 27",
-          today:[4.17,4.33,4.53,4.68,4.79,4.86,5.01,5.38],
-          week:[4.27,4.35,4.46,4.61,4.69,4.74,4.94,5.33] },
-  spreadHist:[1.72,1.78,1.85,1.99,2.18,2.34,2.62,2.88,2.74,2.46,2.31,2.17,2.27,2.20],
+  asOf:"Fri Dec 11, 2026 · PMMS 12/10 · MND & UMBS 12/11 · Treasury 12/10 · Fed 12/9 · CPI 12/10 (verify before quoting)",
+  umbs:{ coupon:"UMBS 6.0", price:99.61, ticks:8, lean:"neutral", conf:0.5 },
+  y2:4.78, y10:4.93, y30:5.25, y10chg:-8, pmms30:7.23, pmms15:6.51, vapar30:6.99, mnd30:7.25,
+  mndWeek:[7.35,7.35,7.33,7.33,7.25],
+  fed:{ range:"4.00%–4.25%", last:"Dec 9: +25bp to 4.00–4.25% (12–0), Chair Kevin Warsh; 2027 median dot 4.6% (about two more hikes)", next:"Jan 26–27, 2027" },
+  intraday:[99.21,99.23,99.41,99.61], intradayLabels:["Mon 12/7","Tue 12/8","Wed 12/9","Fri 12/11"],
+  support:99.2, resistance:99.92,
+  curve:{ labels:["2y","10y","30y"], date:"Dec 10–11, 2026 (2y/10y Treasury par close Dec 10; 30y intraday Dec 11)", weekLabel:"vs Dec 4",
+          today:[4.78,4.93,5.25], week:[4.79,5.01,5.38] },
+  spreadHist:[1.72,1.78,1.85,1.99,2.18,2.34,2.62,2.88,2.74,2.46,2.31,2.17,2.27,2.20,2.30],
   stories:[
-    {step:"Monday–Wednesday",title:"Hot data pushes rates up",body:"October job openings jumped to 7.74M (highest since 2024), ISM manufacturing printed 55.4 and services 55.8, and jobless claims fell to 181K — the lowest since 1969. The 10-yr topped ~5.05% and MND's 30-yr index peaked at 7.45% on Wednesday."},
-    {step:"Friday",title:"A weak jobs report sparks a bond rally",body:"November payrolls fell 6,000 (consensus about +86–90K) with 78K in downward revisions; unemployment slipped to 4.0% only because 178K left the labor force; wages +0.2% m/m, +3.0% y/y. The 10-yr eased to ~5.01%, UMBS 6.0 rose 0.42 to 99.37 and MND fell to 7.37%."},
-    {step:"Freddie Mac",title:"Weekly survey flat at 7.21%",body:"The Dec 3 survey held at 7.21% for a second week; the 15-yr eased to 6.50%. A year ago the 30-yr was 6.19%."},
-    {step:"Fed week",title:"The hike is priced — the dots aren't",body:"A 25bp hike to 4.00–4.25% on Wed Dec 9 is ~93% priced and unanimously expected by economists. The dot plot and Powell's tone on early-2027 hikes, then Thursday's CPI, decide whether rates break below ~7.3% or give back Friday's gains."},
-    {step:"Housing",title:"Buyer's market, builders busy",body:"Redfin calls it the strongest buyer's market since 2013 (sellers outnumber buyers by 500K+). MBA purchase applications +2% while refis fell 13%. Construction spending rose 1.7% in October; private residential +3.1% m/m."},
-    {step:"Mortgage impact",title:"What to do this week",body:"Lock files closing before year-end ahead of Wednesday 2 pm ET; floaters need a written trigger (e.g., lock if MND > 7.45% or UMBS 6.0 < 99.0). Use seller credits and builder buydowns — negotiating power is with buyers."},
+    {step:"The Fed",title:"Rates up a quarter point; more hikes signaled",body:"On Dec 9 the Fed raised its range 25bp to 4.00–4.25% (12–0) under Chair Kevin Warsh. The median dot shows 4.6% at the end of 2027 — about two more hikes. Warsh did not submit a dot and said the Fed's communications will change."},
+    {step:"Inflation",title:"November CPI soft on the month, still hot on the year",body:"Headline −0.1% m/m (gasoline −8.6%) but 3.7% y/y; core +0.2% m/m, 2.9% y/y; shelter +0.4% m/m."},
+    {step:"Rates",title:"Mortgage rates ease into Friday",body:"Freddie Mac 7.23% (15-yr 6.51%). MND's 30-yr held 7.33–7.35% through the Fed, then fell to 7.25% Friday as the 10-yr eased toward 4.9% and UMBS 6.0 recovered to ~99.6."},
+    {step:"Housing",title:"Existing-home sales at a 16-year low",body:"November existing sales 3.49M SAAR (−6.2% m/m, −14.7% y/y), lowest since 2010; median $409,400 (−0.1% y/y, second straight decline); 5.2 months' supply. West −7.8% m/m, median $607,600."},
+    {step:"Mortgage impact",title:"What to do now",body:"With more hikes signaled, the next leg depends on December data (retail sales 12/16, PCE 12/23, jobs 1/8). Lock January closings on dips like Friday's; buyers have leverage — use seller credits and builder buydowns."},
   ],
-  calendar:[{"t": "Mon 12/7", "e": "Treasury $58B 3-yr note auction", "imp": 2}, {"t": "Tue 12/8", "e": "FOMC meeting day 1; Treasury $39B 10-yr note auction", "imp": 3}, {"t": "Wed 12/9 7:00a ET", "e": "MBA weekly mortgage applications", "imp": 2}, {"t": "Wed 12/9 10:00a ET", "e": "NAR existing-home sales (Nov)", "imp": 3}, {"t": "Wed 12/9 2:00p ET (11a PT)", "e": "FOMC decision + SEP/dot plot; Powell presser 2:30p ET - 25 bp hike expected", "imp": 5}, {"t": "Thu 12/10 8:30a ET", "e": "CPI (Nov) + weekly jobless claims", "imp": 5}, {"t": "Thu 12/10 12:00p ET", "e": "Freddie Mac PMMS", "imp": 3}, {"t": "Tue 12/15 8:30a ET", "e": "PPI (Nov)", "imp": 3}, {"t": "Wed 12/16 7:00a ET", "e": "MBA weekly mortgage applications; NAR's Yun 2027 forecast (postponed to 12/16)", "imp": 2}, {"t": "Wed 12/16 8:30a ET", "e": "Retail sales (Nov)", "imp": 4}, {"t": "Thu 12/17 8:30a ET", "e": "Housing starts & building permits (Nov) - date per Scotiabank/Kagel's calendars; jobless claims; Philly Fed", "imp": 3}, {"t": "Thu 12/17 10:00a ET", "e": "NAR pending home sales (Nov) - per secondary calendars", "imp": 3}],
-  housing:{ jobs:"Nov payrolls −6K, unemployment 4.0%, wages +3.0% y/y (Dec 4)", mba:"Apps −3.6%; refi −13%, purchase +2% (week ended Nov 27)", redfin:"Strongest buyer's market since 2013 (Dec 3)", construction:"Oct construction spending +1.7% m/m; private residential +3.1%", nar:"Oct existing sales 3.75M, median $416,700; Nov existing sales due Wed Dec 9" },
-  sources:["https://www.freddiemac.com/pmms","https://www.mortgagenewsdaily.com/mortgage-rates","https://www.bls.gov/news.release/empsit.nr0.htm","https://www.bls.gov/news.release/archives/jolts_12012026.htm","https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"],
+  calendar:[{"t": "2026-12-16 08:30 ET", "e": "Retail sales (Nov)", "imp": 3}, {"t": "2026-12-17", "e": "Freddie Mac PMMS", "imp": 3}, {"t": "2026-12-23 08:30 ET", "e": "PCE inflation (Nov)", "imp": 4}, {"t": "2026-12-30 14:00 ET", "e": "FOMC minutes (Dec 8-9 meeting), tentative", "imp": 4}, {"t": "2026-12-31", "e": "SSI Jan 2027 payments with 3.6% COLA", "imp": 1}, {"t": "2027-01-01", "e": "2027 FHA/HECM, conforming and HPML ($35,500) limits; FHA alt credit scores; CA min wage $17.40; FL Amendment 3 exemption; CA DV exemption lien date", "imp": 5}, {"t": "2027-01-03", "e": "119th Congress ends; H.R. 9237 / S. 4744 VA fee bill dies if not enacted", "imp": 4}, {"t": "2027-01-08 08:30 ET", "e": "Employment Situation (Dec)", "imp": 5}, {"t": "2027-01-15", "e": "DU change for casefiles created on/after this date (unverified)", "imp": 2}, {"t": "2027-01-26/27", "e": "FOMC meeting (just after the window)", "imp": 5}],
+  housing:{ existing:"Nov existing sales 3.49M (lowest since 2010), median $409,400 (−0.1% y/y), 5.2 months' supply", cpi:"Nov CPI 3.7% y/y, core 2.9%", fed:"Fed funds 4.00–4.25% after Dec 9 hike" },
+  sources:["https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm","https://www.bls.gov/news.release/cpi.nr0.htm","https://www.freddiemac.com/pmms","https://www.mortgagenewsdaily.com/newsletter/n/20261211","https://nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november"],
 };
 
 /* Home Report — signal board (Nov 25 2026 snapshot; mirrors mbsh_signals table when connected) */
 const HOME_REPORT = {
-  edition:"Close", headline:"Weak jobs report pulls rates off the week's highs; Fed (Wed 12/9) and CPI (Thu 12/10) decide the next move", lean:"neutral", conf:0.55,
+  edition:"Close", headline:"Fed hikes to 4.00–4.25% and signals two more; mortgage rates ease to 7.25% (MND) into the weekend", lean:"neutral", conf:0.55,
   signals:[
-    {kind:"trend",label:"UMBS 6.0 short-term trend",value:"99.64 (11/27) → weaker midweek → 99.37 (+0.42) after Friday's jobs miss",dir:"neutral",str:2,locks:false},
+    {kind:"trend",label:"UMBS 6.0 short-term trend",value:"99.21 (12/7) → 99.41 (12/9) → ~99.61 (12/11)",dir:"bullish",str:2,locks:false},
     {kind:"resistance",label:"Resistance",value:"99.92 (Nov 24 high; tested Nov 25)",dir:"bearish",str:3,locks:true},
     {kind:"support",label:"Support",value:"99.61 (Nov 24 session low)",dir:"bullish",str:3,locks:true},
-    {kind:"momentum",label:"10-yr yield",value:"4.94% (11/27) → ~5.05% (12/1) → 5.01% (12/4)",dir:"bearish",str:2,locks:false},
+    {kind:"momentum",label:"10-yr yield",value:"5.01% (12/4) → 4.93% (12/10) → ~4.89% (12/11)",dir:"bullish",str:2,locks:false},
     {kind:"inflation",label:"October PCE",value:"3.8% y/y headline — hot",dir:"bearish",str:4,locks:true},
-    {kind:"calendar",label:"Fri Dec 4 8:30 ET jobs report",value:"High-impact — event risk",dir:"neutral",str:5,locks:true},
-    {kind:"fed",label:"FOMC Wed 12/9 2 pm ET",value:"25bp hike ~93% priced; dots decide 2027 path",dir:"bearish",str:5,locks:true},
-    {kind:"calendar2",label:"Thu 12/10 8:30 ET CPI",value:"Day after the Fed — second event-risk day",dir:"neutral",str:4,locks:true},
+    {kind:"calendar",label:"Fri Jan 8 8:30 ET jobs report",value:"Next high-impact release (PCE 12/23 before it)",dir:"neutral",str:4,locks:true},
+    {kind:"fed",label:"Fed Dec 9 (Chair Warsh)",value:"+25bp to 4.00–4.25%; 2027 median dot 4.6%",dir:"bearish",str:5,locks:true},
+    {kind:"calendar2",label:"Nov CPI (12/10)",value:"−0.1% m/m, 3.7% y/y; core 2.9%",dir:"neutral",str:3,locks:false},
     {kind:"alert",label:"Rate alert threshold",value:"UMBS ±25 ticks or 10y ±7bp",dir:"neutral",str:1,locks:false},
-    {kind:"commentary",label:"Desk view",value:"\u201cLock year-end closings before Wed 2 pm ET; floaters set a written trigger (MND > 7.45% or UMBS 6.0 < 99.0).\u201d",dir:"neutral",str:2,locks:true},
+    {kind:"commentary",label:"Desk view",value:"\u201cLock January closings on dips like Friday's; floaters keep a written trigger (MND > 7.40% or UMBS 6.0 < 99.2).\u201d",dir:"neutral",str:2,locks:true},
   ],
 };
 

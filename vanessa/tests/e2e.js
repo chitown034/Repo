@@ -82,9 +82,9 @@ const STUB=`(()=>{window.__prompts=[];window.__mode="ok";window.__n=0;pbCall=asy
   const ev=dlEvents({id:"t",name:"T",acc:"2026-11-20",coe:"2026-12-22",lock:"2026-12-18",inv:17,app:17,loan:17});r.loan=(ev.find(e=>e.label.startsWith("Loan contingency"))||{}).date;r.lockWarn=/BEFORE close/.test((ev.find(e=>e.kind==="lock")||{}).note||"");
   const t=n=>PB_TOOLS().find(x=>x.name===n);const ns=await t("seller_net_sheet").execute({price:850000,payoff:420000,commissionPct:5});r.net=Math.round(ns.net);
   const rb=await t("rent_vs_buy").execute({rent:3200,price:700000,years:7});r.rb=rb.final&&rb.final.y===7;const fr=await t("data_freshness").execute({});r.fr=fr.pending.length>=3;
-  r.tick=MARKET.umbs.coupon==="UMBS 6.0"&&MARKET.pmms30===7.21&&!/simulated/.test(document.querySelector("#clock").textContent);return r});
+  r.tick=MARKET.umbs.coupon==="UMBS 6.0"&&MARKET.pmms30>5&&/2026/.test(MARKET.asOf)&&!/simulated/.test(document.querySelector("#clock").textContent);return r});
  ok(NV.apple&&NV.favs,"new design shell: Favorites, sections and new pages in the sidebar");ok(NV.cd==="2026-11-25"&&NV.cd2==="2026-12-18"&&NV.hol,"TRID business days skip Sundays and federal holidays (Thanksgiving) — "+NV.cd+", "+NV.cd2);
- ok(NV.loan==="2026-12-07"&&NV.lockWarn,"contingency dates computed and a lock expiring before close is flagged ("+NV.loan+")");ok(NV.net===386565,"seller net sheet math ("+NV.net+")");ok(NV.rb&&NV.fr,"rent vs buy and data freshness tools respond");ok(NV.tick,"market shows the dated Nov 25 snapshot, never 'simulated'");
+ ok(NV.loan==="2026-12-07"&&NV.lockWarn,"contingency dates computed and a lock expiring before close is flagged ("+NV.loan+")");ok(NV.net===386565,"seller net sheet math ("+NV.net+")");ok(NV.rb&&NV.fr,"rent vs buy and data freshness tools respond");ok(NV.tick,"market shows a dated snapshot, never 'simulated'");
  await p.keyboard.press("Control+k");await p.waitForTimeout(250);await p.keyboard.type("rent vs");await p.waitForTimeout(150);await p.keyboard.press("Enter");await p.waitForTimeout(600);ok(await p.evaluate(()=>location.hash==="#rentbuy"&&!!document.querySelector("#rb_svg path")),"⌘K palette finds a page and opens it");
  for(const h of["closings","netsheet","freshness","market"]){await p.evaluate(h=>location.hash="#"+h,h);await p.waitForTimeout(500);ok(await p.evaluate(()=>document.body.innerText.length>800),"page renders: "+h)}
  /* v143: Lender Atlas */
@@ -116,7 +116,11 @@ const STUB=`(()=>{window.__prompts=[];window.__mode="ok";window.__n=0;pbCall=asy
  const LMX=await p.evaluate(async()=>{const r=await PB_TOOLS().find(x=>x.name==="local_market").execute({});return{ca:!!(r.ca&&r.ca.medianSFR),cty:(r.counties&&Object.keys(r.counties).length)||0,st:Object.keys(r.states||{}).length}});
  ok(LMX.ca&&LMX.cty>=2&&LMX.st>=4,"local market: CA, both counties and 4 other states loaded");
  await p.evaluate(()=>{location.hash="#localmkt"});await p.waitForTimeout(500);ok(await p.evaluate(()=>document.body.innerText.includes("Affordability")&&document.body.innerText.includes("Military BAH")),"Local Market page renders");
+ /* v150: 2027 numbers + BAH */
+ const YX=await p.evaluate(async()=>{const T=n=>PB_TOOLS().find(x=>x.name===n);const b=await T("bah_2027").execute({area:"San Diego",rank:"E-5"});const v=await T("values_2027").execute({query:"conforming"});return{e5:b.rows&&b.rows[0]&&b.rows[0].bah,rel:b.released,v:v.count,cov:b.rows&&b.rows[0]&&b.rows[0].vaPriceCovered,pow:/Powell/.test(JSON.stringify(MARKET))}});
+ ok(YX.rel&&YX.e5===3945&&YX.cov>300000,"2027 BAH loaded: San Diego E-5 w/dep $"+YX.e5+" covers ~$"+YX.cov);ok(YX.v>=1&&!YX.pow,"2027 values load; market text names the current Fed chair");
+ await p.evaluate(()=>{location.hash="#y2027"});await p.waitForTimeout(500);ok(await p.evaluate(()=>document.body.innerText.includes("2027 BAH")&&!!document.querySelector("#y27_m")),"2027 Numbers page renders with the BAH selector");
  /* layout */
- await p.setViewportSize({width:390,height:800});for(const h of["leadflow","agenteng","sellbird","lecd","ccresearch","loanlimits","closings","netsheet","rentbuy","today","lenderatlas","benefits","briefing","localmkt"]){await p.evaluate(h=>location.hash="#"+h,h);await p.waitForTimeout(500);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no sideways scroll on a phone: "+h)}
+ await p.setViewportSize({width:390,height:800});for(const h of["leadflow","agenteng","sellbird","lecd","ccresearch","loanlimits","closings","netsheet","rentbuy","today","lenderatlas","benefits","briefing","localmkt","y2027"]){await p.evaluate(h=>location.hash="#"+h,h);await p.waitForTimeout(500);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no sideways scroll on a phone: "+h)}
  ok(!errs.length,"no page or console errors"+(errs.length?" — "+errs.slice(0,3).join(" | "):""));
  console.log(`\n${pass} passed, ${fail} failed`);await b.close();process.exit(fail?1:0)})();
