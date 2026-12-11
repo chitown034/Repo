@@ -1,6 +1,6 @@
 # Fieldy meetings — digest (written daily by the "Fieldy → brain" task)
 
-Last checked: 2026-12-10
+Last checked: 2026-12-11
 
 ## 2026-10-31
 
