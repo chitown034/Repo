@@ -1,4 +1,4 @@
-# Second Brain → NotebookLM — start here (as of 2026-12-06)
+# Second Brain → NotebookLM — start here (as of 2026-12-13)
 
 This folder is the Second Brain of Steven Shearrill (Broker Associate, LPT Realty · MLO, Patriot Pacific Financial, NMLS 1921615)
 exported as NotebookLM sources. Upload every `.md` file in this folder to ONE notebook. Ask the notebook as you would ask Vanessa.
@@ -24,7 +24,7 @@ exported as NotebookLM sources. Upload every `.md` file in this folder to ONE no
 | 09-references.md | 100 k chars |
 | 10-always-on-and-automation.md | 303 k chars |
 | 11-6d-brain-map.md | 212 k chars |
-| 12-integrations.md | 334 k chars |
+| 12-integrations.md | 336 k chars |
 
 Pages included: 141 · left out on purpose: 40 · phone/e-mail masks applied: 22.
 
