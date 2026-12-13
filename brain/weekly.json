@@ -1,6 +1,6 @@
 {
- "ts": "2026-12-06T22:48:25Z",
- "date": "2026-12-06",
+ "ts": "2026-12-13T22:47:15Z",
+ "date": "2026-12-13",
  "lenses": [
   {
    "key": "harness",
@@ -26,7 +26,7 @@
     "traced_failures_7d": 0,
     "retry_policy": "2 retries \u2192 re-route \u2192 Needs-Steven",
     "budget": "\u22648 parallel \u00b7 cap 12 \u00b7 \u22644 web/wave",
-    "self_tests": "doctor PASS \u00b7 gold 35/37 \u00b7 routing 23/23"
+    "self_tests": "doctor PASS \u00b7 gold 41/43 \u00b7 routing 23/23"
    },
    "proposals": [
     {
@@ -69,7 +69,7 @@
    "key": "graph",
    "label": "Graph engineering",
    "about": "the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages",
-   "score": 90,
+   "score": 91,
    "metrics": {
     "nodes": 807,
     "links": 1064,
@@ -78,7 +78,7 @@
     "components": 1,
     "largest_component": 171,
     "dead_links": 0,
-    "undated_pages": 1,
+    "undated_pages": 0,
     "idle_agents": 159,
     "agents_pending_install": 122,
     "single_points_of_failure": 1
@@ -105,17 +105,6 @@
      ],
      "impact": 2,
      "effort": 2
-    },
-    {
-     "kind": "undated",
-     "title": "Date-stamp 1 wiki/project/context page(s)",
-     "why": "a page without a date cannot say how fresh it is: wiki/clients/index.md",
-     "plan": [
-      "add 'as of YYYY-MM-DD' to each page's header",
-      "bin/brain reindex"
-     ],
-     "impact": 1,
-     "effort": 1
     }
    ],
    "idle": [
@@ -171,17 +160,17 @@
    "key": "loop",
    "label": "Loop engineering",
    "about": "whether the system gets better: loop run history, trend, regressions, untested pages",
-   "score": 54,
+   "score": 56,
    "metrics": {
-    "runs_last_7_days": 12,
-    "bench": "35/37",
-    "bench_trend_7d": 2,
+    "runs_last_7_days": 11,
+    "bench": "41/43",
+    "bench_trend_7d": 5,
     "route": "23/23",
     "tune_proposals": 0,
-    "untested_wiki_pages": 27,
+    "untested_wiki_pages": 24,
     "stale_pages": 20,
     "gaps": 0,
-    "decisions_learned_30d": 1,
+    "decisions_learned_30d": 0,
     "rejections_30d": 0,
     "weights_moved": 2,
     "synonyms_learned": 0,
@@ -217,7 +206,7 @@
     {
      "kind": "bench_misses",
      "title": "Fix the 2 gold question(s) the brain misses",
-     "why": "bench 35/37, trend +2 this week",
+     "why": "bench 41/43, trend +5 this week",
      "plan": [
       "bin/brain loop \u2192 the failing questions",
       "write the answer into the routed page; reindex; re-run"
@@ -227,8 +216,8 @@
     },
     {
      "kind": "untested_pages",
-     "title": "Guard 27 wiki page(s) with gold questions",
-     "why": "untested: wiki/real-estate-playbooks/referral-reciprocity.md, wiki/real-estate-playbooks/military-relocation.md, wiki/mortgage-programs/va-affordability.md",
+     "title": "Guard 24 wiki page(s) with gold questions",
+     "why": "untested: wiki/mortgage-programs/program-selection.md, wiki/mortgage-programs/lender-directory-notes.md, wiki/mortgage-programs/fha-usda.md",
      "plan": [
       "one question per page in brain/bench/questions.json",
       "bin/brain loop \u2192 count rises"
@@ -239,5 +228,5 @@
    ]
   }
  ],
- "seconds": 1.2
+ "seconds": 1.1
 }

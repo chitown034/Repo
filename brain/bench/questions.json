@@ -425,6 +425,33 @@
    "expected_phrase": "Remy (Digital Operations Lead",
    "alt_files": [],
    "router_leaf": "wiki/ai-team/index.md"
+  },
+  {
+   "id": "q43",
+   "kind": "leaf",
+   "question": "Why must a broker-to-broker referral agreement be signed before counting on a referral fee?",
+   "expected_file": "wiki/real-estate-playbooks/referral-reciprocity.md",
+   "expected_phrase": "not collectable",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q44",
+   "kind": "leaf",
+   "question": "What is the VA house-hack mechanism for repeat PCS moves?",
+   "expected_file": "wiki/real-estate-playbooks/military-relocation.md",
+   "expected_phrase": "house-hack",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q45",
+   "kind": "leaf",
+   "question": "What are the steps of the Six-Step Pre-Approval Analysis for a VA file?",
+   "expected_file": "wiki/mortgage-programs/va-affordability.md",
+   "expected_phrase": "Six-Step Pre-Approval Analysis",
+   "alt_files": [],
+   "router_leaf": "wiki/mortgage-programs/index.md"
   }
  ]
 }

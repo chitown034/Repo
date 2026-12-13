@@ -1,5 +1,7 @@
 # Wiki — Clients — FULL CONTEXT
 
+_As of 2026-10-05 (date of the last content change)._
+
 **Every page in this directory is FULL CONTEXT.** Read a client page whole or not at all.
 
 ## The rules, before anything else
