@@ -105,6 +105,57 @@ def parse_form(form):
     return fields
 
 
+def cell(td):
+    """A table cell: plain text, or {text, url} when the cell is (or starts with) a link."""
+    t = clean(td.get_text(" "))
+    a = td.find("a")
+    url = norm_url(a.get("href")) if a else None
+    return {"text": t, "url": url} if url and t else t
+
+
+def parse_table(table):
+    rows = [tr for tr in table.find_all("tr") if tr.find_parent("table") is table]
+    if not rows:
+        return None
+    head = []
+    if rows[0].find("th") and not rows[0].find("td"):
+        head = [clean(c.get_text(" ")) for c in rows[0].find_all(["th", "td"])]
+        rows = rows[1:]
+    body = [[cell(c) for c in tr.find_all(["th", "td"])] for tr in rows]
+    body = [r for r in body if any((c if isinstance(c, str) else c["text"]) for c in r)]
+    if not body:
+        return None
+    out = {"head": head, "rows": body}
+    cap = table.find("caption")
+    if cap and clean(cap.get_text(" ")):
+        out["caption"] = clean(cap.get_text(" "))
+    return out
+
+
+def named_link_item(li):
+    """<li><strong><a>Name</a>:</strong> what it is ...</li> becomes a resource card."""
+    if has_block(li):
+        return None
+    first = next((c for c in li.children if not (isinstance(c, NavigableString) and not c.strip())), None)
+    if not isinstance(first, Tag):
+        return None
+    a = first if first.name == "a" else None
+    if first.name in ("strong", "b") and len(first.find_all("a")) == 1:
+        rest = clean(first.get_text(" ").replace(first.a.get_text(" "), "", 1))
+        if rest in ("", ":", "-", "–", "—"):
+            a = first.a
+    if a is None or not norm_url(a.get("href")):
+        return None
+    title = clean(a.get_text(" "))
+    full = clean(li.get_text(" "))
+    i = full.find(title)
+    desc = clean(full[i + len(title):] if i >= 0 else full).lstrip(":-–— ").strip()
+    if not title or len(desc) < 15:
+        return None
+    desc = desc[:1].upper() + desc[1:]
+    return {"title": title, "badge": "", "desc": desc, "url": norm_url(a.get("href")), "cta": ""}
+
+
 class Walker:
     def __init__(self):
         self.out = []
@@ -147,6 +198,11 @@ class Walker:
         if n == "form":
             self.emit(t="form", fields=parse_form(el))
             return
+        if n == "table":
+            tbl = parse_table(el)
+            if tbl:
+                self.emit(t="table", **tbl)
+            return
         if n == "a":
             url = norm_url(el.get("href"))
             if has_block(el):
@@ -172,6 +228,10 @@ class Walker:
             return
         if n in ("ul", "ol"):
             for li in el.find_all("li", recursive=False):
+                card = named_link_item(li)
+                if card:
+                    self.emit(t="card", **card)
+                    continue
                 if has_block(li) or li.find("a"):
                     self.walk(li)
                 else:

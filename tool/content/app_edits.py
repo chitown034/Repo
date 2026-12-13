@@ -97,7 +97,7 @@ def drop_empty_heading_lists(blocks):
 
 CONTINUES = re.compile(r"^[,.;:)!?]|^(or|and|to|for|at|on|in|with|then|so|pages?)\b|^[a-z]")
 # Text that stops mid-sentence right before a link ("on our", "and", "visit the", a comma).
-JOINS = re.compile(r"(\b(and|or|our|the|with|to|on|in|for|of|a|an|your|at|by|from|use|see|visit|try|via|free)|,)$", re.I)
+JOINS = re.compile(r"(\b(and|or|our|the|with|to|on|in|for|of|a|an|your|at|by|from|use|see|visit|try|via|free)|,|\()$", re.I)
 
 
 def link_descriptions(blocks):
@@ -144,6 +144,7 @@ def merge_link_sentences(blocks, loose=True):
             i += 1
             continue
         sentence = re.sub(r"\s+([,.;:!?)])", r"\1", " ".join(b["text"].strip() for b in chain))
+        sentence = re.sub(r"\(\s+", "(", sentence)
         if not re.search(r"[.!?:]$", sentence):
             sentence += "."
         out.append({"t": "text", "text": sentence[:1].upper() + sentence[1:]})

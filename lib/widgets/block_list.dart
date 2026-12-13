@@ -6,6 +6,7 @@ import '../screens/forms/site_form_screen.dart';
 import '../services/links.dart';
 import '../ui/apple.dart';
 import 'common.dart';
+import 'data_table_view.dart';
 
 /// Consecutive blocks of the same kind, rendered together.
 sealed class _Group {}
@@ -119,6 +120,8 @@ class BlockList extends StatelessWidget {
               child: Text(text, style: t.bodyLarge?.copyWith(height: 1.45)),
             ),
           );
+        case _Single(block: TableBlock table):
+          children.add(DataTableView(table: table));
         case _Single(block: FormBlock form):
           children.add(_FormCta(page: page, form: form));
         case _Single():

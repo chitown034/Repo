@@ -770,7 +770,10 @@ class AppleSegmented<T extends Object> extends StatelessWidget {
         for (final e in segments.entries)
           e.key: Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Text(e.value, maxLines: 1, style: context.t.labelMedium?.copyWith(color: context.c.label)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(e.value, maxLines: 1, style: context.t.labelMedium?.copyWith(color: context.c.label)),
+            ),
           ),
       },
       onValueChanged: (v) {

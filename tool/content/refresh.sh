@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Refreshes assets/content/site.json from the live website.
+# Refreshes assets/content/site.json and calculators.json from the live website.
 # Needs python3 with beautifulsoup4 (pip install beautifulsoup4) and curl.
 # Usage (from the repo root): tool/content/refresh.sh
 set -euo pipefail
@@ -16,4 +16,5 @@ done
 python3 -I tool/content/convert.py "$WORK/pages" "$WORK/site.json"
 python3 -I tool/content/app_edits.py "$WORK/site.json"
 cp "$WORK/site.json" assets/content/site.json
+python3 -I tool/content/calc_data.py "$WORK/pages/calculators.html" assets/content/calculators.json
 echo "Updated assets/content/site.json ($(ls "$WORK/pages" | wc -l) pages). Run: flutter test"

@@ -37,6 +37,8 @@ sealed class Block {
         return FaqBlock(j['q'] as String, j['a'] as String);
       case 'stat':
         return StatBlock(j['value'] as String, (j['label'] as String?) ?? '');
+      case 'table':
+        return TableBlock.fromJson(j);
       case 'form':
         return FormBlock([for (final f in (j['fields'] as List)) FormFieldSpec.fromJson(f as Map<String, dynamic>)]);
     }
@@ -100,6 +102,35 @@ class StatBlock extends Block {
   const StatBlock(this.value, this.label);
   final String value;
   final String label;
+}
+
+/// One table cell; [url] is set when the cell links somewhere.
+class TableCellData {
+  const TableCellData(this.text, [this.url]);
+  final String text;
+  final String? url;
+
+  factory TableCellData.fromJson(Object? j) =>
+      j is Map ? TableCellData(j['text'] as String, j['url'] as String?) : TableCellData((j as String?) ?? '');
+}
+
+class TableBlock extends Block {
+  const TableBlock({required this.head, required this.rows, this.caption = ''});
+  final List<String> head;
+  final List<List<TableCellData>> rows;
+  final String caption;
+
+  factory TableBlock.fromJson(Map<String, dynamic> j) => TableBlock(
+    head: [for (final h in (j['head'] as List? ?? const [])) h as String],
+    rows: [
+      for (final r in j['rows'] as List) [for (final c in r as List) TableCellData.fromJson(c)],
+    ],
+    caption: (j['caption'] as String?) ?? '',
+  );
+
+  /// Short values in every column but the first (rates, amounts): shown as a grid.
+  /// Otherwise each row becomes a small card, which reads better on a phone.
+  bool get isNumeric => rows.every((r) => r.skip(1).every((c) => c.text.length <= 16));
 }
 
 class FormBlock extends Block {

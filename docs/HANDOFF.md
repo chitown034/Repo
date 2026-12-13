@@ -27,7 +27,7 @@ Resources, Tools, Contact.
 | | |
 | --- | --- |
 | Framework | Flutter 3.50+, Dart 3.14. Material is `package:material_ui`, Cupertino is `package:cupertino_ui` |
-| Version | `2.0.0+22` in `pubspec.yaml` (build number must beat whatever is live in each store) |
+| Version | `2.0.0+23` in `pubspec.yaml` (build number must beat whatever is live in each store) |
 | Android ID | `com.active_duty.active_dutyMobile` (kept from v1), targets API 36 |
 | iOS bundle ID | `com.activeduty.activedutyMobile`, team `FSUTAP9MFF` (kept from v1), iOS 15+, iPhone and iPad |
 | Tests | 40, `flutter test`; `flutter analyze` clean |
@@ -114,7 +114,7 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
 - App content matches the website as of December 4, 2026; Benefits Finder 2,357 programs (data checked
   Nov 30, 2026).
 - Store screenshots, Play graphics, listing text, privacy policy, publishing guide.
-- Google Play bundle for 2.0.0 (22) was built in a cloud session and sent to the owner **unsigned**
+- Google Play bundle for 2.0.0 (23) was built in a cloud session and sent to the owner **unsigned**
   (built files are not committed; `dist/` is git-ignored).
 
 **Not done / not verified**
