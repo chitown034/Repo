@@ -1,6 +1,6 @@
 # Encyclopedia of the second brain
 
-Generated 2026-12-13 by `bin/brain encyclopedia` from `brain/index.json` — 796 pages, 950 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
+Generated 2026-12-14 by `bin/brain encyclopedia` from `brain/index.json` — 796 pages, 950 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
 
 Jump: [#](#other) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
@@ -1657,7 +1657,7 @@ Sections: Why this file exists; The decision Steven owes, before any of this is 
 Linked from: `references/google-drive.md`, `wiki/real-estate-playbooks/ai-search-visibility.md`  
 See also: `docs/SETUP-RUNBOOK.md`, `integrations/notebooklm/README.md`
 
-### Graph engineering — 90/100
+### Graph engineering — 91/100
 the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages · week of 2026-12-13 · next: Back up 1 single point(s) of failure in the map; Put 159 idle agen  
 `eng:graph` · Engineering · newest date stamp undated  
 
@@ -2148,7 +2148,7 @@ Victor · Sync Lofty (formerly Chime), Steven's real-estate CRM since 2026-09-22
 `skill:lofty-crm-sync` · Skills · newest date stamp undated  
 See also: `wiki/ai-team/toolkit.md`
 
-### Loop engineering — 54/100
+### Loop engineering — 56/100
 whether the system gets better: loop run history, trend, regressions, untested pages · week of 2026-12-13 · next: Monitor 75 automation loop(s) with no known last run; Teach the ag  
 `eng:loop` · Engineering · newest date stamp undated  
 
@@ -2287,7 +2287,7 @@ See also: `agent:bookkeeper`, `agent:cfo-marcus`, `agent:commission-tracker`, `a
 
 ### Market & Policy Briefing — Sunday, December 6, 2026
 _As of 2026-12-06 (date of the last content change)._  
-`wiki/dashboard-ops/briefing-2026-12-06.md` · Dashboard ops · newest date stamp 2026-12-11  
+`wiki/dashboard-ops/briefing-2026-12-06.md` · Dashboard ops · newest date stamp 2026-12-14  
 Sections: What changed since Nov 29; Rates and markets; Rates & Fed; Economy & jobs; Housing; Your markets; New construction; Loan limits & credit  
 Linked from: `wiki/dashboard-ops/briefing-2026-11-29.md`  
 See also: `context/competitors.md`, `wiki/events-networking/index.md`
