@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T14:07:20Z",
- "date": "2026-12-16",
+ "generated": "2026-12-17T14:07:18Z",
+ "date": "2026-12-17",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -69,7 +69,7 @@
    "id": "bm_198db6df26",
    "category": "ops",
    "topic": "",
-   "title": "Wake the Mac runner (down ~28.4 days): run connect-all.sh",
+   "title": "Wake the Mac runner (down ~29.4 days): run connect-all.sh",
    "why": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused",
    "owner": "Derek",
    "executor": "steven",
@@ -113,7 +113,7 @@
    "id": "bm_c46fa76c49",
    "category": "revenue",
    "topic": "",
-   "title": "Decide on the clear-to-close file with no update for 71 days",
+   "title": "Decide on the clear-to-close file with no update for 72 days",
    "why": "cosBrief p1: a loan has read Clear to Close since early October with no logged update; decision card overdue",
    "owner": "Harrison",
    "executor": "steven",
@@ -133,11 +133,32 @@
    "rank": 6
   },
   {
+   "id": "bm_18a228a6eb",
+   "category": "sync",
+   "topic": "fieldy",
+   "title": "Resync the Fieldy meetings (recorded conversations) layer",
+   "why": "last stamp 2026-12-14, 3 days old, cadence 1 d",
+   "owner": "Derek",
+   "executor": "vanessa",
+   "impact": 3,
+   "effort": 1,
+   "confidence": 0.9,
+   "plan": [
+    "Run the layer's own sync (Fieldy \u2192 brain task, 6:50 AM PT, through the Fieldy connector; fieldyDesk doc on the deck)",
+    "bin/brain layers --write; confirm 'even: yes'"
+   ],
+   "source": "layers",
+   "weight": 1.0,
+   "score": 2.7,
+   "value": "high",
+   "rank": 7
+  },
+  {
    "id": "bm_3174fa2e33",
    "category": "sync",
    "topic": "drive",
    "title": "Resync the Google Drive SECOND BRAIN/ layer",
-   "why": "last stamp 2026-11-23, 23 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 24 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -151,14 +172,14 @@
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 7
+   "rank": 8
   },
   {
    "id": "bm_20cb0bfee2",
    "category": "sync",
    "topic": "notebooklm",
    "title": "Resync the NotebookLM notebooks layer",
-   "why": "last stamp 2026-11-23, 23 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 24 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -172,14 +193,14 @@
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 8
+   "rank": 9
   },
   {
    "id": "bm_89dd8bb9b4",
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 23 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 24 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -192,28 +213,6 @@
    "source": "layers",
    "weight": 1.0,
    "score": 2.7,
-   "value": "high",
-   "rank": 9
-  },
-  {
-   "id": "bm_6b1e5bf84e",
-   "category": "connect",
-   "topic": "jarvis",
-   "title": "Connect 6D Brain shows all of it",
-   "why": "the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it",
-   "owner": "Derek",
-   "executor": "vanessa",
-   "impact": 3,
-   "effort": 1,
-   "confidence": 0.8,
-   "plan": [
-    "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
-    "\u2014",
-    "Vanessa re-checks the status on the next connect report and closes the item"
-   ],
-   "source": "toolkit:connector",
-   "weight": 1.0,
-   "score": 2.4,
    "value": "high",
    "rank": 10
   }
@@ -323,29 +322,6 @@
      "value": "high",
      "rank": 4,
      "coa": "big-move"
-    },
-    {
-     "id": "bm_6b1e5bf84e",
-     "category": "connect",
-     "topic": "jarvis",
-     "title": "Connect 6D Brain shows all of it",
-     "why": "the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.8,
-     "plan": [
-      "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
-      "\u2014",
-      "Vanessa re-checks the status on the next connect report and closes the item"
-     ],
-     "source": "toolkit:connector",
-     "weight": 1.0,
-     "score": 2.4,
-     "value": "high",
-     "rank": 5,
-     "coa": "big-move"
     }
    ]
   },
@@ -403,7 +379,7 @@
      "category": "brain",
      "topic": "",
      "title": "Fix the 2 gold question(s) the brain gets wrong",
-     "why": "bench 41/43 on 2026-12-16",
+     "why": "bench 41/43 on 2026-12-17",
      "owner": "Vanessa",
      "executor": "vanessa",
      "impact": 3,
@@ -453,7 +429,7 @@
      "id": "bm_198db6df26",
      "category": "ops",
      "topic": "",
-     "title": "Wake the Mac runner (down ~28.4 days): run connect-all.sh",
+     "title": "Wake the Mac runner (down ~29.4 days): run connect-all.sh",
      "why": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused",
      "owner": "Derek",
      "executor": "steven",
@@ -476,7 +452,7 @@
      "id": "bm_c46fa76c49",
      "category": "revenue",
      "topic": "",
-     "title": "Decide on the clear-to-close file with no update for 71 days",
+     "title": "Decide on the clear-to-close file with no update for 72 days",
      "why": "cosBrief p1: a loan has read Clear to Close since early October with no logged update; decision card overdue",
      "owner": "Harrison",
      "executor": "steven",
@@ -496,11 +472,33 @@
      "rank": 2
     },
     {
+     "id": "bm_18a228a6eb",
+     "category": "sync",
+     "topic": "fieldy",
+     "title": "Resync the Fieldy meetings (recorded conversations) layer",
+     "why": "last stamp 2026-12-14, 3 days old, cadence 1 d",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.9,
+     "plan": [
+      "Run the layer's own sync (Fieldy \u2192 brain task, 6:50 AM PT, through the Fieldy connector; fieldyDesk doc on the deck)",
+      "bin/brain layers --write; confirm 'even: yes'"
+     ],
+     "source": "layers",
+     "weight": 1.0,
+     "score": 2.7,
+     "value": "high",
+     "rank": 3,
+     "coa": "risk"
+    },
+    {
      "id": "bm_3174fa2e33",
      "category": "sync",
      "topic": "drive",
      "title": "Resync the Google Drive SECOND BRAIN/ layer",
-     "why": "last stamp 2026-11-23, 23 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 24 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -514,7 +512,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 3,
+     "rank": 4,
      "coa": "risk"
     },
     {
@@ -522,7 +520,7 @@
      "category": "sync",
      "topic": "notebooklm",
      "title": "Resync the NotebookLM notebooks layer",
-     "why": "last stamp 2026-11-23, 23 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 24 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -536,7 +534,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 4,
+     "rank": 5,
      "coa": "risk"
     },
     {
@@ -544,7 +542,7 @@
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 23 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 24 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -558,7 +556,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 5,
+     "rank": 6,
      "coa": "risk"
     }
    ]
@@ -678,7 +676,7 @@
    "ref": "bm_c0311e2e58"
   },
   {
-   "q": "What should I do about: Wake the Mac runner (down ~28.4 days): run connect-all.sh?",
+   "q": "What should I do about: Wake the Mac runner (down ~29.4 days): run connect-all.sh?",
    "a": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused.",
    "action": "Wake the Mac, open Terminal in the Repo folder",
    "coa": "risk",
@@ -717,7 +715,7 @@
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-16: bench 41/43, routes 23/23, 20 stale pages, 24 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2026-12-17: bench 41/43, routes 23/23, 20 stale pages, 24 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
