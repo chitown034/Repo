@@ -1,6 +1,6 @@
 # Handoff: Hometown Hero app and Pay It Forward page
 
-Last updated: December 4, 2026.
+Last updated: December 17, 2026.
 
 This document is for whoever picks up this work next, person or AI session. It covers what exists,
 where it lives, what state it's in, the owner's standing rules, and what is still open.
@@ -30,7 +30,7 @@ Resources, Tools, Contact.
 | Version | `2.0.0+23` in `pubspec.yaml` (build number must beat whatever is live in each store) |
 | Android ID | `com.active_duty.active_dutyMobile` (kept from v1), targets API 36 |
 | iOS bundle ID | `com.activeduty.activedutyMobile`, team `FSUTAP9MFF` (kept from v1), iOS 15+, iPhone and iPad |
-| Tests | 40, `flutter test`; `flutter analyze` clean |
+| Tests | 47, `flutter test`; `flutter analyze` clean |
 
 **Where things are**
 
@@ -43,6 +43,9 @@ Resources, Tools, Contact.
 | `lib/app/org.dart` | Organization facts (phone, email, hours, links, `benefitCount`) |
 | `assets/content/site.json` | All website pages, converted |
 | `assets/content/benefits.json` | Benefits Finder data (2,357 programs, 52 state guides) |
+| `assets/content/calculators.json` | Data for the Tax (SB 296) and Pay (2027 military pay) calculators, from the website's scripts |
+| `lib/screens/tools/calculators_screen.dart`, `lib/logic/calculators.dart` | Six calculators: Payment, Fee, BAH, Rating, Tax, Pay |
+| `lib/widgets/data_table_view.dart` | Website tables: numeric grid or one card per row |
 | `assets/tools/career_command_center.html` | Career Command Center (runs in a WebView) |
 | `tool/content/` | Website refresh pipeline (see section 4) |
 | `store/` | App Store and Google Play screenshots, Play icon and feature graphic, `LISTING.md` listing text |
@@ -81,7 +84,8 @@ tool/content/refresh.sh
 flutter test
 ```
 
-`refresh.sh` downloads every page in the sitemap (plus `terms-and-conditions`,
+`refresh.sh` also rebuilds `assets/content/calculators.json` (`calc_data.py`) and fails loudly if the
+website's calculator scripts change shape. It downloads every page in the sitemap (plus `terms-and-conditions`,
 `why-do-you-want-this-job`, `veteran-services-by-state`, which the sitemap leaves out), converts them
 (`convert.py`) and reapplies the app's edits (`app_edits.py`): no street address, "Temecula" never as
 the organization's location, footer text removed, sentences split around links rejoined, empty
@@ -111,7 +115,8 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
 ## 6. Status
 
 **Done and pushed**
-- App content matches the website as of December 4, 2026; Benefits Finder 2,357 programs (data checked
+- App content matches the website as of December 13, 2026 (its December 12 update: 2027 VA rates,
+  SB 296 property tax and 2027 military pay calculators, tables on 13 pages); Benefits Finder 2,357 programs (data checked
   Nov 30, 2026).
 - Store screenshots, Play graphics, listing text, privacy policy, publishing guide.
 - Google Play bundle for 2.0.0 (23) was built in a cloud session and sent to the owner **unsigned**
