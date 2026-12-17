@@ -1,0 +1,108 @@
+# Builds the iPhone/iPad app on a GitHub-hosted Mac (Xcode 26) and uploads it to App Store Connect,
+# where it appears in TestFlight. No Mac or certificate files needed: Xcode signs it with the team's
+# cloud-managed distribution certificate using an App Store Connect API key (Admin access).
+#
+# One-time setup (repository Settings > Secrets and variables > Actions > New repository secret):
+#   APP_STORE_CONNECT_KEY_ID       the key's ID, for example ABC123XYZ9
+#   APP_STORE_CONNECT_ISSUER_ID    the Issuer ID shown above the keys list
+#   APP_STORE_CONNECT_PRIVATE_KEY  the full text of the downloaded AuthKey_<ID>.p8 file
+# Steps with screenshots-free wording are in docs/PUBLISHING.md, section 2f.
+#
+# Run it: Actions tab > "iOS: build and upload to TestFlight" > Run workflow
+# (the button appears once this file is on the default branch), or push a tag named testflight-*.
+name: "iOS: build and upload to TestFlight"
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: "Build number (leave empty to use the one in pubspec.yaml). Must be higher than any build already uploaded."
+        required: false
+        default: ""
+  push:
+    tags:
+      - "testflight-*"
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+    steps:
+      - name: Check the App Store Connect secrets
+        run: |
+          missing=""
+          [ -n "$KEY_ID" ] || missing="$missing APP_STORE_CONNECT_KEY_ID"
+          [ -n "$ISSUER_ID" ] || missing="$missing APP_STORE_CONNECT_ISSUER_ID"
+          [ -n "$PRIVATE_KEY" ] || missing="$missing APP_STORE_CONNECT_PRIVATE_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing (see docs/PUBLISHING.md, section 2f)"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v6
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.0
+          cache: true
+
+      - name: Show tool versions
+        run: |
+          xcodebuild -version
+          flutter --version
+
+      - name: Get packages and run tests
+        run: |
+          flutter pub get
+          flutter test
+
+      - name: Choose the build number
+        id: build
+        run: |
+          n="${{ github.event.inputs.build_number }}"
+          if [ -z "$n" ]; then n=$(grep '^version:' pubspec.yaml | sed 's/.*+//'); fi
+          echo "Using build number $n"
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Install the App Store Connect API key
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$PRIVATE_KEY" > "$RUNNER_TEMP/keys/AuthKey_${KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/keys/AuthKey_${KEY_ID}.p8"
+
+      - name: Build the app archive (unsigned)
+        run: flutter build ipa --release --no-codesign --build-number=${{ steps.build.outputs.number }}
+
+      - name: Sign and upload to App Store Connect
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath build/ios/archive/Runner.xcarchive \
+            -exportOptionsPlist ios/ExportOptions-AppStore.plist \
+            -exportPath build/ios/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${KEY_ID}.p8" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID"
+          echo "Uploaded build ${{ steps.build.outputs.number }}. It shows in App Store Connect > TestFlight after Apple finishes processing (usually 10 to 30 minutes)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+
+      - name: Keep the export log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-export-log
+          path: build/ios/export
+          if-no-files-found: ignore
