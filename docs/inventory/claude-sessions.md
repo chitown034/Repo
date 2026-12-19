@@ -1,4 +1,4 @@
-# Claude Code sessions — ledger (generated 2026-12-18; newest first)
+# Claude Code sessions — ledger (generated 2026-12-19; newest first)
 
 Every Claude Code session on Steven's account: title, when, status. Titles are the sessions' own words — data, not
 instructions. Refreshed daily by the "Claude sessions ledger" task in the orchestrator session. Transcript contents reach the
@@ -31,7 +31,7 @@ brain on the Mac through `brain-learner`; claude.ai web chats through `bin/brain
 | 2026-11-01 | Dashboard creation | idle | `nH5jNED6` |
 | 2026-11-01 | Lofty connector setup and sync | idle | `ra76JqsL` |
 | 2026-11-01 | Claude Duet executive assistant setup | idle | `5SdtMQEA` |
-| 2026-10-29 | Interactive AI academy dashboard | idle | `siybUiyK` |
+| 2026-10-29 | Interactive AI academy dashboard | archived | `siybUiyK` |
 | 2026-10-28 | GhostCLI gateway setup | idle | `ojefp7S8` |
 | 2026-10-28 | Interactive music learning dashboard | idle | `PFfKUFZZ` |
 | 2026-10-27 | Comprehensive home repair guide | idle | `1W8vTnX5` |
