@@ -1,0 +1,110 @@
+/* app114: Loan Advisor — borrower & property rules by program (part 3, uses L3 from app112):
+   · Non-Occupant Co-Borrower Rules — Fannie Mae (DU 95% / manual 90%, occupant-only DTI 43% and the first 5% rule on manual files),
+     FHA (75%, or 96.5% for family members), VA joint loan (guaranty on the veteran's portion), USDA (all applicants occupy).
+   · Large-Deposit & Gift Sourcing Checker — Fannie large deposit (> 50% of monthly qualifying income), FHA (> 1% of the adjusted value, ⚑),
+     gift minimum-contribution rules by LTV / units / occupancy, verified funds after unsourced deposits.
+   · Manufactured-Home Eligibility — Fannie, FHA (⚑ where unverified), VA (⚑), USDA (7 CFR 3555.208) side by side.
+   · Rent-Back / Post-Closing Occupancy — seller rent-back days vs the 60-day occupancy deadline, per-diem rent, overlays (⚑).
+   Verify against the current guide/AE. No network fetches. */
+Object.assign(LX_SRC,{
+ fmNOCB:["Fannie Mae non-occupant borrowers (purchase, limited cash-out, cash-out): DU max LTV/CLTV/HCLTV 95%; manual 90% (105% CLTV with Community Seconds where allowed); manual underwriting: DTI on the occupying borrower's income alone ≤ 43% and the occupant makes the first 5% of the down payment from own funds unless LTV ≤ 80% or a 1-unit purchase that meets the gift / grant rules","Fannie Mae Selling Guide B2-2-04 (09/02/2020)","v"],
+ fhaNOCB:["FHA non-occupying co-borrower: maximum LTV 75%; up to 96.5% when the borrowers are family members (not when a family-member seller will be the non-occupying co-borrower); above 75% limited to one unit","HUD 4000.1 II.A.2.b (hud.gov not reachable 2026-12-20; checked against consistent copies of the handbook text and HUD 4155.1 archive)","v"],
+ vaJoint:["VA joint loan with a non-veteran who is not the spouse: the guaranty is computed only on the portion of the loan allocable to the veteran","38 CFR 36.4308; VA Pamphlet 26-7 Ch. 7 (checked via VA pamphlet excerpts)","v"],
+ vaJointDown:["Down payment lenders require on the non-veteran's portion of a joint VA loan","Lender / investor overlay","p"],
+ usdaAll:["USDA Guaranteed: applicants must agree to occupy the dwelling as a principal residence (non-occupant co-borrowers are not a fit)","7 CFR 3555.151(c) (eCFR, current to 2026-12-17)","v"],
+ fmLarge:["Fannie Mae large deposit = a single deposit over 50% of total monthly qualifying income. Purchase: if the funds are needed, document an acceptable source; otherwise reduce verified funds by the unsourced amount. Refinance: no explanation needed (borrowed funds must still be considered). Only the unsourced portion counts toward the test","Fannie Mae Selling Guide B3-4.2-02 (12/14/2022)","v"],
+ fmStmts:["Asset statements: purchase — most recent full two months (60 days); refinance — most recent full month","Fannie Mae Selling Guide B3-4.2-01 (05/04/2022)","v"],
+ fhaLarge:["FHA large deposit: explain and document recent deposits over 1% of the Adjusted Value (lower of price or appraised value)","HUD 4000.1 II.A.4.d (hud.gov not reachable; only secondary summaries found)","p"],
+ vaLarge:["VA / USDA large-deposit thresholds","VA Pamphlet 26-7; HB-1-3555 — lender overlay","p"],
+ fmGift:["Fannie Mae gifts: allowed for principal residence and second home, not investment property. LTV/CLTV ≤ 80%: no own-funds minimum. Over 80%: 1-unit principal residence none; 2–4-unit principal residence or second home 5% from the borrower's own funds. Donor: a relative or familial relationship, not an interested party; a gift of equity cannot be used for reserves","Fannie Mae Selling Guide B3-4.3-04 (02/04/2026)","v"],
+ govGift:["FHA / VA / USDA gift donor, documentation and transfer rules","HUD 4000.1; VA Pamphlet 26-7; HB-1-3555 — not re-checked in this pass","p"],
+ fmMH:["Fannie Mae manufactured home: built to the HUD code (standards of June 15, 1976, 24 CFR 3280) with the HUD data plate or certification labels; permanent chassis; at least 12 ft wide and 400 sq ft above-grade finished area; attached to a permanent foundation; one-unit, no ADU; towing hitch, wheels and axles removed; the home and land legally real property","Fannie Mae Selling Guide B2-3-02 (02/04/2026); B5-2-02 (12/10/2025)","v"],
+ fhaMH:["FHA manufactured home: built after June 15, 1976; at least 400 sq ft; permanent foundation certified by an engineer under the Permanent Foundations Guide for Manufactured Housing; classified as real estate","HUD 4000.1; ML 2009-16 (hud.gov not reachable; summaries only)","p"],
+ vaMH:["VA manufactured home: permanent foundation, real property, lender overlays","VA Pamphlet 26-7 Ch. 7 — not re-checked","p"],
+ usdaMH:["USDA manufactured home: new unit, or an existing unit only if FMHCSS-built with HUD label + data plate, on a permanent foundation, never installed on another homesite and unaltered (or already Agency-financed / REO); no site-only purchase; furniture not financed","7 CFR 3555.208 (eCFR, current to 2026-12-17)","v"],
+ fmOcc60:["Principal residence: occupied within 60 days after signing the security instrument and for at least one year","Fannie Mae Selling Guide B2-1.1-01 (11/04/2026)","v"],
+ rentBack:["Seller rent-back length, deposit, lease form and insurance — lender / investor overlays and the purchase-contract forms","Lender overlay; C.A.R. forms (confirm the current form and when a lease is needed)","p"]
+});
+
+/* ======================= 8) Non-Occupant Co-Borrower Rules ======================= */
+ADV.nocb=s=>{const price=LX.p(s.price),down=Math.min(100,LX.p(s.down)),loan=price*(1-down/100),ltv=price?loan/price*100:0,piti=LX.p(s.piti);const oi=LX.p(s.occInc),od=LX.p(s.occDebt),ni=LX.p(s.nocbInc),nd=LX.p(s.nocbDebt),units=Math.max(1,Math.round(LX.p(s.units,1)||1));
+ const dtiAll=(oi+ni)?(piti+od+nd)/(oi+ni)*100:NaN,dtiOcc=oi?(piti+od)/oi*100:NaN;const fam=!!s.family,aus=s.uw!=="manual",ownFunds=LX.p(s.own);
+ const P=[];
+ {const max=aus?95:90;const w=[`Max LTV ${max}% (${aus?"DU":"manual"}) — this file ${LX.pc(ltv,1)}.`];let st=ltv<=max?"fit":"no";
+  if(!aus){if(!(dtiOcc<=43)){st="no";w.push(`Occupant-only DTI ${LX.pc(dtiOcc,1)} > 43%.`)}else w.push(`Occupant-only DTI ${LX.pc(dtiOcc,1)} ≤ 43%.`);if(ltv>80&&!(units===1&&s.giftOK)&&ownFunds<5){st="no";w.push("Occupant must pay the first 5% from own funds.")}}
+  else w.push(`Combined DTI ${LX.pc(dtiAll,1)} — DU weighs every borrower.`);P.push({n:"Conventional (Fannie Mae)",st,w,src:"fmNOCB"})}
+ {const max=fam?96.5:75;const w=[`Max LTV ${max}% (${fam?"family member":"not family"}) — this file ${LX.pc(ltv,1)}.`];let st=ltv<=max?"fit":"no";if(ltv>75&&units>1){st="no";w.push("Above 75% LTV only one-unit properties.")}if(fam&&s.famSeller){st=ltv<=75?st:"no";w.push("Family-member seller as the non-occupying co-borrower: the 96.5% exception does not apply.")}
+  P.push({n:"FHA",st,w,src:"fhaNOCB"})}
+ {const w=["Non-veteran, non-spouse co-borrower: VA guaranty covers only the veteran's portion.","Expect a down payment on the non-veteran portion ⚑ lender."];const half=loan/2;w.push(`Veteran's portion if split 50/50: ${LX.m(half)}.`);P.push({n:"VA (joint loan)",st:s.vet?"check":"no",w:s.vet?w:["Needs a VA-eligible veteran on the loan."],src:"vaJoint"})}
+ P.push({n:"USDA",st:"no",w:["Applicants must occupy the home as their principal residence — use another program."],src:"usdaAll"});
+ return{loan,ltv,dtiAll,dtiOcc,P}};
+ADV_T.push({id:"nocb",g:"Programs & Qualifying",n:"Non-Occupant Co-Borrower Rules",kw:"non-occupant co-borrower nonoccupant co-signer parent cosigner family member guarantor joint loan va non veteran fha 75% 96.5%",
+ d:()=>({price:600000,down:5,units:1,piti:4200,occInc:6500,occDebt:450,nocbInc:9000,nocbDebt:2600,uw:"du",family:true,famSeller:false,giftOK:true,own:0,vet:false}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Loan</div>${advF("price","Price $",s.price)}${advF("down","Down %",s.down)}${advF("units","Units",s.units)}${advF("piti","New PITIA $/mo",s.piti)}${advF("uw","Underwriting",s.uw,{sel:[["du","DU / AUS"],["manual","Manual"]]})}
+ <div class="adv-sec">Occupying borrower</div>${advF("occInc","Monthly income $",s.occInc)}${advF("occDebt","Monthly debts $",s.occDebt)}${advF("own","Own funds toward down % of price",s.own)}${advF("giftOK","1-unit purchase meeting gift rules",s.giftOK,{chk:true})}${advF("vet","Occupant is a VA-eligible veteran",s.vet,{chk:true})}
+ <div class="adv-sec">Non-occupant co-borrower</div>${advF("nocbInc","Monthly income $",s.nocbInc)}${advF("nocbDebt","Monthly debts (incl. own housing) $",s.nocbDebt)}${advF("family","Family member",s.family,{chk:true})}${advF("famSeller","…who is also the seller",s.famSeller,{chk:true})}</div>`,
+ o:s=>{const R=ADV.nocb(s);return`<div class="adv-kpis">${advK(LX.pc(R.ltv,1),"LTV","navy")}${advK(LX.pc(R.dtiAll,1),"DTI, all borrowers")}${advK(LX.pc(R.dtiOcc,1),"DTI, occupant only",R.dtiOcc>43?"bad":"good")}</div>
+  ${axHBars([{l:"Occupant only",v:isFinite(R.dtiOcc)?R.dtiOcc:0,c:AX.C[0]},{l:"All borrowers",v:isFinite(R.dtiAll)?R.dtiAll:0,c:AX.C[1]},{l:"Manual occupant cap",v:43,c:"var(--warn)"}],{fmt:v=>(+v).toFixed(1)+"%"})}
+  <div class="l3-prog">${R.P.map((p,i)=>`<div class="l3-pc ${p.st}" style="animation-delay:${i*70}ms"><h4>${esc(p.n)} ${L3.st(p.st)}</h4><ul>${p.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+  <div class="adv-warn">The co-borrower signs the note and is fully liable; the new payment shows on their credit and counts in their own future DTI. Verify against the current guide/AE.</div>${l3Src(["fmNOCB","fhaNOCB","vaJoint","vaJointDown","usdaAll"])}`},
+ b:()=>L3.after("nocb"),txt:s=>{const R=ADV.nocb(s);return`Non-occupant co-borrower check (LTV ${LX.pc(R.ltv,1)}, occupant DTI ${LX.pc(R.dtiOcc,1)}):\n`+R.P.map(p=>`${p.n}: ${p.st}`).join("\n")+"\nVerify against the current guide/AE."}});
+
+/* ======================= 9) Large-Deposit & Gift Sourcing Checker ======================= */
+ADV.deposit=s=>{const inc=LX.p(s.inc),price=LX.p(s.price),appr=LX.p(s.appr)||price,adj=Math.min(price||appr,appr||price),prog=s.prog||"conv",purch=s.purp!=="refi";
+ const thrF=inc*0.5,thrH=adj*0.01;const thr=prog==="conv"?thrF:prog==="fha"?thrH:NaN;const D=[1,2,3,4,5].map(i=>({i,amt:LX.p(s["d"+i]),src:!!s["s"+i],note:s["n"+i]||""})).filter(d=>d.amt>0);
+ D.forEach(d=>{d.large=isFinite(thr)&&d.amt>thr;d.need=d.large&&!d.src&&purch});const unsourced=D.filter(d=>d.need).reduce((a,d)=>a+d.amt,0);
+ const bal=LX.p(s.bal),needed=LX.p(s.needed),verified=Math.max(0,bal-unsourced);
+ const ltv=LX.p(s.ltv),units=Math.max(1,Math.round(LX.p(s.units,1)||1)),occ=s.occ||"pri",gift=LX.p(s.gift);let minPct=0,giftOK=true,gw="";
+ if(occ==="inv"){giftOK=false;gw="Gifts are not allowed on an investment property (Fannie)."}else if(ltv<=80){gw="LTV ≤ 80%: all funds may come from a gift."}else if(occ==="pri"&&units===1){gw="1-unit principal residence: no own-funds minimum; the gift can cover everything."}else{minPct=5;gw="2–4-unit principal residence or second home over 80% LTV: 5% of the price from the borrower's own funds first."}
+ const ownNeed=price*minPct/100;return{thr,thrF,thrH,D,unsourced,verified,needed,short:Math.max(0,needed-verified-(giftOK?gift:0)),giftOK,gw,minPct,ownNeed,purch,prog}};
+ADV_T.push({id:"deposit",g:"Closing & Funds",n:"Large Deposits & Gift Funds",kw:"large deposit sourcing bank statement deposit explanation letter gift funds gift letter donor minimum contribution seasoning source of funds",
+ d:()=>({prog:"conv",purp:"pur",inc:9000,price:600000,appr:600000,occ:"pri",units:1,ltv:90,bal:72000,needed:78000,gift:15000,d1:6200,s1:false,n1:"Transfer from savings",d2:3500,s2:true,n2:"Tax refund",d3:"",s3:false,n3:"",d4:"",s4:false,n4:"",d5:"",s5:false,n5:""}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">File</div>${advF("prog","Program",s.prog,{sel:[["conv","Conventional (Fannie)"],["fha","FHA"],["va","VA"],["usda","USDA"]]})}${advF("purp","Transaction",s.purp,{sel:[["pur","Purchase"],["refi","Refinance"]]})}${advF("inc","Total monthly qualifying income $",s.inc)}${advF("price","Price $",s.price)}${advF("appr","Appraised value $",s.appr)}${advF("occ","Occupancy",s.occ,{sel:[["pri","Primary"],["sec","Second home"],["inv","Investment"]]})}${advF("units","Units",s.units)}${advF("ltv","LTV / CLTV %",s.ltv)}
+ <div class="adv-sec">Funds</div>${advF("bal","Verified balance on statements $",s.bal)}${advF("needed","Needed: down + costs + reserves $",s.needed)}${advF("gift","Gift amount $",s.gift)}
+ <div class="adv-sec">Deposits on the statements</div>${[1,2,3,4,5].map(i=>advF("d"+i,"Deposit "+i+" $",s["d"+i])+advF("n"+i,"Note",s["n"+i],{t:"text"})+advF("s"+i,"Sourced / documented",s["s"+i],{chk:true})).join("")}</div>`,
+ o:s=>{const R=ADV.deposit(s);const thrTxt=R.prog==="conv"?`Fannie: > 50% of monthly income = ${LX.m(R.thrF)}`:R.prog==="fha"?`FHA ⚑: > 1% of adjusted value = ${LX.m(R.thrH)}`:"VA/USDA threshold: lender overlay ⚑";
+  return`<div class="adv-kpis">${advK(isFinite(R.thr)?LX.m(R.thr):"⚑","large-deposit threshold","navy")}${advK(String(R.D.filter(d=>d.large).length),"large deposits")}${advK(LX.m(R.unsourced),"unsourced (reduces funds)",R.unsourced?"bad":"good")}${advK(LX.m(R.short),"short to close",R.short?"bad":"good")}</div>
+  <p class="sm">${esc(thrTxt)}${R.purch?"":" · Refinance: large deposits need no explanation (borrowed funds still count)."}</p>
+  ${R.D.length?axHBars(R.D.map(d=>({l:"Deposit "+d.i+(d.note?" — "+d.note:""),v:d.amt,c:d.need?"var(--bad)":d.large?"var(--warn)":"var(--good)",note:d.need?"source it":d.large?"sourced":"under threshold"}))):'<p class="adv-note">No deposits entered.</p>'}
+  ${axWaterfall([{l:"Statement balance",v:LX.p(s.bal)},{l:"Unsourced large deposits",v:-R.unsourced},{l:"Gift",v:R.giftOK?LX.p(s.gift):0},{l:"Funds usable",t:true},{l:"Needed to close",v:-R.needed},{l:"Left over (short if negative)",t:true}],{aria:"Funds after sourcing"})}
+  <div class="${R.giftOK?"adv-warn":"adv-alert"}"><b>Gift rule:</b> ${esc(R.gw)}${R.minPct?` Own funds needed first: ${LX.m(R.ownNeed)}.`:""} Gift letter, donor's ability and the transfer must be documented.</div>
+  ${l3Src(["fmLarge","fmStmts","fhaLarge","vaLarge","fmGift","govGift"])}`},
+ b:()=>L3.after("deposit"),txt:s=>{const R=ADV.deposit(s);return`Large deposits: ${R.D.filter(d=>d.large).length} over the threshold (${isFinite(R.thr)?LX.m(R.thr):"lender overlay"}); unsourced ${LX.m(R.unsourced)}; short to close ${LX.m(R.short)}.\nGift: ${R.gw}\nVerify against the current guide/AE.`}});
+
+/* ======================= 10) Manufactured-Home Eligibility ======================= */
+ADV.mfg=s=>{const yr=LX.p(s.year),w=LX.p(s.width),sq=LX.p(s.sqft);const pre76=yr>0&&yr<1976||(yr===1976&&!s.after615);const C=[
+ ["HUD code (after June 15, 1976) + data plate / labels",!pre76&&yr>0&&!!s.label],["Permanent foundation (certified)",!!s.found],["Home + land titled as real property",!!s.realp],["≥12 ft wide",w>=12],["≥400 sq ft",sq>=400],["Never moved from first site",!s.moved],["Hitch, wheels, axles removed",!!s.axles],["One unit, no ADU",!s.adu]];
+ const ok=k=>C[k][1];const P=[];
+ P.push({n:"Conventional (Fannie)",st:[0,1,2,3,4,6,7].every(ok)?"fit":"no",miss:[0,1,2,3,4,6,7].filter(k=>!ok(k)).map(k=>C[k][0]),src:"fmMH"});
+ P.push({n:"FHA",st:[0,1,2,4].every(ok)?"check":"no",miss:[0,1,2,4].filter(k=>!ok(k)).map(k=>C[k][0]).concat(ok(5)?[]:["Moved homes: FHA lender overlay ⚑"]),src:"fhaMH"});
+ P.push({n:"VA",st:[0,1,2].every(ok)?"check":"no",miss:[0,1,2].filter(k=>!ok(k)).map(k=>C[k][0]).concat(["VA / lender overlays ⚑"]),src:"vaMH"});
+ const uNew=s.isNew;P.push({n:"USDA",st:uNew?([1,2].every(ok)?"fit":"no"):([0,1,5].every(ok)&&!s.altered?"fit":"no"),miss:(uNew?[1,2]:[0,1,5]).filter(k=>!ok(k)).map(k=>C[k][0]).concat(!uNew&&s.altered?["Existing unit altered since installation"]:[]),src:"usdaMH"});
+ return{C,P,score:C.filter(c=>c[1]).length}};
+ADV_T.push({id:"mfg",g:"Programs & Qualifying",n:"Manufactured-Home Eligibility",kw:"manufactured home mobile home eligibility hud code 1976 permanent foundation real property single wide double wide fha va usda fannie mh advantage",
+ d:()=>({year:1998,after615:true,label:true,found:true,realp:true,width:24,sqft:1350,moved:false,axles:true,adu:false,isNew:false,altered:false}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">The home</div>${advF("year","Year built",s.year)}${advF("after615","1976: built after June 15",s.after615,{chk:true})}${advF("label","HUD data plate / certification labels",s.label,{chk:true})}${advF("width","Width (ft)",s.width)}${advF("sqft","Finished sq ft",s.sqft)}${advF("isNew","New unit (USDA)",s.isNew,{chk:true})}
+ <div class="adv-sec">Installation and title</div>${advF("found","Permanent foundation certified",s.found,{chk:true})}${advF("realp","Home + land legally real property",s.realp,{chk:true})}${advF("axles","Hitch, wheels, axles removed",s.axles,{chk:true})}${advF("moved","Moved from its first site",s.moved,{chk:true})}${advF("altered","Altered since installation",s.altered,{chk:true})}${advF("adu","Has an ADU",s.adu,{chk:true})}</div>`,
+ o:s=>{const R=ADV.mfg(s);return`<div class="adv-kpis">${advK(R.score+" / "+R.C.length,"property checks met","navy")}${advK(String(R.P.filter(p=>p.st==="fit").length),"programs that fit",R.P.some(p=>p.st==="fit")?"good":"bad")}</div>
+  <div class="lx-tl">${R.C.map(([l,v])=>`<div class="${v?"ok":"no"}"><b>${v?"✓":"✗"}</b><span>${esc(l)}</span></div>`).join("")}</div>
+  <div class="l3-prog">${R.P.map((p,i)=>`<div class="l3-pc ${p.st}" style="animation-delay:${i*70}ms"><h4>${esc(p.n)} ${L3.st(p.st)}</h4><ul>${p.miss.length?p.miss.map(m=>`<li>${esc(m)}</li>`).join(""):"<li>No gaps on these checks.</li>"}</ul></div>`).join("")}</div>
+  <div class="adv-warn">Chattel (home-only) loans are outside these programs. Appraisal needs manufactured-home comparables. Verify against the current guide/AE.</div>${l3Src(["fmMH","fhaMH","vaMH","usdaMH"])}`},
+ b:()=>L3.after("mfg"),txt:s=>{const R=ADV.mfg(s);return`Manufactured home: ${R.score}/${R.C.length} checks met.\n`+R.P.map(p=>`${p.n}: ${p.st}${p.miss.length?" — "+p.miss.join("; "):""}`).join("\n")+"\nVerify against the current guide/AE."}});
+
+/* ======================= 11) Rent-Back / Post-Closing Occupancy ======================= */
+ADV.rentback=s=>{const close=L3D.d(s.close)||L3D.d(LX.iso(new Date())),days=Math.max(0,Math.round(LX.p(s.days))),occD=Math.max(0,Math.round(LX.p(s.occ,60))),move=Math.max(0,Math.round(LX.p(s.move)));
+ const piti=LX.p(s.piti),rate=s.perDay===""||s.perDay==null?piti/30:LX.p(s.perDay),deadline=L3D.add(close,occD),out=L3D.add(close,days),moveIn=L3D.add(out,move),slack=Math.round((deadline-moveIn)/864e5),cap=LX.p(s.cap);
+ const flags=[];if(slack<0)flags.push(`Buyer moves in ${-slack} days after the ${occD}-day occupancy deadline — occupancy / fraud risk; restructure.`);if(cap&&days>cap)flags.push(`Rent-back ${days} days exceeds the lender's ${cap}-day overlay ⚑.`);if(days>=30)flags.push("30+ days: use a written lease-after-sale form and confirm insurance (seller as tenant).");
+ return{close,deadline,out,moveIn,slack,rent:rate*days,rate,flags,days,occD}};
+ADV_T.push({id:"rentback",g:"Closing & Funds",n:"Rent-Back / Post-Closing Occupancy",kw:"rent back rentback seller rent back leaseback post closing occupancy seller in possession 60 days occupancy deadline",
+ d:()=>({close:LX.iso(L3D.add(new Date(),30)),days:21,occ:60,move:3,piti:4300,perDay:"",cap:"",prog:"conv"}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Dates</div>${advF("close","Closing (security instrument signed)",s.close,{t:"date"})}${advF("days","Seller rent-back days",s.days)}${advF("move","Buyer move-in after seller leaves (days)",s.move)}${advF("occ","Occupancy deadline (days after signing)",s.occ)}${lxPH("cap","Lender rent-back limit (days)",s.cap)}
+ <div class="adv-sec">Rent</div>${advF("piti","Buyer's PITIA $/mo",s.piti)}${advF("perDay","Rent per day $ (blank = PITIA ÷ 30)",s.perDay)}${advF("prog","Program",s.prog,{sel:[["conv","Conventional"],["fha","FHA"],["va","VA"],["usda","USDA"]]})}</div>`,
+ o:s=>{const R=ADV.rentback(s);const span=Math.max(R.occD,R.days+LX.p(s.move))||1;const pct=x=>Math.max(0,Math.min(100,x/span*100));
+  return`<div class="adv-kpis">${advK(L3D.fmt(R.deadline),"occupancy deadline","navy")}${advK(L3D.fmt(R.moveIn),"buyer moves in")}${advK(R.slack+" days",R.slack>=0?"to spare":"late",R.slack>=0?"good":"bad")}${advK(LX.m(R.rent),"rent for "+R.days+" days ("+LX.m2(R.rate)+"/day)")}</div>
+  <div class="ax-hb" role="list" aria-label="Rent-back timeline"><div class="lb">Seller in possession</div><div class="tr"><div class="br ax-go" style="left:0;width:${pct(R.days).toFixed(1)}%;background:var(--ax-c2)"></div></div><div class="vl">${R.days} d</div>
+  <div class="lb">Buyer move-in</div><div class="tr"><div class="br ax-go" style="left:${pct(R.days).toFixed(1)}%;width:${Math.max(0.6,pct(LX.p(s.move))).toFixed(1)}%;background:var(--ax-c1)"></div></div><div class="vl">day ${R.days+LX.p(s.move)}</div>
+  <div class="lb">Occupancy window</div><div class="tr"><div class="br ax-go" style="left:0;width:${pct(R.occD).toFixed(1)}%;background:color-mix(in srgb,var(--good) 45%,transparent)"></div></div><div class="vl">${R.occD} d</div></div>
+  ${R.flags.length?`<div class="adv-alert"><ul style="margin:0 0 0 18px">${R.flags.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:'<div class="adv-warn">Within the occupancy window.</div>'}
+  <div class="adv-warn">The buyer must intend to occupy and move in within the program window (${s.prog==="va"?"VA: reasonable time, generally 60 days":s.prog==="usda"?"USDA: principal residence":"60 days after signing"}). Long rent-backs can make the loan look like an investment purchase. Hold the seller's deposit in escrow, add the seller as tenant on insurance, and have the agents use the current C.A.R. form ⚑.</div>
+  ${l3Src(["fmOcc60","occFHA","vaOcc","usdaAll","rentBack"])}`},
+ b:()=>L3.after("rentback"),txt:s=>{const R=ADV.rentback(s);return`Rent-back ${R.days} days → buyer moves in ${L3D.fmt(R.moveIn)}; occupancy deadline ${L3D.fmt(R.deadline)} (${R.slack} days to spare). Rent ≈ ${LX.m(R.rent)}.\nVerify lender overlays.`}});

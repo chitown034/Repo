@@ -254,6 +254,23 @@ Operate → ⭐ 7-Star Client Journey: every client tracked Lead → Consult →
 - **Loan Limits page** (app56). **Loan Step Automation Engine + Daily Automation Stack** (app62): 40 steps each with trigger/automation/owner/gate/SLA; file tracker fires automations; one-button daily stack.
 - Seats +16, runbooks +15, playbooks +6, agent tools +20. Coverage grid: 89 processes, 100% owned.
 
+## 2026-12-20 — Loan Advisor part 3 (13 tools) + 4 desk pages
+- **New Loan Advisor tabs** (app112–app115, registered in app116; every rule cites its source with "verify against current guide/AE"; ⚑ = editable placeholder that could not be verified from a primary source):
+  - Programs & Qualifying: All-Program Eligibility Router (Conv/FHA/VA/USDA/Jumbo/Non-QM with next-tool buttons), Mortgage Insurance Comparator (BPMI/LPMI/single/split quotes ⚑; FHA UFMIP+MIP, VA fee, USDA fees; horizon cost + APR), Non-Occupant Co-Borrower Rules, Manufactured-Home Eligibility, Second Home vs Investment Property.
+  - Rate & Lock: LLPA Explainer — paste the current Fannie LLPA matrix (grid values ⚑; the site could not be reached from here).
+  - Closing & Funds (new group): Closing Date & Prepaid Interest (per diem, first payment, CD received-by/mailed-by, LE timing per 12 CFR 1026.19), Appraisal-Gap Coverage, Escrow-Waiver Cost, Large Deposits & Gift Funds, Rent-Back / Post-Closing Occupancy.
+  - Refi & Equity Tests: Divorce / Equity Buyout (LCOR per B2-1.3-02). Purchase: Down-Payment Savings Timeline.
+  - Not duplicated: condo warrantability → HOA & Condo Review Desk; rapid rescore → Credit Simulator; MID/SALT → existing tax tab; Coverage links to them.
+  - AI tools adv_program_router, adv_mi_compare, adv_prepaid_interest, adv_appraisal_gap, adv_large_deposit_gift, adv_nonoccupant_coborrower. Cross-links on Closings, Programs, HOA desk, Assistance.
+- **New desk pages** (app140–app143, registered in app144; data stays in this browser; nothing is sent; drafts carry DRAFT + NMLS + Equal Housing):
+  - **Scenario Log** (#scenlog): rate-sheet-free log of scenarios with typed illustrative rate, APR estimate, index on the day, status, follow-up, side-by-side compare, CSV.
+  - **Co-Marketing Planner** (#comarket): proportional cost split with a referral partner; anything above your share is flagged (RESPA §8, 12 CFR 1024.14(b),(e),(g)(1)(vi),(g)(2); CFPB RESPA FAQs); compliance checklist and review packet. Educational, not legal advice.
+  - **Past-Client Review Queue** (#reviewq): whole book ranked by anniversaries, PMI 80/78% dates, FHA MIP end, VA IRRRL seasoning, rate vs index, equity; opens Annual Review / Refi Hunter.
+  - **Document Age & Expiration Tracker** (#docage): Fannie B1-1-03 (4 months), B3-3.1-04 (VVOE 10 business days / 120 days self-employed), B4-1.2-04 (appraisal 12 months, update after 4); FHA/VA/USDA periods ⚑.
+  - Not added because they already exist: needs-list by program (Doc Processing → Checklist builder), lock tracker (Rate Lock Desk), TRID calendar (Closings / Compliance Clock).
+  - AI tools desk_document_age, desk_comarket_split, desk_review_queue, desk_scenario_log.
+- Tests: `tests/loanadv3.test.js`, `tests/vanessa-adds.test.js`.
+
 ## v156 — 2026-12-20 — Loan Advisor: 23 more tools, Factors Driving Rates, data refresh
 - **New Loan Advisor tabs** (app107–app111; each lists its sources with "verify against current guide/AE"; ⚑ marks an editable placeholder that could not be verified from a primary source):
   - Programs & Qualifying: Max Purchase Price by Program, Cash-to-Close Estimator, Seller Concession Limits, Self-Employed & Rental Income, DSCR Investor Qualifier, 203(k) / HomeStyle ARV, VA Entitlement & Second VA Loan, VA Residual Income, Student-Loan Payment Rules, California Escrow Estimator (Prop 13, supplemental bills, Reg X cushion), CalHFA / DPA Checklist (all CalHFA figures ⚑ — calhfa.ca.gov was not reachable), Occupancy Classifier, Construction-to-Perm & Interest-Only.

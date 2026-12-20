@@ -51444,6 +51444,506 @@ try{if(!ADV_ELITE.some(e=>e[1]==="ratefactors"))ADV_ELITE.push(["Factors driving
 try{if(typeof SEARCH_ROUTES!=="undefined")SEARCH_ROUTES.unshift([/^(factors driving rates|what drives (mortgage )?rates|why (do )?rates (move|change)|rate drivers|mortgage spread)/i,{hash:"loanadv",pre:()=>store.set("adv_tab","ratefactors")}]);
  if(typeof AP_ACTIONS!=="undefined"&&!AP_ACTIONS.some(a=>a.t==="Loan Advisor › Factors Driving Rates"))AP_ACTIONS.push({t:"Loan Advisor › Factors Driving Rates",k:"Action",run:()=>advGo("ratefactors")})}catch(e){}
 
+/* app112: Loan Advisor — program tools, part 3 (extends app98 / app103–app111; same ADV_T tab contract).
+   Shared helpers and rule sources for app112–app116, plus three tabs:
+   · All-Program Eligibility Router — a decision tree across Conventional, FHA, VA, USDA, Jumbo and Non-QM that routes to the right tools.
+   · Mortgage Insurance Comparator — BPMI vs LPMI vs single premium vs split premium vs FHA MIP vs VA funding fee vs USDA fees,
+     lifetime / horizon cost side by side with an APR estimate for each.
+   · LLPA Explainer — Fannie Mae loan-level price adjustment grid by credit score × LTV. The LLPA Matrix PDF
+     (singlefamily.fanniemae.com) was not reachable on 2026-12-20, so every grid value and band is an editable ⚑ placeholder:
+     paste the current matrix; nothing is filled from memory.
+   Sources: rules checked 2026-12-20 against the Fannie Mae Selling Guide (selling-guide.fanniemae.com), eCFR (Reg Z, Reg X, 7 CFR 3555,
+   24 CFR 203, 38 CFR 36), CFPB RESPA FAQs and the VANESSA 2027 Numbers page; anything not checkable is a ⚑ placeholder.
+   Verify against the current guide/AE before quoting. Rates are illustrative, not a quote; APR is an estimate.
+   Loan officer compensation is never shown or used (12 CFR 1026.36(e)). Nothing here fetches from the network. */
+(function(){if(document.getElementById("l3_css"))return;const s=document.createElement("style");s.id="l3_css";s.textContent=`
+.l3-prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.l3-pc{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);min-width:0;animation:l3in .45s ease both}
+.l3-pc.fit{border-color:var(--good);box-shadow:inset 4px 0 0 var(--good)}.l3-pc.check{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)}.l3-pc.no{opacity:.78;box-shadow:inset 4px 0 0 var(--bad)}
+.l3-pc h4{margin:0 0 4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.l3-pc ul{margin:4px 0;padding-left:18px;font-size:12.5px}.l3-pc li{margin:2px 0;overflow-wrap:anywhere}
+.l3-go{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.l3-go button{font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--adv-navy);background:transparent;color:var(--adv-navy);cursor:pointer}
+.l3-path{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;font-size:12px}.l3-path span{border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--panel);animation:l3in .4s ease both}.l3-path i{color:var(--mut);font-style:normal}
+.l3-heat{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;width:100%}.l3-heat th,.l3-heat td{border:1px solid var(--line);padding:4px 5px;text-align:center;white-space:nowrap}.l3-heat td.on{outline:3px solid var(--adv-gold);outline-offset:-3px;font-weight:800}
+.l3-ta{width:100%;min-height:150px;box-sizing:border-box;font:12px/1.45 ui-monospace,Menlo,monospace}
+.l3-span{grid-column:1/-1}
+.l3-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}.l3-steps>div{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel);min-width:0;animation:l3in .45s ease both}.l3-steps b{display:block;font-size:14px}.l3-steps span{font-size:11.5px;color:var(--mut)}
+.l3-steps>div.ok{border-color:var(--good)}.l3-steps>div.no{border-color:var(--bad)}.l3-steps>div.ph{border-style:dashed;border-color:var(--warn)}
+@keyframes l3in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.l3-pc,.l3-path span,.l3-steps>div{animation:none}}
+`;document.head.appendChild(s)})();
+
+/* ---------- shared helpers for app112–app116 ---------- */
+const L3={
+ /* status pill: "fit" | "check" | "no" */
+ st(x){return x==="fit"?'<span class="ax-pill ok">fits</span>':x==="no"?'<span class="ax-pill no">not eligible</span>':'<span class="ax-pill mid">check</span>'},
+ /* months until a scheduled balance reaches a target (0 = never within the schedule) */
+ reach(R,target){const i=R.findIndex(r=>r.bal<=target+0.005);return i<0?0:i+1},
+ /* interest over the first H months of a schedule */
+ intH(R,H){return ADV.sum(R,H,"int")},
+ /* APR estimate from monthly flows (P&I + MI) and the amount financed */
+ aprF(af,flows){if(!(af>0)||!flows.length||!flows.every(isFinite)||!flows.some(f=>f>0))return NaN;const r=ADV.apr(af,flows);return isFinite(r)?r:NaN},
+ /* go-to buttons: [target, label]; "#page" or a Loan Advisor tab id */
+ go(list){return list.length?`<div class="l3-go">${list.map(([t,l])=>`<button type="button" data-l3go="${esc(t)}">${esc(l)}</button>`).join("")}</div>`:""},
+ bindGo(){document.querySelectorAll("#adv_out [data-l3go]").forEach(b=>b.onclick=()=>{const t=b.dataset.l3go;if(t[0]==="#")location.hash=t.slice(1);else advGo(t)})},
+ after(id){axAfter(id);L3.bindGo()},
+ yrs(m){return ADV.ym(m)},
+ lim27(){return{cll:855400,cllHi:1283100,fhaFloor:556010,fhaCeil:1283100}}
+};
+/* rule sources: [label, citation, "v" checked 2026-12-20 | "p" editable placeholder] */
+Object.assign(LX_SRC,{
+ fmLtvVal:["Purchase LTV uses the lower of the sales price or the current appraised value; refinance uses the appraised value","Fannie Mae Selling Guide B2-1.2-01 (selling-guide.fanniemae.com)","v"],
+ fmScore:["Fannie Mae minimum credit score: DU loan casefiles — no minimum (DU assesses the risk factors); manually underwritten — 620 fixed-rate / 640 ARM plus the Eligibility Matrix","Fannie Mae Selling Guide B3-5.1-01 (11/04/2026)","v"],
+ fmMatrix:["Maximum LTV/CLTV, minimum down payment, reserves and credit score by occupancy, units and purpose","Fannie Mae Eligibility Matrix (singlefamily.fanniemae.com — not reachable 2026-12-20)","p"],
+ cll27:["2027 conforming loan limit (1-unit): $855,400 baseline; $1,283,100 high-cost ceiling — set the county's limit","FHFA 2027 conforming loan limits (VANESSA 2027 Numbers page, verified 2026-12-20)","v"],
+ fha27:["2027 FHA forward limit (1-unit): $556,010 floor, $1,283,100 ceiling — set the county's limit","HUD 2027 FHA forward loan limits (VANESSA 2027 Numbers page, verified 2026-12-20)","v"],
+ usda151:["USDA Guaranteed: household adjusted income may not exceed the moderate income limit; applicants must occupy the home as a principal residence; no investment or temporary housing","7 CFR 3555.151(a), (c) (eCFR, current to 2026-12-17)","v"],
+ usdaArea:["USDA eligible rural area and the county / household-size income limit","USDA eligibility site (rd.usda.gov not reachable 2026-12-20) — look up the address and household","p"],
+ usdaFeeCap:["USDA: up-front guarantee fee may not exceed 3.5%; annual fee may not exceed 0.5% of the average annual scheduled unpaid principal balance (current rates are set by notice)","7 CFR 3555.107(g)–(h) (eCFR, current to 2026-12-17)","v"],
+ usdaGUS:["USDA credit score / GUS thresholds and lender overlays","HB-1-3555 Ch. 10 (rd.usda.gov not reachable 2026-12-20) — confirm with the AE","p"],
+ vaScore:["VA sets no minimum credit score in regulation; lenders apply their own overlay","Lender overlay — confirm with the AE","p"],
+ vaCOE:["VA: eligibility (COE) and the veteran's (or active-duty spouse's) certification of intent to occupy the home","38 CFR 36.4303 (eCFR, current to 2026-12-17); VA Pamphlet 26-7","v"],
+ jumboM:["Jumbo (non-conforming) credit score, down payment, reserves and DTI","Investor / lender jumbo matrix","p"],
+ bkWait:["Waiting periods after bankruptcy, foreclosure, short sale or deed-in-lieu","Fannie B3-5.3-07; HUD 4000.1; VA Pamphlet 26-7 Ch. 4; HB-1-3555 — not re-checked in this pass","p"],
+ nonqmM:["Non-QM programs (bank statement, DSCR, asset depletion, recent credit event) — terms are lender-specific","Lender matrix (see the Niche & Non-QM Studio)","p"],
+ lpmiF:["Lender-purchased MI: the lender pays the premium (usually priced into a higher note rate) and must keep the coverage in effect until the loan is paid in full","Fannie Mae Selling Guide B7-1-03","v"],
+ lpmiAdd:["LPMI rate increase over the borrower-paid MI rate","Lender rate sheet / MI quote","p"],
+ singleMI:["Single-premium and split-premium MI rates","MI company rate card / quote","p"],
+ llpaM:["LLPA grid (credit score × LTV) and attribute LLPAs (investment property, second home, condo, cash-out, 2–4 units, etc.)","Fannie Mae LLPA Matrix (singlefamily.fanniemae.com/media/9391/display — not reachable 2026-12-20)","p"],
+ llpaConv:["How an LLPA reaches the borrower: as points, a lender-credit reduction, or a higher rate — the rate/price trade-off per 0.125%","Lender rate sheet","p"]
+});
+const l3Src=(k,x)=>lxSources(k,x);
+
+/* ======================= 1) All-Program Eligibility Router ======================= */
+ADV.elig=s=>{const price=LX.p(s.price),down=Math.min(100,LX.p(s.down)),loan=price*(1-down/100),fico=LX.p(s.fico),dti=LX.p(s.dti),occ=s.occ||"pri",doc=s.doc||"w2";
+ const cll=LX.p(s.cll,855400)||855400,fhaLim=LX.p(s.fhaLim,556010)||556010,evMo=s.eventMo===""||s.eventMo==null?null:LX.p(s.eventMo);const ev=s.event&&s.event!=="none";
+ const P=[];const add=(k,n,stt,why,go,src)=>P.push({k,n,st:stt,why,go,src});
+ const fullDoc=doc==="w2"||doc==="se";
+ /* Conventional (conforming) */
+ {const w=[];let st="fit";if(loan>cll){st="no";w.push(`Loan ${LX.m(loan)} is over the county conforming limit ${LX.m(cll)} → Jumbo.`)}
+  if(!fullDoc){st=st==="no"?"no":"check";w.push("Bank-statement / DSCR / asset-only income is not standard conforming documentation → Non-QM.")}
+  if(fico&&fico<620){st=st==="no"?"no":"check";w.push("Below 620: a DU casefile has no fixed minimum, but manual underwriting needs 620 (640 ARM).")}else if(fico)w.push(`Score ${fico}: price is driven by the LLPA grid — see the LLPA explainer.`);
+  if(down<20&&occ!=="inv")w.push("Under 20% down → mortgage insurance (compare BPMI, LPMI, single premium).");if(occ==="inv")w.push("Investment property: no gifts allowed; investment LLPAs apply; minimum down per the Eligibility Matrix ⚑.");
+  if(ev)w.push("Recent credit event: waiting period ⚑ applies.");if(dti>50)w.push(`DTI ${dti}% is high for DU — check structure.`);
+  add("conv","Conventional",st,w,[["maxprice","Max price"],["micomp","MI comparator"],["llpa","LLPA explainer"],["deposit","Large deposits & gifts"]],["fmScore","fmMatrix","cll27"])}
+ /* FHA */
+ {const w=[];let st="fit";if(occ!=="pri"){st="no";w.push("FHA requires a principal residence (secondary residence only by hardship exception).")}
+  if(fico&&fico<500){st="no";w.push("Score under 500 is not eligible for FHA.")}else if(fico&&fico<580){if(down<10){st=st==="no"?"no":"check";w.push("Score 500–579: maximum financing 90% (10% down).")}else w.push("Score 500–579 with ≥10% down.")}else if(down<3.5){st=st==="no"?"no":"check";w.push("FHA minimum investment is 3.5% at a score of 580+.")}
+  if(loan>fhaLim){st="no";w.push(`Base loan ${LX.m(loan)} is over the FHA county limit ${LX.m(fhaLim)}.`)}if(!fullDoc){st=st==="no"?"no":"check";w.push("FHA needs full documentation of income.")}
+  w.push("UFMIP 1.75% + annual MIP — compare in the MI comparator.");add("fha","FHA",st,w,[["maxprice","Max price"],["micomp","MI vs conventional"],["studrules","Student loans"],["nocb","Non-occupant co-borrower"]],["fhaDown","fhaMIP","fha27"])}
+ /* VA */
+ {const w=[];let st="fit";if(!s.vet){st="no";w.push("Needs VA eligibility (Certificate of Eligibility).")}if(occ!=="pri"){st="no";w.push("VA requires intent to occupy as the veteran's home.")}
+  if(fico&&s.vet)w.push("No VA minimum score in regulation — lender overlay ⚑.");if(!fullDoc&&st!=="no"){st="check";w.push("VA needs full income documentation.")}
+  if(s.vet&&occ==="pri")w.push(s.firstVA?"First use: funding fee 2.15% at <5% down (exempt with VA disability compensation).":"Subsequent use: check remaining entitlement.");
+  add("va","VA",st,w,[["vaent","Entitlement"],["vares","Residual income"],["micomp","Funding fee vs MI"],["concess","Seller concessions"]],["vaCOE","vaFF","vaScore"])}
+ /* USDA */
+ {const w=[];let st="fit";if(occ!=="pri"){st="no";w.push("USDA: principal residence only.")}if(!s.rural){st=st==="no"?"no":"check";w.push("Address must be in a USDA-eligible rural area ⚑.")}
+  if(s.inc==="over"){st="no";w.push("Household income over the moderate income limit.")}else if(s.inc!=="under"){st=st==="no"?"no":"check";w.push("Confirm household income ≤ the county limit ⚑.")}
+  w.push("1.00% upfront + 0.35% annual guarantee fee (FY2027 per 2027 Numbers).");add("usda","USDA",st,w,[["micomp","Fees vs MI"],["maxprice","Max price"]],["usda151","usdaArea","usdaFee","usdaGUS"])}
+ /* Jumbo */
+ {const w=[];const st=loan>cll?(fullDoc?"fit":"check"):"no";if(loan>cll)w.push(`Loan ${LX.m(loan)} exceeds ${LX.m(cll)} → jumbo terms are investor-set ⚑ (score, down payment, reserves).`);else w.push(`Loan fits the conforming limit (${LX.m(cll)}); jumbo not needed.`);
+  add("jumbo","Jumbo",st,w,[["ioarm","IO · Jumbo · ARM stress"],["liquidity","Reserves runway"]],["cll27","jumboM"])}
+ /* Non-QM */
+ {const w=[];let st="no";if(!fullDoc){st="fit";w.push(doc==="bank"?"Bank-statement income → non-QM bank-statement programs.":doc==="dscr"?"Investor qualifying on rent (DSCR).":"Asset-depletion / asset-based qualifying.")}
+  if(ev&&evMo!=null){st=st==="fit"?"fit":"check";w.push(`Credit event ${evMo} months ago — agency waiting periods ⚑ may not be met; non-QM may allow shorter.`)}
+  if(st==="no")w.push("Agency programs look like a fit; non-QM usually costs more.");add("nonqm","Non-QM",st,w,[["#nonqm","Non-QM program matcher"],["dscrq","DSCR"],["assetdep","Asset depletion"],["seinc","Self-employed income"]],["nonqmM","bkWait"])}
+ const path=[["Occupancy",occ==="pri"?"Primary":occ==="sec"?"Second home":"Investment"],["Loan vs limit",loan>cll?"Over conforming":"Conforming"],["Income docs",{w2:"W-2 / full doc",se:"Self-employed tax returns",bank:"Bank statements",dscr:"DSCR (rent)",asset:"Assets"}[doc]||doc],["Credit",fico?String(fico):"—"],["Military",s.vet?"VA eligible":"No VA"]];
+ return{loan,ltv:price?loan/price*100:0,P,path,best:P.filter(p=>p.st==="fit").map(p=>p.n)}};
+ADV_T.push({id:"elig",g:"Programs & Qualifying",n:"All-Program Eligibility Router",kw:"eligibility wizard decision tree which loan program conventional fha va usda jumbo non-qm router qualify what loan",
+ d:()=>({occ:"pri",price:650000,down:5,fico:700,dti:40,doc:"w2",vet:true,firstVA:true,rural:false,inc:"unk",event:"none",eventMo:"",cll:855400,fhaLim:556010}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Borrower and property</div>${advF("occ","Occupancy",s.occ,{sel:[["pri","Primary residence"],["sec","Second home"],["inv","Investment"]]})}${advF("price","Price / value $",s.price)}${advF("down","Down payment %",s.down)}${advF("fico","Credit score (middle)",s.fico)}${advF("dti","DTI %",s.dti)}${advF("doc","Income documentation",s.doc,{sel:[["w2","W-2 / full doc"],["se","Self-employed tax returns"],["bank","Bank statements"],["dscr","DSCR (rent)"],["asset","Assets only"]]})}
+ <div class="adv-sec">Program gates</div>${advF("vet","VA eligible (COE)",s.vet,{chk:true})}${advF("firstVA","First VA use",s.firstVA,{chk:true})}${advF("rural","USDA-eligible rural address ⚑",s.rural,{chk:true})}${advF("inc","USDA household income vs limit",s.inc,{sel:[["unk","Not checked ⚑"],["under","Under the limit"],["over","Over the limit"]]})}${advF("event","Credit event",s.event,{sel:[["none","None"],["bk","Bankruptcy"],["fc","Foreclosure / short sale"]]})}${s.event!=="none"?advF("eventMo","Months since event",s.eventMo):""}
+ ${advF("cll","County conforming limit $ (2027)",s.cll)}${advF("fhaLim","County FHA limit $ (2027)",s.fhaLim)}</div>`,
+ o:s=>{const R=ADV.elig(s);return`<div class="adv-kpis">${advK(LX.m(R.loan),"loan amount","navy")}${advK(LX.pc(R.ltv,1),"LTV")}${advK(R.best.length?esc(R.best.join(" · ")):"none clean","programs that fit",R.best.length?"good":"bad")}</div>
+  <div class="l3-path" aria-label="Decision path">${R.path.map(([a,b],i)=>`${i?"<i>→</i>":""}<span style="animation-delay:${i*90}ms"><b>${esc(a)}:</b> ${esc(b)}</span>`).join("")}</div>
+  <div class="l3-prog">${R.P.map((p,i)=>`<div class="l3-pc ${p.st}" style="animation-delay:${i*70}ms"><h4>${esc(p.n)} ${L3.st(p.st)}</h4><ul>${p.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>${L3.go(p.go)}</div>`).join("")}</div>
+  ${axHBars(R.P.map((p,i)=>({l:p.n,v:p.st==="fit"?3:p.st==="check"?2:1,c:p.st==="fit"?"var(--good)":p.st==="check"?"var(--warn)":"var(--bad)",note:p.st})),{fmt:v=>["","no","check","fits"][v]||""})}
+  <div class="adv-warn">A first-pass router, not an approval: AUS findings, the current guide and lender overlays decide. Condo projects → <a href="#hoadesk">HOA & Condo Review Desk</a>; credit improvement → <a href="#credit">Credit Simulator</a>.</div>
+  ${l3Src(["fmScore","fmMatrix","cll27","fha27","fhaDown","fhaMIP","vaCOE","vaScore","usda151","usdaArea","jumboM","nonqmM","bkWait"])}`},
+ b:()=>L3.after("elig"),txt:s=>{const R=ADV.elig(s);return`Program check (first pass) — loan ${LX.m(R.loan)}, LTV ${LX.pc(R.ltv,1)}\n`+R.P.map(p=>`${p.n}: ${p.st}`).join("\n")+"\nAUS and the current guide/AE decide."}});
+
+/* ======================= 2) Mortgage Insurance Comparator ======================= */
+ADV.micomp=s=>{const price=LX.p(s.price),down=Math.min(100,LX.p(s.down)),base=price*(1-down/100),r=LX.p(s.rate),n=Math.max(12,Math.round(LX.p(s.term,30)||30)*12),H=Math.min(n,Math.max(12,Math.round(LX.p(s.hz,7)||7)*12)),ltv=price?base/price*100:0;
+ const opts=[];const R0=ADV.sched(base,r,n),pi0=ADV.pmt(base,r,n),int0=L3.intH(R0,H);const target78=price*0.78;const m78=down>=20?0:L3.reach(R0,target78);
+ const mk=(k,n_,o)=>{const cum=[];let c=o.up||0;for(let m=1;m<=H;m++){c+=(o.mo?o.mo(m):0)+(o.dInt?o.dInt(m):0);if(m%12===0||m===H)cum.push(c)}return Object.assign({k,n:n_,cum,total:c},o)};
+ const monthly=(rateA,endM,bal)=>m=>endM&&m<=endM?(bal?bal(m):base)*rateA/1200:0;
+ if(s.on_bpmi!==false&&down<20){const a=LX.p(s.bpmi);opts.push(mk("bpmi","BPMI (monthly)",{loan:base,rate:r,up:0,mo:monthly(a,m78||n),endM:m78||n,note:a?`${a}%/yr until 78% of original value (${m78?L3.yrs(m78):"term"})`:"enter the MI quote ⚑",ph:!a,flows:R0.map((x,i)=>x.pay+(i+1<=(m78||n)?base*a/1200:0))}))}
+ if(s.on_lpmi!==false&&down<20){const add=LX.p(s.lpmiAdd),R1=ADV.sched(base,r+add,n),d=k=>(R1[k-1]||{int:0}).int-(R0[k-1]||{int:0}).int;opts.push(mk("lpmi","LPMI (rate +"+add+"%)",{loan:base,rate:r+add,up:0,dInt:d,note:add?"higher rate for the life of the loan — no cancellation":"enter the LPMI rate add ⚑",ph:!add,flows:R1.map(x=>x.pay)}))}
+ if(s.on_single!==false&&down<20){const p=LX.p(s.single),U=base*p/100;opts.push(mk("single","Single premium (paid at closing)",{loan:base,rate:r,up:U,note:p?`${p}% of the loan, cash at closing`:"enter the single-premium rate ⚑",ph:!p,flows:R0.map(x=>x.pay),afAdj:U}))}
+ if(s.on_split!==false&&down<20){const p=LX.p(s.splitUp),a=LX.p(s.splitMo),U=base*p/100;opts.push(mk("split","Split premium",{loan:base,rate:r,up:U,mo:monthly(a,m78||n),endM:m78||n,note:(p||a)?`${p}% upfront + ${a}%/yr until 78%`:"enter the split-premium quote ⚑",ph:!(p||a),flows:R0.map((x,i)=>x.pay+(i+1<=(m78||n)?base*a/1200:0)),afAdj:U}))}
+ if(s.on_fha!==false){const U=base*ADV_RULES.fha.ufmip/100,L=base+U,ann=ADV_RULES.fha.mip(base,ltv,n),dur=ADV_RULES.fha.mipMonths(ltv,n),R2=ADV.sched(L,r,n);const mo=m=>m<=dur?((m===1?L:(R2[m-2]||{bal:0}).bal)*ann/1200):0;const d=k=>(R2[k-1]||{int:0}).int-(R0[k-1]||{int:0}).int;
+  opts.push(mk("fha","FHA (UFMIP + annual MIP)",{loan:L,rate:r,up:U,mo,dInt:d,note:`UFMIP 1.75% financed + ${ann}%/yr for ${dur>=n?"the life of the loan":"11 years"}`+(down<3.5?" · FHA needs ≥3.5% down":""),flows:R2.map((x,i)=>x.pay+mo(i+1)),fin:true}))}
+ if(s.on_va!==false&&s.vaElig!==false){const f=ADV_RULES.va.ff(down,s.vaFirst!==false,s.vaExempt===true),U=base*f/100,L=base+U,R3=ADV.sched(L,r,n);const d=k=>(R3[k-1]||{int:0}).int-(R0[k-1]||{int:0}).int;
+  opts.push(mk("va","VA funding fee",{loan:L,rate:r,up:U,dInt:d,note:f?`${f}% financed, no monthly MI`:"exempt — no funding fee, no MI",flows:R3.map(x=>x.pay),fin:true}))}
+ if(s.on_usda!==false){const U=base*ADV_RULES.usda.up/100,L=base+U,a=ADV_RULES.usda.annual,R4=ADV.sched(L,r,n);const mo=m=>(m===1?L:(R4[m-2]||{bal:0}).bal)*a/1200;const d=k=>(R4[k-1]||{int:0}).int-(R0[k-1]||{int:0}).int;
+  opts.push(mk("usda","USDA (1% + 0.35%/yr)",{loan:L,rate:r,up:U,mo,dInt:d,note:"1.00% financed + 0.35%/yr for the life of the loan",flows:R4.map((x,i)=>x.pay+mo(i+1)),fin:true}))}
+ opts.forEach(o=>{o.af=base-(o.afAdj||0);o.apr=L3.aprF(o.af,o.flows.slice(0,n));o.pay1=(o.flows[0]||0);o.pmi1=o.pay1-pi0});
+ const ok=opts.filter(o=>!o.ph&&isFinite(o.total));const best=ok.length?ok.reduce((a,b)=>b.total<a.total?b:a):null;
+ return{price,down,base,ltv,r,n,H,pi0,int0,m78,opts,best}};
+ADV_T.push({id:"micomp",g:"Programs & Qualifying",n:"Mortgage Insurance Comparator",kw:"mortgage insurance comparison pmi bpmi lpmi lender paid single premium split premium fha mip ufmip va funding fee usda guarantee fee lifetime cost mi",
+ d:()=>({price:600000,down:5,rate:lxR30(),term:30,hz:7,bpmi:"",lpmiAdd:"",single:"",splitUp:"",splitMo:"",vaElig:true,vaFirst:true,vaExempt:false,on_bpmi:true,on_lpmi:true,on_single:true,on_split:true,on_fha:true,on_va:true,on_usda:true}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Loan</div>${advF("price","Price $",s.price)}${advF("down","Down %",s.down)}${advF("rate","Rate % (illustrative)",s.rate)}${advF("term","Term (yrs)",s.term)}${axR("hz","Compare over (yrs)",s.hz,1,30,1)}
+ <div class="adv-sec">Conventional MI quotes</div>${lxPH("bpmi","BPMI annual %",s.bpmi)}${lxPH("lpmiAdd","LPMI rate add %",s.lpmiAdd)}${lxPH("single","Single premium % of loan",s.single)}${lxPH("splitUp","Split: upfront %",s.splitUp)}${lxPH("splitMo","Split: annual %",s.splitMo)}
+ <div class="adv-sec">Government</div>${advF("vaElig","Borrower is VA eligible",s.vaElig,{chk:true})}${advF("vaFirst","First VA use",s.vaFirst,{chk:true})}${advF("vaExempt","VA funding-fee exempt",s.vaExempt,{chk:true})}
+ <div class="adv-sec">Show</div>${[["on_bpmi","BPMI"],["on_lpmi","LPMI"],["on_single","Single"],["on_split","Split"],["on_fha","FHA"],["on_va","VA"],["on_usda","USDA"]].map(([k,l])=>advF(k,l,s[k],{chk:true})).join("")}</div>`,
+ o:s=>{const R=ADV.micomp(s);const H=R.H;if(!R.opts.length)return`<p class="adv-note">Nothing to compare — turn on at least one option.</p>${l3Src(["hpa","fhaMIP","vaFF","usdaFee"])}`;
+  const rows=R.opts.map(o=>[`<b>${esc(o.n)}</b><div class="sm mut">${esc(o.note)}</div>`,LX.m(o.loan),LX.pc(o.rate,3),LX.pc(o.apr,3),LX.m(o.pay1),LX.m(o.up),o.ph?"⚑ —":LX.m(o.total)]);
+  return`<div class="adv-kpis">${advK(LX.m(R.base),"base loan","navy")}${advK(LX.pc(R.ltv,1),"LTV")}${advK(R.down<20?(R.m78?L3.yrs(R.m78):"—"):"none needed","BPMI auto-ends (78% of original value)")}${advK(R.best?esc(R.best.n):"enter quotes","lowest cost over "+H/12+" yrs",R.best?"good":"")}</div>
+  ${advTable(["Option","Loan","Rate","APR (est.)","Month-1 P&I + MI","Upfront MI/fee","MI cost + extra interest, "+H/12+" yrs"],rows,r=>R.best&&r[0].includes(esc(R.best.n))?"best":"")}
+  <h4 style="margin:10px 0 4px">Cumulative MI / fee cost</h4>${axChart({labels:R.opts[0].cum.map((_,i)=>"yr "+(i+1)),series:R.opts.filter(o=>!o.ph).map((o,i)=>({name:o.n,vals:o.cum,color:["var(--ax-c1)","var(--ax-c2)","var(--ax-c3)","var(--ax-c4)","var(--good)","var(--warn)","var(--bad)"][i%7],dash:i>3})),aria:"Cumulative mortgage insurance cost by option"})}
+  ${axHBars(R.opts.filter(o=>!o.ph).map((o,i)=>({l:o.n,v:o.total,c:o===R.best?"var(--good)":AX.C[i%4]})))}
+  <div class="adv-warn">Cost here = upfront premium or fee + monthly MI + the extra interest on a financed fee or a higher LPMI rate, over ${H/12} years. Equity and program eligibility differ (FHA MIP on ≤10% down lasts the life of the loan; BPMI can end sooner on value with an appraisal; LPMI never cancels). Verify against the current guide/AE.</div>
+  <p class="sm">${LX.ill}</p>${l3Src(["hpa","miRate","lpmiF","lpmiAdd","singleMI","fhaMIP","vaFF","usdaFee","usdaFeeCap"])}`},
+ b:()=>L3.after("micomp"),txt:s=>{const R=ADV.micomp(s);return`Mortgage insurance comparison (${R.H/12} yrs, base loan ${LX.m(R.base)}):\n`+R.opts.map(o=>`${o.n}: ${o.ph?"quote needed":LX.m(o.total)} · APR ≈ ${LX.pc(o.apr,3)}`).join("\n")+"\nRates illustrative, not a quote. Verify against the current guide/AE."}});
+
+/* ======================= 3) LLPA Explainer (Fannie grid; values are ⚑ placeholders) ======================= */
+const L3_LLPA_TPL=`LTV: ≤30 | 30.01–60 | 60.01–70 | 70.01–75 | 75.01–80 | 80.01–85 | 85.01–90 | 90.01–95 | >95
+≥780:
+760–779:
+740–759:
+720–739:
+700–719:
+680–699:
+660–679:
+640–659:
+≤639:`;
+ADV.llpaParse=txt=>{const lines=String(txt||"").split(/\n/).map(x=>x.trim()).filter(Boolean);let cols=[];const rows=[];
+ for(const l of lines){if(/^ltv\s*:/i.test(l)){cols=l.replace(/^ltv\s*:/i,"").split("|").map(x=>x.trim()).filter(Boolean);continue}
+  const m=l.match(/^([^:]+):(.*)$/);if(!m)continue;const vals=m[2].split(/[\s|,]+/).filter(x=>x!=="").map(x=>{const v=+x.replace(/[%+]/g,"");return isFinite(v)?v:NaN});rows.push({label:m[1].trim(),vals})}
+ const num=s=>{const a=String(s).match(/\d+(\.\d+)?/g);return a?a.map(Number):[]};
+ const colHi=cols.map(c=>/^>|^＞/.test(c)?Infinity:(num(c).slice(-1)[0]??Infinity));
+ const rowLo=rows.map(r=>/^≤|^<=|^</.test(r.label)?0:(num(r.label)[0]??0));
+ return{cols,rows,colHi,rowLo}};
+ADV.llpaLook=(G,fico,ltv)=>{let c=G.colHi.findIndex(h=>ltv<=h+1e-9);if(c<0)c=G.colHi.length-1;let r=-1;G.rowLo.forEach((lo,i)=>{if(fico>=lo&&(r<0||lo>G.rowLo[r]))r=i});return{r,c,v:r>=0&&c>=0?(G.rows[r].vals[c]):NaN}};
+ADV.llpa=s=>{const G=ADV.llpaParse(s.grid);const price=LX.p(s.price),loan=price*(1-Math.min(100,LX.p(s.down))/100),ltv=price?loan/price*100:0,fico=LX.p(s.fico);
+ const cell=ADV.llpaLook(G,fico,ltv);const attr=[["Investment property",s.occ==="inv",s.aInv],["Second home",s.occ==="sec",s.aSec],["Condo",!!s.condo,s.aCondo],["Cash-out refinance",s.purp==="co",s.aCo],["2–4 units",LX.p(s.units,1)>1,s.aUnits],["Other (your entry)",true,s.aOther]].filter(a=>a[1]).map(([l,_,v])=>({l,v:v===""||v==null?NaN:LX.n(v),ph:v===""||v==null}));
+ const parts=[{l:"Credit score × LTV grid",v:cell.v,ph:!isFinite(cell.v)},...attr];const known=parts.filter(p=>isFinite(p.v));const tot=known.reduce((a,p)=>a+p.v,0);
+ const ppr=LX.p(s.ppr);const rateEq=ppr?tot/ppr*0.125:NaN;return{G,loan,ltv,fico,cell,parts,tot,cost:loan*tot/100,rateEq,missing:parts.filter(p=>p.ph).length}};
+ADV_T.push({id:"llpa",g:"Rate & Lock",n:"LLPA Explainer (score × LTV)",kw:"llpa loan level price adjustment fannie mae grid credit score ltv pricing hit adjustment matrix freddie credit fee",
+ d:()=>({price:600000,down:20,fico:740,occ:"pri",purp:"pur",units:1,condo:false,aInv:"",aSec:"",aCondo:"",aCo:"",aUnits:"",aOther:"",ppr:"",grid:L3_LLPA_TPL}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Scenario</div>${advF("price","Price / value $",s.price)}${advF("down","Down / equity %",s.down)}${advF("fico","Credit score",s.fico)}${advF("occ","Occupancy",s.occ,{sel:[["pri","Primary"],["sec","Second home"],["inv","Investment"]]})}${advF("purp","Purpose",s.purp,{sel:[["pur","Purchase"],["rt","Rate/term refi"],["co","Cash-out refi"]]})}${advF("units","Units",s.units)}${advF("condo","Condo",s.condo,{chk:true})}
+ <div class="adv-sec">Attribute LLPAs (% of loan, from the current matrix)</div>${lxPH("aInv","Investment property %",s.aInv)}${lxPH("aSec","Second home %",s.aSec)}${lxPH("aCondo","Condo %",s.aCondo)}${lxPH("aCo","Cash-out %",s.aCo)}${lxPH("aUnits","2–4 units %",s.aUnits)}${advF("aOther","Other adjustment % (optional)",s.aOther)}${lxPH("ppr","Price per 0.125% of rate (pts)",s.ppr)}
+ <label class="adv-f l3-span lx-ph"><span>⚑ Score × LTV grid — paste the current Fannie Mae LLPA Matrix (purchase or refinance table). First line "LTV:" with column labels split by |, then one line per score band: "label: v1 v2 …" (percent of loan). Band and column labels are placeholders too.</span><textarea class="l3-ta" data-k="grid" aria-label="LLPA grid" spellcheck="false">${esc(s.grid||"")}</textarea></label></div>`,
+ o:s=>{const R=ADV.llpa(s);const G=R.G;const allV=G.rows.flatMap(r=>r.vals).filter(isFinite);const mx=Math.max(0.0001,...allV.map(Math.abs));
+  const heat=v=>isFinite(v)?`background:color-mix(in srgb,${v>0?"var(--bad)":"var(--good)"} ${Math.round(Math.abs(v)/mx*55)}%,transparent)`:"";
+  const tbl=G.cols.length&&G.rows.length?`<div class="adv-tw"><table class="l3-heat" aria-label="LLPA grid"><thead><tr><th>Score \\ LTV</th>${G.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${G.rows.map((r,i)=>`<tr><th>${esc(r.label)}</th>${G.cols.map((_,j)=>{const v=r.vals[j];return`<td class="${i===R.cell.r&&j===R.cell.c?"on":""}" style="${heat(v)}">${isFinite(v)?v.toFixed(3)+"%":"—"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`:`<p class="adv-note">Paste the grid to see the heat map.</p>`;
+  return`<div class="adv-kpis">${advK(LX.m(R.loan),"loan","navy")}${advK(LX.pc(R.ltv,2),"LTV (matrix rounds per its notes)")}${advK(isFinite(R.cell.v)?LX.pc(R.cell.v,3):"⚑ enter grid","grid LLPA for score "+(R.fico||"—"))}${advK(R.missing?"⚑ "+R.missing+" missing":LX.pc(R.tot,3),"total LLPA (sum of entered)",R.missing?"":"bad")}</div>
+  ${tbl}
+  <div class="lx-tl">${R.parts.map(p=>`<div class="${p.ph?"":"no"}"><b>${p.ph?"⚑ —":LX.pc(p.v,3)}</b><span>${esc(p.l)}</span></div>`).join("")}</div>
+  ${axWaterfall([...R.parts.filter(p=>isFinite(p.v)).map(p=>({l:p.l,v:p.v})),{l:"Total LLPA",t:true}],{fmt:v=>(+v).toFixed(3)+"%",aria:"LLPA build-up"})}
+  <div class="adv-kpis">${advK(LX.m(R.cost),"cost as points ($)")}${advK(isFinite(R.rateEq)?"+"+R.rateEq.toFixed(3)+"%":"⚑ set price per 0.125%","rate-equivalent (illustrative)")}</div>
+  <div class="adv-warn">How it works: Fannie Mae charges the lender a one-time LLPA (percent of the loan) for the risk mix of score, LTV and attributes; the lender passes it on as points or a higher rate. A better score band or a lower LTV column can drop the adjustment — check the cell next to the highlighted one. Values here are only what you paste from the current matrix; nothing is filled from memory.</div>
+  <p class="sm">${LX.ill}</p>${l3Src(["llpaM","llpaConv","fmLtvVal","fmMatrix"])}`},
+ b:()=>L3.after("llpa"),txt:s=>{const R=ADV.llpa(s);return`LLPA estimate: score ${R.fico}, LTV ${LX.pc(R.ltv,2)} → grid ${isFinite(R.cell.v)?LX.pc(R.cell.v,3):"(enter grid)"}; total ${LX.pc(R.tot,3)} ≈ ${LX.m(R.cost)}\nFrom the current Fannie Mae LLPA Matrix as entered — verify against the current matrix/AE.`}});
+
+/* app113: Loan Advisor — closing & funds tools (part 3, uses L3 from app112):
+   · Closing Date & Prepaid Interest Optimizer — prepaid (per-diem) interest by closing day, first payment date, interest-credit window (⚑ lender),
+     and the TRID dates: Closing Disclosure received ≥3 business days before consummation, mailed ≥6, Loan Estimate ≤3rd business day after
+     application and ≥7 business days before consummation (12 CFR 1026.19(e)–(f); business days per 1026.2(a)(6), reusing app90's calendar).
+   · Appraisal-Gap Coverage Calculator — buyer covers / renegotiate / split, gap-coverage cap, LTV on the lower of price or value.
+   · Divorce / Equity Buyout — buyout amount, new loan, LTV, Fannie limited cash-out test (jointly owned ≥12 months + written agreement)
+     vs cash-out, payment and APR estimate, sole-income DTI. Legal and tax items: consult an attorney / CPA.
+   · Escrow-Waiver Cost — waiver price adjustment (⚑) vs what the borrower keeps (cushion + float), HPML and MI escrow rules.
+   Verify against the current guide/AE. Rates illustrative, not a quote. No compensation shown. No network fetches. */
+const L3D={
+ d(s){if(!s)return null;const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;const t=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(t)?null:t},
+ iso(d){return d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:""},
+ add(d,k){const t=new Date(d);t.setDate(t.getDate()+k);return t},
+ fmt(d){return d?d.toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"}):"—"},
+ hol(y){return typeof dlHolidays==="function"?dlHolidays(y):new Set()},
+ /* Reg Z "specific" business day: all days except Sundays and federal legal public holidays */
+ spec(d){return d.getDay()!==0&&!L3D.hol(d.getFullYear()).has(L3D.iso(d))},
+ /* "general" business day for the 3-day LE delivery: days the creditor is open (Mon–Fri, + Sat if open; not holidays) */
+ gen(d,sat){const w=d.getDay();return w!==0&&(sat||w!==6)&&!L3D.hol(d.getFullYear()).has(L3D.iso(d))},
+ back(d,n,f){let t=new Date(d),k=0;while(k<n){t=L3D.add(t,-1);if(f(t))k++}return t},
+ fwd(d,n,f){let t=new Date(d),k=0;while(k<n){t=L3D.add(t,1);if(f(t))k++}return t}
+};
+Object.assign(LX_SRC,{
+ trid19:["Closing Disclosure: consumer must receive it no later than 3 business days before consummation; if not delivered in person it is considered received 3 business days after delivery or mailing. Loan Estimate: delivered or mailed no later than the 3rd business day after application and no later than the 7th business day before consummation","12 CFR 1026.19(e)(1)(iii), (f)(1)(ii)–(iii) (eCFR, current to 2026-12-17)","v"],
+ trid2:["Business day for the CD/LE waiting periods = all calendar days except Sundays and the federal legal public holidays (5 U.S.C. 6103(a)); for the 3-day LE delivery it means days the creditor's offices are open for substantially all business","12 CFR 1026.2(a)(6) (eCFR, current to 2026-12-17)","v"],
+ perDiem:["Prepaid interest = loan × rate ÷ 365 (or 360) × days from funding through the last day of the month; first payment normally due the 1st of the second month after funding (interest is paid in arrears)","Closing Disclosure Section F practice — confirm the note's day-count basis and funding date with the lender","p"],
+ intCredit:["Interest-credit window: closing in the first days of a month with the first payment due the 1st of the next month","Lender policy","p"],
+ fmLCOR:["Buying out a co-owner (for example under a divorce settlement) is a limited cash-out refinance if the property was jointly owned for at least 12 months before disbursement and all parties sign a written agreement on the transfer and the disposition of proceeds; limited cash-out cash back ≤ the greater of 1% of the new loan or $2,000","Fannie Mae Selling Guide B2-1.3-02 (12/09/2026)","v"],
+ refiLtv:["Maximum LTV for limited cash-out vs cash-out refinance for this occupancy / program","Fannie Eligibility Matrix; HUD 4000.1; VA Pamphlet 26-7 (not reachable 2026-12-20)","p"],
+ fmEscW:["Escrow waiver: lenders may waive escrow unless required by law, but not for borrower-paid MI premiums or certain refinances that finance real estate taxes; the lender's policy cannot rest on LTV alone — it must consider the borrower's ability to pay lump sums","Fannie Mae Selling Guide B2-1.5-04 (04/01/2020)","v"],
+ hpmlEsc:["Higher-priced mortgage loan (first lien): escrow is required; the consumer may cancel no earlier than 5 years after consummation, and only if the unpaid balance is under 80% of original value and the loan is current","12 CFR 1026.35(b)(1), (b)(3) (eCFR, current to 2026-12-17)","v"],
+ escFee:["Escrow-waiver price adjustment (points or rate)","Lender rate sheet","p"],
+ gapClause:["Appraisal-gap coverage language, appraisal contingency and the FHA/VA amendatory (escape) clause","Purchase contract (C.A.R. RPA) and HUD 4000.1 / VA Pamphlet 26-7 — confirm current wording with the agent and AE","p"]
+});
+
+/* ======================= 4) Closing Date & Prepaid Interest Optimizer ======================= */
+ADV.closedate=s=>{const loan=LX.p(s.loan),rate=LX.p(s.rate),basis=+s.basis===360?360:365,close=L3D.d(s.close)||L3D.d(LX.iso(new Date())),lag=Math.max(0,Math.round(LX.p(s.lag))),ic=s.ic===""||s.ic==null?0:Math.max(0,Math.round(LX.p(s.ic)));
+ const pd=loan*rate/100/basis;const one=c=>{const f=L3D.add(c,lag);const last=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();const credit=ic&&f.getDate()<=ic;
+  const days=credit?-(f.getDate()-1):last-f.getDate()+1;const first=new Date(f.getFullYear(),f.getMonth()+(credit?1:2),1);return{close:c,fund:f,days,prepaid:pd*days,first,wait:Math.round((first-f)/864e5),credit}};
+ const R=one(close);const cdRecv=L3D.back(close,3,L3D.spec),cdMail=L3D.back(close,6,L3D.spec);
+ const app=L3D.d(s.app);const leDue=app?L3D.fwd(app,3,d=>L3D.gen(d,!!s.sat)):null;const leSent=L3D.d(s.leSent)||leDue;const earliest=leSent?L3D.fwd(leSent,7,L3D.spec):null;const leOK=earliest?close>=earliest:null;
+ const y=close.getFullYear(),m=close.getMonth(),dim=new Date(y,m+1,0).getDate();const month=[];for(let d=1;d<=dim;d++){const c=new Date(y,m,d);month.push(Object.assign(one(c),{biz:L3D.spec(c),wk:c.getDay()!==0&&c.getDay()!==6}))}
+ return{loan,rate,basis,pd,R,cdRecv,cdMail,leDue,leSent,earliest,leOK,month,apr:LX.apr(loan,rate,360,Math.max(0,R.prepaid)+LX.p(s.fc))}};
+ADV_T.push({id:"closedate",g:"Closing & Funds",n:"Closing Date & Prepaid Interest",kw:"closing date prepaid interest per diem first payment date odd days interest credit trid closing disclosure 3 business days loan estimate timing consummation skip payment",
+ d:()=>({loan:480000,rate:lxR30(),basis:365,close:LX.iso(L3D.add(new Date(),30)),lag:0,ic:"",app:"",leSent:"",sat:false,fc:4500}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Loan</div>${advF("loan","Loan amount $",s.loan)}${advF("rate","Rate % (illustrative)",s.rate)}${advF("basis","Day-count basis",s.basis,{sel:[["365","365-day year"],["360","360-day year"]]})}${advF("fc","Other prepaid finance charges $ (for APR)",s.fc)}
+ <div class="adv-sec">Dates</div>${advF("close","Consummation (signing) date",s.close,{t:"date"})}${advF("lag","Funding lag after signing (days)",s.lag)}${lxPH("ic","Interest-credit window (fund on or before day #)",s.ic)}${advF("app","Application date (optional, for LE timing)",s.app,{t:"date"})}${advF("leSent","LE delivered / mailed (optional)",s.leSent,{t:"date"})}${advF("sat","Creditor open Saturdays (LE 3-day count)",s.sat,{chk:true})}</div>`,
+ o:s=>{const R=ADV.closedate(s);const M=R.month;const best=M.filter(x=>x.biz&&x.wk).reduce((a,b)=>!a||b.prepaid>a.prepaid?b:a,null),low=M.filter(x=>x.biz&&x.wk).reduce((a,b)=>!a||b.prepaid<a.prepaid?b:a,null);
+  return`<div class="adv-kpis">${advK(LX.m2(R.pd),"per-diem interest ("+R.basis+"-day)","navy")}${advK(LX.m2(R.R.prepaid),(R.R.credit?"interest CREDIT ":"prepaid interest ")+"· "+Math.abs(R.R.days)+" days")}${advK(L3D.fmt(R.R.first),"first payment due")}${advK(R.R.wait+" days","funding → first payment")}</div>
+  <div class="l3-steps">
+   <div class="${R.leOK===false?"no":R.leOK?"ok":"ph"}"><b>${R.leDue?L3D.fmt(R.leDue):"—"}</b><span>LE due (≤3rd business day after application${s.sat?", Saturdays open":""})</span></div>
+   <div class="${R.leOK===false?"no":R.leOK?"ok":"ph"}"><b>${R.earliest?L3D.fmt(R.earliest):"—"}</b><span>earliest consummation after the LE (7 business days)${R.leOK===false?" — signing date is too early":""}</span></div>
+   <div class="ok"><b>${L3D.fmt(R.cdMail)}</b><span>CD mailed / e-sent by (deemed received 3 business days later)</span></div>
+   <div class="ok"><b>${L3D.fmt(R.cdRecv)}</b><span>CD received by (in person) — 3 business days before consummation</span></div>
+   <div class="ok"><b>${L3D.fmt(R.R.close)}</b><span>consummation${R.R.fund-R.R.close?" · funds "+L3D.fmt(R.R.fund):""}</span></div>
+  </div>
+  <h4 style="margin:10px 0 4px">Prepaid interest by closing day — ${esc(R.R.close.toLocaleDateString(undefined,{month:"long",year:"numeric"}))}</h4>
+  ${axChart({labels:M.map(x=>String(x.close.getDate())),series:[{name:"Prepaid interest (credit below zero)",vals:M.map(x=>x.prepaid),color:AX.C[0],area:true}],marks:[{x:R.R.close.getDate()-1,label:"your date"}],fmt:v=>"$"+Math.round(v).toLocaleString(),aria:"Prepaid interest by closing day of the month"})}
+  ${advTable(["Close on","Prepaid","First payment","Days to 1st pmt","CD received by"],M.filter(x=>x.wk).filter((x,i,a)=>i%Math.max(1,Math.round(a.length/8))===0||+x.close===+R.R.close||x===a[a.length-1]).map(x=>[L3D.fmt(x.close)+(x.biz?"":" (holiday)"),LX.m2(x.prepaid),L3D.fmt(x.first),String(x.wait),L3D.fmt(L3D.back(x.close,3,L3D.spec))]),r=>r[0]===L3D.fmt(R.R.close)?"best":"")}
+  <div class="adv-warn">Late-month closings need less cash for prepaid interest; early-month closings need more but the first payment is the same date either way — the "no payment next month" is interest paid in arrears, not a skipped payment. Most cash at closing: ${low&&best?esc(L3D.fmt(best.close))+" ("+LX.m2(best.prepaid)+"); least: "+esc(L3D.fmt(low.close))+" ("+LX.m2(low.prepaid)+")":"—"}. Business days exclude Sundays and federal holidays (Saturdays count). APR (estimate) ${LX.pc(R.apr,3)} includes the prepaid interest.</div>
+  <p class="sm">${LX.ill}</p>${l3Src(["trid19","trid2","perDiem","intCredit"])}`},
+ b:()=>L3.after("closedate"),txt:s=>{const R=ADV.closedate(s);return`Closing ${L3D.fmt(R.R.close)}: prepaid interest ${LX.m2(R.R.prepaid)} (${Math.abs(R.R.days)} days × ${LX.m2(R.pd)}); first payment ${L3D.fmt(R.R.first)}.\nClosing Disclosure must be received by ${L3D.fmt(R.cdRecv)} (mailed by ${L3D.fmt(R.cdMail)}).\nRates illustrative, not a quote; verify with the lender.`}});
+
+/* ======================= 5) Appraisal-Gap Coverage Calculator ======================= */
+ADV.apprgap=s=>{const price=LX.p(s.price),appr=LX.p(s.appr),d=Math.min(100,LX.p(s.down))/100,val=appr>0?Math.min(price,appr):price,gap=Math.max(0,price-val),cap=LX.p(s.cap),cash=LX.p(s.cash),split=Math.min(100,LX.p(s.split,50))/100,cc=LX.p(s.cc),rate=LX.p(s.rate);
+ const loanV=val*(1-d);const opt=(n,pr,loan,note)=>({n,price:pr,loan,down:pr-loan,cash:pr-loan+cc,ltv:val?loan/val*100:0,pi:ADV.pmt(loan,rate,360),note});
+ const covered=Math.min(gap,cap||gap);const A=opt("Buyer covers the gap",price,loanV,cap&&gap>cap?`clause covers ${LX.m(cap)}; ${LX.m(gap-cap)} still open`:"loan stays on the appraised value");
+ const B=opt("Renegotiate to appraised value",val,loanV,"seller drops to the appraisal");const C=opt(`Split the gap (${Math.round(split*100)}% buyer)`,val+gap*split,loanV,"buyer pays the agreed share in cash");
+ const O=[A,B,C];O.forEach(o=>o.short=cash?Math.max(0,o.cash-cash):0);
+ return{price,appr,val,gap,cap,covered,uncovered:Math.max(0,gap-(cap||gap)),O,cash,planned:price*d+cc,extra:A.cash-(price*d+cc)}};
+ADV_T.push({id:"apprgap",g:"Closing & Funds",n:"Appraisal-Gap Coverage",kw:"appraisal gap coverage low appraisal came in low appraised value under contract price gap clause escalation cash needed renegotiate",
+ d:()=>({price:650000,appr:625000,down:10,cap:15000,cash:90000,split:50,cc:14000,rate:lxR30(),prog:"conv"}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Contract and appraisal</div>${advF("price","Contract price $",s.price)}${advF("appr","Appraised value $",s.appr)}${advF("down","Planned down %",s.down)}${advF("prog","Program",s.prog,{sel:[["conv","Conventional"],["fha","FHA"],["va","VA"],["usda","USDA"]]})}${advF("cap","Gap-coverage clause cap $ (0 = none)",s.cap)}${advF("split","Split: buyer share %",s.split)}
+ <div class="adv-sec">Buyer funds</div>${advF("cash","Cash available $",s.cash)}${advF("cc","Closing costs + prepaids $",s.cc)}${advF("rate","Rate % (illustrative)",s.rate)}</div>`,
+ o:s=>{const R=ADV.apprgap(s);const cols=R.O.map(o=>({h:o.n,rows:[["Price",LX.m(o.price)],["Loan (on appraised value)",LX.m(o.loan)],["Down + gap",LX.m(o.down)],["Cash to close (est.)",LX.m(o.cash)],["LTV",LX.pc(o.ltv,2)],["P&I",LX.m(o.pi)],["Short of cash available",R.cash?LX.m(o.short):"—"],["Note",esc(o.note)]]}));const bi=R.O.reduce((b,o,i)=>o.cash<R.O[b].cash?i:b,0);
+  return`<div class="adv-kpis">${advK(LX.m(R.gap),"appraisal gap",R.gap?"bad":"good")}${advK(LX.m(R.covered),"covered by the clause")}${advK(LX.m(R.uncovered),"left to negotiate",R.uncovered?"bad":"")}${advK(LX.m(R.extra),"extra cash vs plan if buyer covers")}</div>
+  ${axCols(cols,bi)}${axHBars(R.O.map((o,i)=>({l:o.n,v:o.cash,c:AX.C[i%4],note:R.cash&&o.short?"short "+LX.m(o.short):""})))}
+  <div class="adv-warn">The lender lends on the lower of price or appraised value, so the gap is cash on top of the planned down payment — it cannot be financed. ${s.prog==="fha"||s.prog==="va"?"FHA and VA contracts carry an amendatory (escape) clause: the buyer may walk away or proceed and pay the difference in cash — confirm current wording ⚑. ":""}${s.prog==="conv"?"Conventional: a lower price also lowers LTV-based MI and LLPAs. ":""}Consider a reconsideration of value with stronger comps before paying a gap.</div>
+  <p class="sm">${LX.ill}</p>${l3Src(["fmLtvVal","gapClause"])}`},
+ b:()=>L3.after("apprgap"),txt:s=>{const R=ADV.apprgap(s);return`Appraisal gap ${LX.m(R.gap)} (price ${LX.m(R.price)} vs value ${LX.m(R.appr)})\n`+R.O.map(o=>`${o.n}: cash ≈ ${LX.m(o.cash)}`).join("\n")+"\nEstimates — verify with the lender."}});
+
+/* ======================= 6) Divorce / Equity Buyout ======================= */
+ADV.buyout=s=>{const v=LX.p(s.value),b1=LX.p(s.bal),sh=Math.min(100,LX.p(s.share,50))/100,eq=Math.max(0,v-b1),ov=s.agreed===""||s.agreed==null?null:LX.p(s.agreed);const buy=ov!=null?ov:eq*sh,cc=LX.p(s.cc),loan=b1+buy+cc,ltv=v?loan/v*100:0,n=Math.max(12,Math.round(LX.p(s.term,30)||30)*12);
+ const lcor=LX.p(s.months)>=12&&!!s.agree;const mL=LX.p(s.maxL),mC=LX.p(s.maxC);
+ const mk=(nm,rate,maxL,ok)=>({nm,rate,pi:ADV.pmt(loan,rate,n),apr:LX.apr(loan,rate,n,cc),ltvOK:maxL?ltv<=maxL:null,maxL,ok});
+ const O=[mk("Limited cash-out (buyout)",LX.p(s.rateL),mL,lcor),mk("Cash-out refinance",LX.p(s.rateC),mC,true)];
+ const inc=LX.p(s.income),debts=LX.p(s.debts)+LX.p(s.support),ti=LX.p(s.ti);const dti=inc?(O[0].pi+ti+debts)/inc*100:NaN;
+ return{v,b1,eq,buy,cc,loan,ltv,lcor,O,dti,keep:eq-buy}};
+ADV_T.push({id:"buyout",g:"Refi & Equity Tests",n:"Divorce / Equity Buyout",kw:"divorce buyout equity buyout co-owner spouse settlement refinance remove ex limited cash-out marital settlement agreement dissolution",
+ d:()=>({value:850000,bal:420000,share:50,agreed:"",cc:9000,months:60,agree:true,term:30,rateL:lxR30(),rateC:"",maxL:"",maxC:"",income:14000,debts:600,support:0,ti:900}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Property and settlement</div>${advF("value","Current value $",s.value)}${advF("bal","Existing loan balance $",s.bal)}${advF("share","Departing owner's share %",s.share)}${advF("agreed","Buyout per agreement $ (optional)",s.agreed)}${advF("cc","Closing costs financed $",s.cc)}${advF("months","Months jointly owned",s.months)}${advF("agree","Signed written agreement",s.agree,{chk:true})}
+ <div class="adv-sec">New loan</div>${advF("term","Term (yrs)",s.term)}${advF("rateL","Rate % limited cash-out (illustrative)",s.rateL)}${lxPH("rateC","Rate % cash-out (illustrative, LLPA)",s.rateC)}${lxPH("maxL","Max LTV % limited cash-out",s.maxL)}${lxPH("maxC","Max LTV % cash-out",s.maxC)}
+ <div class="adv-sec">Staying owner qualifies alone</div>${advF("income","Monthly income $",s.income)}${advF("debts","Other monthly debts $",s.debts)}${advF("support","Support paid $/mo",s.support)}${advF("ti","Taxes + insurance + HOA $/mo",s.ti)}</div>`,
+ o:s=>{const R=ADV.buyout(s);const cols=R.O.map(o=>({h:o.nm,rows:[["Eligible structure",o.nm.startsWith("Limited")?(R.lcor?"yes — jointly owned ≥12 mo + agreement":"no — needs 12 months joint ownership and a written agreement"):"yes (cash-out pricing)"],["New loan",LX.m(R.loan)],["LTV",LX.pc(R.ltv,2)+(o.maxL?" vs max "+o.maxL+"%":" (⚑ set max)")],["Rate",o.rate?LX.pc(o.rate,3):"⚑ enter"],["APR (estimate)",LX.pc(o.apr,3)],["P&I",o.rate?LX.m(o.pi):"—"]]}));
+  return`<div class="adv-kpis">${advK(LX.m(R.eq),"total equity","navy")}${advK(LX.m(R.buy),"buyout to departing owner")}${advK(LX.m(R.loan),"new loan")}${advK(LX.pc(R.ltv,1),"LTV",R.ltv>80?"bad":"good")}${advK(isFinite(R.dti)?LX.pc(R.dti,1):"—","DTI on sole income")}</div>
+  ${axDonut([{l:"Existing loan",v:R.b1,c:AX.C[3]},{l:"Buyout",v:R.buy,c:AX.C[1]},{l:"Costs",v:R.cc,c:"var(--warn)"},{l:"Equity kept",v:Math.max(0,R.v-R.loan),c:"var(--good)"}],{center:"value",aria:"Value split after the buyout"})}
+  ${axCols(cols,R.lcor?0:1)}
+  <div class="adv-warn">Fannie Mae treats a co-owner buyout as a limited cash-out refinance only when the home was jointly owned ≥12 months and all parties signed a written agreement — otherwise it is a cash-out (more LLPA, lower max LTV ⚑). Support paid counts as a debt; support received may count as income once documented. The settlement, title transfer and tax effects (transfer between spouses, basis) are legal/tax questions — consult the client's attorney and CPA. Educational, not legal or tax advice.</div>
+  <p class="sm">${LX.ill}</p>${l3Src(["fmLCOR","refiLtv"])}`},
+ b:()=>L3.after("buyout"),txt:s=>{const R=ADV.buyout(s);return`Equity buyout: equity ${LX.m(R.eq)}, buyout ${LX.m(R.buy)}, new loan ${LX.m(R.loan)} (LTV ${LX.pc(R.ltv,1)}). Limited cash-out eligible: ${R.lcor?"yes":"no"}.\nConsult attorney/CPA. Rates illustrative, not a quote.`}});
+
+/* ======================= 7) Escrow-Waiver Cost ======================= */
+ADV.escwaive=s=>{const loan=LX.p(s.loan),tax=LX.p(s.tax),ins=LX.p(s.ins),ann=tax+ins,fee=LX.p(s.fee),r=LX.p(s.yld)/100,cm=LX.p(s.cush,2),Y=Math.max(1,Math.min(30,Math.round(LX.p(s.yrs,7)||7)));
+ const cost=loan*fee/100;const cushion=ann/12*cm;const yearly=r*(ann/2+cushion);const be=yearly>0?cost/yearly:Infinity;
+ const blocked=[];if(s.hpml)blocked.push("Higher-priced mortgage loan: escrow required for at least 5 years after consummation.");if(s.bpmi)blocked.push("Borrower-paid MI: the MI premium escrow cannot be waived (taxes/insurance may be).");if(s.finTax)blocked.push("Refinance financing the property taxes: escrow required.");
+ const C=[],B=[];for(let y=0;y<=Y;y++){C.push(cost);B.push(yearly*y)}return{loan,ann,cost,cushion,yearly,be,blocked,C,B,Y,mo:ann/12}};
+ADV_T.push({id:"escwaive",g:"Closing & Funds",n:"Escrow-Waiver Cost",kw:"escrow waiver impound waiver waive escrow cost taxes insurance pay myself hpml escrow required",
+ d:()=>({loan:520000,tax:7800,ins:2400,fee:"",yld:4,cush:2,yrs:7,hpml:false,bpmi:false,finTax:false}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Escrow</div>${advF("loan","Loan amount $",s.loan)}${advF("tax","Property taxes $/yr",s.tax)}${advF("ins","Homeowners insurance $/yr",s.ins)}${lxPH("fee","Waiver price adjustment % of loan",s.fee)}${advF("cush","Cushion months held",s.cush)}${advF("yld","Savings yield % (borrower's account)",s.yld)}${axR("yrs","Compare over (yrs)",s.yrs,1,30,1)}
+ <div class="adv-sec">Rules</div>${advF("hpml","Higher-priced mortgage loan (HPML)",s.hpml,{chk:true})}${advF("bpmi","Borrower-paid MI",s.bpmi,{chk:true})}${advF("finTax","Refi financing property taxes",s.finTax,{chk:true})}</div>`,
+ o:s=>{const R=ADV.escwaive(s);return`<div class="adv-kpis">${advK(R.cost?LX.m(R.cost):"⚑ enter fee","waiver cost (one time)","navy")}${advK(LX.m(R.mo),"to set aside each month")}${advK(LX.m(R.yearly),"interest the borrower keeps / yr")}${advK(isFinite(R.be)?R.be.toFixed(1)+" yrs":"—","break-even",isFinite(R.be)&&R.be<=R.Y?"good":"bad")}</div>
+  ${R.blocked.length?`<div class="adv-alert"><b>Waiver not available:</b><ul style="margin:4px 0 0 18px">${R.blocked.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`:""}
+  ${axChart({labels:R.C.map((_,i)=>"yr "+i),series:[{name:"Waiver cost",vals:R.C,color:"var(--bad)",dash:true},{name:"Interest kept on the float + cushion",vals:R.B,color:"var(--good)",area:true}],aria:"Escrow waiver cost vs interest kept"})}
+  <div class="adv-warn">Without escrow the borrower pays taxes and insurance in lump sums (California: property-tax installments Nov 1 and Feb 1). A missed insurance payment can trigger force-placed coverage and the lender can re-impose escrow. Fannie Mae requires the lender's waiver policy to look at the borrower's ability to handle lump sums, not LTV alone.</div>
+  ${l3Src(["fmEscW","hpmlEsc","escFee","escrowAgg","caInst"])}`},
+ b:()=>L3.after("escwaive"),txt:s=>{const R=ADV.escwaive(s);return`Escrow waiver: cost ${LX.m(R.cost)}; set aside ${LX.m(R.mo)}/mo; break-even ${isFinite(R.be)?R.be.toFixed(1)+" yrs":"—"}.${R.blocked.length?" Not available: "+R.blocked.join(" "):""}\nVerify with the lender.`}});
+(function(){const add=(g,after)=>{if(ADV_GROUPS.includes(g))return;const i=ADV_GROUPS.indexOf(after);ADV_GROUPS.splice(i>=0?i+1:ADV_GROUPS.length,0,g)};add("Closing & Funds","Rate & Lock")})();
+
+/* app114: Loan Advisor — borrower & property rules by program (part 3, uses L3 from app112):
+   · Non-Occupant Co-Borrower Rules — Fannie Mae (DU 95% / manual 90%, occupant-only DTI 43% and the first 5% rule on manual files),
+     FHA (75%, or 96.5% for family members), VA joint loan (guaranty on the veteran's portion), USDA (all applicants occupy).
+   · Large-Deposit & Gift Sourcing Checker — Fannie large deposit (> 50% of monthly qualifying income), FHA (> 1% of the adjusted value, ⚑),
+     gift minimum-contribution rules by LTV / units / occupancy, verified funds after unsourced deposits.
+   · Manufactured-Home Eligibility — Fannie, FHA (⚑ where unverified), VA (⚑), USDA (7 CFR 3555.208) side by side.
+   · Rent-Back / Post-Closing Occupancy — seller rent-back days vs the 60-day occupancy deadline, per-diem rent, overlays (⚑).
+   Verify against the current guide/AE. No network fetches. */
+Object.assign(LX_SRC,{
+ fmNOCB:["Fannie Mae non-occupant borrowers (purchase, limited cash-out, cash-out): DU max LTV/CLTV/HCLTV 95%; manual 90% (105% CLTV with Community Seconds where allowed); manual underwriting: DTI on the occupying borrower's income alone ≤ 43% and the occupant makes the first 5% of the down payment from own funds unless LTV ≤ 80% or a 1-unit purchase that meets the gift / grant rules","Fannie Mae Selling Guide B2-2-04 (09/02/2020)","v"],
+ fhaNOCB:["FHA non-occupying co-borrower: maximum LTV 75%; up to 96.5% when the borrowers are family members (not when a family-member seller will be the non-occupying co-borrower); above 75% limited to one unit","HUD 4000.1 II.A.2.b (hud.gov not reachable 2026-12-20; checked against consistent copies of the handbook text and HUD 4155.1 archive)","v"],
+ vaJoint:["VA joint loan with a non-veteran who is not the spouse: the guaranty is computed only on the portion of the loan allocable to the veteran","38 CFR 36.4308; VA Pamphlet 26-7 Ch. 7 (checked via VA pamphlet excerpts)","v"],
+ vaJointDown:["Down payment lenders require on the non-veteran's portion of a joint VA loan","Lender / investor overlay","p"],
+ usdaAll:["USDA Guaranteed: applicants must agree to occupy the dwelling as a principal residence (non-occupant co-borrowers are not a fit)","7 CFR 3555.151(c) (eCFR, current to 2026-12-17)","v"],
+ fmLarge:["Fannie Mae large deposit = a single deposit over 50% of total monthly qualifying income. Purchase: if the funds are needed, document an acceptable source; otherwise reduce verified funds by the unsourced amount. Refinance: no explanation needed (borrowed funds must still be considered). Only the unsourced portion counts toward the test","Fannie Mae Selling Guide B3-4.2-02 (12/14/2022)","v"],
+ fmStmts:["Asset statements: purchase — most recent full two months (60 days); refinance — most recent full month","Fannie Mae Selling Guide B3-4.2-01 (05/04/2022)","v"],
+ fhaLarge:["FHA large deposit: explain and document recent deposits over 1% of the Adjusted Value (lower of price or appraised value)","HUD 4000.1 II.A.4.d (hud.gov not reachable; only secondary summaries found)","p"],
+ vaLarge:["VA / USDA large-deposit thresholds","VA Pamphlet 26-7; HB-1-3555 — lender overlay","p"],
+ fmGift:["Fannie Mae gifts: allowed for principal residence and second home, not investment property. LTV/CLTV ≤ 80%: no own-funds minimum. Over 80%: 1-unit principal residence none; 2–4-unit principal residence or second home 5% from the borrower's own funds. Donor: a relative or familial relationship, not an interested party; a gift of equity cannot be used for reserves","Fannie Mae Selling Guide B3-4.3-04 (02/04/2026)","v"],
+ govGift:["FHA / VA / USDA gift donor, documentation and transfer rules","HUD 4000.1; VA Pamphlet 26-7; HB-1-3555 — not re-checked in this pass","p"],
+ fmMH:["Fannie Mae manufactured home: built to the HUD code (standards of June 15, 1976, 24 CFR 3280) with the HUD data plate or certification labels; permanent chassis; at least 12 ft wide and 400 sq ft above-grade finished area; attached to a permanent foundation; one-unit, no ADU; towing hitch, wheels and axles removed; the home and land legally real property","Fannie Mae Selling Guide B2-3-02 (02/04/2026); B5-2-02 (12/10/2025)","v"],
+ fhaMH:["FHA manufactured home: built after June 15, 1976; at least 400 sq ft; permanent foundation certified by an engineer under the Permanent Foundations Guide for Manufactured Housing; classified as real estate","HUD 4000.1; ML 2009-16 (hud.gov not reachable; summaries only)","p"],
+ vaMH:["VA manufactured home: permanent foundation, real property, lender overlays","VA Pamphlet 26-7 Ch. 7 — not re-checked","p"],
+ usdaMH:["USDA manufactured home: new unit, or an existing unit only if FMHCSS-built with HUD label + data plate, on a permanent foundation, never installed on another homesite and unaltered (or already Agency-financed / REO); no site-only purchase; furniture not financed","7 CFR 3555.208 (eCFR, current to 2026-12-17)","v"],
+ fmOcc60:["Principal residence: occupied within 60 days after signing the security instrument and for at least one year","Fannie Mae Selling Guide B2-1.1-01 (11/04/2026)","v"],
+ rentBack:["Seller rent-back length, deposit, lease form and insurance — lender / investor overlays and the purchase-contract forms","Lender overlay; C.A.R. forms (confirm the current form and when a lease is needed)","p"]
+});
+
+/* ======================= 8) Non-Occupant Co-Borrower Rules ======================= */
+ADV.nocb=s=>{const price=LX.p(s.price),down=Math.min(100,LX.p(s.down)),loan=price*(1-down/100),ltv=price?loan/price*100:0,piti=LX.p(s.piti);const oi=LX.p(s.occInc),od=LX.p(s.occDebt),ni=LX.p(s.nocbInc),nd=LX.p(s.nocbDebt),units=Math.max(1,Math.round(LX.p(s.units,1)||1));
+ const dtiAll=(oi+ni)?(piti+od+nd)/(oi+ni)*100:NaN,dtiOcc=oi?(piti+od)/oi*100:NaN;const fam=!!s.family,aus=s.uw!=="manual",ownFunds=LX.p(s.own);
+ const P=[];
+ {const max=aus?95:90;const w=[`Max LTV ${max}% (${aus?"DU":"manual"}) — this file ${LX.pc(ltv,1)}.`];let st=ltv<=max?"fit":"no";
+  if(!aus){if(!(dtiOcc<=43)){st="no";w.push(`Occupant-only DTI ${LX.pc(dtiOcc,1)} > 43%.`)}else w.push(`Occupant-only DTI ${LX.pc(dtiOcc,1)} ≤ 43%.`);if(ltv>80&&!(units===1&&s.giftOK)&&ownFunds<5){st="no";w.push("Occupant must pay the first 5% from own funds.")}}
+  else w.push(`Combined DTI ${LX.pc(dtiAll,1)} — DU weighs every borrower.`);P.push({n:"Conventional (Fannie Mae)",st,w,src:"fmNOCB"})}
+ {const max=fam?96.5:75;const w=[`Max LTV ${max}% (${fam?"family member":"not family"}) — this file ${LX.pc(ltv,1)}.`];let st=ltv<=max?"fit":"no";if(ltv>75&&units>1){st="no";w.push("Above 75% LTV only one-unit properties.")}if(fam&&s.famSeller){st=ltv<=75?st:"no";w.push("Family-member seller as the non-occupying co-borrower: the 96.5% exception does not apply.")}
+  P.push({n:"FHA",st,w,src:"fhaNOCB"})}
+ {const w=["Non-veteran, non-spouse co-borrower: VA guaranty covers only the veteran's portion.","Expect a down payment on the non-veteran portion ⚑ lender."];const half=loan/2;w.push(`Veteran's portion if split 50/50: ${LX.m(half)}.`);P.push({n:"VA (joint loan)",st:s.vet?"check":"no",w:s.vet?w:["Needs a VA-eligible veteran on the loan."],src:"vaJoint"})}
+ P.push({n:"USDA",st:"no",w:["Applicants must occupy the home as their principal residence — use another program."],src:"usdaAll"});
+ return{loan,ltv,dtiAll,dtiOcc,P}};
+ADV_T.push({id:"nocb",g:"Programs & Qualifying",n:"Non-Occupant Co-Borrower Rules",kw:"non-occupant co-borrower nonoccupant co-signer parent cosigner family member guarantor joint loan va non veteran fha 75% 96.5%",
+ d:()=>({price:600000,down:5,units:1,piti:4200,occInc:6500,occDebt:450,nocbInc:9000,nocbDebt:2600,uw:"du",family:true,famSeller:false,giftOK:true,own:0,vet:false}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Loan</div>${advF("price","Price $",s.price)}${advF("down","Down %",s.down)}${advF("units","Units",s.units)}${advF("piti","New PITIA $/mo",s.piti)}${advF("uw","Underwriting",s.uw,{sel:[["du","DU / AUS"],["manual","Manual"]]})}
+ <div class="adv-sec">Occupying borrower</div>${advF("occInc","Monthly income $",s.occInc)}${advF("occDebt","Monthly debts $",s.occDebt)}${advF("own","Own funds toward down % of price",s.own)}${advF("giftOK","1-unit purchase meeting gift rules",s.giftOK,{chk:true})}${advF("vet","Occupant is a VA-eligible veteran",s.vet,{chk:true})}
+ <div class="adv-sec">Non-occupant co-borrower</div>${advF("nocbInc","Monthly income $",s.nocbInc)}${advF("nocbDebt","Monthly debts (incl. own housing) $",s.nocbDebt)}${advF("family","Family member",s.family,{chk:true})}${advF("famSeller","…who is also the seller",s.famSeller,{chk:true})}</div>`,
+ o:s=>{const R=ADV.nocb(s);return`<div class="adv-kpis">${advK(LX.pc(R.ltv,1),"LTV","navy")}${advK(LX.pc(R.dtiAll,1),"DTI, all borrowers")}${advK(LX.pc(R.dtiOcc,1),"DTI, occupant only",R.dtiOcc>43?"bad":"good")}</div>
+  ${axHBars([{l:"Occupant only",v:isFinite(R.dtiOcc)?R.dtiOcc:0,c:AX.C[0]},{l:"All borrowers",v:isFinite(R.dtiAll)?R.dtiAll:0,c:AX.C[1]},{l:"Manual occupant cap",v:43,c:"var(--warn)"}],{fmt:v=>(+v).toFixed(1)+"%"})}
+  <div class="l3-prog">${R.P.map((p,i)=>`<div class="l3-pc ${p.st}" style="animation-delay:${i*70}ms"><h4>${esc(p.n)} ${L3.st(p.st)}</h4><ul>${p.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+  <div class="adv-warn">The co-borrower signs the note and is fully liable; the new payment shows on their credit and counts in their own future DTI. Verify against the current guide/AE.</div>${l3Src(["fmNOCB","fhaNOCB","vaJoint","vaJointDown","usdaAll"])}`},
+ b:()=>L3.after("nocb"),txt:s=>{const R=ADV.nocb(s);return`Non-occupant co-borrower check (LTV ${LX.pc(R.ltv,1)}, occupant DTI ${LX.pc(R.dtiOcc,1)}):\n`+R.P.map(p=>`${p.n}: ${p.st}`).join("\n")+"\nVerify against the current guide/AE."}});
+
+/* ======================= 9) Large-Deposit & Gift Sourcing Checker ======================= */
+ADV.deposit=s=>{const inc=LX.p(s.inc),price=LX.p(s.price),appr=LX.p(s.appr)||price,adj=Math.min(price||appr,appr||price),prog=s.prog||"conv",purch=s.purp!=="refi";
+ const thrF=inc*0.5,thrH=adj*0.01;const thr=prog==="conv"?thrF:prog==="fha"?thrH:NaN;const D=[1,2,3,4,5].map(i=>({i,amt:LX.p(s["d"+i]),src:!!s["s"+i],note:s["n"+i]||""})).filter(d=>d.amt>0);
+ D.forEach(d=>{d.large=isFinite(thr)&&d.amt>thr;d.need=d.large&&!d.src&&purch});const unsourced=D.filter(d=>d.need).reduce((a,d)=>a+d.amt,0);
+ const bal=LX.p(s.bal),needed=LX.p(s.needed),verified=Math.max(0,bal-unsourced);
+ const ltv=LX.p(s.ltv),units=Math.max(1,Math.round(LX.p(s.units,1)||1)),occ=s.occ||"pri",gift=LX.p(s.gift);let minPct=0,giftOK=true,gw="";
+ if(occ==="inv"){giftOK=false;gw="Gifts are not allowed on an investment property (Fannie)."}else if(ltv<=80){gw="LTV ≤ 80%: all funds may come from a gift."}else if(occ==="pri"&&units===1){gw="1-unit principal residence: no own-funds minimum; the gift can cover everything."}else{minPct=5;gw="2–4-unit principal residence or second home over 80% LTV: 5% of the price from the borrower's own funds first."}
+ const ownNeed=price*minPct/100;return{thr,thrF,thrH,D,unsourced,verified,needed,short:Math.max(0,needed-verified-(giftOK?gift:0)),giftOK,gw,minPct,ownNeed,purch,prog}};
+ADV_T.push({id:"deposit",g:"Closing & Funds",n:"Large Deposits & Gift Funds",kw:"large deposit sourcing bank statement deposit explanation letter gift funds gift letter donor minimum contribution seasoning source of funds",
+ d:()=>({prog:"conv",purp:"pur",inc:9000,price:600000,appr:600000,occ:"pri",units:1,ltv:90,bal:72000,needed:78000,gift:15000,d1:6200,s1:false,n1:"Transfer from savings",d2:3500,s2:true,n2:"Tax refund",d3:"",s3:false,n3:"",d4:"",s4:false,n4:"",d5:"",s5:false,n5:""}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">File</div>${advF("prog","Program",s.prog,{sel:[["conv","Conventional (Fannie)"],["fha","FHA"],["va","VA"],["usda","USDA"]]})}${advF("purp","Transaction",s.purp,{sel:[["pur","Purchase"],["refi","Refinance"]]})}${advF("inc","Total monthly qualifying income $",s.inc)}${advF("price","Price $",s.price)}${advF("appr","Appraised value $",s.appr)}${advF("occ","Occupancy",s.occ,{sel:[["pri","Primary"],["sec","Second home"],["inv","Investment"]]})}${advF("units","Units",s.units)}${advF("ltv","LTV / CLTV %",s.ltv)}
+ <div class="adv-sec">Funds</div>${advF("bal","Verified balance on statements $",s.bal)}${advF("needed","Needed: down + costs + reserves $",s.needed)}${advF("gift","Gift amount $",s.gift)}
+ <div class="adv-sec">Deposits on the statements</div>${[1,2,3,4,5].map(i=>advF("d"+i,"Deposit "+i+" $",s["d"+i])+advF("n"+i,"Note",s["n"+i],{t:"text"})+advF("s"+i,"Sourced / documented",s["s"+i],{chk:true})).join("")}</div>`,
+ o:s=>{const R=ADV.deposit(s);const thrTxt=R.prog==="conv"?`Fannie: > 50% of monthly income = ${LX.m(R.thrF)}`:R.prog==="fha"?`FHA ⚑: > 1% of adjusted value = ${LX.m(R.thrH)}`:"VA/USDA threshold: lender overlay ⚑";
+  return`<div class="adv-kpis">${advK(isFinite(R.thr)?LX.m(R.thr):"⚑","large-deposit threshold","navy")}${advK(String(R.D.filter(d=>d.large).length),"large deposits")}${advK(LX.m(R.unsourced),"unsourced (reduces funds)",R.unsourced?"bad":"good")}${advK(LX.m(R.short),"short to close",R.short?"bad":"good")}</div>
+  <p class="sm">${esc(thrTxt)}${R.purch?"":" · Refinance: large deposits need no explanation (borrowed funds still count)."}</p>
+  ${R.D.length?axHBars(R.D.map(d=>({l:"Deposit "+d.i+(d.note?" — "+d.note:""),v:d.amt,c:d.need?"var(--bad)":d.large?"var(--warn)":"var(--good)",note:d.need?"source it":d.large?"sourced":"under threshold"}))):'<p class="adv-note">No deposits entered.</p>'}
+  ${axWaterfall([{l:"Statement balance",v:LX.p(s.bal)},{l:"Unsourced large deposits",v:-R.unsourced},{l:"Gift",v:R.giftOK?LX.p(s.gift):0},{l:"Funds usable",t:true},{l:"Needed to close",v:-R.needed},{l:"Left over (short if negative)",t:true}],{aria:"Funds after sourcing"})}
+  <div class="${R.giftOK?"adv-warn":"adv-alert"}"><b>Gift rule:</b> ${esc(R.gw)}${R.minPct?` Own funds needed first: ${LX.m(R.ownNeed)}.`:""} Gift letter, donor's ability and the transfer must be documented.</div>
+  ${l3Src(["fmLarge","fmStmts","fhaLarge","vaLarge","fmGift","govGift"])}`},
+ b:()=>L3.after("deposit"),txt:s=>{const R=ADV.deposit(s);return`Large deposits: ${R.D.filter(d=>d.large).length} over the threshold (${isFinite(R.thr)?LX.m(R.thr):"lender overlay"}); unsourced ${LX.m(R.unsourced)}; short to close ${LX.m(R.short)}.\nGift: ${R.gw}\nVerify against the current guide/AE.`}});
+
+/* ======================= 10) Manufactured-Home Eligibility ======================= */
+ADV.mfg=s=>{const yr=LX.p(s.year),w=LX.p(s.width),sq=LX.p(s.sqft);const pre76=yr>0&&yr<1976||(yr===1976&&!s.after615);const C=[
+ ["HUD code (after June 15, 1976) + data plate / labels",!pre76&&yr>0&&!!s.label],["Permanent foundation (certified)",!!s.found],["Home + land titled as real property",!!s.realp],["≥12 ft wide",w>=12],["≥400 sq ft",sq>=400],["Never moved from first site",!s.moved],["Hitch, wheels, axles removed",!!s.axles],["One unit, no ADU",!s.adu]];
+ const ok=k=>C[k][1];const P=[];
+ P.push({n:"Conventional (Fannie)",st:[0,1,2,3,4,6,7].every(ok)?"fit":"no",miss:[0,1,2,3,4,6,7].filter(k=>!ok(k)).map(k=>C[k][0]),src:"fmMH"});
+ P.push({n:"FHA",st:[0,1,2,4].every(ok)?"check":"no",miss:[0,1,2,4].filter(k=>!ok(k)).map(k=>C[k][0]).concat(ok(5)?[]:["Moved homes: FHA lender overlay ⚑"]),src:"fhaMH"});
+ P.push({n:"VA",st:[0,1,2].every(ok)?"check":"no",miss:[0,1,2].filter(k=>!ok(k)).map(k=>C[k][0]).concat(["VA / lender overlays ⚑"]),src:"vaMH"});
+ const uNew=s.isNew;P.push({n:"USDA",st:uNew?([1,2].every(ok)?"fit":"no"):([0,1,5].every(ok)&&!s.altered?"fit":"no"),miss:(uNew?[1,2]:[0,1,5]).filter(k=>!ok(k)).map(k=>C[k][0]).concat(!uNew&&s.altered?["Existing unit altered since installation"]:[]),src:"usdaMH"});
+ return{C,P,score:C.filter(c=>c[1]).length}};
+ADV_T.push({id:"mfg",g:"Programs & Qualifying",n:"Manufactured-Home Eligibility",kw:"manufactured home mobile home eligibility hud code 1976 permanent foundation real property single wide double wide fha va usda fannie mh advantage",
+ d:()=>({year:1998,after615:true,label:true,found:true,realp:true,width:24,sqft:1350,moved:false,axles:true,adu:false,isNew:false,altered:false}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">The home</div>${advF("year","Year built",s.year)}${advF("after615","1976: built after June 15",s.after615,{chk:true})}${advF("label","HUD data plate / certification labels",s.label,{chk:true})}${advF("width","Width (ft)",s.width)}${advF("sqft","Finished sq ft",s.sqft)}${advF("isNew","New unit (USDA)",s.isNew,{chk:true})}
+ <div class="adv-sec">Installation and title</div>${advF("found","Permanent foundation certified",s.found,{chk:true})}${advF("realp","Home + land legally real property",s.realp,{chk:true})}${advF("axles","Hitch, wheels, axles removed",s.axles,{chk:true})}${advF("moved","Moved from its first site",s.moved,{chk:true})}${advF("altered","Altered since installation",s.altered,{chk:true})}${advF("adu","Has an ADU",s.adu,{chk:true})}</div>`,
+ o:s=>{const R=ADV.mfg(s);return`<div class="adv-kpis">${advK(R.score+" / "+R.C.length,"property checks met","navy")}${advK(String(R.P.filter(p=>p.st==="fit").length),"programs that fit",R.P.some(p=>p.st==="fit")?"good":"bad")}</div>
+  <div class="lx-tl">${R.C.map(([l,v])=>`<div class="${v?"ok":"no"}"><b>${v?"✓":"✗"}</b><span>${esc(l)}</span></div>`).join("")}</div>
+  <div class="l3-prog">${R.P.map((p,i)=>`<div class="l3-pc ${p.st}" style="animation-delay:${i*70}ms"><h4>${esc(p.n)} ${L3.st(p.st)}</h4><ul>${p.miss.length?p.miss.map(m=>`<li>${esc(m)}</li>`).join(""):"<li>No gaps on these checks.</li>"}</ul></div>`).join("")}</div>
+  <div class="adv-warn">Chattel (home-only) loans are outside these programs. Appraisal needs manufactured-home comparables. Verify against the current guide/AE.</div>${l3Src(["fmMH","fhaMH","vaMH","usdaMH"])}`},
+ b:()=>L3.after("mfg"),txt:s=>{const R=ADV.mfg(s);return`Manufactured home: ${R.score}/${R.C.length} checks met.\n`+R.P.map(p=>`${p.n}: ${p.st}${p.miss.length?" — "+p.miss.join("; "):""}`).join("\n")+"\nVerify against the current guide/AE."}});
+
+/* ======================= 11) Rent-Back / Post-Closing Occupancy ======================= */
+ADV.rentback=s=>{const close=L3D.d(s.close)||L3D.d(LX.iso(new Date())),days=Math.max(0,Math.round(LX.p(s.days))),occD=Math.max(0,Math.round(LX.p(s.occ,60))),move=Math.max(0,Math.round(LX.p(s.move)));
+ const piti=LX.p(s.piti),rate=s.perDay===""||s.perDay==null?piti/30:LX.p(s.perDay),deadline=L3D.add(close,occD),out=L3D.add(close,days),moveIn=L3D.add(out,move),slack=Math.round((deadline-moveIn)/864e5),cap=LX.p(s.cap);
+ const flags=[];if(slack<0)flags.push(`Buyer moves in ${-slack} days after the ${occD}-day occupancy deadline — occupancy / fraud risk; restructure.`);if(cap&&days>cap)flags.push(`Rent-back ${days} days exceeds the lender's ${cap}-day overlay ⚑.`);if(days>=30)flags.push("30+ days: use a written lease-after-sale form and confirm insurance (seller as tenant).");
+ return{close,deadline,out,moveIn,slack,rent:rate*days,rate,flags,days,occD}};
+ADV_T.push({id:"rentback",g:"Closing & Funds",n:"Rent-Back / Post-Closing Occupancy",kw:"rent back rentback seller rent back leaseback post closing occupancy seller in possession 60 days occupancy deadline",
+ d:()=>({close:LX.iso(L3D.add(new Date(),30)),days:21,occ:60,move:3,piti:4300,perDay:"",cap:"",prog:"conv"}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Dates</div>${advF("close","Closing (security instrument signed)",s.close,{t:"date"})}${advF("days","Seller rent-back days",s.days)}${advF("move","Buyer move-in after seller leaves (days)",s.move)}${advF("occ","Occupancy deadline (days after signing)",s.occ)}${lxPH("cap","Lender rent-back limit (days)",s.cap)}
+ <div class="adv-sec">Rent</div>${advF("piti","Buyer's PITIA $/mo",s.piti)}${advF("perDay","Rent per day $ (blank = PITIA ÷ 30)",s.perDay)}${advF("prog","Program",s.prog,{sel:[["conv","Conventional"],["fha","FHA"],["va","VA"],["usda","USDA"]]})}</div>`,
+ o:s=>{const R=ADV.rentback(s);const span=Math.max(R.occD,R.days+LX.p(s.move))||1;const pct=x=>Math.max(0,Math.min(100,x/span*100));
+  return`<div class="adv-kpis">${advK(L3D.fmt(R.deadline),"occupancy deadline","navy")}${advK(L3D.fmt(R.moveIn),"buyer moves in")}${advK(R.slack+" days",R.slack>=0?"to spare":"late",R.slack>=0?"good":"bad")}${advK(LX.m(R.rent),"rent for "+R.days+" days ("+LX.m2(R.rate)+"/day)")}</div>
+  <div class="ax-hb" role="list" aria-label="Rent-back timeline"><div class="lb">Seller in possession</div><div class="tr"><div class="br ax-go" style="left:0;width:${pct(R.days).toFixed(1)}%;background:var(--ax-c2)"></div></div><div class="vl">${R.days} d</div>
+  <div class="lb">Buyer move-in</div><div class="tr"><div class="br ax-go" style="left:${pct(R.days).toFixed(1)}%;width:${Math.max(0.6,pct(LX.p(s.move))).toFixed(1)}%;background:var(--ax-c1)"></div></div><div class="vl">day ${R.days+LX.p(s.move)}</div>
+  <div class="lb">Occupancy window</div><div class="tr"><div class="br ax-go" style="left:0;width:${pct(R.occD).toFixed(1)}%;background:color-mix(in srgb,var(--good) 45%,transparent)"></div></div><div class="vl">${R.occD} d</div></div>
+  ${R.flags.length?`<div class="adv-alert"><ul style="margin:0 0 0 18px">${R.flags.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:'<div class="adv-warn">Within the occupancy window.</div>'}
+  <div class="adv-warn">The buyer must intend to occupy and move in within the program window (${s.prog==="va"?"VA: reasonable time, generally 60 days":s.prog==="usda"?"USDA: principal residence":"60 days after signing"}). Long rent-backs can make the loan look like an investment purchase. Hold the seller's deposit in escrow, add the seller as tenant on insurance, and have the agents use the current C.A.R. form ⚑.</div>
+  ${l3Src(["fmOcc60","occFHA","vaOcc","usdaAll","rentBack"])}`},
+ b:()=>L3.after("rentback"),txt:s=>{const R=ADV.rentback(s);return`Rent-back ${R.days} days → buyer moves in ${L3D.fmt(R.moveIn)}; occupancy deadline ${L3D.fmt(R.deadline)} (${R.slack} days to spare). Rent ≈ ${LX.m(R.rent)}.\nVerify lender overlays.`}});
+
+/* app115: Loan Advisor — planning comparisons (part 3, uses L3 from app112):
+   · Down-Payment Savings Timeline — months to reach each program's cash target (down + costs + reserves − gift) while the home price moves,
+     with the effect of saving more.
+   · Second Home vs Investment Property — same house financed both ways: down payment, LLPAs (⚑), MI, PITIA, rent offset, cash invested,
+     APR estimate, cumulative net cost and equity over the hold; occupancy and gift rules.
+   Verify against the current guide/AE. Rates illustrative, not a quote. Tax items: consult a CPA. No network fetches. */
+
+/* ======================= 12) Down-Payment Savings Timeline ======================= */
+ADV.dpsave=s=>{const price=LX.p(s.price),g=LX.n(s.growth)/100,y=LX.n(s.yield)/100,saved=LX.p(s.saved),mon=LX.p(s.monthly),cc=LX.p(s.cc),res=LX.p(s.res),gift=LX.p(s.gift),boost=Math.max(0,LX.p(s.boost,25))/100;
+ const T=[["VA / USDA — $0 down",0,"vaCOE"],["FHA — 3.5%",3.5,"fhaDown"],["Conventional — "+(s.convMin===""||s.convMin==null?"⚑":LX.p(s.convMin))+"%",s.convMin===""||s.convMin==null?NaN:LX.p(s.convMin),"convDown"],["10% down",10,""],["20% — no MI",20,""]].filter(t=>isFinite(t[1]));
+ const need=(dp,m)=>Math.max(0,price*Math.pow(1+g,m/12)*(dp+cc)/100+res-gift);
+ const months=(dp,mo)=>{let b=saved;for(let m=0;m<=600;m++){if(b>=need(dp,m)-1e-6)return m;b=b*(1+y/12)+mo}return Infinity};
+ const R=T.map(([n,dp,src])=>({n,dp,src,now:need(dp,0),m:months(dp,mon),mB:months(dp,mon*(1+boost))}));
+ const H=Math.min(240,Math.max(12,...R.map(r=>isFinite(r.m)?r.m:0))+6);const bal=[];let b=saved;for(let m=0;m<=H;m++){bal.push(b);b=b*(1+y/12)+mon}
+ return{R,H,bal,targets:R.map(r=>Array.from({length:H+1},(_,m)=>need(r.dp,m)))}};
+ADV_T.push({id:"dpsave",g:"Purchase",n:"Down-Payment Savings Timeline",kw:"down payment savings plan timeline how long to save first time buyer save for a house goal months",
+ d:()=>({price:550000,growth:3,saved:12000,monthly:1500,yield:4,cc:3,res:6000,gift:0,convMin:"",boost:25}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Target home</div>${advF("price","Target price today $",s.price)}${advF("growth","Home price change %/yr (assumption)",s.growth)}${lxPH("cc","Closing costs + prepaids % of price",s.cc)}${advF("res","Reserves to keep $",s.res)}${lxPH("convMin","Conventional minimum down %",s.convMin)}
+ <div class="adv-sec">Savings</div>${advF("saved","Saved today $",s.saved)}${advF("monthly","Monthly saving $",s.monthly)}${advF("yield","Savings yield %/yr",s.yield)}${advF("gift","Expected gift $",s.gift)}${axR("boost","What if I save more (+%)",s.boost,0,100,5)}</div>`,
+ o:s=>{const R=ADV.dpsave(s);const fm=m=>isFinite(m)?(m===0?"ready now":L3.yrs(m)):"over 50 yrs";const lbl=Array.from({length:R.H+1},(_,m)=>m%12===0?"yr "+m/12:"m"+m);
+  return`<div class="adv-kpis">${R.R.slice(0,3).map((r,i)=>advK(fm(r.m),esc(r.n),i===0?"navy":"")).join("")}</div>
+  ${axChart({labels:lbl,series:[{name:"Savings",vals:R.bal,color:"var(--good)",w:3.2,area:true},...R.R.map((r,i)=>({name:r.n+" target",vals:R.targets[i],color:AX.C[i%4],dash:true,w:1.8}))],aria:"Savings vs cash needed by program"})}
+  ${advTable(["Program","Cash needed today","Months to goal","Saving "+LX.p(s.boost,25)+"% more"],R.R.map(r=>[esc(r.n),LX.m(r.now),fm(r.m),fm(r.mB)]))}
+  <div class="adv-warn">Targets = down payment + closing costs (⚑ estimate) + reserves − gift, on a price that moves with your assumption. VA needs eligibility; USDA needs an eligible rural address and income under the limit. Seller credits and assistance programs (see Assistance & Grants) can shorten the wait. Not a guarantee of approval.</div>
+  ${l3Src(["fhaDown","convDown","vaCOE","usda151","fmGift"])}`},
+ b:()=>L3.after("dpsave"),txt:s=>{const R=ADV.dpsave(s);return"Down-payment timeline:\n"+R.R.map(r=>`${r.n}: ${LX.m(r.now)} today → ${isFinite(r.m)?r.m+" months":"over 50 yrs"}`).join("\n")+"\nEstimates only."}});
+
+/* ======================= 13) Second Home vs Investment Property ======================= */
+ADV.occcost=s=>{const price=LX.p(s.price),Y=Math.max(1,Math.min(30,Math.round(LX.p(s.hold,7)||7))),a=LX.n(s.appr)/100,tax=price*LX.p(s.taxPct)/100/12,ins=LX.p(s.ins)/12,hoa=LX.p(s.hoa),cc=LX.p(s.cc);
+ const opt=(k,n,dp,rate,llpa,mi,rent,vac)=>{const down=price*Math.min(100,dp)/100,loan=price-down,pts=loan*llpa/100,pi=ADV.pmt(loan,rate,360),miM=dp<20?loan*mi/1200:0,pitia=pi+miM+tax+ins+hoa,netRent=rent*(1-vac/100),net=pitia-netRent,R=ADV.sched(loan,rate,360);
+  const cum=[];let c=down+pts+cc;for(let yy=1;yy<=Y;yy++){c+=net*12;cum.push(c)}const bal=ADV.balAt(loan,R,Y*12),val=price*Math.pow(1+a,Y);
+  return{k,n,dp,rate,down,loan,pts,pi,miM,pitia,rent,netRent,net,cash:down+pts+cc,cum,equity:val-bal,apr:LX.apr(loan,rate,360,pts),qualRent:rent*0.75}};
+ const S=opt("sec","Second home",LX.p(s.dp2),LX.p(s.rate2),LX.p(s.llpa2),LX.p(s.mi2),s.rent2?LX.p(s.rent2):0,LX.p(s.vac));
+ const I=opt("inv","Investment property",LX.p(s.dpI),LX.p(s.rateI),LX.p(s.llpaI),0,LX.p(s.rentI),LX.p(s.vac));
+ return{S,I,Y,best:S.cum[Y-1]<=I.cum[Y-1]?0:1}};
+ADV_T.push({id:"occcost",g:"Programs & Qualifying",n:"Second Home vs Investment Property",kw:"second home vs investment property cost comparison vacation home rental property down payment llpa rate difference occupancy rent",
+ d:()=>({price:700000,dp2:10,dpI:20,rate2:lxR30(),rateI:"",llpa2:"",llpaI:"",mi2:"",taxPct:1.1,ins:2400,hoa:0,cc:12000,rent2:0,rentI:3600,vac:10,appr:3,hold:7}),
+ f:s=>`<div class="adv-form"><div class="adv-sec">Property</div>${advF("price","Price $",s.price)}${advF("taxPct","Property tax %/yr",s.taxPct)}${advF("ins","Insurance $/yr",s.ins)}${advF("hoa","HOA $/mo",s.hoa)}${advF("cc","Closing costs $",s.cc)}${advF("appr","Appreciation %/yr (assumption)",s.appr)}${axR("hold","Hold (yrs)",s.hold,1,30,1)}
+ <div class="adv-sec">Second home</div>${lxPH("dp2","Down % (matrix minimum)",s.dp2)}${advF("rate2","Rate % (illustrative)",s.rate2)}${lxPH("llpa2","Second-home LLPA % of loan",s.llpa2)}${lxPH("mi2","MI annual % (if < 20% down)",s.mi2)}${advF("rent2","Occasional rent $/mo (not for qualifying)",s.rent2)}
+ <div class="adv-sec">Investment</div>${lxPH("dpI","Down % (matrix minimum)",s.dpI)}${lxPH("rateI","Rate % (illustrative)",s.rateI)}${lxPH("llpaI","Investment LLPA % of loan",s.llpaI)}${advF("rentI","Market rent $/mo",s.rentI)}${advF("vac","Vacancy + management %",s.vac)}</div>`,
+ o:s=>{const R=ADV.occcost(s);const col=o=>({h:o.n,rows:[["Down payment",LX.m(o.down)+" ("+o.dp+"%)"],["Loan",LX.m(o.loan)],["Rate / APR (est.)",(o.rate?LX.pc(o.rate,3):"⚑")+" / "+LX.pc(o.apr,3)],["LLPA as points",o.pts?LX.m(o.pts):"⚑ —"],["P&I + MI",LX.m(o.pi+o.miM)],["PITIA",LX.m(o.pitia)],["Rent after vacancy",LX.m(o.netRent)],["Net monthly cost",LX.m(o.net)],["Cash in at closing",LX.m(o.cash)],["Equity after "+R.Y+" yrs",LX.m(o.equity)],["Rent usable to qualify",o.k==="inv"?LX.m(o.qualRent)+" (75%)":"none"]]});
+  return`<div class="adv-kpis">${advK(LX.m(R.S.net),"second home net / mo","navy")}${advK(LX.m(R.I.net),"investment net / mo")}${advK(LX.m(R.I.cash-R.S.cash),"extra cash to buy as investment")}${advK(LX.m(R.I.cum[R.Y-1]-R.S.cum[R.Y-1]),"difference in cash out, "+R.Y+" yrs")}</div>
+  ${axCols([col(R.S),col(R.I)],R.best)}
+  ${axChart({labels:R.S.cum.map((_,i)=>"yr "+(i+1)),series:[{name:"Second home — cash out",vals:R.S.cum,color:AX.C[0]},{name:"Investment — cash out",vals:R.I.cum,color:AX.C[1],dash:true}],aria:"Cumulative cash out: second home vs investment"})}
+  <div class="adv-warn">Occupancy has to be real: a second home is one unit, suitable year-round, under the borrower's exclusive control, not primarily a rental, with no management company controlling occupancy — rental income cannot be used to qualify. Calling a rental a second home to get better pricing is occupancy fraud. Gifts: second home allowed (5% own funds above 80% LTV); investment none. Depreciation, passive-loss and personal-use-day rules change the after-tax picture — consult a CPA.</div>
+  <p class="sm">${LX.ill}</p>${l3Src(["fm2nd","fmGift","rent75","llpaM","fmMatrix","miRate"])}`},
+ b:()=>L3.after("occcost"),txt:s=>{const R=ADV.occcost(s);return`Second home vs investment (${R.Y} yrs): second home ${LX.m(R.S.net)}/mo net, cash in ${LX.m(R.S.cash)}; investment ${LX.m(R.I.net)}/mo net, cash in ${LX.m(R.I.cash)}.\nRates illustrative, not a quote. Consult a CPA on tax.`}});
+Object.assign(LX_SRC,{fm2nd:["Second home: one unit, suitable for year-round occupancy, under the borrower's exclusive control, not primarily a rental or timeshare, no management-firm control of occupancy; rental income may exist but is not used to qualify; DU Approve/Eligible; a second-home LLPA applies","Fannie Mae Selling Guide B2-1.1-01 (11/04/2026)","v"]});
+
+/* app116: Loan Advisor part 3 — registration for the tabs in app112–app115: Coverage / Index rows ("beyond the book"),
+   global search ("/") routes, ⌘K actions, cross-links from overlapping pages, and AI tools (pure math, same functions as the tabs).
+   Not duplicated (already in VANESSA): condo warrantability → HOA & Condo Review Desk (#hoadesk); credit improvement / rapid rescore →
+   Credit Simulator (#credit); mortgage interest + SALT → Loan Advisor "Mortgage Interest & SALT"; non-QM finder → #nonqm;
+   TRID calendar per file → Closing & Contingency Calendar (#closings). Nothing here fetches from the network or sends anything. */
+const L3_NEW=[["elig","All-program eligibility router (Conv · FHA · VA · USDA · Jumbo · Non-QM)"],["micomp","Mortgage insurance comparator (BPMI · LPMI · single · split · FHA MIP · VA fee · USDA fee)"],["llpa","LLPA explainer — credit score × LTV grid"],["closedate","Closing date, prepaid interest, first payment & TRID dates"],["apprgap","Appraisal-gap coverage calculator"],["buyout","Divorce / equity buyout refinance"],["escwaive","Escrow-waiver cost"],["nocb","Non-occupant co-borrower rules by program"],["deposit","Large-deposit & gift-fund sourcing checker"],["mfg","Manufactured-home eligibility"],["rentback","Rent-back / post-closing occupancy"],["dpsave","Down-payment savings timeline"],["occcost","Second home vs investment property cost"]];
+try{L3_NEW.forEach(([id,l])=>{if(!ADV_ELITE.some(e=>e[1]===id))ADV_ELITE.push([l,id])});[["Condo warrantability checklist (HOA & Condo Review Desk)","#hoadesk"],["Credit-score improvement & rapid rescore (Credit Simulator)","#credit"]].forEach(e=>{if(!ADV_ELITE.some(x=>x[1]===e[1]))ADV_ELITE.push(e)})}catch(e){}
+
+/* search: global "/" routes and ⌘K actions */
+(function(){if(typeof SEARCH_ROUTES!=="undefined"){[[/^(eligibility (wizard|router)|which (loan|program)|program (eligibility|wizard|router)|decision tree)/i,"elig"],[/^(mortgage insurance compar|mi compar|bpmi|lpmi|lender.paid mi|single.premium|split.premium|pmi vs)/i,"micomp"],[/^(llpa|loan.level price|price adjustment grid)/i,"llpa"],[/^(closing date|prepaid interest|per.?diem|first payment date|odd days interest|interest credit)/i,"closedate"],[/^(appraisal gap|low appraisal|appraised (low|under))/i,"apprgap"],[/^(divorce|equity buyout|buy ?out (a |my )?(spouse|ex|co-?owner))/i,"buyout"],[/^(escrow waiver|waive escrow|impound waiver)/i,"escwaive"],[/^(non.?occupant|co.?signer|parent co.?borrower)/i,"nocb"],[/^(large deposit|gift fund|gift letter|source of funds|sourcing deposits)/i,"deposit"],[/^(manufactured|mobile home)/i,"mfg"],[/^(rent.?back|leaseback|seller in possession|post.closing occupancy)/i,"rentback"],[/^(down.?payment (savings|timeline|plan)|save for (a )?down|savings timeline)/i,"dpsave"],[/^(second home vs|investment vs second|vacation home vs)/i,"occcost"]].forEach(([re,id])=>SEARCH_ROUTES.unshift([re,{hash:"loanadv",pre:()=>store.set("adv_tab",id)}]))}
+ try{if(typeof AP_ACTIONS!=="undefined"&&!AP_ACTIONS.__l3){L3_NEW.forEach(([id])=>{const t=ADV_T.find(x=>x.id===id);if(t&&!AP_ACTIONS.some(a=>a.t==="Loan Advisor › "+t.n))AP_ACTIONS.push({t:"Loan Advisor › "+t.n,k:"Action",run:()=>advGo(id)})});AP_ACTIONS.__l3=1}}catch(e){}})();
+
+/* cross-links from overlapping pages (own guard key) */
+(function(){const banner=(links,lead)=>`<div class="card ax-xlink l3-xlink" style="padding:8px 12px;border-left:4px solid var(--adv-gold)"><div class="row" style="flex-wrap:wrap;gap:6px;align-items:center"><b class="sm">${lead}</b>${links.map(([id,l])=>`<button class="btn ghost sm" type="button" onclick="advGo('${id}')">${esc(l)}</button>`).join("")}</div></div>`;
+ const wrap=(pg,links,lead)=>{const P=PAGE[pg];if(!P||P.__l3b||typeof P.html!=="function")return;const h=P.html;P.html=function(...a){return banner(links,lead)+h.apply(this,a)};P.__l3b=1};
+ wrap("closings",[["closedate","Prepaid interest & first payment"],["rentback","Rent-back vs occupancy"],["apprgap","Appraisal gap"]],"Closing tools in Loan Advisor:");
+ wrap("programs",[["elig","Eligibility router"],["nocb","Non-occupant co-borrower"],["mfg","Manufactured homes"],["micomp","MI comparator"]],"Program tools in Loan Advisor:");
+ wrap("hoadesk",[["elig","Eligibility router"],["llpa","LLPA explainer (condo adjustment)"]],"Related in Loan Advisor:");
+ wrap("assist",[["dpsave","Down-payment savings timeline"],["deposit","Gift-fund rules"]],"Saving for the down payment:")})();
+
+/* AI tools for Vanessa / agents */
+if(typeof PB_TOOLS==="function"&&!PB_TOOLS.__l3){const t0=PB_TOOLS;const S=(id,i)=>Object.assign(advS(id),i||{});const N="Estimate for discussion; rates illustrative, not a quote. Verify against the current guide/AE.";PB_TOOLS=()=>[...t0(),
+ {name:"adv_program_router",description:"First-pass program eligibility across Conventional, FHA, VA, USDA, Jumbo and Non-QM with reasons and the Loan Advisor tools to open next. Inputs: occ (pri|sec|inv), price, down (%), fico, dti, doc (w2|se|bank|dscr|asset), vet (bool), rural (bool), inc (under|over|unk), cll (county conforming limit), fhaLim.",inputSchema:{type:"object",properties:{occ:{type:"string"},price:{type:"number"},down:{type:"number"},fico:{type:"number"},dti:{type:"number"},doc:{type:"string"},vet:{type:"boolean"},rural:{type:"boolean"},inc:{type:"string"},cll:{type:"number"},fhaLim:{type:"number"}}},execute:async i=>{const R=ADV.elig(S("elig",i));return{loan:R.loan,ltv:R.ltv,programs:R.P.map(p=>({program:p.n,status:p.st,reasons:p.why,tools:p.go.map(g=>g[1])})),note:N}}},
+ {name:"adv_mi_compare",description:"Mortgage insurance cost side by side over a horizon: BPMI, LPMI, single premium, split premium (quotes required), FHA UFMIP + MIP, VA funding fee, USDA fees — upfront, monthly and extra interest, with an APR estimate. Inputs: price, down (%), rate, term, hz (years), bpmi, lpmiAdd, single, splitUp, splitMo, vaFirst, vaExempt.",inputSchema:{type:"object",properties:{price:{type:"number"},down:{type:"number"},rate:{type:"number"},term:{type:"number"},hz:{type:"number"},bpmi:{type:"number"},lpmiAdd:{type:"number"},single:{type:"number"},splitUp:{type:"number"},splitMo:{type:"number"},vaFirst:{type:"boolean"},vaExempt:{type:"boolean"}}},execute:async i=>{const R=ADV.micomp(S("micomp",i));return{baseLoan:R.base,options:R.opts.map(o=>({option:o.n,loan:o.loan,upfront:o.up,horizonCost:o.ph?null:o.total,aprEstimate:isFinite(o.apr)?o.apr:null,note:o.note})),note:N}}},
+ {name:"adv_prepaid_interest",description:"Prepaid (per-diem) interest, first payment date and TRID dates for a closing date: CD received-by (3 business days before consummation) and mailed-by, LE timing from the application date (12 CFR 1026.19). Inputs: loan, rate, basis (365|360), close (YYYY-MM-DD), lag (funding days after signing), app (YYYY-MM-DD, optional).",inputSchema:{type:"object",properties:{loan:{type:"number"},rate:{type:"number"},basis:{type:"number"},close:{type:"string"},lag:{type:"number"},app:{type:"string"}}},execute:async i=>{const R=ADV.closedate(S("closedate",i));return{perDiem:+R.pd.toFixed(2),days:R.R.days,prepaidInterest:+R.R.prepaid.toFixed(2),firstPayment:L3D.iso(R.R.first),cdReceivedBy:L3D.iso(R.cdRecv),cdMailedBy:L3D.iso(R.cdMail),leDue:R.leDue?L3D.iso(R.leDue):null,earliestConsummationAfterLE:R.earliest?L3D.iso(R.earliest):null,note:N}}},
+ {name:"adv_appraisal_gap",description:"Appraisal-gap options: buyer covers the gap, renegotiate to value, split — cash to close, loan and LTV for each; gap-clause cap. Inputs: price, appr, down (%), cap, split (% buyer), cash, cc.",inputSchema:{type:"object",properties:{price:{type:"number"},appr:{type:"number"},down:{type:"number"},cap:{type:"number"},split:{type:"number"},cash:{type:"number"},cc:{type:"number"}}},execute:async i=>{const R=ADV.apprgap(S("apprgap",i));return{gap:R.gap,covered:R.covered,uncovered:R.uncovered,options:R.O.map(o=>({option:o.n,price:o.price,loan:o.loan,cashToClose:o.cash,ltv:o.ltv})),note:N}}},
+ {name:"adv_large_deposit_gift",description:"Large-deposit sourcing and gift rules: threshold (Fannie > 50% of monthly income; FHA 1% of adjusted value flagged unverified), which deposits need sourcing, funds after unsourced deposits, Fannie gift minimum-contribution rule. Inputs: prog (conv|fha|va|usda), purp (pur|refi), inc, price, appr, occ, units, ltv, bal, needed, gift, d1..d5 (amounts), s1..s5 (sourced bool).",inputSchema:{type:"object",properties:{prog:{type:"string"},purp:{type:"string"},inc:{type:"number"},price:{type:"number"},appr:{type:"number"},occ:{type:"string"},units:{type:"number"},ltv:{type:"number"},bal:{type:"number"},needed:{type:"number"},gift:{type:"number"},d1:{type:"number"},d2:{type:"number"},d3:{type:"number"},s1:{type:"boolean"},s2:{type:"boolean"},s3:{type:"boolean"}}},execute:async i=>{const R=ADV.deposit(S("deposit",i));return{threshold:isFinite(R.thr)?R.thr:null,deposits:R.D.map(d=>({amount:d.amt,large:d.large,mustSource:d.need})),unsourced:R.unsourced,shortToClose:R.short,giftRule:R.gw,note:N}}},
+ {name:"adv_nonoccupant_coborrower",description:"Non-occupant co-borrower rules by program (Fannie DU 95% / manual 90% + occupant DTI 43%; FHA 75% or 96.5% family; VA joint loan; USDA not allowed). Inputs: price, down (%), units, piti, occInc, occDebt, nocbInc, nocbDebt, uw (du|manual), family (bool), famSeller (bool).",inputSchema:{type:"object",properties:{price:{type:"number"},down:{type:"number"},units:{type:"number"},piti:{type:"number"},occInc:{type:"number"},occDebt:{type:"number"},nocbInc:{type:"number"},nocbDebt:{type:"number"},uw:{type:"string"},family:{type:"boolean"},famSeller:{type:"boolean"}}},execute:async i=>{const R=ADV.nocb(S("nocb",i));return{ltv:R.ltv,dtiAll:isFinite(R.dtiAll)?R.dtiAll:null,dtiOccupant:isFinite(R.dtiOcc)?R.dtiOcc:null,programs:R.P.map(p=>({program:p.n,status:p.st,reasons:p.w})),note:N}}}
+];PB_TOOLS.__l3=1}
+try{if(typeof AI_SEATS!=="undefined"&&Array.isArray(AI_SEATS)){const v=AI_SEATS.find(x=>/vanessa/i.test(x.n||x.name||""));if(v&&typeof v.d==="string"&&!/program router/.test(v.d))v.d+=" Loan Advisor part 3: program router, MI comparator, prepaid interest & TRID dates, appraisal gap, large deposits & gifts, non-occupant co-borrowers."}}catch(e){}
+
 /* app130: Wealth & Leverage Lab, part 3 — verified tax constants (each with its IRS source), shared math and visuals for the
    tools in app131.js (investing · equity · risk) and app132.js (tax · generational); app139.js registers them in the Gap Report,
    the "/" search index, ⌘K and the agent tools. Requires app100.js + app101.js (WL, WL_T, wlK, wlCh …).
@@ -51840,6 +52340,334 @@ WL_T.push({id:"oztime",g:"Tax",n:"Opportunity Zone timeline — 180 days, 5-yr i
   {name:"wl_121_1031",description:"Wealth & Leverage Lab: §121 exclusion with nonqualified-use proration and an optional §1031 exchange per Rev. Proc. 2005-14. Inputs: ar (amount realized), basis, dep, owned (days), nonuse (days), elig (bool), max (250000|500000), exchange (bool), boot. Educational; consult a CPA.",inputSchema:{type:"object",properties:{ar:{type:"number"},basis:{type:"number"},dep:{type:"number"},owned:{type:"number"},nonuse:{type:"number"},elig:{type:"boolean"},max:{type:"number"},exchange:{type:"boolean"},boot:{type:"number"}},required:["ar","basis"]},execute:async i=>({...WL2.s121core(i||{}),disclaimer:WL2_PRO})}];PB_TOOLS.__wl2=1}
  if(typeof AI_SEATS!=="undefined"){const a=AI_SEATS.find(x=>x.n==="Wealth & Leverage Lab");if(a&&!/tornado/.test(a.r))a.r+="; sensitivity tornado, BRRRR cycles, equity-harvest ladder, inflation & fixed debt, net-worth ratios, §121+1031, sale-tax recapture, step-up vs gift, AFR/§7872, 529 election, OZ timeline"}
  try{if(location.hash==="#wealthlab"&&NEW.includes(store.get("wl_tab",""))&&$("#view")&&$("#wl_body")){$("#view").innerHTML=PAGE.wealthlab.html();PAGE.wealthlab.mount()}}catch(e){}})();
+
+/* app140: Desk pages part 3 — shared helpers + Scenario Log (#scenlog).
+   A rate-sheet-free log of the scenarios Steven runs for prospects: what was asked, the numbers, an illustrative rate he typed
+   (never a lender rate sheet, never compensation), the market index on the day, status and follow-up date. Data stays in this browser
+   (store). Nothing is sent. Shared helpers P3.* are used by app141–app144. */
+const P3={
+ n:v=>{const x=parseFloat(String(v??"").replace(/[$,%\s]/g,""));return isFinite(x)?x:0},
+ p:v=>Math.max(0,P3.n(v)),
+ m:v=>(typeof LX!=="undefined"?LX.m(v):"$"+Math.round(v||0).toLocaleString()),
+ pc:(v,d=2)=>isFinite(v)?(+v).toFixed(d)+"%":"—",
+ iso:d=>{if(!(d instanceof Date)||isNaN(d))return"";const z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())},
+ d:s=>{if(!s)return null;const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)?null:d},
+ fmt:d=>d?d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"}):"—",
+ days:(a,b)=>a&&b?Math.round((b-a)/864e5):NaN,
+ today:()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())},
+ addM:(d,n)=>{if(!d)return null;const y=d.getFullYear(),m=d.getMonth()+n,last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),last))},
+ uid:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+ get:(k,def)=>{try{const v=store.get(k,def);return v==null?def:v}catch(e){return def}},
+ set:(k,v)=>{try{store.set(k,v)}catch(e){}},
+ inp:(id,label,v,o={})=>`<div class="${o.ph?"lx-ph":""}"><label for="${id}">${o.ph?"⚑ ":""}${label}</label>${o.sel?`<select id="${id}" data-f="${o.f||id}">${o.sel.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return`<option value="${esc(a)}" ${String(a)===String(v)?"selected":""}>${esc(b)}</option>`}).join("")}</select>`:o.ta?`<textarea id="${id}" data-f="${o.f||id}" rows="${o.rows||3}" placeholder="${esc(o.hint||"")}">${esc(v??"")}</textarea>`:`<input id="${id}" data-f="${o.f||id}" type="${o.t||"text"}" inputmode="${o.t==="date"?"":o.num?"decimal":""}" value="${esc(v??"")}" placeholder="${esc(o.hint||"")}">`}</div>`,
+ csv:rows=>rows.map(r=>r.map(c=>{const s=String(c??"");return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(",")).join("\n"),
+ save:(name,text,type)=>{if(typeof dlSaveText==="function")return dlSaveText(name,text,type||"text/plain");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;a.click()},
+ copy:t=>{try{navigator.clipboard.writeText(t).then(()=>toast("Copied — draft only, nothing was sent"),()=>toast("Copy blocked — select the text instead"))}catch(e){toast("Copy blocked — select the text instead")}},
+ foot:"DRAFT — review before use. Steven Shearrill · NMLS 2449246 · Patriot Pacific Financial Corp · NMLS 1921615 · Equal Housing Opportunity. Estimates for discussion only; not a loan approval, commitment or Loan Estimate. Rates are illustrative, not a quote.",
+ mkt:()=>{try{const m=typeof ADV!=="undefined"&&ADV.mkt?ADV.mkt():(typeof market!=="undefined"?market:{});return{pmms30:+m.pmms30||0,pmms15:+m.pmms15||0,va:+m.vapar30||0,mnd:+m.mnd30||0,asOf:String(m.asOf||"").split(" · ")[0]}}catch(e){return{pmms30:0,pmms15:0,va:0,mnd:0,asOf:""}}},
+ head:(t,sub,lead)=>`<div class="card" style="border-left:4px solid var(--accent,#c9a227)"><h3 style="margin:0">${t} <span class="sub">${sub}</span></h3>${lead?`<p class="sm mut" style="margin:6px 0 0">${lead}</p>`:""}</div>`,
+ pill:(t,c)=>`<span class="ax-pill ${c||""}">${esc(t)}</span>`,
+ anim:root=>{try{(root||document).querySelectorAll(".p3-in").forEach((e,i)=>{e.style.animationDelay=Math.min(i*40,400)+"ms"})}catch(e){}}
+};
+if(!document.getElementById("p3_css")){const st=document.createElement("style");st.id="p3_css";st.textContent=`
+.p3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 10px}
+.p3-grid label{font-size:12px;color:var(--mut,#6b7280);display:block;margin-bottom:2px}
+.p3-grid input,.p3-grid select,.p3-grid textarea{width:100%;box-sizing:border-box;min-width:0}
+.p3-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.p3-kpi{border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:10px 12px;background:var(--panel,#fff)}
+.p3-kpi b{display:block;font-size:20px;line-height:1.2}
+.p3-kpi span{font-size:12px;color:var(--mut,#6b7280)}
+.p3-kpi.hot{border-color:var(--adv-gold,#c9a227)}
+.p3-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.p3-tw table{width:100%;border-collapse:collapse;font-size:13px}
+.p3-tw th,.p3-tw td{padding:6px 8px;border-bottom:1px solid var(--line,#e5e7eb);text-align:left;vertical-align:top;white-space:nowrap}
+.p3-tw td.w{white-space:normal;min-width:160px}
+.p3-tw tr.sel td{background:color-mix(in srgb,var(--adv-gold,#c9a227) 14%,transparent)}
+.p3-draft{white-space:pre-wrap;font-size:13px;border:1px dashed var(--line,#d1d5db);border-radius:10px;padding:10px;background:color-mix(in srgb,var(--panel,#fff) 92%,var(--adv-gold,#c9a227));max-width:100%;overflow-wrap:anywhere}
+.p3-in{animation:p3in .35s ease both}
+@keyframes p3in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.p3-in{animation:none}}
+.p3-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.p3-warn{border-left:4px solid var(--warn,#d97706);padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--warn,#d97706) 10%,transparent);font-size:13px}
+.p3-ok{border-left:4px solid var(--good,#12805c);padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--good,#12805c) 10%,transparent);font-size:13px}
+.p3-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.p3-cmp .p3-kpi div{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:2px 0;border-bottom:1px dotted var(--line,#e5e7eb)}
+`;document.head.appendChild(st)}
+
+/* ---------- Scenario Log ---------- */
+const SL_STATUS=[["quoted","Scenario run"],["considering","Client considering"],["applied","Applied"],["closed","Closed"],["dead","Did not proceed"]];
+const SL_PROG=[["conv","Conventional"],["fha","FHA"],["va","VA"],["usda","USDA"],["jumbo","Jumbo"],["nonqm","Non-QM"],["heloc","HELOC / 2nd"],["other","Other"]];
+const SL={
+ all:()=>{const a=P3.get("sl_log",[]);return Array.isArray(a)?a:[]},
+ put:a=>P3.set("sl_log",a),
+ blank:()=>({id:P3.uid(),date:P3.iso(P3.today()),who:"",purpose:"purchase",prog:"conv",price:"",loan:"",fico:"",dti:"",term:"30",rate:"",pts:"",fees:"",status:"quoted",follow:"",notes:""}),
+ calc:s=>{const price=P3.p(s.price),loan=P3.p(s.loan),r=P3.p(s.rate),n=Math.max(1,Math.round(P3.p(s.term)||30))*12,pts=P3.p(s.pts),fees=P3.p(s.fees);
+  const ltv=price?loan/price*100:NaN;const pi=loan&&typeof ADV!=="undefined"?ADV.pmt(loan,r,n):0;const fc=loan*pts/100+fees;
+  const apr=loan&&r&&typeof LX!=="undefined"?LX.apr(loan,r,n,fc):NaN;const mk=+s.mkt||0;const vs=r&&mk?r-mk:NaN;
+  const fu=P3.d(s.follow),due=fu?P3.days(P3.today(),fu):NaN;return{price,loan,r,n,pts,fees,ltv,pi,fc,apr:isFinite(apr)?apr:NaN,vs,due}},
+ stats:L=>{const by={};SL_STATUS.forEach(([k])=>by[k]=0);L.forEach(s=>by[s.status]=(by[s.status]||0)+1);const prog={};L.forEach(s=>prog[s.prog]=(prog[s.prog]||0)+1);
+  const t=P3.today();const due=L.filter(s=>{const d=P3.d(s.follow);return d&&d<=t&&!/dead|closed/.test(s.status)}).length;
+  const conv=L.length?((by.applied||0)+(by.closed||0))/L.length*100:0;return{by,prog,due,conv}}
+};
+PAGE.scenlog={html:()=>{return P3.head("Scenario Log",`rate-sheet-free · ${SL.all().length} saved in this browser · nothing is sent`,"Log each scenario you run for a prospect: the ask, the numbers, an illustrative rate you typed (never a lender rate sheet and never compensation), the market index that day, and the follow-up. Compare up to three side by side and export to CSV.")+
+ `<div class="card"><h4 style="margin:0 0 8px">New / edit scenario</h4><div class="p3-grid" id="sl_form"></div><div class="p3-row" style="margin-top:10px"><button class="btn" id="sl_save" type="button">Save scenario</button><button class="btn ghost" id="sl_new" type="button">Clear form</button><span class="sp"></span><span class="sm mut" id="sl_live"></span></div></div>
+ <div class="p3-kpis" id="sl_kpis"></div>
+ <div class="card"><div class="p3-row"><h4 style="margin:0">Saved scenarios</h4><span class="sp"></span><select id="sl_filter" aria-label="Filter by status" style="max-width:200px"><option value="">All statuses</option>${SL_STATUS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}<option value="due">Follow-up due</option></select><input id="sl_q" placeholder="Search name / notes" style="max-width:180px"><button class="btn ghost sm" id="sl_csv" type="button">⬇ CSV</button><button class="btn ghost sm" id="sl_ex" type="button">Load 3 examples</button></div><div class="p3-tw" id="sl_tbl" style="margin-top:8px"></div></div>
+ <div class="card"><h4 style="margin:0 0 8px">Side by side <span class="sub">tick up to 3 rows</span></h4><div id="sl_cmp"></div></div>
+ <div class="grid g2"><div class="card"><h4 style="margin:0 0 8px">Pipeline mix</h4><div id="sl_ch1"></div></div><div class="card"><h4 style="margin:0 0 8px">Typed rate vs. market index on the day</h4><div id="sl_ch2"></div></div></div>
+ <div class="card"><h4 style="margin:0 0 8px">Follow-up note (draft)</h4><pre class="p3-draft" id="sl_draft">Select a scenario row to draft a follow-up note.</pre><div class="p3-row" style="margin-top:6px"><button class="btn ghost sm" id="sl_copy" type="button">Copy draft</button><span class="sm mut">Copy only — nothing is emailed or texted from here.</span></div></div>
+ <p class="sm mut">APR is estimated from the typed rate, points and finance charges you enter. Rates are illustrative, not a quote; verify pricing with the lender/AE and issue a Loan Estimate for any application. Records stay in this browser.</p>`},
+ mount(){let cur=SL.blank(),pick=[],sel=null;const mk=P3.mkt();
+  const form=()=>{$("#sl_form").innerHTML=[P3.inp("sl_date","Date",cur.date,{t:"date",f:"date"}),P3.inp("sl_who","Client (initials or nickname)",cur.who,{f:"who",hint:"e.g. J.R. — keep PII out"}),P3.inp("sl_purpose","Purpose",cur.purpose,{f:"purpose",sel:[["purchase","Purchase"],["rateterm","Rate/term refi"],["cashout","Cash-out refi"],["heloc","HELOC / 2nd"]]}),P3.inp("sl_prog","Program",cur.prog,{f:"prog",sel:SL_PROG}),P3.inp("sl_price","Price / value $",cur.price,{f:"price",num:1}),P3.inp("sl_loan","Loan amount $",cur.loan,{f:"loan",num:1}),P3.inp("sl_fico","Credit score",cur.fico,{f:"fico",num:1}),P3.inp("sl_dti","DTI %",cur.dti,{f:"dti",num:1}),P3.inp("sl_term","Term (yrs)",cur.term,{f:"term",num:1}),P3.inp("sl_rate","Rate % (illustrative, typed)",cur.rate,{f:"rate",num:1}),P3.inp("sl_pts","Points %",cur.pts,{f:"pts",num:1}),P3.inp("sl_fees","Other finance charges $",cur.fees,{f:"fees",num:1}),P3.inp("sl_status","Status",cur.status,{f:"status",sel:SL_STATUS}),P3.inp("sl_follow","Follow-up date",cur.follow,{t:"date",f:"follow"}),P3.inp("sl_notes","Notes",cur.notes,{f:"notes",ta:1,rows:2})].join("");
+   $$("#sl_form [data-f]").forEach(i=>i.addEventListener("input",()=>{cur[i.dataset.f]=i.value;live()}));live()};
+  const live=()=>{const c=SL.calc(Object.assign({},cur,{mkt:cur.mkt||mk.pmms30}));$("#sl_live").textContent=c.loan?`LTV ${P3.pc(c.ltv,1)} · P&I ${P3.m(c.pi)} · APR est. ${isFinite(c.apr)?P3.pc(c.apr,3):"—"} · illustrative, not a quote`:"Enter a loan amount to see LTV, P&I and APR"};
+  const draw=()=>{const L=SL.all(),f=$("#sl_filter").value,q=$("#sl_q").value.trim().toLowerCase(),t=P3.today();
+   const V=L.filter(s=>(!f||(f==="due"?(P3.d(s.follow)&&P3.d(s.follow)<=t&&!/dead|closed/.test(s.status)):s.status===f))&&(!q||(s.who+" "+s.notes).toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+   const S=SL.stats(L);$("#sl_kpis").innerHTML=[[L.length,"scenarios logged"],[S.by.considering||0,"client considering"],[(S.by.applied||0)+(S.by.closed||0),"applied or closed"],[P3.pc(S.conv,0),"scenario → application"],[S.due,"follow-ups due",S.due?"hot":""],[mk.pmms30?P3.pc(mk.pmms30,2):"—","PMMS 30-yr today"+(mk.asOf?" ("+mk.asOf+")":"")]].map(([v,l,c])=>`<div class="p3-kpi p3-in ${c||""}"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
+   $("#sl_tbl").innerHTML=V.length?`<table><thead><tr><th></th><th>Date</th><th>Client</th><th>Program</th><th>Loan</th><th>LTV</th><th>Rate · APR est. (illustrative)</th><th>vs index</th><th>Status</th><th>Follow-up</th><th></th></tr></thead><tbody>${V.map(s=>{const c=SL.calc(s);return`<tr data-id="${s.id}" class="${sel===s.id?"sel":""}"><td><input type="checkbox" data-pick="${s.id}" ${pick.includes(s.id)?"checked":""} aria-label="Compare"></td><td>${esc(s.date)}</td><td>${esc(s.who||"—")}</td><td>${esc((SL_PROG.find(p=>p[0]===s.prog)||[,s.prog])[1])}</td><td>${c.loan?P3.m(c.loan):"—"}</td><td>${isFinite(c.ltv)?P3.pc(c.ltv,1):"—"}</td><td>${c.r?P3.pc(c.r,3):"—"} · ${isFinite(c.apr)?P3.pc(c.apr,3):"—"}</td><td>${isFinite(c.vs)?(c.vs>=0?"+":"")+c.vs.toFixed(2):"—"}</td><td>${esc((SL_STATUS.find(x=>x[0]===s.status)||[,s.status])[1])}</td><td>${s.follow?esc(s.follow)+(isFinite(c.due)&&c.due<=0&&!/dead|closed/.test(s.status)?" "+P3.pill("due","no"):""):"—"}</td><td><button class="btn ghost sm" data-ed="${s.id}" type="button">Edit</button> <button class="btn ghost sm" data-del="${s.id}" type="button" aria-label="Delete">✕</button></td></tr>`}).join("")}</tbody></table>`:`<p class="sm mut">No scenarios yet${f||q?" for this filter":""}. Save one above, or load the three examples to see the layout.</p>`;
+   $$("#sl_tbl [data-pick]").forEach(b=>b.onchange=()=>{const id=b.dataset.pick;pick=b.checked?[...pick.filter(x=>x!==id),id].slice(-3):pick.filter(x=>x!==id);draw()});
+   $$("#sl_tbl [data-ed]").forEach(b=>b.onclick=()=>{const s=SL.all().find(x=>x.id===b.dataset.ed);if(s){cur=Object.assign(SL.blank(),s);form();window.scrollTo({top:0,behavior:"smooth"})}});
+   $$("#sl_tbl [data-del]").forEach(b=>b.onclick=()=>{if(!confirm("Delete this scenario from this browser?"))return;SL.put(SL.all().filter(x=>x.id!==b.dataset.del));pick=pick.filter(x=>x!==b.dataset.del);draw()});
+   $$("#sl_tbl tr[data-id]").forEach(r=>r.addEventListener("click",e=>{if(e.target.closest("button,input"))return;sel=r.dataset.id;draft();$$("#sl_tbl tr").forEach(x=>x.classList.toggle("sel",x.dataset.id===sel))}));
+   const C=pick.map(id=>L.find(s=>s.id===id)).filter(Boolean);$("#sl_cmp").innerHTML=C.length?`<div class="p3-cmp">${C.map((s,i)=>{const c=SL.calc(s);const best=C.length>1&&C.every(o=>{const x=SL.calc(o);return!isFinite(x.apr)||!isFinite(c.apr)||c.apr<=x.apr});return`<div class="p3-kpi p3-in ${best?"hot":""}"><b>${esc(s.who||"Scenario "+(i+1))}</b><span>${esc(s.date)} · ${esc((SL_PROG.find(p=>p[0]===s.prog)||[,s.prog])[1])}${best?" · lowest APR est.":""}</span>${[["Loan",c.loan?P3.m(c.loan):"—"],["LTV",isFinite(c.ltv)?P3.pc(c.ltv,1):"—"],["Rate (typed)",c.r?P3.pc(c.r,3):"—"],["APR est.",isFinite(c.apr)?P3.pc(c.apr,3):"—"],["P&I",c.pi?P3.m(c.pi):"—"],["Points + fees",P3.m(c.fc)],["Credit · DTI",(s.fico||"—")+" · "+(s.dti?s.dti+"%":"—")]].map(([a,b])=>`<div><span>${a}</span><b style="font-size:13px;display:inline">${b}</b></div>`).join("")}</div>`}).join("")}</div><p class="sm mut">Lowest APR estimate is highlighted only as arithmetic on the numbers you typed — not a recommendation of a lender or a quote.</p>`:`<p class="sm mut">Tick up to three rows in the table to compare them here.</p>`;
+   const parts=SL_STATUS.map(([k,t],i)=>({l:t,v:S.by[k]||0,c:AX.C[i%4]}));
+   $("#sl_ch1").innerHTML=L.length&&typeof axHBars==="function"?axHBars(parts,{fmt:v=>String(Math.round(v))}):`<p class="sm mut">Chart appears once scenarios are saved.</p>`;
+   const R=L.filter(s=>P3.p(s.rate)&&+s.mkt).slice(-12);$("#sl_ch2").innerHTML=R.length&&typeof axHBars==="function"?axHBars(R.map(s=>({l:(s.who||"—")+" "+s.date.slice(5),v:+(P3.p(s.rate)-(+s.mkt)).toFixed(3),c:P3.p(s.rate)>=+s.mkt?AX.C[1]:AX.C[2],note:"index "+(+s.mkt).toFixed(2)+"%"})),{fmt:v=>(v>=0?"+":"")+v.toFixed(2)+" pt"}):`<p class="sm mut">Saved scenarios with a typed rate show the spread to the PMMS 30-yr index captured that day.</p>`;
+   P3.anim($("#view"));draft()};
+  const draft=()=>{const s=SL.all().find(x=>x.id===sel);if(!s){$("#sl_draft").textContent="Select a scenario row to draft a follow-up note.";return}const c=SL.calc(s);
+   $("#sl_draft").textContent=`Hi ${s.who||"there"},\n\nThanks for talking through your ${s.purpose==="purchase"?"home purchase":"refinance"} on ${s.date}. Here is the scenario we looked at, for discussion only:\n• Program: ${(SL_PROG.find(p=>p[0]===s.prog)||[,s.prog])[1]}\n• Loan amount: ${c.loan?P3.m(c.loan):"—"}${isFinite(c.ltv)?` (about ${c.ltv.toFixed(1)}% of the price/value)`:""}\n• Illustrative rate ${c.r?c.r.toFixed(3)+"%":"—"} · estimated APR ${isFinite(c.apr)?c.apr.toFixed(3)+"%":"—"} · principal & interest about ${c.pi?P3.m(c.pi):"—"}/mo\n\nRates change daily and this is not a quote, a Loan Estimate or an approval. When you're ready, I'll run current pricing and send an official Loan Estimate.\n\n${P3.foot}`};
+  $("#sl_save").onclick=()=>{const L=SL.all();const rec=Object.assign({},cur);if(!rec.mkt)rec.mkt=String(rec.prog==="va"&&mk.va?mk.va:mk.pmms30||"");rec.mktAsOf=rec.mktAsOf||mk.asOf;const i=L.findIndex(x=>x.id===rec.id);if(i>=0)L[i]=rec;else L.push(rec);SL.put(L);toast("Saved in this browser");cur=SL.blank();form();draw()};
+  $("#sl_new").onclick=()=>{cur=SL.blank();form()};
+  $("#sl_filter").onchange=draw;$("#sl_q").oninput=draw;
+  $("#sl_csv").onclick=()=>{const L=SL.all();P3.save("scenario-log.csv",P3.csv([["date","client","purpose","program","price","loan","ltv","fico","dti","term","rate_typed","apr_est","points","fees","index_on_day","status","follow_up","notes"],...L.map(s=>{const c=SL.calc(s);return[s.date,s.who,s.purpose,s.prog,c.price,c.loan,isFinite(c.ltv)?c.ltv.toFixed(2):"",s.fico,s.dti,s.term,s.rate,isFinite(c.apr)?c.apr.toFixed(3):"",s.pts,s.fees,s.mkt||"",s.status,s.follow,s.notes]})]),"text/csv")};
+  $("#sl_copy").onclick=()=>P3.copy($("#sl_draft").textContent);
+  $("#sl_ex").onclick=()=>{const t=P3.today(),d=n=>P3.iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n));const m=String(mk.pmms30||"");const ex=[{who:"Example A",prog:"va",purpose:"purchase",price:"650000",loan:"650000",fico:"712",dti:"41",rate:"",status:"considering",follow:d(-1),notes:"Example — first-time VA buyer, wants payment under $4,800"},{who:"Example B",prog:"conv",purpose:"purchase",price:"800000",loan:"640000",fico:"760",dti:"36",rate:"",status:"quoted",follow:d(3),notes:"Example — compare 20% down vs 10% + MI"},{who:"Example C",prog:"fha",purpose:"rateterm",price:"520000",loan:"430000",fico:"655",dti:"47",rate:"",status:"applied",follow:"",notes:"Example — FHA streamline candidate"}].map((e,i)=>Object.assign(SL.blank(),e,{date:d(-3-i),term:"30",pts:"0",fees:"4000",rate:(e.prog==="va"&&mk.va?mk.va:+m)?((e.prog==="va"&&mk.va?mk.va:+m)+[-0.25,0.125,-0.25][i]).toFixed(3):"",mkt:String(e.prog==="va"&&mk.va?mk.va:m),mktAsOf:mk.asOf}));SL.put([...SL.all(),...ex]);draw();toast("Loaded 3 example scenarios (local only)")};
+  form();draw()}};
+
+/* app141: Co-Marketing Planner (#comarket) — plan a joint ad, mailer, open house or seminar with a referral partner and split every cost in
+   proportion to each side's share of the piece (space, attendees, mentions). Anything Steven pays above his own proportional share is flagged as
+   a possible "thing of value" to a referral source under RESPA §8. Educational planning aid, not legal advice: have compliance/an attorney
+   review every arrangement. Plans stay in this browser; nothing is sent. */
+if(typeof LX_SRC!=="undefined")Object.assign(LX_SRC,{
+ respa8a:["RESPA §8(a): no person may give or accept any fee, kickback or thing of value under an agreement or understanding that business incident to a settlement service on a federally related mortgage loan will be referred","12 U.S.C. §2607(a); 12 CFR 1024.14(b) (eCFR, current to 2026-12-17)","v"],
+ respaUnderstanding:["The agreement or understanding need not be written or oral; it can be established by a practice, pattern or course of conduct","12 CFR 1024.14(e); CFPB RESPA Section 8 FAQs (updated Oct. 7, 2020)","v"],
+ respaPromo:["Normal promotional and educational activities are allowed only if they are not conditioned on the referral of business AND do not defray expenses that otherwise would be incurred by persons in a position to refer","12 CFR 1024.14(g)(1)(vi); CFPB RESPA Section 8 FAQs — Gifts and Promotional Activity FAQ 2","v"],
+ respaFMV:["A payment that bears no reasonable relationship to the market value of the goods or services provided: the excess is not for services actually performed and may be evidence of a §8 violation; the value of referrals is not taken into account","12 CFR 1024.14(g)(2)","v"],
+ respaNoMin:["There is no exception to RESPA §8 based solely on the (small) value of a gift or promotion","CFPB RESPA Section 8 FAQs — Gifts and Promotional Activity FAQ 1 (updated Oct. 7, 2020)","v"],
+ respaMSA:["Marketing services agreements (one party markets another for compensation) draw heightened scrutiny; payments must be for services actually performed at market value and not for referrals","CFPB RESPA Section 8 FAQs — Marketing Services Agreements FAQs (updated Oct. 7, 2020); 12 CFR 1024.14(g)(2)","v"],
+ cmPolicy:["Company co-marketing / advertising approval policy (who reviews, required disclosures, NMLS display on ads)","Company compliance policy — set from compliance/AE","p"]
+});
+const CM_ROLE=[["realtor","Real estate agent / broker"],["builder","Builder"],["title","Title / escrow"],["fp","Financial planner / CPA"],["other","Other business"]];
+const CM_BASIS=[["space","Share of ad space"],["attend","Share of attendees/audience"],["mention","Share of mentions/branding"],["time","Share of presenting time"],["other","Other documented basis"]];
+const CM_CHECK=[["written","Written co-marketing agreement listing each item and each party's share",1],["direct","Each party pays the vendor directly (or reimburses with an invoice) — no cash passed between partners",1],["prop","Each party's share matches its proportional use (space, audience, time) — documented",1],["noref","Nothing is conditioned on referrals, volume or 'sending deals'",1],["fmv","Vendor prices are ordinary market rates (keep the quotes)",1],["review","Compliance / attorney reviewed the piece and the split before it runs",1],["nmls","Ad shows NMLS ID, company name and Equal Housing language as required",1],["noleads","No paid leads, lead-sharing or 'taking care of' anyone outside the agreement",1],["afba","Any ownership/affiliated business relationship disclosed separately (AfBA)",0]];
+const CM={
+ all:()=>{const a=P3.get("cm_plans",[]);return Array.isArray(a)?a:[]},
+ put:a=>P3.set("cm_plans",a),
+ blank:()=>({id:P3.uid(),name:"",partner:"",role:"realtor",date:P3.iso(P3.today()),items:[{d:"",cost:"",share:"50",basis:"space",paid:""}],checks:{},notes:""}),
+ calc:p=>{const I=(p.items||[]).map(it=>{const cost=P3.p(it.cost),sh=Math.min(100,P3.p(it.share))/100,fair=cost*sh,paid=it.paid===""||it.paid==null?fair:P3.p(it.paid);const over=Math.max(0,paid-fair),under=Math.max(0,fair-paid);return{d:it.d||"(item)",cost,sh,fair,partner:cost-fair,paid,pPaid:Math.max(0,cost-paid),over,under,basis:it.basis}});
+  const tot=I.reduce((a,x)=>a+x.cost,0),fair=I.reduce((a,x)=>a+x.fair,0),paid=I.reduce((a,x)=>a+x.paid,0),over=I.reduce((a,x)=>a+x.over,0);const ref=/realtor|builder|title|fp/.test(p.role);
+  const req=CM_CHECK.filter(c=>c[2]);const done=req.filter(c=>p.checks&&p.checks[c[0]]).length;const risk=over>0.5&&ref?"high":(done<req.length?"open":"ok");
+  return{I,tot,fair,paid,over,pShare:tot-fair,pPaid:Math.max(0,tot-paid),ref,done,req:req.length,risk,eff:tot?paid/tot*100:0,fairPct:tot?fair/tot*100:0}}
+};
+PAGE.comarket={html:()=>P3.head("Co-Marketing Planner",`proportional cost split · RESPA §8 caution · ${CM.all().length} plan(s) in this browser`,"Split each cost of a joint ad, mailer, open house or seminar by each side's real share of the piece. Anything you pay beyond your own share is flagged as a possible thing of value to a referral source. Educational planning aid — have compliance or an attorney review every arrangement before it runs.")+
+ `<div class="p3-warn" style="margin:10px 0"><b>RESPA §8 caution.</b> Nothing of value may be given for referrals, and there is no small-dollar exception. Pay only your proportional share at market rates, under a written agreement, and never condition anything on referrals. This page does not approve an arrangement.</div>
+ <div class="card"><div class="p3-row"><h4 style="margin:0">Plan</h4><span class="sp"></span><select id="cm_pick" aria-label="Saved plans"></select><button class="btn ghost sm" id="cm_newp" type="button">New plan</button><button class="btn ghost sm" id="cm_ex" type="button">Example</button></div><div class="p3-grid" id="cm_head" style="margin-top:8px"></div>
+ <h4 style="margin:12px 0 6px">Cost items <span class="sub">your share % = your proportional use; "you pay" blank = your fair share</span></h4><div class="p3-tw" id="cm_items"></div><div class="p3-row" style="margin-top:6px"><button class="btn ghost sm" id="cm_add" type="button">+ Add item</button><span class="sp"></span><button class="btn" id="cm_save" type="button">Save plan</button><button class="btn ghost sm" id="cm_del" type="button">Delete plan</button></div></div>
+ <div class="p3-kpis" id="cm_kpis"></div>
+ <div class="grid g2"><div class="card"><h4 style="margin:0 0 8px">Fair share vs. what you pay, by item</h4><div id="cm_ch"></div></div><div class="card"><h4 style="margin:0 0 8px">Side by side</h4><div id="cm_cmp"></div></div></div>
+ <div class="card"><h4 style="margin:0 0 8px">Compliance checklist</h4><div id="cm_chk"></div></div>
+ <div class="card"><h4 style="margin:0 0 8px">Review packet for compliance (draft, internal)</h4><pre class="p3-draft" id="cm_draft"></pre><div class="p3-row" style="margin-top:6px"><button class="btn ghost sm" id="cm_copy" type="button">Copy draft</button><button class="btn ghost sm" id="cm_dl" type="button">⬇ Text file</button><span class="sm mut">Nothing is emailed from here.</span></div></div>
+ <div id="cm_src"></div>`,
+ mount(){let cur=CM.all()[0]?JSON.parse(JSON.stringify(CM.all()[0])):CM.blank();
+  const pickL=()=>{const L=CM.all();$("#cm_pick").innerHTML=`<option value="">${L.length?"Saved plans…":"No saved plans"}</option>`+L.map(p=>`<option value="${p.id}" ${p.id===cur.id?"selected":""}>${esc((p.name||"Untitled")+" — "+(p.partner||"partner"))}</option>`).join("")};
+  const head=()=>{$("#cm_head").innerHTML=[P3.inp("cm_name","Campaign / event",cur.name,{f:"name",hint:"e.g. Spring first-time buyer seminar"}),P3.inp("cm_partner","Partner (business name)",cur.partner,{f:"partner"}),P3.inp("cm_role","Partner type",cur.role,{f:"role",sel:CM_ROLE}),P3.inp("cm_date","Run / event date",cur.date,{t:"date",f:"date"}),P3.inp("cm_notes","How shares were measured",cur.notes,{f:"notes",ta:1,rows:2,hint:"e.g. half-page each on the flyer; 50/50 presenting time"})].join("");$$("#cm_head [data-f]").forEach(i=>i.addEventListener("input",()=>{cur[i.dataset.f]=i.value;out()}))};
+  const items=()=>{$("#cm_items").innerHTML=`<table><thead><tr><th>Item</th><th>Total cost $</th><th>Your share %</th><th>Basis</th><th>You pay $</th><th></th></tr></thead><tbody>${cur.items.map((it,i)=>`<tr><td><input data-i="${i}" data-k="d" value="${esc(it.d)}" placeholder="e.g. Flyer printing" aria-label="Item"></td><td><input data-i="${i}" data-k="cost" inputmode="decimal" value="${esc(it.cost)}" style="width:100px" aria-label="Cost"></td><td><input data-i="${i}" data-k="share" inputmode="decimal" value="${esc(it.share)}" style="width:70px" aria-label="Your share"></td><td><select data-i="${i}" data-k="basis" aria-label="Basis">${CM_BASIS.map(([k,t])=>`<option value="${k}" ${k===it.basis?"selected":""}>${t}</option>`).join("")}</select></td><td><input data-i="${i}" data-k="paid" inputmode="decimal" value="${esc(it.paid)}" placeholder="fair share" style="width:100px" aria-label="You pay"></td><td><button class="btn ghost sm" data-rm="${i}" type="button" aria-label="Remove">✕</button></td></tr>`).join("")}</tbody></table>`;
+   $$("#cm_items [data-k]").forEach(e=>e.addEventListener("input",()=>{cur.items[+e.dataset.i][e.dataset.k]=e.value;out()}));$$("#cm_items [data-rm]").forEach(b=>b.onclick=()=>{cur.items.splice(+b.dataset.rm,1);if(!cur.items.length)cur.items.push({d:"",cost:"",share:"50",basis:"space",paid:""});items();out()})};
+  const out=()=>{const R=CM.calc(cur);
+   $("#cm_kpis").innerHTML=[[P3.m(R.tot),"total campaign cost"],[P3.m(R.fair)+" ("+R.fairPct.toFixed(0)+"%)","your proportional share"],[P3.m(R.paid)+" ("+R.eff.toFixed(0)+"%)","what you plan to pay"],[P3.m(R.over),R.over>0.5?"paid above your share ⚑":"paid above your share",R.over>0.5?"hot":""],[R.done+" / "+R.req,"required checks done"]].map(([v,l,c])=>`<div class="p3-kpi p3-in ${c||""}"><b>${v}</b><span>${esc(l)}</span></div>`).join("")+
+    `<div style="grid-column:1/-1">${R.risk==="high"?`<div class="p3-warn"><b>Stop and fix before it runs:</b> you would pay ${P3.m(R.over)} of the partner's share. That money defrays a referral source's expense — a possible thing of value under RESPA §8. Bring your payment down to your proportional share or have the partner pay its part directly.</div>`:R.risk==="open"?`<div class="p3-warn">Split is proportional${R.ref?"":" (partner type is not a typical referral source, but the same rule applies if they are in a position to refer)"}; ${R.req-R.done} required checklist item(s) still open.</div>`:`<div class="p3-ok">Proportional split and every required checklist item marked. Still have compliance approve the final piece.</div>`}</div>`;
+   const rows=R.I.filter(x=>x.cost>0);$("#cm_ch").innerHTML=rows.length&&typeof axChart==="function"?rows.map(x=>`<div class="sm" style="margin:6px 0 2px"><b>${esc(x.d)}</b> · ${P3.m(x.cost)} · your share ${Math.round(x.sh*100)}%</div>`+axHBars([{l:"Your fair share",v:x.fair,c:AX.C[0]},{l:"You pay",v:x.paid,c:x.over>0.5?"var(--bad,#dc2626)":AX.C[2],note:x.over>0.5?"+"+P3.m(x.over)+" over":""},{l:"Partner pays",v:x.pPaid,c:AX.C[1]}])).join(""):`<p class="sm mut">Enter item costs to see the split.</p>`;
+   $("#cm_cmp").innerHTML=`<div class="p3-cmp">${[["Fair (proportional)",R.fair,R.pShare,"ok"],["As planned",R.paid,R.pPaid,R.over>0.5?"no":"ok"]].map(([t,a,b,c])=>`<div class="p3-kpi p3-in ${c==="no"?"hot":""}"><b style="font-size:15px">${t}</b><div><span>You</span><b style="font-size:13px;display:inline">${P3.m(a)}</b></div><div><span>${esc(cur.partner||"Partner")}</span><b style="font-size:13px;display:inline">${P3.m(b)}</b></div><div><span>Status</span>${P3.pill(c==="no"?"over your share":"proportional",c)}</div></div>`).join("")}</div>`;
+   $("#cm_chk").innerHTML=CM_CHECK.map(([k,t,req])=>`<label class="chk" style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="checkbox" data-ck="${k}" ${cur.checks&&cur.checks[k]?"checked":""}> <span class="sm">${esc(t)}${req?"":" <i class='mut'>(if it applies)</i>"}</span></label>`).join("");
+   $$("#cm_chk [data-ck]").forEach(c=>c.onchange=()=>{cur.checks=cur.checks||{};cur.checks[c.dataset.ck]=c.checked;out()});
+   $("#cm_draft").textContent=CM.packet(cur,R);$("#cm_src").innerHTML=typeof lxSources==="function"?lxSources(["respa8a","respaUnderstanding","respaPromo","respaFMV","respaNoMin","respaMSA","cmPolicy"],"Educational only — not legal advice; consult compliance or an attorney."):"";P3.anim($("#view"))};
+  $("#cm_add").onclick=()=>{cur.items.push({d:"",cost:"",share:"50",basis:"space",paid:""});items();out()};
+  $("#cm_save").onclick=()=>{const L=CM.all();const i=L.findIndex(x=>x.id===cur.id);const rec=JSON.parse(JSON.stringify(cur));if(i>=0)L[i]=rec;else L.push(rec);CM.put(L);pickL();toast("Plan saved in this browser")};
+  $("#cm_del").onclick=()=>{if(!confirm("Delete this plan from this browser?"))return;CM.put(CM.all().filter(x=>x.id!==cur.id));cur=CM.blank();pickL();head();items();out()};
+  $("#cm_newp").onclick=()=>{cur=CM.blank();pickL();head();items();out()};
+  $("#cm_pick").onchange=e=>{const p=CM.all().find(x=>x.id===e.target.value);if(p){cur=JSON.parse(JSON.stringify(p));head();items();out()}};
+  $("#cm_ex").onclick=()=>{cur=Object.assign(CM.blank(),{name:"Example — first-time buyer seminar",partner:"Example Realty",role:"realtor",notes:"Example: equal presenting time; flyer half-page each",items:[{d:"Venue rental",cost:"600",share:"50",basis:"time",paid:""},{d:"Flyer printing",cost:"240",share:"50",basis:"space",paid:"240"},{d:"Light refreshments",cost:"180",share:"50",basis:"attend",paid:""}]});head();items();out()};
+  $("#cm_copy").onclick=()=>P3.copy($("#cm_draft").textContent);
+  $("#cm_dl").onclick=()=>P3.save("co-marketing-review-"+(cur.name||"plan").replace(/\W+/g,"-").slice(0,40)+".txt",$("#cm_draft").textContent,"text/plain");
+  pickL();head();items();out()}};
+CM.packet=(p,R)=>`CO-MARKETING REVIEW REQUEST — DRAFT (internal, for compliance review)
+Campaign: ${p.name||"—"} · Date: ${p.date||"—"}
+Partner: ${p.partner||"—"} (${(CM_ROLE.find(r=>r[0]===p.role)||[,p.role])[1]})
+How shares were measured: ${p.notes||"—"}
+
+Items (cost · our share · basis · we pay · partner pays):
+${R.I.filter(x=>x.cost>0).map(x=>`• ${x.d}: ${P3.m(x.cost)} · ${Math.round(x.sh*100)}% · ${(CM_BASIS.find(b=>b[0]===x.basis)||[,x.basis])[1]} · ${P3.m(x.paid)} · ${P3.m(x.pPaid)}${x.over>0.5?`  ⚑ ${P3.m(x.over)} above our share`:""}`).join("\n")||"• (no items yet)"}
+Totals: cost ${P3.m(R.tot)} · our proportional share ${P3.m(R.fair)} · we pay ${P3.m(R.paid)} · above our share ${P3.m(R.over)}
+
+Checklist: ${CM_CHECK.map(([k,t,req])=>`${p.checks&&p.checks[k]?"[x]":"[ ]"} ${t}${req?"":" (if applies)"}`).join("\n           ")}
+
+Questions for compliance: Is the split documented well enough? Does the piece need any additional disclosure? Approve / changes needed?
+Rules referenced: RESPA §8 (12 U.S.C. §2607); 12 CFR 1024.14(b), (e), (g)(1)(vi), (g)(2); CFPB RESPA Section 8 FAQs (Oct. 7, 2020). Educational summary, not legal advice.
+Prepared by Steven Shearrill · NMLS 2449246 · Patriot Pacific Financial Corp · NMLS 1921615 · Equal Housing Opportunity. DRAFT — nothing has been sent.`;
+
+/* app142: Past-Client Review Queue (#reviewq) — the whole past-client book in one queue, ranked by what's due: closing anniversaries,
+   PMI cancellation (80% request / 78% automatic on the original schedule), FHA MIP end dates, VA IRRRL seasoning, rate vs. today's index,
+   and equity. One click opens the full single-client Annual Mortgage Review (#annual); VA rate-drop candidates also go to Refi Hunter (#refi).
+   Client rows stay in this browser (store). Nothing is sent; check-in notes are DRAFTS. */
+const RQ_PROG=[["conv","Conventional"],["fha","FHA"],["va","VA"],["usda","USDA"],["jumbo","Jumbo"]];
+const RQ={
+ all:()=>{const a=P3.get("rq_clients",[]);return Array.isArray(a)?a:[]},
+ put:a=>P3.set("rq_clients",a),
+ opt:()=>Object.assign({drop:0.75,window:60,equity:20},P3.get("rq_opt",{})),
+ blank:()=>({id:P3.uid(),name:"",close:"",prog:"conv",occ:"pri",value0:"",loan0:"",rate:"",term:"30",mi:"yes",est:"",last:"",notes:""}),
+ firstPay:c=>{const d=P3.d(c.close);return d?new Date(d.getFullYear(),d.getMonth()+2,1):null},
+ paid:(c,asOf)=>{const f=RQ.firstPay(c);if(!f)return 0;const t=asOf||P3.today();if(t<f)return 0;return(t.getFullYear()-f.getFullYear())*12+(t.getMonth()-f.getMonth())+1},
+ calc:(c,o,asOf)=>{o=o||RQ.opt();const t=asOf||P3.today();const v0=P3.p(c.value0),L0=P3.p(c.loan0),r=P3.p(c.rate),n=Math.max(1,Math.round(P3.p(c.term)||30))*12;const f=RQ.firstPay(c),cl=P3.d(c.close);
+  const S=L0&&typeof ADV!=="undefined"?ADV.sched(L0,r,n):[];const k=Math.min(n,RQ.paid(c,t));const bal=k?((S[k-1]||{bal:0}).bal):L0;const ltv0=v0?L0/v0*100:NaN,ltvS=v0?bal/v0*100:NaN;
+  const reach=pct=>{if(!v0||!S.length)return null;const tg=v0*pct/100;if(L0<=tg)return 0;const i=S.findIndex(x=>x.bal<=tg+1e-6);return i<0?null:i+1};
+  const payDate=m=>f&&m!=null?new Date(f.getFullYear(),f.getMonth()+m-1,1):null;
+  const R=[];let score=0;const add=(pts,txt,cls,key)=>{score+=pts;R.push({txt,cls,key})};
+  let ann=null,annDays=NaN;if(cl){const y=t.getFullYear();ann=new Date(y,cl.getMonth(),cl.getDate());if(ann<t)ann=new Date(y+1,cl.getMonth(),cl.getDate());annDays=P3.days(t,ann);if(annDays<=o.window)add(3+(annDays<=14?2:0),`Anniversary in ${annDays} day${annDays===1?"":"s"}`,"mid","ann")}
+  const last=P3.d(c.last);if(!last||P3.days(last,t)>365)add(2,last?"Last review over a year ago":"No review logged","mid","stale");
+  let pmi=null;if((c.prog==="conv"||c.prog==="jumbo")&&c.mi==="yes"&&v0){const m80=reach(80),m78=reach(78);pmi={m80,m78,d80:payDate(m80),d78:payDate(m78)};if(m80!=null&&k>=m80)add(5,"PMI: can request cancellation (scheduled ≤80% of original value)","ok","pmi");else if(pmi.d80&&P3.days(t,pmi.d80)<=180)add(2,"PMI: 80% date "+P3.iso(pmi.d80),"mid","pmi")}
+  let mip=null;if(c.prog==="fha"&&L0){const ltvBase=ltv0;const mo=typeof ADV_RULES!=="undefined"?ADV_RULES.fha.mipMonths(ltvBase,n):n;mip={months:mo,end:mo>=n?null:payDate(mo+1)};if(mip.end&&P3.days(t,mip.end)<=365&&mip.end>t)add(2,"FHA MIP ends "+P3.iso(mip.end),"mid","mip");else if(!mip.end)add(1,"FHA MIP for the life of the loan — conventional refi review","mid","mip")}
+  const mk=P3.mkt();const idx=c.prog==="va"&&mk.va?mk.va:mk.pmms30;const drop=r&&idx?r-idx:NaN;if(isFinite(drop)&&drop>=o.drop)add(4+(drop>=1?2:0),`Rate ${r.toFixed(3)}% is ${drop.toFixed(2)} pt above today's index`,"ok","rate");
+  let season=null;if(c.prog==="va"&&f){const a=new Date(f.getTime()+210*864e5),b=new Date(f.getFullYear(),f.getMonth()+5,1);season=a>b?a:b;if(isFinite(drop)&&drop>=0.5&&season<=t)add(2,"VA IRRRL seasoning met","ok","irrrl")}
+  const est=P3.p(c.est);const eq=est?est-bal:NaN,ltvNow=est?bal/est*100:NaN;if(isFinite(ltvNow)&&100-ltvNow>=o.equity)add(1,`Equity ≈ ${P3.m(eq)} (${(100-ltvNow).toFixed(0)}%)`,"ok","eq");
+  return{v0,L0,r,n,k,bal,ltv0,ltvS,pmi,mip,ann,annDays,drop,idx,season,eq,ltvNow,R,score,S,firstPay:f}}
+};
+PAGE.reviewq={html:()=>P3.head("Past-Client Review Queue",`${RQ.all().length} past client(s) in this browser · anniversaries · PMI/MIP · IRRRL seasoning · rate vs. index`,"Your whole past-client book ranked by what's due. Open any row in the full Annual Mortgage Review; send VA rate-drop files to Refi Hunter. Index rates are a dated market snapshot — illustrative, not a quote.")+
+ `<div class="card"><h4 style="margin:0 0 8px">Add / edit past client</h4><div class="p3-grid" id="rq_form"></div><div class="p3-row" style="margin-top:10px"><button class="btn" id="rq_save" type="button">Save client</button><button class="btn ghost" id="rq_clear" type="button">Clear</button><span class="sp"></span><button class="btn ghost sm" id="rq_ex" type="button">Load 3 examples</button><button class="btn ghost sm" id="rq_csv" type="button">⬇ CSV</button></div></div>
+ <div class="card"><div class="p3-grid" id="rq_opts"></div></div>
+ <div class="p3-kpis" id="rq_kpis"></div>
+ <div class="card"><h4 style="margin:0 0 8px">Queue <span class="sub">highest priority first · click a row for detail</span></h4><div class="p3-tw" id="rq_tbl"></div></div>
+ <div class="grid g2"><div class="card"><h4 style="margin:0 0 8px">Anniversaries — next 12 months</h4><div id="rq_ch1"></div></div><div class="card"><h4 style="margin:0 0 8px" id="rq_dt">Selected client</h4><div id="rq_det"><p class="sm mut">Click a row in the queue.</p></div></div></div>
+ <div class="card"><h4 style="margin:0 0 8px">Check-in note (draft)</h4><pre class="p3-draft" id="rq_draft">Select a client to draft an anniversary check-in.</pre><div class="p3-row" style="margin-top:6px"><button class="btn ghost sm" id="rq_copy" type="button">Copy draft</button><span class="sm mut">Copy only — nothing is emailed or texted from here.</span></div></div>
+ <div id="rq_src"></div>`,
+ mount(){let cur=RQ.blank(),sel=null;
+  const form=()=>{$("#rq_form").innerHTML=[P3.inp("rq_name","Client",cur.name,{f:"name",hint:"name or initials"}),P3.inp("rq_close","Closing date",cur.close,{t:"date",f:"close"}),P3.inp("rq_prog","Loan type",cur.prog,{f:"prog",sel:RQ_PROG}),P3.inp("rq_occ","Occupancy",cur.occ,{f:"occ",sel:[["pri","Primary"],["sec","Second home"],["inv","Investment"]]}),P3.inp("rq_value0","Original value / price $",cur.value0,{f:"value0",num:1}),P3.inp("rq_loan0","Original loan $",cur.loan0,{f:"loan0",num:1}),P3.inp("rq_rate","Note rate %",cur.rate,{f:"rate",num:1}),P3.inp("rq_term","Term (yrs)",cur.term,{f:"term",num:1}),P3.inp("rq_mi","Borrower-paid PMI (conv.)",cur.mi,{f:"mi",sel:[["yes","Yes"],["no","No / LPMI / none"]]}),P3.inp("rq_est","Est. value today $ (optional)",cur.est,{f:"est",num:1}),P3.inp("rq_last","Last review date",cur.last,{t:"date",f:"last"}),P3.inp("rq_notes","Notes",cur.notes,{f:"notes",ta:1,rows:2})].join("");$$("#rq_form [data-f]").forEach(i=>i.addEventListener("input",()=>{cur[i.dataset.f]=i.value}))};
+  const opts=()=>{const o=RQ.opt();$("#rq_opts").innerHTML=[P3.inp("rq_o_drop","Flag rate drop ≥ (pts vs. index)",o.drop,{f:"drop",num:1}),P3.inp("rq_o_win","Anniversary window (days)",o.window,{f:"window",num:1}),P3.inp("rq_o_eq","Flag equity ≥ (%)",o.equity,{f:"equity",num:1})].join("");$$("#rq_opts [data-f]").forEach(i=>i.addEventListener("input",()=>{const x=RQ.opt();x[i.dataset.f]=P3.p(i.value);P3.set("rq_opt",x);draw()}))};
+  const draw=()=>{const L=RQ.all(),o=RQ.opt();const C=L.map(c=>({c,r:RQ.calc(c,o)})).sort((a,b)=>b.r.score-a.r.score);
+   const cnt=k=>C.filter(x=>x.r.R.some(y=>y.key===k&&(k!=="pmi"||y.cls==="ok"))).length;
+   $("#rq_kpis").innerHTML=[[L.length,"past clients"],[cnt("ann"),"anniversaries in "+o.window+" days",cnt("ann")?"hot":""],[cnt("pmi"),"PMI cancellation ready"],[cnt("rate"),"rate ≥ "+o.drop+" pt above index"],[cnt("irrrl"),"VA IRRRL seasoned + drop"],[cnt("stale"),"no review in 12 months"]].map(([v,l,c])=>`<div class="p3-kpi p3-in ${c||""}"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
+   $("#rq_tbl").innerHTML=C.length?`<table><thead><tr><th>#</th><th>Client</th><th>Loan</th><th>Closed</th><th>Balance (sched.)</th><th>Why now</th><th></th></tr></thead><tbody>${C.map(({c,r},i)=>`<tr data-id="${c.id}" class="${sel===c.id?"sel":""}"><td>${i+1}</td><td>${esc(c.name||"—")}</td><td>${esc((RQ_PROG.find(p=>p[0]===c.prog)||[,c.prog])[1])} · ${r.r?r.r.toFixed(3)+"%":"—"}</td><td>${esc(c.close||"—")}</td><td>${r.L0?P3.m(r.bal):"—"}${isFinite(r.ltvS)?" · "+r.ltvS.toFixed(1)+"%":""}</td><td class="w">${r.R.length?r.R.map(x=>P3.pill(x.txt,x.cls)).join(" "):"<span class='mut sm'>nothing due</span>"}</td><td><button class="btn ghost sm" data-ed="${c.id}" type="button">Edit</button> <button class="btn ghost sm" data-an="${c.id}" type="button">Annual Review →</button>${c.prog==="va"&&r.R.some(x=>x.key==="rate")?` <button class="btn ghost sm" data-rh="1" type="button">Refi Hunter →</button>`:""} <button class="btn ghost sm" data-del="${c.id}" type="button" aria-label="Delete">✕</button></td></tr>`).join("")}</tbody></table>`:`<p class="sm mut">No past clients yet. Add one above or load the three examples.</p>`;
+   $$("#rq_tbl tr[data-id]").forEach(tr=>tr.addEventListener("click",e=>{if(e.target.closest("button"))return;sel=tr.dataset.id;draw()}));
+   $$("#rq_tbl [data-ed]").forEach(b=>b.onclick=()=>{const c=RQ.all().find(x=>x.id===b.dataset.ed);if(c){cur=Object.assign(RQ.blank(),c);form();window.scrollTo({top:0,behavior:"smooth"})}});
+   $$("#rq_tbl [data-an]").forEach(b=>b.onclick=()=>{location.hash="annual"});$$("#rq_tbl [data-rh]").forEach(b=>b.onclick=()=>{location.hash="refi"});
+   $$("#rq_tbl [data-del]").forEach(b=>b.onclick=()=>{if(!confirm("Remove this client from this browser?"))return;RQ.put(RQ.all().filter(x=>x.id!==b.dataset.del));if(sel===b.dataset.del)sel=null;draw()});
+   const t=P3.today(),M=Array.from({length:12},(_,i)=>new Date(t.getFullYear(),t.getMonth()+i,1));const cntM=M.map(m=>C.filter(({r})=>r.ann&&r.ann.getFullYear()===m.getFullYear()&&r.ann.getMonth()===m.getMonth()).length);
+   $("#rq_ch1").innerHTML=C.length&&typeof axHBars==="function"?axHBars(M.map((m,i)=>({l:m.toLocaleDateString("en-US",{month:"short",year:"2-digit"}),v:cntM[i],c:AX.C[i<2?1:0]})),{fmt:v=>String(Math.round(v))}):`<p class="sm mut">Chart appears once clients are saved.</p>`;
+   det(C.find(x=>x.c.id===sel));P3.anim($("#view"))};
+  const det=x=>{if(!x){$("#rq_det").innerHTML=`<p class="sm mut">Click a row in the queue.</p>`;$("#rq_draft").textContent="Select a client to draft an anniversary check-in.";return}const {c,r}=x;$("#rq_dt").textContent=(c.name||"Client")+" — detail";
+   const yrs=Math.min(r.n,Math.max(r.k+60,120));const lab=[],bal=[],l80=[],l78=[];for(let m=0;m<=yrs;m+=12){lab.push("yr "+(m/12));bal.push(m?((r.S[m-1]||{bal:0}).bal):r.L0);l80.push(r.v0*0.8);l78.push(r.v0*0.78)}
+   const ser=[{name:"Scheduled balance",vals:bal,color:AX.C[0],area:true}];if(r.v0&&(c.prog==="conv"||c.prog==="jumbo"))ser.push({name:"80% of original value",vals:l80,color:AX.C[1],dash:true},{name:"78%",vals:l78,color:AX.C[2],dash:true});
+   $("#rq_det").innerHTML=`<div class="p3-kpis">${[[r.k,"payments made (scheduled)"],[r.L0?P3.m(r.bal):"—","scheduled balance"],[isFinite(r.ltvS)?r.ltvS.toFixed(1)+"%":"—","of original value"],[r.ann?r.ann.toLocaleDateString("en-US",{month:"short",day:"numeric"}):"—","next anniversary"]].map(([v,l])=>`<div class="p3-kpi"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+   ${r.L0&&typeof axChart==="function"?axChart({labels:lab,series:ser,fmt:v=>AX.k?AX.k(v):P3.m(v),aria:"Scheduled balance vs PMI thresholds"}):""}
+   <div class="sm" style="margin-top:6px">${r.pmi?`PMI: request at 80% ${r.pmi.d80?"≈ "+P3.iso(r.pmi.d80):"—"} · automatic at 78% ${r.pmi.d78?"≈ "+P3.iso(r.pmi.d78):"—"} (original schedule; good payment history required). `:""}${r.mip?`FHA MIP: ${r.mip.end?"ends ≈ "+P3.iso(r.mip.end)+" (11 years)":"life of the loan"}. `:""}${r.season?`VA IRRRL seasoning met on ${P3.iso(r.season)}. `:""}${isFinite(r.drop)?`Index today ${r.idx.toFixed(2)}% (${r.drop>=0?"+":""}${r.drop.toFixed(2)} pt). `:""}${isFinite(r.eq)?`Equity ≈ ${P3.m(r.eq)} on the value you entered.`:""}</div>`;
+   $("#rq_draft").textContent=`Hi ${c.name||"there"},\n\nHappy (almost) home anniversary! It's been about ${Math.max(1,Math.round(r.k/12))} year(s) since we closed on your home, and I like to do a quick yearly review with every client — no cost and no obligation.\n\nWe'd look at your current loan, your equity${r.pmi?", whether your mortgage insurance can come off":""}${r.mip&&!r.mip.end?", whether moving off FHA mortgage insurance makes sense":""}, and whether anything in today's market could lower your costs or help your goals. Sometimes the answer is "keep what you have" — that's a good outcome too.\n\nWant to pick a 15-minute time this month?\n\n${P3.foot}`};
+  $("#rq_save").onclick=()=>{if(!cur.close||!P3.p(cur.loan0)){toast("Closing date and original loan are needed");return}const L=RQ.all();const i=L.findIndex(x=>x.id===cur.id);const rec=Object.assign({},cur);if(i>=0)L[i]=rec;else L.push(rec);RQ.put(L);toast("Saved in this browser");cur=RQ.blank();form();draw()};
+  $("#rq_clear").onclick=()=>{cur=RQ.blank();form()};
+  $("#rq_copy").onclick=()=>P3.copy($("#rq_draft").textContent);
+  $("#rq_csv").onclick=()=>{const o=RQ.opt();P3.save("past-client-review-queue.csv",P3.csv([["client","program","close","rate","original_loan","original_value","sched_balance","ltv_original_value","next_anniversary","pmi_80_date","pmi_78_date","fha_mip_end","irrrl_seasoned","reasons"],...RQ.all().map(c=>{const r=RQ.calc(c,o);return[c.name,c.prog,c.close,c.rate,r.L0,r.v0,Math.round(r.bal),isFinite(r.ltvS)?r.ltvS.toFixed(2):"",r.ann?P3.iso(r.ann):"",r.pmi&&r.pmi.d80?P3.iso(r.pmi.d80):"",r.pmi&&r.pmi.d78?P3.iso(r.pmi.d78):"",r.mip?(r.mip.end?P3.iso(r.mip.end):"life of loan"):"",r.season?P3.iso(r.season):"",r.R.map(x=>x.txt).join("; ")]})]),"text/csv")};
+  $("#rq_ex").onclick=()=>{const t=P3.today(),y=t.getFullYear(),d=(yy,m,dd)=>P3.iso(new Date(yy,m,dd));const ex=[{name:"Example — VA buyer",close:d(y-3,t.getMonth(),Math.min(28,t.getDate()+10)),prog:"va",value0:"620000",loan0:"620000",rate:"7.250",term:"30",mi:"no"},{name:"Example — conventional 10% down",close:d(y-6,(t.getMonth()+1)%12,5),prog:"conv",value0:"500000",loan0:"450000",rate:"3.250",term:"30",mi:"yes",est:"720000"},{name:"Example — FHA",close:d(y-2,(t.getMonth()+4)%12,12),prog:"fha",value0:"450000",loan0:"434250",rate:"6.875",term:"30",mi:"no"}].map(e=>Object.assign(RQ.blank(),e));RQ.put([...RQ.all(),...ex]);draw();toast("Loaded 3 example clients (local only)")};
+  $("#rq_src").innerHTML=typeof lxSources==="function"?lxSources(["hpa","fhaMIP","va3709","vaSeason"],"Balances use the original amortization schedule from the inputs you enter; servicer records control."):"";
+  form();opts();draw()}};
+
+/* app143: Document Age & Expiration Tracker (#docage) — per file, enter the dates on the credit report, paystub, bank statement,
+   written VOE, verbal VOE and appraisal, plus the planned note (closing) date. Shows each document's last good note date, which ones
+   expire before closing, the latest safe closing date, and a timeline. Fannie Mae rules are sourced from the Selling Guide (checked
+   2026-12-20); FHA / VA / USDA day counts are ⚑ placeholders until set from the current handbook or the AE. Files stay in this browser. */
+if(typeof LX_SRC!=="undefined")Object.assign(LX_SRC,{
+ fmAge:["Credit documents (credit reports and employment, income and asset documentation) must be no more than four months old on the note date; with consecutive documents (e.g., two monthly statements) the most recent one sets the age; older documents must be updated","Fannie Mae Selling Guide B1-1-03 (04/02/2025)","v"],
+ fmTax:["'Most recent year' tax return = the last return scheduled to have been filed with the IRS; application Oct 15 – Apr 14 with disbursement in the same window requires it (no Form 4868 extension)","Fannie Mae Selling Guide B1-1-03 (04/02/2025)","v"],
+ fmVVOE:["Verbal VOE: employment income — no more than 10 business days on or before the note date (up to 15 business days when relying on documentation dated within 15 business days); self-employment or K-1 <25% — no more than 120 calendar days on or before the note date; may be obtained after closing up to delivery","Fannie Mae Selling Guide B3-3.1-04 (10/07/2026)","v"],
+ fmAppr:["Appraisal: property appraised within 12 months before the note date; if the effective date is more than 4 but less than 12 months before the note date, an appraisal update (Form 1004D, exterior inspection) is required, and the update must be within 4 months of the note date","Fannie Mae Selling Guide B4-1.2-04 (06/04/2025)","v"],
+ govAge:["FHA / VA / USDA allowable age of credit documents, VOE timing and appraisal validity periods","HUD Handbook 4000.1; VA Pamphlet 26-7; USDA HB-1-3555 — set from the current handbook/AE","p"],
+ bizDay:["Business days counted here as Monday–Friday excluding federal holidays (assumption — confirm the investor's definition)","Counting convention — confirm with the investor/AE","p"]
+});
+const DA_DOCS=[["credit","Credit report","credit"],["paystub","Most recent paystub","credit"],["bank","Most recent bank/asset statement","credit"],["wvoe","Written VOE / W-2 transcript","credit"],["vvoe","Verbal VOE (employment)","vvoe"],["vvoese","Verbal VOE (self-employed / K-1 <25%)","vvoese"],["appr","Appraisal effective date","appr"],["upd","Appraisal update (1004D) date, if any","upd"]];
+const DA={
+ all:()=>{const a=P3.get("da_files",[]);return Array.isArray(a)?a:[]},
+ put:a=>P3.set("da_files",a),
+ blank:()=>({id:P3.uid(),name:"",prog:"conv",note:"",docs:{},gov:{credit:"",vvoe:"",appr:""}}),
+ biz:d=>{const w=d.getDay();return w!==0&&w!==6&&!(typeof dlHolidays==="function"&&dlHolidays(d.getFullYear()).has(P3.iso(d)))},
+ fwdBiz:(d,n)=>{let t=new Date(d),k=0;while(k<n){t=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);if(DA.biz(t))k++}return t},
+ addD:(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),
+ /* last note date on which the document is still acceptable */
+ lastGood:(f,k,kind,dt)=>{const conv=f.prog==="conv"||f.prog==="jumbo";const g=f.gov||{};
+  if(kind==="credit")return conv?{d:P3.addM(dt,4),rule:"4 months (B1-1-03)"}:(P3.p(g.credit)?{d:DA.addD(dt,P3.p(g.credit)),rule:P3.p(g.credit)+" days ⚑"}:{d:null,rule:"set ⚑",ph:1});
+  if(kind==="vvoe")return conv?{d:DA.fwdBiz(dt,10),rule:"10 business days (B3-3.1-04)"}:(P3.p(g.vvoe)?{d:DA.fwdBiz(dt,P3.p(g.vvoe)),rule:P3.p(g.vvoe)+" business days ⚑"}:{d:null,rule:"set ⚑",ph:1});
+  if(kind==="vvoese")return conv?{d:DA.addD(dt,120),rule:"120 calendar days (B3-3.1-04)"}:(P3.p(g.vvoe)?{d:DA.fwdBiz(dt,P3.p(g.vvoe)),rule:P3.p(g.vvoe)+" business days ⚑"}:{d:null,rule:"set ⚑",ph:1});
+  if(kind==="appr")return conv?{d:P3.addM(dt,12),soft:P3.addM(dt,4),rule:"12 months; update needed after 4 (B4-1.2-04)"}:(P3.p(g.appr)?{d:DA.addD(dt,P3.p(g.appr)),rule:P3.p(g.appr)+" days ⚑"}:{d:null,rule:"set ⚑",ph:1});
+  if(kind==="upd")return conv?{d:P3.addM(dt,4),rule:"update within 4 months (B4-1.2-04)"}:{d:null,rule:"set ⚑",ph:1};
+  return{d:null,rule:"—"}},
+ calc:f=>{const note=P3.d(f.note);const rows=[];DA_DOCS.forEach(([k,l,kind])=>{const dt=P3.d((f.docs||{})[k]);if(!dt)return;const g=DA.lastGood(f,k,kind,dt);let st="ok",why="";
+   const age=note?P3.days(dt,note):NaN;
+   if(note&&dt>note){st="mid";why="dated after the note date — check"}
+   else if(g.ph){st="ph";why="validity period not set ⚑"}
+   else if(note&&g.d&&note>g.d){st="no";why="expired by the note date — update"}
+   else if(kind==="appr"&&note&&g.soft&&note>g.soft){const u=P3.d((f.docs||{}).upd);const ug=u?P3.addM(u,4):null;if(u&&ug&&note<=ug){st="ok";why="update on file covers the note date"}else{st="mid";why="over 4 months: Form 1004D update required"}}
+   else if(note&&g.d&&P3.days(note,g.d)<=7){st="mid";why="expires within 7 days of the note date"}
+   rows.push({k,l,kind,dt,last:g.d,soft:g.soft,rule:g.rule,age,st,why,left:note&&g.d?P3.days(note,g.d):NaN})});
+  const hasU=rows.some(x=>x.kind==="upd"&&x.last);const lim=rows.filter(r=>r.last).map(r=>r.kind==="appr"&&r.soft&&!hasU?r.soft:r.last);
+  const safe=lim.length?new Date(Math.min(...lim.map(Number))):null;
+  const exp=rows.filter(r=>r.st==="no").length,warn=rows.filter(r=>r.st==="mid").length,ph=rows.filter(r=>r.st==="ph").length;return{note,rows,safe,exp,warn,ph}}
+};
+PAGE.docage={html:()=>P3.head("Document Age & Expiration Tracker",`${DA.all().length} file(s) in this browser · Fannie Mae ages sourced · FHA/VA/USDA ⚑ set from guide/AE`,"Enter the date on each document and the planned note date. See which documents expire before closing, the latest safe note date without re-pulling anything, and a timeline. Verify against the current guide/AE — investor overlays may be stricter.")+
+ `<div class="card"><div class="p3-row"><h4 style="margin:0">File</h4><span class="sp"></span><select id="da_pick" aria-label="Saved files"></select><button class="btn ghost sm" id="da_new" type="button">New file</button><button class="btn ghost sm" id="da_ex" type="button">Example</button></div>
+ <div class="p3-grid" id="da_head" style="margin-top:8px"></div><div class="p3-grid" id="da_gov" style="margin-top:8px"></div>
+ <h4 style="margin:12px 0 6px">Document dates</h4><div class="p3-grid" id="da_docs"></div>
+ <div class="p3-row" style="margin-top:10px"><button class="btn" id="da_save" type="button">Save file</button><button class="btn ghost sm" id="da_del" type="button">Delete file</button></div></div>
+ <div class="p3-kpis" id="da_kpis"></div>
+ <div class="card"><h4 style="margin:0 0 8px">Status by document</h4><div class="p3-tw" id="da_tbl"></div></div>
+ <div class="card"><h4 style="margin:0 0 8px">Timeline — document date → last good note date</h4><div id="da_tl"></div></div>
+ <div class="card"><h4 style="margin:0 0 8px">All saved files</h4><div class="p3-tw" id="da_all"></div></div>
+ <div id="da_src"></div>`,
+ mount(){let cur=DA.all()[0]?JSON.parse(JSON.stringify(DA.all()[0])):DA.blank();
+  const pickL=()=>{const L=DA.all();$("#da_pick").innerHTML=`<option value="">${L.length?"Saved files…":"No saved files"}</option>`+L.map(f=>`<option value="${f.id}" ${f.id===cur.id?"selected":""}>${esc(f.name||"Untitled")}</option>`).join("")};
+  const head=()=>{$("#da_head").innerHTML=[P3.inp("da_name","File / borrower",cur.name,{f:"name",hint:"initials or loan #"}),P3.inp("da_prog","Program",cur.prog,{f:"prog",sel:[["conv","Conventional (Fannie Mae)"],["jumbo","Jumbo (using Fannie ages)"],["fha","FHA"],["va","VA"],["usda","USDA"]]}),P3.inp("da_note","Planned note / closing date",cur.note,{t:"date",f:"note"})].join("");
+   $$("#da_head [data-f]").forEach(i=>i.addEventListener("input",()=>{cur[i.dataset.f]=i.value;if(i.dataset.f==="prog")gov();out()}));gov();
+   $("#da_docs").innerHTML=DA_DOCS.map(([k,l])=>P3.inp("da_d_"+k,l,(cur.docs||{})[k]||"",{t:"date",f:k})).join("");$$("#da_docs [data-f]").forEach(i=>i.addEventListener("input",()=>{cur.docs=cur.docs||{};cur.docs[i.dataset.f]=i.value;out()}))};
+  const gov=()=>{const g=cur.gov=cur.gov||{};const show=!/conv|jumbo/.test(cur.prog);$("#da_gov").innerHTML=show?[P3.inp("da_g_credit","Credit docs valid (days)",g.credit,{f:"credit",num:1,ph:1,hint:"set from guide/AE"}),P3.inp("da_g_vvoe","Verbal VOE window (business days)",g.vvoe,{f:"vvoe",num:1,ph:1,hint:"set from guide/AE"}),P3.inp("da_g_appr","Appraisal valid (days)",g.appr,{f:"appr",num:1,ph:1,hint:"set from guide/AE"})].join(""):"";$$("#da_gov [data-f]").forEach(i=>i.addEventListener("input",()=>{cur.gov[i.dataset.f]=i.value;out()}))};
+  const out=()=>{const R=DA.calc(cur);const t=P3.today();
+   $("#da_kpis").innerHTML=[[R.rows.length,"documents dated"],[R.exp,"expired by note date",R.exp?"hot":""],[R.warn,"need attention"],[R.ph,"⚑ period not set"],[R.safe?R.safe.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"—","latest note date without updates"],[R.note&&R.safe?(P3.days(R.note,R.safe)>=0?P3.days(R.note,R.safe)+" days spare":Math.abs(P3.days(R.note,R.safe))+" days short"):"—","vs. planned note date",R.note&&R.safe&&R.safe<R.note?"hot":""]].map(([v,l,c])=>`<div class="p3-kpi p3-in ${c||""}"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
+   const pl={ok:["good","ok"],mid:["check","mid"],no:["expired","no"],ph:["⚑ set period","mid"]};
+   $("#da_tbl").innerHTML=R.rows.length?`<table><thead><tr><th>Document</th><th>Dated</th><th>Rule</th><th>Last good note date</th><th>Age at note</th><th>Status</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.l)}</td><td>${P3.iso(r.dt)}</td><td>${esc(r.rule)}</td><td>${r.last?P3.iso(r.last):"—"}${r.soft?` <span class="sm mut">(update after ${P3.iso(r.soft)})</span>`:""}</td><td>${isFinite(r.age)?r.age+" days":"—"}</td><td class="w">${P3.pill(pl[r.st][0],pl[r.st][1])} <span class="sm">${esc(r.why)}</span></td></tr>`).join("")}</tbody></table>`:`<p class="sm mut">Enter at least one document date.</p>`;
+   const T=R.rows.filter(r=>r.dt);if(T.length){const lo=Math.min(...T.map(r=>+r.dt),R.note?+R.note:Infinity,+t),hi=Math.max(...T.map(r=>+(r.last||r.dt)),R.note?+R.note:0,+t)+864e5;const x=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+    $("#da_tl").innerHTML=`<div style="position:relative;padding:4px 0 18px">${T.map(r=>`<div class="p3-in" style="display:grid;grid-template-columns:minmax(90px,30%) 1fr;gap:8px;align-items:center;margin:5px 0"><span class="sm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.l)}</span><div style="position:relative;height:14px;background:var(--line,#e5e7eb);border-radius:7px;overflow:hidden"><i style="position:absolute;left:${x(+r.dt)}%;width:${Math.max(1,x(+(r.last||r.dt))-x(+r.dt))}%;top:0;bottom:0;background:${r.st==="no"?"var(--bad,#dc2626)":r.st==="ok"?AX.C[2]:AX.C[1]};border-radius:7px"></i>${R.note?`<b style="position:absolute;left:${x(+R.note)}%;top:-2px;bottom:-2px;width:2px;background:var(--ink,#111)"></b>`:""}</div></div>`).join("")}<div class="sm mut" style="margin-top:6px">Bars run from the document date to its last good note date. The dark line is the planned note date${R.note?" ("+P3.iso(R.note)+")":""}.</div></div>`}else $("#da_tl").innerHTML=`<p class="sm mut">Timeline appears once document dates are entered.</p>`;
+   const L=DA.all();$("#da_all").innerHTML=L.length?`<table><thead><tr><th>File</th><th>Program</th><th>Note date</th><th>Expired</th><th>Attention</th><th>Latest safe note date</th></tr></thead><tbody>${L.map(f=>{const r=DA.calc(f);return`<tr><td>${esc(f.name||"—")}</td><td>${esc(f.prog)}</td><td>${esc(f.note||"—")}</td><td>${r.exp?P3.pill(r.exp,"no"):"0"}</td><td>${r.warn+r.ph}</td><td>${r.safe?P3.iso(r.safe):"—"}</td></tr>`}).join("")}</tbody></table>`:`<p class="sm mut">Saved files appear here.</p>`;
+   $("#da_src").innerHTML=typeof lxSources==="function"?lxSources(["fmAge","fmTax","fmVVOE","fmAppr","govAge","bizDay"],"Investor and lender overlays may be stricter."):"";P3.anim($("#view"))};
+  $("#da_save").onclick=()=>{const L=DA.all();const i=L.findIndex(x=>x.id===cur.id);const rec=JSON.parse(JSON.stringify(cur));if(i>=0)L[i]=rec;else L.push(rec);DA.put(L);pickL();out();toast("File saved in this browser")};
+  $("#da_del").onclick=()=>{if(!confirm("Delete this file from this browser?"))return;DA.put(DA.all().filter(x=>x.id!==cur.id));cur=DA.blank();pickL();head();out()};
+  $("#da_new").onclick=()=>{cur=DA.blank();pickL();head();out()};
+  $("#da_pick").onchange=e=>{const f=DA.all().find(x=>x.id===e.target.value);if(f){cur=JSON.parse(JSON.stringify(f));head();out()}};
+  $("#da_ex").onclick=()=>{const t=P3.today(),d=n=>P3.iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n));cur=Object.assign(DA.blank(),{name:"Example file",prog:"conv",note:d(21),docs:{credit:d(-110),paystub:d(-20),bank:d(-45),vvoe:d(-2),appr:d(-150)}});head();out()};
+  pickL();head();out()}};
+
+/* app144: registration for the desk pages in app140–app143 — nav, titles, "/" search routes, ⌘K actions, AI tools (read-only math on
+   data already in this browser) and a cross-link from the Annual Mortgage Review. Nothing is fetched or sent. */
+{const put=(g,id,t,after)=>{const G=PAGES.find(p=>p[0]===g)||PAGES[0];if(G[1].some(x=>x[0]===id))return;const i=after?G[1].findIndex(x=>x[0]===after):-1;G[1].splice(i>=0?i+1:G[1].length,0,[id,t])};
+ const P=[["Operate","reviewq","Past-Client Review Queue","refi"],["Operate","docage","Document Age & Expiration Tracker","closings"],["Loan Intelligence","scenlog","Scenario Log","scenario"],["Growth & Ops","comarket","Co-Marketing Planner (RESPA §8)","bizdev"]];
+ P.forEach(([g,id,t,a])=>{put(g,id,t,a);TITLES[id]=t});
+ if(typeof SEARCH_ROUTES!=="undefined")SEARCH_ROUTES.unshift([/^(scenario log|scenario history|saved scenarios|quote log|scenarios? i ran)/i,{hash:"scenlog"}],[/^(co.?market|joint (ad|marketing|seminar)|split (an )?ad|marketing split|respa (section )?8 (ad|marketing))/i,{hash:"comarket"}],[/^(past.client|review queue|client anniversar|home anniversar|annual review queue|pmi (removal|cancel)+ (list|queue))/i,{hash:"reviewq"}],[/^(document age|doc(ument)? expir|stale doc|credit (report|docs?) (age|expir)|appraisal (age|expir)|verbal voe|vvoe)/i,{hash:"docage"}]);
+ try{if(typeof AP_ACTIONS!=="undefined"&&!AP_ACTIONS.__p3){P.forEach(([,id,t])=>{if(!AP_ACTIONS.some(a=>a.t===t))AP_ACTIONS.push({t,k:"Page",run:()=>{location.hash=id}})});AP_ACTIONS.push({t:"Log a scenario (rate-sheet-free)",k:"Action",run:()=>{location.hash="scenlog"}},{t:"Check document ages before closing",k:"Action",run:()=>{location.hash="docage"}});AP_ACTIONS.__p3=1}}catch(e){}}
+
+/* cross-link from the single-client Annual Review to the queue, and from Closing Calendar to the document tracker */
+(function(){const wrap=(pg,html)=>{const X=PAGE[pg];if(!X||X.__p3b||typeof X.html!=="function")return;const h=X.html;X.html=function(...a){return html+h.apply(this,a)};X.__p3b=1};
+ wrap("annual",`<div class="card ax-xlink" style="padding:8px 12px;border-left:4px solid var(--adv-gold,#c9a227)"><div class="row" style="flex-wrap:wrap;gap:6px;align-items:center"><b class="sm">Whole book:</b><a class="btn ghost sm" href="#reviewq">Past-Client Review Queue →</a></div></div>`);
+ wrap("closings",`<div class="card ax-xlink" style="padding:8px 12px;border-left:4px solid var(--adv-gold,#c9a227)"><div class="row" style="flex-wrap:wrap;gap:6px;align-items:center"><b class="sm">Before the note date:</b><a class="btn ghost sm" href="#docage">Document Age & Expiration Tracker →</a></div></div>`)})();
+
+if(typeof PB_TOOLS==="function"&&!PB_TOOLS.__p3){const t0=PB_TOOLS;PB_TOOLS=()=>[...t0(),
+ {name:"desk_document_age",description:"Document age check for a file: last good note date for each document (Fannie Mae: credit/income/asset docs 4 months — B1-1-03; verbal VOE 10 business days, self-employed 120 days — B3-3.1-04; appraisal 12 months with update after 4 — B4-1.2-04). FHA/VA/USDA periods must be supplied (gov.credit days, gov.vvoe business days, gov.appr days) or they are reported as unset. Inputs: prog, note (YYYY-MM-DD), docs {credit,paystub,bank,wvoe,vvoe,vvoese,appr,upd} as YYYY-MM-DD.",inputSchema:{type:"object",properties:{prog:{type:"string"},note:{type:"string"},docs:{type:"object"},gov:{type:"object"}}},execute:async i=>{const R=DA.calc(Object.assign(DA.blank(),i||{}));return{rows:R.rows.map(r=>({doc:r.l,dated:P3.iso(r.dt),rule:r.rule,lastGoodNoteDate:r.last?P3.iso(r.last):null,status:r.st,why:r.why})),latestSafeNoteDate:R.safe?P3.iso(R.safe):null,expired:R.exp,note:"Verify against the current guide/AE; overlays may be stricter."}}},
+ {name:"desk_comarket_split",description:"Proportional co-marketing cost split with a referral partner and RESPA §8 flag: for each item, fair share = cost × our share %; anything paid above it is flagged as a possible thing of value (12 CFR 1024.14). Inputs: role (realtor|builder|title|fp|other), items [{d, cost, share (our %), paid (optional)}]. Educational only, not legal advice.",inputSchema:{type:"object",properties:{role:{type:"string"},items:{type:"array"}}},execute:async i=>{const R=CM.calc(Object.assign(CM.blank(),i||{}));return{total:R.tot,ourFairShare:R.fair,wePay:R.paid,aboveOurShare:R.over,flag:R.over>0.5?"Paying above our proportional share may defray a referral source's expense (RESPA §8) — fix before it runs":"proportional",note:"Educational only; have compliance/an attorney review."}}},
+ {name:"desk_review_queue",description:"Past-client review queue from clients saved in this browser: ranked reasons (anniversary, PMI cancellation, FHA MIP end, VA IRRRL seasoning, rate vs. today's index, equity). Input: limit (default 10).",inputSchema:{type:"object",properties:{limit:{type:"number"}}},execute:async i=>{const o=RQ.opt();return{clients:RQ.all().map(c=>({c,r:RQ.calc(c,o)})).sort((a,b)=>b.r.score-a.r.score).slice(0,Math.max(1,Math.min(50,+(i&&i.limit)||10))).map(({c,r})=>({client:c.name,program:c.prog,closed:c.close,score:r.score,reasons:r.R.map(x=>x.txt)})),note:"Index rates are a dated snapshot — illustrative, not a quote."}}},
+ {name:"desk_scenario_log",description:"Scenarios logged in this browser (rate-sheet-free): date, client initials, program, loan, LTV, typed illustrative rate, APR estimate, status, follow-up. Input: status (optional filter), limit.",inputSchema:{type:"object",properties:{status:{type:"string"},limit:{type:"number"}}},execute:async i=>{const L=SL.all().filter(s=>!(i&&i.status)||s.status===i.status).slice(-Math.max(1,Math.min(100,+(i&&i.limit)||20)));return{scenarios:L.map(s=>{const c=SL.calc(s);return{date:s.date,client:s.who,program:s.prog,loan:c.loan,ltv:isFinite(c.ltv)?+c.ltv.toFixed(2):null,rateTyped:c.r||null,aprEstimate:isFinite(c.apr)?+c.apr.toFixed(3):null,status:s.status,followUp:s.follow||null}}),note:"Rates are illustrative, not a quote."}}}
+];PB_TOOLS.__p3=1}
 
 boot();
 
