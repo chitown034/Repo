@@ -65,9 +65,9 @@ ST("S09","1-year tax return / 12-month self-employment exception",["selfemp"],{
  docs:["1 year returns + YTD P&L","Prior W-2s in same field"],cite:"Fannie B3-3.2-01; VA 26-7 Ch. 4; FHA 4000.1 II.A.4.c"}),
 ST("S10","Asset depletion / asset utilization",["retired","asset","nonqm"],{
  problem:"Asset-rich, income-light (retirees, trust beneficiaries, recently sold a business).",mech:"Liquid assets (after down payment & reserves) ÷ term (e.g. 360 months, or 84 on some Non-QM) = monthly qualifying income. Agency version: Fannie 'employment-related assets' (needs 70% of assets, age 62 or distributions).",
- cost:"Non-QM: +0.5–1.5% rate; agency version at agency pricing.",pay1:"—",payLT:"—",qual:"Creates income where none is documented.",progs:"Non-QM (LendSure, HomeXpress, Angel Oak), Fannie B3-3.1-09 (limited), some jumbo portfolio (Advancial).",cap:"Lender-specific.",time:"3–5 days.",
+ cost:"Non-QM: +0.5–1.5% rate; agency version at agency pricing.",pay1:"—",payLT:"—",qual:"Creates income where none is documented.",progs:"Non-QM (LendSure, HomeXpress, Angel Oak), Fannie B3-3.4-06 (employment-related assets only), some jumbo portfolio (Advancial).",cap:"Lender-specific.",time:"3–5 days.",
  risk:"Retirement accounts may be haircut 70%; large down payment reduces assets available.",best:"$500k+ liquid; retirees who don't want to draw income.",avoid:"Assets are mostly real estate equity.",
- docs:["2 months statements all accounts","Age/ownership proof"],cite:"Fannie B3-3.1-09; lender matrices"}),
+ docs:["2 months statements all accounts","Age/ownership proof"],cite:"Fannie B3-3.4-06; lender matrices"}),
 ST("S11","Jumbo VA instead of conventional jumbo + MI",["vet","jumbo"],{
  problem:"Veteran buying above the county limit — conventional jumbo wants 10–20% down and 720+.",mech:"With full entitlement there is no VA loan limit; lenders offer VA jumbo to ~$2–3M at 0% down (some cap 0-down at $1.5–2M, then 89.99% LTV).",
  cost:"Funding fee 2.15–3.3% (financeable, waived with disability); no MI.",pay1:"Lower than conv jumbo with MI at the same price.",payLT:"No MI ever.",qual:"Residual income governs; no hard DTI cap.",progs:"VA only.",cap:"4% concessions + unlimited costs.",time:"Standard VA.",

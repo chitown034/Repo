@@ -43,7 +43,7 @@ Market numbers, Home Report signals, pipeline, approvals and refi queue are **sa
 
 ## Caveats
 - Program rules come from the blueprint's research table; DSCR/Non-QM/Jumbo/HELOC/ARM ranges are lender-typical — verify against live investor overlays before quoting.
-- USDA FY2027 fee is unconfirmed; FHFA 2027 limits not yet announced.
+- USDA FY2027 fee (1% / 0.35%) and 2027 USDA income limits are unconfirmed (rd.usda.gov not reachable on 2026-12-20). FHFA 2027 conforming limits (Nov 24, 2026) and HUD CY2027 FHA/HECM limits (HUD No. 26-103, Dec 4, 2026; county file loaded) are in `countylimits.js`.
 - The blueprint does not define the MBS Highway "Home Report" format; the signal schema here is an assumption — adjust `mbsh_signals.kind` to the real report once you see an export.
 - Consumer-facing output always routes through Compliance/approval; nothing here sends anything.
 
@@ -253,6 +253,20 @@ Operate → ⭐ 7-Star Client Journey: every client tracked Lead → Consult →
 - **Visuals, calculators, motion** (app57): SVG chart kit, Lender Match visuals, 10 deal calculators, dashboard-wide animations (reduced-motion safe).
 - **Loan Limits page** (app56). **Loan Step Automation Engine + Daily Automation Stack** (app62): 40 steps each with trigger/automation/owner/gate/SLA; file tracker fires automations; one-button daily stack.
 - Seats +16, runbooks +15, playbooks +6, agent tools +20. Coverage grid: 89 processes, 100% owned.
+
+## v156 — 2026-12-20 — Loan Advisor: 23 more tools, Factors Driving Rates, data refresh
+- **New Loan Advisor tabs** (app107–app111; each lists its sources with "verify against current guide/AE"; ⚑ marks an editable placeholder that could not be verified from a primary source):
+  - Programs & Qualifying: Max Purchase Price by Program, Cash-to-Close Estimator, Seller Concession Limits, Self-Employed & Rental Income, DSCR Investor Qualifier, 203(k) / HomeStyle ARV, VA Entitlement & Second VA Loan, VA Residual Income, Student-Loan Payment Rules, California Escrow Estimator (Prop 13, supplemental bills, Reg X cushion), CalHFA / DPA Checklist (all CalHFA figures ⚑ — calhfa.ca.gov was not reachable), Occupancy Classifier, Construction-to-Perm & Interest-Only.
+  - Refi & Equity Tests: 1st + 2nd Blended Rate, PMI / MIP Removal Planner, VA IRRRL Test (36-month recoupment excludes the funding fee, escrow and prepaids per VA Circular 26-19-22; comparison-statement figure shown separately), FHA Streamline Test, Assumable Loan + Gap Second.
+  - Rate & Lock: Lock vs Float · Extension Cost, ARM Cap Structures, Seller Credit: Buydown vs Price Cut, **Factors Driving Rates** (rate = 10-yr + spread from the MARKET snapshot; spread split with a current-coupon MBS input; historical spread averages calculated from PMMS and Treasury par yields; 12 driver cards with value, date and next release; sensitivity simulator; what-to-watch calendar; DRAFT client explainer — illustrative averages, not a quote; no forecasts).
+  - Index: One-Page Client Summary (DRAFT, NMLS and Equal Housing lines).
+- Rates show APR where relevant and are marked illustrative, not a quote. No compensation is shown or used. Tax and legal items say consult CPA/attorney.
+- Registered in Coverage ("beyond the book"), global search ("/") and ⌘K; cross-link banners on Calculators, VA, VA Guaranty, Refi and Assistance; AI tools adv_irrrl_test, adv_pmi_removal, adv_max_price, adv_seller_concessions, adv_dscr, adv_va_entitlement, adv_student_loan_rules.
+- A non-QM finder was not added: the Niche & Non-QM Studio program matcher (#nonqm) already does it; Coverage links to it.
+- `ADV.armPath` (app105) is unchanged; the new caps path helper is `ADV.capPath`.
+- Data refresh (branch data-refresh-20261220) merged. Y2027: H.R. 9237 cleared Congress Dec 16, 2026 (govinfo bill status, updated Dec 17); not yet law, so it stays unverified until congress.gov confirms it.
+- Tests: `tests/loanadv2.test.js` (every new tab: renders, no errors, blank/zero/negative inputs, known answers, search routes, 390px).
+- **Publishing note:** live v155 carried an inline copy of the Steve/Vanessa photo and voice constants at the top of the main script as well as the `data/*.js` files, which redeclared them and stopped the main script. The v156 publish removes the inline copy; the `data/` files supply the same values.
 
 ## Wealth & Leverage Lab — 11 more tools (2026-12-20, app130–app132, app139)
 - **New tools** (41 in the lab): Rental sensitivity tornado + IRR/NPV for any 5–30-yr hold (downside/base/upside side by side); BRRRR cycles (capital recycled, doors, cash left in, seasoning cap, ARV −10% comparison); equity-harvesting ladder (staggered cash-out refis limited by LTV and DSCR vs all at once); inflation & fixed-rate debt (real rate, real payment, real balance under CPI scenarios); net worth & leverage ratios over time (from the Leverage & liquidity dashboard's properties); §121 + 1031 combination with move-in / convert-to-rental day-based nonqualified-use proration (Rev. Proc. 2005-14, Pub. 523 Worksheet 3); sale of a rental: §1245 / unrecaptured §1250 (25%) recapture + 0/15/20% stacking with 2026 and 2027 breakpoints, NIIT, state; step-up at death (§1014) vs lifetime gift (§1015) with Form 709 / exemption headroom; AFR loan & §7872 check with the Rev. Rul. 2027-2 (Jan 2027) and 2026-24 (Dec 2026) tables; 529 five-year election (2027 exclusion $20,000, IR-2026-133 / Rev. Proc. 2026-35); Opportunity Zone timeline (180 days, 5-yr inclusion, 10%/30% step-up, 10-yr election, 30-yr limit — Notice 2026-40).

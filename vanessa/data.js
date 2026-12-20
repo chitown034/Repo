@@ -12,7 +12,7 @@ const PROGRAMS = [
   { id:"fha", name:"FHA", cat:"Government", minFico:"580 for 3.5% down; 500–579 needs 10% down (most lenders overlay 620–640)", down:"3.5% (≥580) or 10% (500–579)", dti:"31/43 baseline → 40/50+ with compensating factors; up to ~56.9% strongest cases",
     mi:"Upfront MIP 1.75% (financeable) + annual MIP 0.55% on most 2026 loans (0.15–0.75% by LTV/term). Life of loan if <10% down; 11 years if ≥10%.", best:"Lower score / thin down payment, no VA eligibility", seller:"6% toward closing costs & prepaids only", fixedArm:"Fixed" },
   { id:"usda", name:"USDA Rural Development", cat:"Government", minFico:"No USDA floor; GUS typically 640+, manual 580–639", down:"0%", dti:"29/41 guideline; compensating factors at lender discretion",
-    mi:"Guarantee fee 1% upfront (financeable) + 0.35% annual for life of loan. FY2027 fee unconfirmed — FY2026 confirmed 1% / 0.35%.", best:"USDA-eligible rural/suburban-fringe property, income under 2026 cap ($122,800 for 1–4 members in most counties)", seller:"6% toward closing costs/prepaids", fixedArm:"Fixed" },
+    mi:"Guarantee fee 1% upfront (financeable) + 0.35% annual for life of loan — FY2027 (Oct 1, 2026–Sep 30, 2027) per USDA RD bulletin USDARD-42b1054; verify against current guide/AE.", best:"USDA-eligible rural/suburban-fringe property, household income at or under the local USDA guaranteed limit (115% of area median; look up the county on USDA RD's income-eligibility site — figure not re-verified, rd.usda.gov blocked 2026-12-20)", seller:"6% toward closing costs/prepaids", fixedArm:"Fixed" },
   { id:"jumbo", name:"Jumbo", cat:"Jumbo", minFico:"700 typical; many 720+; 740+ above ~$1.5M", down:"10–20%+; 20%+ on $1.5M–$2.5M+", dti:"Generally ≤43%; 6–12 mo PITI reserves substitute for DTI flexibility",
     mi:"Not standardized — larger down payment/reserves usually replace MI; verify per lender.", best:"High-income/HNW borrowers above the 2026 conforming ceiling — common CA/NV", seller:"Lender-specific, typically 2–9% LTV-tiered", fixedArm:"Fixed or ARM" },
   { id:"dscr", name:"DSCR / Investor", cat:"Non-QM", minFico:"660–680 typical; some 620 with compensating factors", down:"20–25%; 25–30% if DSCR <1.0 or <680; some 15% at 740+/DSCR 1.25+", dti:"N/A — qualifies on property cash flow. Min DSCR typically 1.00; 1.25+ best pricing",
@@ -147,40 +147,44 @@ const PROGRAM_LENDER_TAGS = {
   arm_conv:["agency","conv"], arm_fha:["agency","fha"], arm_va:["agency","va"], arm_jumbo:["jumbo","port"], arm_nonqm:["nonqm","dscr"],
 };
 
-/* ---- Market snapshot (Fri Dec 11 2026, from Claude Code web-search summaries of dated sources; the live Claude Code feed
-   overrides these at run time). Sources: Fed statement Dec 9; BLS CPI Dec 10; Freddie Mac PMMS Dec 10; Mortgage News Daily Dec 11;
-   Treasury par curve Dec 10; NAR existing-home sales Dec 9. Verify before quoting. ---- */
+/* ---- Market snapshot (Fri Dec 18 2026; the live Claude Code feed overrides these at run time). Sources: Fed statement Dec 9;
+   BLS CPI Dec 10; Census retail sales Dec 16; Freddie Mac PMMS Dec 17 (freddiemac.com/pmms, PMMS_history.csv, checked 2026-12-20);
+   Mortgage News Daily rate index Dec 18 (30-yr 7.37%, 30-yr VA 6.96%; mortgagenewsdaily.com/mortgage-rates/mnd, checked 2026-12-20)
+   and UMBS 6.0 Dec 18 close 99.39 (+0.08; mortgagenewsdaily.com/mbs, delayed 12/18 5:59 PM ET); U.S. Treasury daily par yield curve
+   Dec 18 (home.treasury.gov daily_treasury_yield_curve CSV, checked 2026-12-20; 10y/2y/30y changes vs Dec 11 close); NAR
+   existing-home sales Dec 9. Survey/index averages, not quotes. ---- */
 const MARKET = {
-  asOf:"Fri Dec 11, 2026 · PMMS 12/10 · MND & UMBS 12/11 · Treasury 12/10 · Fed 12/9 · CPI 12/10 (verify before quoting)",
-  umbs:{ coupon:"UMBS 6.0", price:99.61, ticks:8, lean:"neutral", conf:0.5 },
-  y2:4.78, y10:4.93, y30:5.25, y10chg:-8, pmms30:7.23, pmms15:6.51, vapar30:6.99, mnd30:7.25,
-  mndWeek:[7.35,7.35,7.33,7.33,7.25],
+  asOf:"Fri Dec 18, 2026 · PMMS 12/17 · MND, VA index & UMBS 12/18 · Treasury par 12/18 · Fed 12/9 · CPI 12/10 (illustrative averages, not quotes)",
+  umbs:{ coupon:"UMBS 6.0", price:99.39, ticks:8, lean:"neutral", conf:0.5 },
+  y2:4.81, y10:4.98, y30:5.37, y10chg:10, y2chg:7, y30chg:11, pmms30:7.15, pmms15:6.55, vapar30:6.96, mnd30:7.37,
+  yDate:"Dec 18, 2026 (Treasury par close; changes vs Dec 11)", spreadY10:4.99, spreadNote:"PMMS 30-yr (Dec 17) − 10-yr Treasury par (Dec 17)",
+  mndWeek:[7.25,7.24,7.25,7.33,7.37], mndWeekDates:["12/14","12/15","12/16","12/17","12/18"],
   fed:{ range:"4.00%–4.25%", last:"Dec 9: +25bp to 4.00–4.25% (12–0), Chair Kevin Warsh; 2027 median dot 4.6% (about two more hikes)", next:"Jan 26–27, 2027" },
-  intraday:[99.21,99.23,99.41,99.61], intradayLabels:["Mon 12/7","Tue 12/8","Wed 12/9","Fri 12/11"],
+  intraday:[99.78,99.62,99.36,99.39], intradayLabels:["Tue 12/15","Wed 12/16","Thu 12/17","Fri 12/18"],
   support:99.2, resistance:99.92,
-  curve:{ labels:["2y","10y","30y"], date:"Dec 10–11, 2026 (2y/10y Treasury par close Dec 10; 30y intraday Dec 11)", weekLabel:"vs Dec 4",
-          today:[4.78,4.93,5.25], week:[4.79,5.01,5.38] },
+  curve:{ labels:["2y","10y","30y"], date:"Dec 18, 2026 (U.S. Treasury daily par yield curve close)", weekLabel:"vs Dec 11",
+          today:[4.81,4.98,5.37], week:[4.74,4.88,5.26] },
   spreadHist:[1.72,1.78,1.85,1.99,2.18,2.34,2.62,2.88,2.74,2.46,2.31,2.17,2.27,2.20,2.30],
   stories:[
     {step:"The Fed",title:"Rates up a quarter point; more hikes signaled",body:"On Dec 9 the Fed raised its range 25bp to 4.00–4.25% (12–0) under Chair Kevin Warsh. The median dot shows 4.6% at the end of 2027 — about two more hikes. Warsh did not submit a dot and said the Fed's communications will change."},
     {step:"Inflation",title:"November CPI soft on the month, still hot on the year",body:"Headline −0.1% m/m (gasoline −8.6%) but 3.7% y/y; core +0.2% m/m, 2.9% y/y; shelter +0.4% m/m."},
-    {step:"Rates",title:"Mortgage rates ease into Friday",body:"Freddie Mac 7.23% (15-yr 6.51%). MND's 30-yr held 7.33–7.35% through the Fed, then fell to 7.25% Friday as the 10-yr eased toward 4.9% and UMBS 6.0 recovered to ~99.6."},
+    {step:"Rates",title:"Weekly survey dips; daily index bounces",body:"Freddie Mac's Dec 17 survey fell to 7.15% (15-yr 6.55%), its lowest in more than a month. MND's daily 30-yr index rose from 7.25% (12/16) to 7.33% (12/17) and 7.37% (12/18) as UMBS 6.0 slipped from 99.78 (12/15) to 99.36 (12/17) before a small bounce to 99.39 (12/18). The 10-yr Treasury par yield closed the week at 4.98% (12/18), up 10bp from 4.88% (12/11). Survey and index averages, not quotes."},
     {step:"Housing",title:"Existing-home sales at a 16-year low",body:"November existing sales 3.49M SAAR (−6.2% m/m, −14.7% y/y), lowest since 2010; median $409,400 (−0.1% y/y, second straight decline); 5.2 months' supply. West −7.8% m/m, median $607,600."},
-    {step:"Mortgage impact",title:"What to do now",body:"With more hikes signaled, the next leg depends on December data (retail sales 12/16, PCE 12/23, jobs 1/8). Lock January closings on dips like Friday's; buyers have leverage — use seller credits and builder buydowns."},
+    {step:"Mortgage impact",title:"What to do now",body:"November retail sales were flat (12/16). With more hikes signaled, the next leg depends on PCE (12/23) and the December jobs report (1/8). Daily rates turned higher late in the week — lock January closings on dips; buyers have leverage — use seller credits and builder buydowns."},
   ],
-  calendar:[{"t": "2026-12-16 08:30 ET", "e": "Retail sales (Nov)", "imp": 3}, {"t": "2026-12-17", "e": "Freddie Mac PMMS", "imp": 3}, {"t": "2026-12-23 08:30 ET", "e": "PCE inflation (Nov)", "imp": 4}, {"t": "2026-12-30 14:00 ET", "e": "FOMC minutes (Dec 8-9 meeting), tentative", "imp": 4}, {"t": "2026-12-31", "e": "SSI Jan 2027 payments with 3.6% COLA", "imp": 1}, {"t": "2027-01-01", "e": "2027 FHA/HECM, conforming and HPML ($35,500) limits; FHA alt credit scores; CA min wage $17.40; FL Amendment 3 exemption; CA DV exemption lien date", "imp": 5}, {"t": "2027-01-03", "e": "119th Congress ends; H.R. 9237 / S. 4744 VA fee bill dies if not enacted", "imp": 4}, {"t": "2027-01-08 08:30 ET", "e": "Employment Situation (Dec)", "imp": 5}, {"t": "2027-01-15", "e": "DU change for casefiles created on/after this date (unverified)", "imp": 2}, {"t": "2027-01-26/27", "e": "FOMC meeting (just after the window)", "imp": 5}],
-  housing:{ existing:"Nov existing sales 3.49M (lowest since 2010), median $409,400 (−0.1% y/y), 5.2 months' supply", cpi:"Nov CPI 3.7% y/y, core 2.9%", fed:"Fed funds 4.00–4.25% after Dec 9 hike" },
-  sources:["https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm","https://www.bls.gov/news.release/cpi.nr0.htm","https://www.freddiemac.com/pmms","https://www.mortgagenewsdaily.com/newsletter/n/20261211","https://nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november"],
+  calendar:[{"t": "2026-12-23 08:30 ET", "e": "PCE inflation (Nov)", "imp": 4}, {"t": "2026-12-30 14:00 ET", "e": "FOMC minutes (Dec 8-9 meeting), tentative", "imp": 4}, {"t": "2026-12-31", "e": "SSI Jan 2027 payments with 3.6% COLA", "imp": 1}, {"t": "2027-01-01", "e": "2027 FHA/HECM, conforming and HPML ($35,500) limits; FHA alt credit scores; CA min wage $17.40; FL Amendment 3 exemption; CA DV exemption lien date", "imp": 5}, {"t": "2027-01-03", "e": "119th Congress ends. H.R. 9237 as revised (IRRRL and assumption fee increases removed) cleared Congress Dec 16 (House 372-51 on the Senate amendment, govinfo bill status 12/17); not yet signed into law", "imp": 3}, {"t": "2027-01-08 08:30 ET", "e": "Employment Situation (Dec)", "imp": 5}, {"t": "2027-01-15", "e": "DU change for casefiles created on/after this date (unverified)", "imp": 2}, {"t": "2027-01-15 08:30 ET", "e": "Retail sales (Dec)", "imp": 3}, {"t": "2027-01-26/27", "e": "FOMC meeting (just after the window)", "imp": 5}],
+  housing:{ existing:"Nov existing sales 3.49M (lowest since 2010), median $409,400 (−0.1% y/y), 5.2 months' supply", cpi:"Nov CPI 3.7% y/y, core 2.9%", fed:"Fed funds 4.00–4.25% after Dec 9 hike", retail:"Nov retail sales $748.7B, flat m/m (Census, 12/16)" },
+  sources:["https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm","https://www.bls.gov/news.release/cpi.nr0.htm","https://www.freddiemac.com/pmms","https://www.mortgagenewsdaily.com/mortgage-rates/mnd","https://www.mortgagenewsdaily.com/mbs","https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026","https://www.census.gov/retail/sales.html","https://nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november"],
 };
 
-/* Home Report — signal board (Nov 25 2026 snapshot; mirrors mbsh_signals table when connected) */
+/* Home Report — signal board (Dec 18 2026 snapshot; mirrors mbsh_signals table when connected) */
 const HOME_REPORT = {
-  edition:"Close", headline:"Fed hikes to 4.00–4.25% and signals two more; mortgage rates ease to 7.25% (MND) into the weekend", lean:"neutral", conf:0.55,
+  edition:"Close", headline:"Freddie Mac survey dips to 7.15% while MND's daily index climbs to 7.37% (12/18); Fed at 4.00–4.25% after the Dec 9 hike", lean:"neutral", conf:0.55,
   signals:[
-    {kind:"trend",label:"UMBS 6.0 short-term trend",value:"99.21 (12/7) → 99.41 (12/9) → ~99.61 (12/11)",dir:"bullish",str:2,locks:false},
+    {kind:"trend",label:"UMBS 6.0 short-term trend",value:"99.61 (12/11) → 99.78 (12/15) → 99.62 (12/16) → 99.36 (12/17) → 99.39 (12/18)",dir:"bearish",str:2,locks:false},
     {kind:"resistance",label:"Resistance",value:"99.92 (Nov 24 high; tested Nov 25)",dir:"bearish",str:3,locks:true},
     {kind:"support",label:"Support",value:"99.61 (Nov 24 session low)",dir:"bullish",str:3,locks:true},
-    {kind:"momentum",label:"10-yr yield",value:"5.01% (12/4) → 4.93% (12/10) → ~4.89% (12/11)",dir:"bullish",str:2,locks:false},
+    {kind:"momentum",label:"10-yr yield",value:"5.01% (12/4) → 4.88% (12/11) → 4.98% (12/18) (Treasury par close)",dir:"bearish",str:2,locks:false},
     {kind:"inflation",label:"October PCE",value:"3.8% y/y headline — hot",dir:"bearish",str:4,locks:true},
     {kind:"calendar",label:"Fri Jan 8 8:30 ET jobs report",value:"Next high-impact release (PCE 12/23 before it)",dir:"neutral",str:4,locks:true},
     {kind:"fed",label:"Fed Dec 9 (Chair Warsh)",value:"+25bp to 4.00–4.25%; 2027 median dot 4.6%",dir:"bearish",str:5,locks:true},

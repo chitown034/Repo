@@ -120,7 +120,7 @@ function recommend(s){
   }
   // ---- USDA
   if(!inv&&primary&&s.property==="rural"&&s.downPct===0&&fico>=580){
-    let sc=70+(fico>=640?10:-5); add("usda",sc,["Rural-eligible property + $0 down","1% guarantee fee (financeable) + 0.35% annual","Income must be under the local 2026 cap (~$122,800 for 1–4 in most counties)"],fico<640?["Manual underwrite path for 580–639"]:[]);
+    let sc=70+(fico>=640?10:-5); add("usda",sc,["Rural-eligible property + $0 down","1% guarantee fee (financeable) + 0.35% annual","Household income must be at or under the county USDA guaranteed limit (115% of area median) — look it up on USDA RD's eligibility site; no figure shown here (not verified 2026-12-20)"],fico<640?["Manual underwrite path for 580–639"]:[]);
   }
   // ---- Jumbo
   if(isJumbo&&!inv&&!docIssue&&!(s.vet&&primary)){ /* jumbo VA handled in VA block */
