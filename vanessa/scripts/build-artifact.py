@@ -14,7 +14,8 @@ js=''.join('<script>\n'+(root/f).read_text().replace('</script','<\\/script')+'\
 APPS=['app.js']+[f'app{i}.js' for i in range(2,200) if (root/f'app{i}.js').exists()]+['boot.js']
 app='\n'.join((root/f).read_text() for f in APPS).replace('</script','<\\/script')
 body=re.search(r'<body>(.*?)<script src',(root/'index.html').read_text(),re.S).group(1)
-out=f'''<title>VANESSA Command Dashboard</title>
+out=f'''<meta charset="utf-8">
+<title>VANESSA Command Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 {css}
