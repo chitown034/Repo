@@ -254,6 +254,19 @@ Operate → ⭐ 7-Star Client Journey: every client tracked Lead → Consult →
 - **Loan Limits page** (app56). **Loan Step Automation Engine + Daily Automation Stack** (app62): 40 steps each with trigger/automation/owner/gate/SLA; file tracker fires automations; one-button daily stack.
 - Seats +16, runbooks +15, playbooks +6, agent tools +20. Coverage grid: 89 processes, 100% owned.
 
+## 2026-12-20 — Live rate factors, Economic Reports calendar, Market Read & Client Opportunities
+- **Factors Driving Rates** (app150–app152, hooked into app111's tab): 63 factors in 12 groups (Fed, Treasuries, MBS & spreads, Inflation, Labor, Growth, Housing, Fiscal & supply, Risk & volatility, Global, Policy & GSE, Lender-side). Each card has value, date, source, change, a sparkline, a stale badge, how it moves rates, what the reading suggests, and a documented ↑/↓/neutral rule. Also a weighted pressure board, a pass-through explainer, and a "your rate vs the average" panel (LLPA must be entered from a rate sheet, otherwise ⚑).
+- **Live data via the artifact db** (collection `ratefactors`: `current`, `history`, `econ`, `calendar`, `request`). The page reads these on load and subscribes for live updates. **Refresh now** writes `ratefactors/request` for the scheduled refresh to pick up. Runbook: `scripts/refresh-ratefactors.md`. It never estimates: a missing value shows "not available — source ⚑".
+- **Economic Reports** (app153–app154, tab `econreports`): 59 reports, each with agency link, ET time, release pattern and source, importance (H/M/L by documented role), latest and prior values, and hotter/cooler effects. Calendar views: this week, next week, month, and year (2026–2031). Confirmed dates come from agency schedules in the db; projected dates come from each report's rule plus OPM holiday shifts and are labelled "projected — check the agency calendar". CSV and .ics export use the downloads capability. Econoday is a link-out and a read-only cross-check only.
+- **Market Read & Opportunities** (app155, tab `marketread`):
+  - rule-based regime summary (every sentence cites a metric and date), top drivers and a local view;
+  - 11-play opportunity playbook with a documented 0–100 score, plus "run for client";
+  - client matcher over the Review Queue and Scenario Log;
+  - DRAFT client update (copy only; NMLS and Equal Housing lines);
+  - optional AI-drafted narrative via `sample`.
+- **Widgets and wiring** (app156): Rate Factors and Market Read widgets on Today and Market; search and ⌘K routes; Coverage; AI tools `adv_rate_factors`, `adv_rate_pressure`, `adv_your_rate_vs_avg`, `adv_econ_reports`, `adv_market_read`.
+- Tests: `tests/ratefactors.test.js`.
+
 ## 2026-12-20 — Loan Advisor part 3 (13 tools) + 4 desk pages
 - **New Loan Advisor tabs** (app112–app115, registered in app116; every rule cites its source with "verify against current guide/AE"; ⚑ = editable placeholder that could not be verified from a primary source):
   - Programs & Qualifying: All-Program Eligibility Router (Conv/FHA/VA/USDA/Jumbo/Non-QM with next-tool buttons), Mortgage Insurance Comparator (BPMI/LPMI/single/split quotes ⚑; FHA UFMIP+MIP, VA fee, USDA fees; horizon cost + APR), Non-Occupant Co-Borrower Rules, Manufactured-Home Eligibility, Second Home vs Investment Property.
