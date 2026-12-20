@@ -31,12 +31,19 @@ lawyer document list, buyer FAQs and weekly review questions. Calculators: machi
 calculator), SBIR/STTR budget with the two-thirds work rule, limitations-on-subcontracting check, buy vs. lease, and
 a bid/no-bid scorer. An 18-step 90-day plan loads into the Action Center. Funding facts updated for the stopgap
 through Mar 19, 2027.
+Round 16: 17 tabs. New Policy & examples tab (DoD AM strategy, DoDI 5000.93, DLA AM plan, Army Directive 2019-29,
+MCO 4700.4, Sec. 849, AWS D20.1, NASA-STD-6030/6033, ISO/ASTM standards; Navy, shipyard and DLA milestones with
+lessons) and Compliance calendar (20 renewals and recurring duties; adds repeating tasks to the Action Center). Also:
+mistakes to avoid, an opportunity search kit (keywords, FSC/PSC/NAICS, sites), a 3-year growth model, an editable rate
+card, an advisory board guide and a field troubleshooting guide.
 
 Capability Statement page: one-page statement builder for any venture (prefilled for the metal 3D printing company),
 audience presets, live preview, readiness checks, print/save PDF, HTML download, copy as text and optional AI tailoring, saved
 versions per agency or prime, and a pitch kit (one-liner, 30-second pitch, email signature, LinkedIn headline).
 It also has a buyer-emphasis guide, a Sources Sought response builder, a cover email builder (optional Gmail draft)
 and a line card, all built live from the statement.
+Plus a past performance line builder (adds to the statement), a meeting follow-up email, a 10-slide briefing
+outline, and 10-second and 2-minute intros in the pitch kit.
 
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,

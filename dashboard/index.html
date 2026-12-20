@@ -4322,10 +4322,143 @@ const _csView2=VIEWS.capstmt;VIEWS.capstmt=()=>_csView2()+csBuilders();
 function csBuildRefresh(){const p=csProfile(S.caps.sel||"am3d");const em=csEmail(p);const set=(i,v)=>{const o=document.getElementById(i);if(o)o.innerHTML=v;};set("csSSOut",csTxt(csSS(p)));set("csEmOut",csTxt(em.body));set("csEmSub","<b>"+csTxt(em.subject)+"</b>");set("csLineOut",csTxt(csLine(p)));csPitch(p).forEach((x,i)=>set("csPitch"+i,csTxt(x[1])));}
 document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.csss){S.caps.ss[t.dataset.csss]=t.value;persistLocal();queueCloudWrite();csBuildRefresh();}else if(t.dataset&&t.dataset.cs!=null)setTimeout(csBuildRefresh,0);});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-cscopy],[data-csdl],#csEmGmail");if(!b)return;const p=csProfile(S.caps.sel||"am3d");const txt={ss:()=>csSS(p),em:()=>{const m=csEmail(p);return "Subject: "+m.subject+"\n\n"+m.body;},line:()=>csLine(p)};
- if(b.dataset.cscopy){try{await navigator.clipboard.writeText(txt[b.dataset.cscopy]());toast("Copied");}catch(_){toast("Couldn't copy here");}}
+ if(b.dataset.cscopy&&txt[b.dataset.cscopy]){try{await navigator.clipboard.writeText(txt[b.dataset.cscopy]());toast("Copied");}catch(_){toast("Couldn't copy here");}}
  if(b.dataset.csdl){const nm=(b.dataset.csdl==="ss"?"sources-sought-response":"line-card")+".txt";saveFile(nm,txt[b.dataset.csdl]());}
  if(b.id==="csEmGmail"){const m=csEmail(p);if(!S.caps.ss.to)return toast("Add their email first");gmailDraft(S.caps.ss.to,m.subject,m.body);}});
 GUIDE.capstmt[0]=GUIDE.capstmt[0].replace(/\.$/,"")+". Also builds a Sources Sought response, a cover email and a line card from your statement, with saved versions and a pitch kit.";
+
+/* =========================================================
+   ROUND 16: METAL 3D PRINTING — LIBRARY, COMPLIANCE CALENDAR, GROWTH MODEL, RATE CARD,
+   SEARCH KIT, TROUBLESHOOTING; CAP STATEMENT PAST PERFORMANCE, FOLLOW-UP, BRIEFING OUTLINE
+   ========================================================= */
+(function(){const d={
+ amg:{orders:6,ordGrow:120,avg:4500,gm:40,eng:120000,engGrow:60,rd1:250000,rd2:1100000,rd3:1500000,fsr2:2,fsr3:4,fsrRev:240000,fsrM:30,fixed:220000,fixGrow:45},
+ amrc:{eng:150,scan:900,re:6500,qual:18000,mach:140,fsrDay:1400,fsrMo:32000,train:4500,lib:25000,lic:6000}};
+ for(const k in d)S.calcs[k]=Object.assign({},d[k],S.calcs[k]||{});
+ if(!S.caps.ppf)S.caps.ppf={cust:"",num:"",period:"",value:"",scope:"",result:""};
+ for(const k of ["disc","next"])if(S.caps.ss[k]==null)S.caps.ss[k]="";})();
+AM_TABS.splice(AM_TABS.findIndex(t=>t[0]==="legal")+1,0,["library","Policy & examples"],["calendar","Compliance calendar"]);
+
+/* ---------- data ---------- */
+const AM_POLICY=[["DoD Additive Manufacturing Strategy (Jan 2021)","DoD's five goals for AM: modernize, increase agility, mature the technology, train the workforce, secure the data","The big-picture case you cite in proposals","https://www.globalsecurity.org/military/library/news/2021/07/mil-210729-dodnews02.htm"],
+ ["DoDI 5000.93, Use of Additive Manufacturing in the DoD (Jun 2021; Change 1 Jul 2021)","Department-wide policy and responsibilities for using AM","Explains who approves printed parts and how data is protected","https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/500093p.PDF"],
+ ["DLA Additive Manufacturing Implementation Plan (Jun 2022)","How DLA buys, catalogs and qualifies printed parts","Your main buyer's playbook; read before quoting","https://www.dla.mil/Portals/104/Documents/InformationOperations/Research%20and%20Development/DLA%20Additive%20Manufacturing%20Implementation%20Plan_01Jun2022.pdf"],
+ ["Army Directive 2019-29 (Oct 2019)","Army policy to use advanced manufacturing, including AM, in new and fielded systems","Shows Army intent to print parts at depots and in the field","https://www.army.mil/article/228151/secretary_of_the_army_approves_new_advanced_manufacturing_policy"],
+ ["Marine Corps Order 4700.4, Additive Manufacturing Policy","Replaced the 2016 interim policy (MARADMIN 489/16)","Rules Marines follow when printing or buying printed parts","https://www.marines.mil/News/Messages/Messages-Display/Article/2187926/cancellation-of-maradmins-48916-59417-05519/"],
+ ["FY2026 NDAA Sec. 849","Bans DoD use or purchase of printers made in or networked through China, Russia, Iran or North Korea (from Dec 18, 2026)","Your U.S./allied machines are a selling point","https://www.tctmagazine.com/ndaa-dod-prohibited-from-using-or-procuring-additive-manufacturing-systems-made-or-networked-through-china-russia-iran-north-korea/"],
+ ["AWS D20.1 (2019)","Specification for fabricating metal parts with AM (powder bed and DED); a wire-DED spec (D20.2) is being drafted","Practical qualification and inspection rules buyers reference","https://www.aws.org/magazines-and-media/welding-digest/understanding-whats-new-in-aws-d20/"],
+ ["NASA-STD-6030 and NASA-STD-6033","AM requirements for spaceflight hardware, and control of AM equipment, facilities and training","The most complete public model for an AM control plan; borrow its structure","https://standards.nasa.gov/standard/nasa/nasa-std-6030"],
+ ["ISO/ASTM 52900, 52920, 52930","Terms, qualification principles and machine/process qualification","Common language and the basis for your quality approach",""],
+ ["America Makes standardization roadmap","Industry map of AM standards and gaps","Shows where standards are still missing; good SBIR topics",""]];
+const AM_CASES=[["2018","Navy approves first metal printed part for shipboard use","A steam drain strainer orifice for the carrier USS Harry S. Truman passed material, weld, shock, vibration, pressure and steam tests, then went to sea for a one-year test","Start with simple, testable parts and a clear test plan","https://www.navsea.navy.mil/Media/News/Article/1659370/navsea-approves-first-metal-additively-manufactured-component-for-shipboard-use/"],
+ ["Recent","Copper-nickel deck drain for a Virginia-class submarine","Newport News Shipbuilding printed a Cu-Ni deck drain; a partner did final machining before installation on the submarine Oklahoma (SSN 802)","Printing plus machining partners is the normal model","https://www.navalnews.com/?p=49469"],
+ ["Recent","Shipyard installs a printed part on an in-service submarine","Portsmouth Naval Shipyard reported installing a metal printed part on a submarine already in service","Public shipyards are now customers for printed parts","https://3dprint.com/324947/portsmouth-naval-shipyard-installs-3d-printed-part-on-in-service-submarine-in-key-milestone-for-us-defense-sector/amp/"],
+ ["Recent","DLA's first competitive contract for additive manufacturing","DLA moved from pilots to competitively awarded printed spare parts","Competitive awards mean small businesses can win them","https://www.dla.mil/About-DLA/News/News-Article-View/Article/3967178/dla-awards-first-competitive-contract-for-additive-manufacturing/"],
+ ["2026","DLA JAMA and Army awards to Velo3D","Multi-year DLA IDIQ ($9.8M) and an Army award up to $10M","The big players win the machines; you win finishing, engineering and field work alongside them","https://www.metal-am.com/velo3d-selected-for-us-army-metal-am-award-worth-up-to-10m/"]];
+const AM_CAL=[["SAM.gov registration renewal","Every year","Yearly","Lapse = no awards and no payments; renew 60 days early"],
+ ["DDTC (ITAR) registration renewal","Every year","Yearly","Renew before it expires; fee applies"],
+ ["VetCert recertification","Every 3 years","None","Calendar it from your approval date"],
+ ["JCP certification (DD 2345)","Every 5 years","None","Needed to see export-controlled drawings"],
+ ["NIST 800-171 score in SPRS","Every 3 years (plus annual CMMC affirmation)","Yearly","Keep the SSP and POA&M current"],
+ ["Internal quality audit","Yearly (or per your audit plan)","Yearly","Required by ISO 9001 / AS9100"],
+ ["Management review","Every quarter","Quarterly","Quality objectives, customer feedback, risks"],
+ ["Registrar surveillance audit","Every year once certified","Yearly","Prepare corrective actions in advance"],
+ ["Gauge and equipment calibration","Per schedule (often yearly)","Yearly","Out-of-calibration tools put shipped parts at risk"],
+ ["Export-control and CUI training","Every year","Yearly","Keep signed records for each person"],
+ ["Insurance renewals","Every year","Yearly","Check limits against new contract requirements"],
+ ["Estimated tax payments","Every quarter","Quarterly","Confirm amounts with your CPA"],
+ ["Payroll tax filings (Form 941)","Every quarter","Quarterly","Use a payroll service"],
+ ["W-2s and 1099s","By Jan 31 each year","Yearly","Collect W-9s from vendors when you start"],
+ ["Incurred cost submission","Within 6 months after fiscal year end (cost-type contracts)","Yearly","Only if you hold cost-reimbursable work"],
+ ["Limitations-on-subcontracting check","Every month on set-aside awards","Monthly","Use the calculator in Tools"],
+ ["Supplier scorecards","Every quarter","Quarterly","On-time delivery and quality by supplier"],
+ ["Machine maintenance and powder/wire log review","Every month","Monthly","Catch drift before it causes scrap"],
+ ["Combustible-metal hazard review and fire walkthrough","Every year","Yearly","NFPA 484; invite the fire marshal"],
+ ["SBIR Company Commercialization Report","Before each proposal (at least yearly)","Yearly","Update revenue and outcomes from prior awards"]];
+const AM_MISTAKES=["Buying a $1M printer before you have orders","Quoting parts without checking data rights","Promising delivery before first-article testing is planned","Letting a big partner do most of the work on a set-aside (affiliation risk)","Listing certifications you don't hold yet","Ignoring the cost of finishing and inspection (often more than printing)","Storing export-controlled drawings in ordinary email or cloud folders","Running out of cash waiting 30–60 days to get paid","Chasing every opportunity instead of 3–5 buyers","Writing a generic SBIR proposal that doesn't match the topic","Skipping the safety program for metal powder","Not writing down settings, so you can't repeat a good build"];
+const AM_SEARCH=[["Keywords","additive manufacturing; 3D print; AM candidate; reverse engineering; technical data package; obsolete; DMSMS; point of need; expeditionary manufacturing; cold spray; directed energy deposition; powder bed fusion"],
+ ["Vehicle parts (FSC)","2510, 2520, 2530, 2540, 2590"],["Aircraft parts (FSC)","1560, 1680"],["Ship hardware (FSC)","2040"],["Valves, pumps, fittings (FSC)","4810, 4820, 4320, 4730"],["Hardware (FSC)","5340"],
+ ["Services (PSC)","R425 Engineering and technical support"],["NAICS","332710, 332999, 336413, 336992, 336611, 541330, 541380, 541715"]];
+const AM_SITES=[["SAM.gov","Solicitations, Sources Sought, special notices","https://sam.gov"],["DIBBS","DLA part buys and requests for quote","https://www.dibbs.bsm.dla.mil"],["DSIP","DoD SBIR/STTR topics","https://www.dodsbirsttr.mil"],["USAspending","Past awards, who won and for how much","https://www.usaspending.gov"],["America Makes","Project calls and member opportunities","https://www.americamakes.us"],["AFWERX","Air Force innovation programs","https://afwerx.com"],["SOFWERX","SOCOM events and challenges","https://www.sofwerx.org"],["DIU","Commercial Solutions Openings","https://www.diu.mil"]];
+const AM_TROUBLE=[["Porosity (holes)","Poor gas coverage, moisture or dirt on wire or powder, wrong settings","Check gas flow and leaks, dry or replace wire, clean the plate, rerun a test coupon"],
+ ["Cracking","Too much heat or too fast cooling, wrong interpass temperature, crack-prone alloy","Lower heat input, control interpass temperature, preheat, review the alloy"],
+ ["Warping / distortion","Residual stress from heat buildup, weak clamping","Change the toolpath, add dwell time, clamp better, stress-relieve right after printing"],
+ ["Lack of fusion","Power too low, travel too fast, wrong layer height","Adjust power, speed and layer height; check focus or arc length"],
+ ["Discoloration / oxidation","Gas shielding not reaching the hot metal","Increase coverage, check the nozzle, slow down"],
+ ["Rough surface or uneven beads","Unstable wire feed, worn liner or tip","Replace consumables, check feed rolls and tension"],
+ ["Out of tolerance after machining","Too little machining stock, part moved when cut","Add stock, rescan before machining, improve fixtures"],
+ ["Printer won't start or keeps faulting","Interlocks, gas pressure, power quality, software","Run the startup checklist, check the generator output, call reach-back"]];
+const AM_BOARD=[["Retired depot or maintenance commander","Opens doors; knows how parts really get approved"],["AM metallurgist / materials engineer","Credibility on qualification"],["Government-contracts attorney","Protects SDVOSB eligibility and data rights"],["CPA who knows DCAA","Rates, accounting system and audits"],["Former prime small-business liaison","Shortcuts into prime supplier programs"]];
+
+/* ---------- calculators ---------- */
+const AMG_F=[["orders","Part orders per month (year 1)"],["ordGrow","Order growth per year (%)"],["avg","Average order ($)"],["gm","Parts gross margin (%)"],["eng","Engineering services, year 1 ($)"],["engGrow","Engineering growth per year (%)"],["rd1","SBIR / R&D, year 1 ($)"],["rd2","SBIR / R&D, year 2 ($)"],["rd3","SBIR / R&D, year 3 ($)"],["fsr2","Field service reps, year 2"],["fsr3","Field service reps, year 3"],["fsrRev","Revenue per field rep per year ($)"],["fsrM","Field service margin (%)"],["fixed","Overhead, year 1 ($)"],["fixGrow","Overhead growth per year (%)"]];
+function amGrowth(){const c=S.calcs.amg;const rows=[];for(let y=1;y<=3;y++){const g=x=>Math.pow(1+x/100,y-1);const parts=c.orders*12*c.avg*g(c.ordGrow),eng=c.eng*g(c.engGrow),rd=[c.rd1,c.rd2,c.rd3][y-1],fsr=(y===1?0:y===2?c.fsr2:c.fsr3)*c.fsrRev;
+ const rev=parts+eng+rd+fsr,gp=parts*c.gm/100+eng*0.55+rd*0.12+fsr*c.fsrM/100,oh=c.fixed*g(c.fixGrow),eb=gp-oh;rows.push([y,rev,parts,eng,rd,fsr,gp,oh,eb]);}
+ const m=x=>money(Math.round(x));
+ return `<div class="tbl-wrap"><table><thead><tr><th>Year</th><th>Revenue</th><th>Parts</th><th>Engineering</th><th>R&amp;D</th><th>Field service</th><th>Gross profit</th><th>Overhead</th><th>EBITDA</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>Year ${r[0]}</b></td>${r.slice(1).map((v,i)=>`<td class="num ${i===7?(v<0?"bad-t":""):""}">${m(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="small muted">Assumes engineering at 55% margin and SBIR/R&D at about 12% (fee plus covered overhead). A planning model, not a forecast.</p>`;}
+const AMRC_F=[["eng","Engineering ($/hr)"],["scan","3D scan, per part ($)"],["re","Reverse-engineering package: model + drawing ($)"],["qual","Qualification package per part ($)"],["mach","Machine time ($/hr)"],["fsrDay","Field service rep ($/day)"],["fsrMo","Deployed field rep ($/month)"],["train","Operator training ($/student)"],["lib","Parts library setup ($)"],["lic","AI software license ($/seat/yr)"]];
+function amRateText(){const c=S.calcs.amrc;return "RATE CARD (planning; quotes may vary by scope)\n"+AMRC_F.map(([k,l])=>"• "+l.replace(/\s*\(.*\)$/,"")+": "+fullMoney(c[k])+(l.match(/\((.*)\)$/)?l.match(/\((.*)\)$/)[1].replace("$",""):"")).join("\n");}
+
+/* ---------- extra sections in existing tabs ---------- */
+const _ex=Object.assign({},AM_EXTRA);
+AM_EXTRA.overview=()=>(_ex.overview?_ex.overview():"")+`<div class="sec"><h3>Mistakes that sink new defense manufacturers</h3>${ul(AM_MISTAKES)}</div>`;
+AM_EXTRA.contracts=()=>(_ex.contracts?_ex.contracts():"")+`<div class="sec"><h3>Opportunity search kit</h3><div class="cols"><div class="panel">${staticTable(["Search on","Use"],AM_SEARCH,true)}<button class="btn ghost" id="amSearchCopy" style="margin-top:8px">Copy keywords and codes</button><p class="small muted">Codes are starting points; confirm on each site and add the specific FSCs your target parts use.</p></div>
+ <div class="panel"><div class="tbl-wrap"><table><thead><tr><th>Site</th><th>Use it for</th></tr></thead><tbody>${AM_SITES.map(([a,b,u])=>`<tr><td><a href="${h(u)}" target="_blank" rel="noopener"><b>${h(a)}</b></a></td><td class="small">${h(b)}</td></tr>`).join("")}</tbody></table></div></div></div></div>`;
+AM_EXTRA.money=()=>(_ex.money?_ex.money():"")+`<div class="sec"><h3>3-year growth model</h3><div class="panel"><div class="calc">${AMG_F.map(([k,l])=>`<label class="lbl">${h(l)}<input class="field" type="number" data-amg="${k}" value="${h(S.calcs.amg[k])}"></label>`).join("")}</div><div id="amgOut" style="margin-top:12px">${amGrowth()}</div></div></div>
+ <div class="sec"><h3>Rate card</h3><div class="panel"><div class="calc">${AMRC_F.map(([k,l])=>`<label class="lbl">${h(l)}<input class="field" type="number" data-amrc="${k}" value="${h(S.calcs.amrc[k])}"></label>`).join("")}</div><div class="btn-row" style="margin-top:10px"><button class="btn ghost" id="amRateCopy">Copy rate card</button></div><p class="small muted">Starting points for planning. Check them against the quote calculator, past award prices and what buyers will pay.</p></div></div>`;
+AM_EXTRA.people=()=>(_ex.people?_ex.people():"")+`<div class="sec"><h3>Advisory board to recruit</h3>${staticTable(["Who","What they bring"],AM_BOARD,true)}<p class="small muted">Advisors can't control the company if you want to keep SDVOSB status; give them advice roles, not decision rights.</p></div>`;
+AM_EXTRA.deploy=()=>(_ex.deploy?_ex.deploy():"")+`<div class="sec"><h3>Field troubleshooting guide (wire-fed printing)</h3>${staticTable(["Problem","Likely causes","What to do"],AM_TROUBLE,true)}<p class="small muted">General guidance; follow the machine maker's manual and your written settings.</p></div>`;
+const _amTab2=amTab;
+amTab=function(k){
+ if(k==="library")return `<div class="sec"><h3>Policies and standards to know</h3><div class="tbl-wrap"><table><thead><tr><th>Document</th><th>What it is</th><th>Why it matters to you</th></tr></thead><tbody>${AM_POLICY.map(([a,b,c,u])=>`<tr><td>${u?`<a href="${h(u)}" target="_blank" rel="noopener"><b>${h(a)}</b></a>`:`<b>${h(a)}</b>`}</td><td class="small">${h(b)}</td><td class="small">${h(c)}</td></tr>`).join("")}</tbody></table></div><p class="small muted">Check each document's current version before you cite it in a proposal.</p></div>
+ <div class="sec"><h3>Real-world milestones and what they teach</h3><div class="tbl-wrap"><table><thead><tr><th>When</th><th>Milestone</th><th>What happened</th><th>Lesson for you</th></tr></thead><tbody>${AM_CASES.map(([a,b,c,d,u])=>`<tr><td class="small">${h(a)}</td><td><a href="${h(u)}" target="_blank" rel="noopener"><b>${h(b)}</b></a></td><td class="small">${h(c)}</td><td class="small">${h(d)}</td></tr>`).join("")}</tbody></table></div><p class="small muted">"Recent" items are from trade reporting without a confirmed date.</p></div>`;
+ if(k==="calendar"){const n=AM_CAL.filter((_,i)=>S.checks["amcal:"+i]).length;return `<div class="sec"><div class="sec-head"><h3>Compliance and renewal calendar</h3><button class="btn" id="amCalAdd">Add repeating ones to the Action Center</button></div><p class="small muted">Tick each one once you've put the real date on your calendar. ${n}/${AM_CAL.length} set.</p>
+ <div class="tbl-wrap"><table><thead><tr><th></th><th>What</th><th>How often</th><th>Why it matters</th></tr></thead><tbody>${AM_CAL.map(([a,b,r,c],i)=>`<tr><td><input type="checkbox" data-amcal="${i}" ${S.checks["amcal:"+i]?"checked":""} aria-label="Date set for ${h(a)}"></td><td><b>${h(a)}</b></td><td class="small">${h(b)}</td><td class="small">${h(c)}</td></tr>`).join("")}</tbody></table></div></div>`;}
+ return _amTab2(k);};
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset)return;
+ if(t.dataset.amg){S.calcs.amg[t.dataset.amg]=+t.value||0;const o=document.getElementById("amgOut");if(o)o.innerHTML=amGrowth();persistLocal();queueCloudWrite();}
+ if(t.dataset.amrc){S.calcs.amrc[t.dataset.amrc]=+t.value||0;persistLocal();queueCloudWrite();}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.amcal!=null){S.checks["amcal:"+t.dataset.amcal]=t.checked;persistLocal();queueCloudWrite();}});
+document.addEventListener("click",async e=>{const b=e.target.closest("#amCalAdd,#amSearchCopy,#amRateCopy");if(!b)return;
+ if(b.id==="amCalAdd"){let n=0;AM_CAL.forEach(([t,f,r])=>{if(r==="None"||S.tasks.some(x=>x.title===t))return;S.tasks.push({id:uid(),title:t,venture:AM_V.name,due:addD(null,r==="Monthly"?30:r==="Quarterly"?90:365),status:"Open",prio:"P2",recur:r,source:"metalam"});n++;});persistLocal();queueCloudWrite();toast(n?`Added ${n} repeating tasks; adjust each due date to your real one`:"Already in your Action Center");}
+ if(b.id==="amSearchCopy"||b.id==="amRateCopy"){const txt=b.id==="amRateCopy"?amRateText():AM_SEARCH.map(([a,c])=>a+": "+c).join("\n");try{await navigator.clipboard.writeText(txt);toast("Copied");}catch(_){toast("Couldn't copy here");}}});
+GUIDE.metalam[0]="Complete playbook for the AI metal 3D printing venture in 17 sections, from customers, contracts and proposals to parts, deployment, money, legal, policy and a compliance calendar, with quote, machine-rate, SBIR budget, subcontracting, buy-vs-lease, growth and bid/no-bid tools, a rate card and a 90-day plan.";
+(function(){const a=AGENTS.find(x=>x.id==="forge");if(a)for(const q of ["Which compliance renewals are due in the next 90 days?","Stress-test my 3-year growth model","What should my rate card be for a depot reverse-engineering job?"])if(!a.quick.includes(q))a.quick.push(q);})();
+[["DoDI 5000.93","DoD Instruction setting policy and responsibilities for using additive manufacturing (2021).","metalam"],["AWS D20.1","American Welding Society specification for making metal parts with additive manufacturing.","metalam"],["Rate card","A published list of your standard prices for services such as engineering hours, scans and field support.","metalam"],["Incurred cost submission","Annual report of actual costs that cost-type contractors send to DCAA after their fiscal year ends.","metalam"]].forEach(g=>{if(!GLOSS.some(x=>x[0]===g[0]))GLOSS.push(g);});GLOSS.sort((a,b)=>a[0].localeCompare(b[0]));
+
+/* ---------- capability statement: past performance, follow-up, briefing ---------- */
+const _csPitch=csPitch;
+csPitch=function(p){const a=_csPitch(p);const name=String(p.company||"");const c=csLines(p.competencies).map(x=>x.split(":")[0]).slice(0,2).join(" and ").toLowerCase();
+ a.splice(1,0,["10-second intro",`I run ${name}, a service-disabled veteran-owned company. We ${c?"do "+c:"make mil-spec metal parts"} for units and depots that can't wait on backorders.`]);
+ a.splice(3,0,["2-minute intro",`${a[2][1]}\n\nHow we work: ${csLines(p.differentiators).slice(0,3).join("; ")}.\n\nWhere we are: ${csLines(p.past)[0]||"[your most relevant experience]"}.\n\nWhat I'm asking: which parts or repairs cause you the longest delays, and who decides on alternate sources? If it fits, I'd like to scan one part and show you a quote and timeline within two weeks.`]);
+ return a;};
+const PPF=[["cust","Customer (agency, unit or prime)"],["num","Contract or PO number"],["period","Period (e.g., 2025–2026)"],["value","Value ($)"],["scope","What you did"],["result","Results (numbers)"]];
+function csPPLine(){const f=S.caps.ppf;const bits=[f.cust||"[Customer]",f.num?"("+f.num+")":"",f.period?f.period:"",f.value?"$"+String(f.value).replace(/^\$/,""):""].filter(Boolean).join(", ").replace(", ("," (");return `${bits}: ${f.scope||"[what you did]"}${f.result?". Result: "+f.result:""}`;}
+function csFollow(p){const s=S.caps.ss;const first=String(s.who||"").trim().split(/\s+/)[0]||"[Name]";return {subject:`Thank you – next steps with ${p.company}`,body:`Hi ${first},
+
+Thank you for your time${s.org?" today with the "+s.org+" team":" today"}. ${s.disc?"I appreciated hearing about "+s.disc+".":"[One line on what you discussed.]"}
+
+As promised, ${s.next||"[the next step you agreed on, with a date]"}.
+
+For reference, ${p.company} is a service-disabled veteran-owned small business (UEI ${p.uei}, CAGE ${p.cage}). Our capability statement is attached.
+
+Best regards,
+${p.contact}
+${p.phone} | ${p.email}`};}
+function csDeck(p){const L=x=>csLines(x);return [`1. ${p.company}: ${p.tagline}`,`2. The problem: deadlined equipment and parts on backorder (use the buyer's own numbers)`,`3. Who we are: ${String(p.overview||"").split(/(?<=[a-z0-9)]\.)\s/)[0]}`,`4. What we do: ${L(p.competencies).map(x=>x.split(":")[0]).join("; ")}`,`5. How it works: request → scan or TDP → print → finish → inspect → deliver`,`6. Why us: ${L(p.differentiators).slice(0,3).join("; ")}`,`7. Proof: ${L(p.past).slice(0,2).join("; ")||"[experience and results]"}`,`8. Quality, security and compliance: ${L(p.quality).slice(0,3).join("; ")}`,`9. How to buy from us: ${L(p.vehicles).slice(0,2).join("; ")}; SDVOSB set-aside or sole-source where allowed`,`10. The ask: one pilot part, a named decision-maker and a date (contact: ${p.contact}, ${p.email})`].join("\n");}
+const _csB=csBuilders;
+csBuilders=function(){const p=csProfile(S.caps.sel||"am3d");const s=S.caps.ss;const f=S.caps.ppf;const fu=csFollow(p);
+ return _csB()+`<div class="cols"><div class="panel sec"><h3>Past performance line builder</h3><div class="calc">${PPF.map(([k,l])=>`<label class="lbl">${h(l)}<input class="field" data-csppf="${k}" value="${h(f[k]||"")}"></label>`).join("")}</div><pre class="cs-pre" id="csPPOut">${csTxt(csPPLine())}</pre><div class="btn-row"><button class="btn" id="csPPAdd">Add to statement</button><button class="btn ghost" data-cscopy="pp">Copy</button></div><p class="small muted">Only use work you did, or a partner's work with written permission and their name on it.</p></div>
+ <div class="panel sec"><h3>Meeting follow-up email</h3><p class="small muted">Uses the recipient from the cover email.</p><div class="calc"><label class="lbl">What you discussed<input class="field" data-csss="disc" value="${h(s.disc||"")}"></label><label class="lbl">Next step you promised<input class="field" data-csss="next" value="${h(s.next||"")}"></label></div><div class="small" id="csFuSub" style="margin-top:8px"><b>${csTxt(fu.subject)}</b></div><pre class="cs-pre" id="csFuOut">${csTxt(fu.body)}</pre><div class="btn-row"><button class="btn" data-cscopy="fu">Copy</button>${CAP.mcp?`<button class="btn ghost" id="csFuGmail">Draft in Gmail</button>`:""}</div></div></div>
+ <div class="sec"><h3>10-slide capability briefing outline</h3><div class="panel"><pre class="cs-pre" id="csDeckOut">${csTxt(csDeck(p))}</pre><div class="btn-row"><button class="btn" data-cscopy="deck">Copy outline</button></div><p class="small muted">For a 15-minute meeting with a program office, depot or prime. Keep each slide to one idea.</p></div></div>`;};
+const _csBR=csBuildRefresh;
+csBuildRefresh=function(){_csBR();const p=csProfile(S.caps.sel||"am3d");const fu=csFollow(p);const set=(i,v)=>{const o=document.getElementById(i);if(o)o.innerHTML=v;};set("csPPOut",csTxt(csPPLine()));set("csFuOut",csTxt(fu.body));set("csFuSub","<b>"+csTxt(fu.subject)+"</b>");set("csDeckOut",csTxt(csDeck(p)));};
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.csppf){S.caps.ppf[t.dataset.csppf]=t.value;persistLocal();queueCloudWrite();csBuildRefresh();}});
+document.addEventListener("click",async e=>{const b=e.target.closest("#csPPAdd,#csFuGmail,[data-cscopy='pp'],[data-cscopy='fu'],[data-cscopy='deck']");if(!b)return;const p=csProfile(S.caps.sel||"am3d");
+ if(b.id==="csPPAdd"){if(!S.caps.ppf.cust||!S.caps.ppf.scope)return toast("Add at least the customer and what you did");const line=csPPLine();p.past=csLines(p.past).filter(x=>!/^\[.*\]$/.test(x)).concat(line).join("\n");S.caps.ppf={cust:"",num:"",period:"",value:"",scope:"",result:""};persistLocal();queueCloudWrite();csRe();toast("Added to past performance");return;}
+ if(b.id==="csFuGmail"){const m=csFollow(p);if(!S.caps.ss.to)return toast("Add their email in the cover email section");gmailDraft(S.caps.ss.to,m.subject,m.body);return;}
+ const k=b.dataset.cscopy;const txt=k==="pp"?csPPLine():k==="fu"?(()=>{const m=csFollow(p);return "Subject: "+m.subject+"\n\n"+m.body;})():csDeck(p);
+ try{await navigator.clipboard.writeText(txt);toast("Copied");}catch(_){toast("Couldn't copy here");}});
 
 /* =========================================================
    ROUTER + EVENTS
