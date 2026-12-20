@@ -22,10 +22,21 @@ ranges, team by stage, startup budget, 3-year scenario, indirect rates, getting 
 map, insurance, a 12-item risk register and yearly scorecard targets. Tools: part quote calculator, part triage scorer
 (adds to the pipeline) and "Do this month" actions that load into the Action Center. AI Team adds "Forge", an
 additive manufacturing advisor.
+Round 15 (as of Dec 20, 2026): four more tabs (Proposals & templates, Parts & supply chain, Tools & calculators,
+First 90 days) for 15 in total. Adds: platforms and part families that fit printing, supply chain and supplier
+qualification, packaging/marking/IUID, DoD SBIR six-volume guide, technical volume outline, past performance template,
+color-team reviews, boilerplate library, letters of support, questions for contracting officers, a 14-clause FAR/DFARS
+cheat sheet, recent award signals, capital sources, 20 SOPs, pre-deployment timeline, interview questions, onboarding,
+lawyer document list, buyer FAQs and weekly review questions. Calculators: machine-hour rate (feeds the quote
+calculator), SBIR/STTR budget with the two-thirds work rule, limitations-on-subcontracting check, buy vs. lease, and
+a bid/no-bid scorer. An 18-step 90-day plan loads into the Action Center. Funding facts updated for the stopgap
+through Mar 19, 2027.
 
 Capability Statement page: one-page statement builder for any venture (prefilled for the metal 3D printing company),
 audience presets, live preview, readiness checks, print/save PDF, HTML download, copy as text and optional AI tailoring, saved
 versions per agency or prime, and a pitch kit (one-liner, 30-second pitch, email signature, LinkedIn headline).
+It also has a buyer-emphasis guide, a Sources Sought response builder, a cover email builder (optional Gmail draft)
+and a line card, all built live from the statement.
 
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,
