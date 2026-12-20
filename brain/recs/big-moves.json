@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19T14:06:54Z",
- "date": "2026-12-19",
+ "generated": "2026-12-20T14:07:27Z",
+ "date": "2026-12-20",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -66,29 +66,6 @@
    "rank": 3
   },
   {
-   "id": "bm_198db6df26",
-   "category": "ops",
-   "topic": "",
-   "title": "Wake the Mac runner (down ~31.4 days): run connect-all.sh",
-   "why": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused",
-   "owner": "Derek",
-   "executor": "steven",
-   "impact": 5,
-   "effort": 1,
-   "confidence": 0.95,
-   "plan": [
-    "Wake the Mac, open Terminal in the Repo folder",
-    "bash connect-all.sh",
-    "Paste the REPORT to Claude"
-   ],
-   "source": "cosBrief",
-   "coa": "risk",
-   "weight": 1.0,
-   "score": 4.75,
-   "value": "high",
-   "rank": 4
-  },
-  {
    "id": "bm_8ffe22339d",
    "category": "steven",
    "topic": "tidycal",
@@ -107,14 +84,37 @@
    "weight": 1.772,
    "score": 4.519,
    "value": "high",
+   "rank": 4
+  },
+  {
+   "id": "bm_198db6df26",
+   "category": "ops",
+   "topic": "",
+   "title": "Check the Mac runner: no report since 12/18 03:12 UTC (~2.5 days); run connect-all.sh",
+   "why": "The Mac came back on 12/17\u201312/18 (47 of 61 tasks ok) but has not reported since; cosBrief, ISA line and lead checks are frozen at 12/18; 10 Mac tasks show error/refused",
+   "owner": "Derek",
+   "executor": "steven",
+   "impact": 4,
+   "effort": 1,
+   "confidence": 0.95,
+   "plan": [
+    "Wake the Mac, open Terminal in the Repo folder",
+    "bash connect-all.sh",
+    "Paste the REPORT to Claude"
+   ],
+   "source": "cosBrief",
+   "coa": "risk",
+   "weight": 1.0,
+   "score": 3.8,
+   "value": "high",
    "rank": 5
   },
   {
    "id": "bm_c46fa76c49",
    "category": "revenue",
    "topic": "",
-   "title": "Decide on the clear-to-close file with no update for 74 days",
-   "why": "cosBrief p1: a loan has read Clear to Close since early October with no logged update; decision card overdue",
+   "title": "Decide on the clear-to-close file with no update for 76 days",
+   "why": "cosBrief p1: a loan has read Clear to Close since ~10/5 with no logged update; decision card overdue",
    "owner": "Harrison",
    "executor": "steven",
    "impact": 4,
@@ -137,7 +137,7 @@
    "category": "sync",
    "topic": "fieldy",
    "title": "Resync the Fieldy meetings (recorded conversations) layer",
-   "why": "last stamp 2026-12-14, 5 days old, cadence 1 d",
+   "why": "last stamp 2026-12-14, 6 days old, cadence 1 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -158,7 +158,7 @@
    "category": "sync",
    "topic": "drive",
    "title": "Resync the Google Drive SECOND BRAIN/ layer",
-   "why": "last stamp 2026-11-23, 26 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -179,7 +179,7 @@
    "category": "sync",
    "topic": "notebooklm",
    "title": "Resync the NotebookLM notebooks layer",
-   "why": "last stamp 2026-11-23, 26 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -200,7 +200,7 @@
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 26 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -379,7 +379,7 @@
      "category": "brain",
      "topic": "",
      "title": "Fix the 2 gold question(s) the brain gets wrong",
-     "why": "bench 41/43 on 2026-12-19",
+     "why": "bench 41/43 on 2026-12-20",
      "owner": "Vanessa",
      "executor": "vanessa",
      "impact": 3,
@@ -429,11 +429,11 @@
      "id": "bm_198db6df26",
      "category": "ops",
      "topic": "",
-     "title": "Wake the Mac runner (down ~31.4 days): run connect-all.sh",
-     "why": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused",
+     "title": "Check the Mac runner: no report since 12/18 03:12 UTC (~2.5 days); run connect-all.sh",
+     "why": "The Mac came back on 12/17\u201312/18 (47 of 61 tasks ok) but has not reported since; cosBrief, ISA line and lead checks are frozen at 12/18; 10 Mac tasks show error/refused",
      "owner": "Derek",
      "executor": "steven",
-     "impact": 5,
+     "impact": 4,
      "effort": 1,
      "confidence": 0.95,
      "plan": [
@@ -444,7 +444,7 @@
      "source": "cosBrief",
      "coa": "risk",
      "weight": 1.0,
-     "score": 4.75,
+     "score": 3.8,
      "value": "high",
      "rank": 1
     },
@@ -452,8 +452,8 @@
      "id": "bm_c46fa76c49",
      "category": "revenue",
      "topic": "",
-     "title": "Decide on the clear-to-close file with no update for 74 days",
-     "why": "cosBrief p1: a loan has read Clear to Close since early October with no logged update; decision card overdue",
+     "title": "Decide on the clear-to-close file with no update for 76 days",
+     "why": "cosBrief p1: a loan has read Clear to Close since ~10/5 with no logged update; decision card overdue",
      "owner": "Harrison",
      "executor": "steven",
      "impact": 4,
@@ -472,11 +472,34 @@
      "rank": 2
     },
     {
+     "id": "bm_6edc4df182",
+     "category": "compliance",
+     "topic": "",
+     "title": "Set the document-channel rule for the VA file (borrower documents in chat DMs)",
+     "why": "cosBrief p1, overdue since 11/09: borrower documents are moving through a workspace you do not administer",
+     "owner": "Alexandra",
+     "executor": "steven",
+     "impact": 4,
+     "effort": 1,
+     "confidence": 0.8,
+     "plan": [
+      "Read Alexandra's draft rule in cosBrief",
+      "Decide the secure channel",
+      "Send the rule yourself"
+     ],
+     "source": "cosBrief",
+     "coa": "risk",
+     "weight": 1.0,
+     "score": 3.2,
+     "value": "high",
+     "rank": 3
+    },
+    {
      "id": "bm_18a228a6eb",
      "category": "sync",
      "topic": "fieldy",
      "title": "Resync the Fieldy meetings (recorded conversations) layer",
-     "why": "last stamp 2026-12-14, 5 days old, cadence 1 d",
+     "why": "last stamp 2026-12-14, 6 days old, cadence 1 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -490,7 +513,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 3,
+     "rank": 4,
      "coa": "risk"
     },
     {
@@ -498,7 +521,7 @@
      "category": "sync",
      "topic": "drive",
      "title": "Resync the Google Drive SECOND BRAIN/ layer",
-     "why": "last stamp 2026-11-23, 26 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -512,7 +535,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 4,
+     "rank": 5,
      "coa": "risk"
     },
     {
@@ -520,7 +543,7 @@
      "category": "sync",
      "topic": "notebooklm",
      "title": "Resync the NotebookLM notebooks layer",
-     "why": "last stamp 2026-11-23, 26 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -534,7 +557,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 5,
+     "rank": 6,
      "coa": "risk"
     },
     {
@@ -542,7 +565,7 @@
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 26 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -556,7 +579,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 6,
+     "rank": 7,
      "coa": "risk"
     }
    ]
@@ -676,8 +699,8 @@
    "ref": "bm_c0311e2e58"
   },
   {
-   "q": "What should I do about: Wake the Mac runner (down ~31.4 days): run connect-all.sh?",
-   "a": "Every Mac-fed deck doc (leads, calendar, ISA line, pipeline, brief, inbox) is frozen at 11/18; 7 Mac tasks show error/refused.",
+   "q": "What should I do about: Check the Mac runner: no report since 12/18 03:12 UTC (~2.5 days); run connect-all.sh?",
+   "a": "The Mac came back on 12/17\u201312/18 (47 of 61 tasks ok) but has not reported since; cosBrief, ISA line and lead checks are frozen at 12/18; 10 Mac tasks show error/refused.",
    "action": "Wake the Mac, open Terminal in the Repo folder",
    "coa": "risk",
    "ref": "bm_198db6df26"
@@ -715,7 +738,7 @@
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-19: bench 41/43, routes 23/23, 20 stale pages, 24 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2026-12-20: bench 41/43, routes 23/23, 20 stale pages, 24 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
