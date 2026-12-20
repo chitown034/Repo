@@ -31,7 +31,7 @@ G("conv",{name:"Conventional Conforming (Fannie Mae / Freddie Mac)",manual:"Fann
  refi:["Rate-and-term to 97% (primary); cash-out 80% (70% investment, 75% 2–4 units); 6 months seasoning for cash-out (12 months on some); delayed financing exception"],
  pitfalls:["Counting AU accounts without proof","Student loans: 1% of balance unless documented IDR payment","Gift funds on investment","Departing residence: lease + 75% (no equity requirement now, verify)","Condo questionnaire/litigation"],docs:"VA Toolkit → Conventional checklist"}),
 G("usda",{name:"USDA Rural Development Guaranteed (SFHGLP)",manual:"HB-1-3555; GUS",
- eligibility:["Property in an eligible rural area (USDA map); household income ≤ 115% AMI (2026 ~$122,800 for 1–4 in most counties; $162,100 for 5–8); primary residence; U.S. citizen/qualified alien; cannot own adequate housing nearby"],
+ eligibility:["Property in an eligible rural area (USDA map); household income ≤ 115% AMI (county-specific; look up the current USDA RD guaranteed limit — the earlier $122,800 / $162,100 figures were unsourced and are not shown); primary residence; U.S. citizen/qualified alien; cannot own adequate housing nearby"],
  income:["Annual (eligibility) income counts ALL adult household members; repayment income is the borrower's; 2-year history; ratios 29/41; GUS Accept up to ~32/44 with factors; manual with debt-ratio waiver (compensating factors + 680+ score)"],
  credit:["No USDA minimum; GUS typically 640+ for streamlined; manual 580–639 with validated tradelines; BK7 3 yrs; FC 3 yrs; collections >$2,000 non-medical → payoff or 5% in DTI; CAIVRS"],
  assets:["0% down; gifts OK; seller concessions 6%; reserves not required; cash on hand not usable"],

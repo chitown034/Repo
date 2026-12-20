@@ -86,7 +86,7 @@ ADV_T.push({id:"tax",g:"Private Client",n:"Mortgage Interest & SALT",kw:"mortgag
  b:()=>axAfter("tax"),txt:s=>{const X=ADV.tax(s);return`Mortgage interest & SALT (estimate, consult CPA): tax benefit ${money(X.benefit)}, after-tax rate ${X.effRate.toFixed(2)}%`}});
 
 /* ===== Asset-Depletion / Asset-Utilization qualifier ===== */
-const ADV_AD={fannie:{n:"Agency — employment-related assets (Fannie Mae Selling Guide B3-3.4-06, 03/04/2026: net documented assets ÷ amortization term in months)",m:360},freddie:{n:"Agency — assets as a basis for repayment (Freddie Mac Guide 5307.1)",m:240},nonqm:{n:"Non-QM asset utilization (lender-specific divisor)",m:84}};
+const ADV_AD={fannie:{n:"Agency — employment-related assets (Fannie Mae Selling Guide B3-3.4-06, 03/04/2026: net documented assets ÷ amortization term in months)",m:360},freddie:{n:"Agency — assets as a basis for repayment (Freddie Mac Guide 5307.1; 240-month divisor not re-verified — Guide site not readable 2026-12-20)",m:240},nonqm:{n:"Non-QM asset utilization (lender-specific divisor)",m:84}};
 ADV.ad=s=>{const g=(k,h)=>(+s[k]||0)*(+s[h]||0)/100;const gross=(+s.cash||0)+(+s.brk||0)+(+s.ret||0);const elig=g("cash","hcC")+g("brk","hcB")+g("ret","hcR");const net=Math.max(0,elig-(+s.down||0)-(+s.cc||0)-(+s.res||0));const m=+s.months||ADV_AD[s.method].m;
  const inc=net/m+(+s.other||0);const dti=inc?((+s.piti||0)+(+s.debts||0))/inc*100:Infinity;const maxP=inc*(+s.dtiL||43)/100-(+s.debts||0);const needInc=((+s.piti||0)+(+s.debts||0))/((+s.dtiL||43)/100);const needNet=Math.max(0,needInc-(+s.other||0))*m;
  return{gross,elig,net,m,inc,dti,maxP,needNet,hcLoss:gross-elig}};

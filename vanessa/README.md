@@ -43,7 +43,7 @@ Market numbers, Home Report signals, pipeline, approvals and refi queue are **sa
 
 ## Caveats
 - Program rules come from the blueprint's research table; DSCR/Non-QM/Jumbo/HELOC/ARM ranges are lender-typical — verify against live investor overlays before quoting.
-- USDA FY2027 fee is unconfirmed; FHFA 2027 limits not yet announced.
+- USDA FY2027 fee (1% / 0.35%) and 2027 USDA income limits are unconfirmed (rd.usda.gov not reachable on 2026-12-20). FHFA 2027 conforming limits (Nov 24, 2026) and HUD CY2027 FHA/HECM limits (HUD No. 26-103, Dec 4, 2026; county file loaded) are in `countylimits.js`.
 - The blueprint does not define the MBS Highway "Home Report" format; the signal schema here is an assumption — adjust `mbsh_signals.kind` to the real report once you see an export.
 - Consumer-facing output always routes through Compliance/approval; nothing here sends anything.
 

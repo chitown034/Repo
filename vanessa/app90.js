@@ -112,7 +112,7 @@ const FR_PENDING=[
 const FR_DONE=[
  {t:"2027 conforming limits (baseline & ceiling)",d:"$855,400 / $1,283,100; AK·HI·GU·VI ceiling $1,924,650. FHFA Nov 24, 2026."},
  {t:"DU / LPA acceptance of 2027 limits",d:"DU: casefiles submitted on/after the weekend of Dec 5, 2026 (Fannie LL-2026-10). LPA: Dec 6, 2026; Freddie won't buy loans above the 2026 limit before Jan 1, 2027 — use a 2027 settlement date."},
- {t:"USDA FY2027 guarantee fees",d:"1.00% upfront / 0.35% annual — unchanged (FY2027 notice). Income limit $122,800 (1–4) / $162,100 (5–8) in standard areas."},
+ {t:"USDA FY2027 guarantee fees",d:"1.00% upfront / 0.35% annual per a USDA RD bulletin seen in search excerpts — unverified (rd.usda.gov not reachable 2026-12-20). Income limits are county-specific (115% AMI); 2027 limits not confirmed — look up the county on USDA RD."},
  {t:"VA funding fee",d:"No change found for 2027 (2.15% / 3.30% first/subsequent at <5% down; 1.50%; 1.25%; IRRRL 0.50%)."},
  {t:"FHA annual MIP",d:"No change in 2026 (0.55% on most loans). FY2026 MMI Fund capital ratio 10.29%."},
  {t:"Fannie Mae SEL-2026-10 (Nov 4, 2026)",d:"ADUs in eligible condo projects; VantageScore 4.0 for manual underwriting and DU 12.1. Rental-income changes (SEL-2026-08) moved to Dec 1, 2026."},
