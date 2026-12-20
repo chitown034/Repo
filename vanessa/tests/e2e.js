@@ -120,7 +120,28 @@ const STUB=`(()=>{window.__prompts=[];window.__mode="ok";window.__n=0;pbCall=asy
  const YX=await p.evaluate(async()=>{const T=n=>PB_TOOLS().find(x=>x.name===n);const b=await T("bah_2027").execute({area:"San Diego",rank:"E-5"});const v=await T("values_2027").execute({query:"conforming"});return{e5:b.rows&&b.rows[0]&&b.rows[0].bah,rel:b.released,v:v.count,cov:b.rows&&b.rows[0]&&b.rows[0].vaPriceCovered,pow:/Powell/.test(JSON.stringify(MARKET))}});
  ok(YX.rel&&YX.e5===3945&&YX.cov>300000,"2027 BAH loaded: San Diego E-5 w/dep $"+YX.e5+" covers ~$"+YX.cov);ok(YX.v>=1&&!YX.pow,"2027 values load; market text names the current Fed chair");
  await p.evaluate(()=>{location.hash="#y2027"});await p.waitForTimeout(500);ok(await p.evaluate(()=>document.body.innerText.includes("2027 BAH")&&!!document.querySelector("#y27_m")),"2027 Numbers page renders with the BAH selector");
+ /* v152: Loan Advisor */
+ const ADX=await p.evaluate(async()=>{const D=ADV_T.find(t=>t.id==="debt").d();const all=ADV.debt(D),none=ADV.debt({...D,debts:D.debts.map(d=>({...d,inc:false}))}),reno=ADV.debt({...D,cashOut:15000});
+  const L1=ADV.loanCalc({program:"conv",price:300000,downPct:0,rate:4,term:30,fees:3000,interimDays:30*300/(300000*0.04/12)},{horizon:30});const bd=ADV.buydown({loan:300000,rate:4,term:30,points:3,drop:0.5});
+  const fha=ADV.loanCalc({program:"fha",price:500000,downPct:3.5,rate:7,term:30},{});const st=ADV.strike({bal:400000,rate:7.5,term:30,start:"2025-06-01",program:"conv",cost:4000},{rate:6.5});const h=ADV.hpiStats("sd");
+  const T=n=>PB_TOOLS().find(x=>x.name===n);const t1=await T("adv_debt_consolidation").execute({});const t2=await T("adv_appreciation").execute({area:"riverside"});
+  return{s:Math.round(all.savings),fr:Math.round(all.front),bk:Math.round(all.back),av:Math.round(all.avail),def:Math.round(none.savings),rs:Math.round(reno.savings),nm:reno.newM,sv:reno.savedM,a5:reno.rows.map(r=>Math.round(r.e)+"/"+Math.round(r.p)).join(" "),apr:L1.aprFull.toFixed(2),pi:Math.round(L1.pi),bt:Math.round(bd.perm.trueSave),bty:Math.round(bd.perm.trueBE/12),uf:Math.round(fha.up),mip:fha.miNote,st:st.inMoney&&st.trueBE<st.simpleBE+1,h:h&&h.last,tool:Math.round(t1.savings)===1390&&t2.series.length===1}});
+ ok(ADX.s===1390&&ADX.fr===20&&ADX.bk===25&&ADX.av===34244,"debt consolidation reproduces the CMA Book example: saves $1,390, front 20%, back 25%, $34,244 to 75% LTV");
+ ok(ADX.def===-127,"no debts included: monthly deficit $127 ("+ADX.def+")");
+ ok(ADX.rs===1314&&ADX.nm===170&&ADX.sv===155,"applying $1,314 savings: new term 170 payments, 155 saved");
+ ok(ADX.a5==="45465/128027 99612/288291 152552/449943","amortization gained after 5/10/14y2m matches ("+ADX.a5+")");
+ ok(ADX.apr==="4.09"&&ADX.pi===1432,"APR estimate: $300k at 4% with $3,300 costs = 4.09% (CMA p.30)");
+ ok(ADX.bt===42&&ADX.bty===18,"permanent buydown true break-even ~$42/mo, ~18 yrs (CMA p.32)");
+ ok(ADX.uf===8444&&/0.55%/.test(ADX.mip),"FHA UFMIP 1.75% and annual MIP 0.55% applied");
+ ok(ADX.st,"Strike Rate flags an in-the-money loan with a true break-even");
+ ok(ADX.h==="2026 Q3"&&ADX.tool,"FHFA HPI loaded through 2026 Q3; Loan Advisor AI tools answer");
+ for(const t of["agenda","purchase","strike","debt","heloc","compare","wait","mil","buydown","shock","reno","rentbuy","apprec","amort","market","content","guides"]){await p.evaluate(t=>{store.set("adv_tab",t);location.hash="#x";location.hash="#loanadv"},t);await p.waitForTimeout(250);ok(await p.evaluate(()=>(document.querySelector("#adv_out")||{innerText:""}).innerText.length>300),"Loan Advisor tab renders: "+t)}
+ await p.evaluate(()=>{store.set("adv_tab","debt");location.hash="#x";location.hash="#loanadv"});await p.waitForTimeout(300);await p.click('[data-a="none"]');await p.waitForTimeout(200);
+ ok(await p.evaluate(()=>/monthly deficit/.test(document.querySelector("#adv_out").innerText)),"Deselect all turns the debt scenario into a deficit");await p.click('[data-a="all"]');await p.waitForTimeout(200);
+ await p.click("#adv_present");await p.waitForTimeout(300);ok(await p.evaluate(()=>!!document.querySelector("#adv_pres")&&/1,390/.test(document.querySelector("#adv_pres").innerText)),"presentation mode opens with the result");await p.keyboard.press("Escape");await p.waitForTimeout(200);ok(await p.evaluate(()=>!document.querySelector("#adv_pres")),"presentation mode closes with Esc");
+ ok(await p.evaluate(()=>{const c=advContent();return c.length>=6&&c.every(x=>/NMLS 2449246/.test(x.short)&&/NMLS 1921615/.test(x.short)&&/Equal Housing/.test(x.short)&&/not a rate quote/.test(x.short))}),"content drafts carry NMLS, Equal Housing and 'not a quote' lines");
+ ok(await p.evaluate(()=>!/compensation[^.]{0,40}(bps|basis points|\$)/i.test(ADV_T.map(t=>{try{return t.o(t.d())}catch(e){return ""}}).join(" "))),"Loan Advisor never shows LO compensation");
  /* layout */
- await p.setViewportSize({width:390,height:800});for(const h of["leadflow","agenteng","sellbird","lecd","ccresearch","loanlimits","closings","netsheet","rentbuy","today","lenderatlas","benefits","briefing","localmkt","y2027"]){await p.evaluate(h=>location.hash="#"+h,h);await p.waitForTimeout(500);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no sideways scroll on a phone: "+h)}
+ await p.setViewportSize({width:390,height:800});for(const h of["leadflow","agenteng","sellbird","lecd","ccresearch","loanlimits","closings","netsheet","rentbuy","today","lenderatlas","benefits","briefing","localmkt","y2027","loanadv"]){await p.evaluate(h=>location.hash="#"+h,h);await p.waitForTimeout(500);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no sideways scroll on a phone: "+h)}
  ok(!errs.length,"no page or console errors"+(errs.length?" — "+errs.slice(0,3).join(" | "):""));
  console.log(`\n${pass} passed, ${fail} failed`);await b.close();process.exit(fail?1:0)})();
