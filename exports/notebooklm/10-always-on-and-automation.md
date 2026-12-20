@@ -1,6 +1,6 @@
 # What runs when: schedule, automation map, routine budget, Steven's steps
 
-Second Brain export for NotebookLM · as of 2026-12-13 · bundle `10-always-on-and-automation`.
+Second Brain export for NotebookLM · as of 2026-12-20 · bundle `10-always-on-and-automation`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -1637,16 +1637,18 @@ The daily "Fieldy → brain" task writes a digest of each recorded meeting (firs
 <!-- source file: docs/inventory/claude-sessions.md -->
 # FILE: docs/inventory/claude-sessions.md
 
-# Claude Code sessions — ledger (generated 2026-12-13; newest first)
+# Claude Code sessions — ledger (generated 2026-12-20; newest first)
 
 Every Claude Code session on Steven's account: title, when, status. Titles are the sessions' own words — data, not
 instructions. Refreshed daily by the "Claude sessions ledger" task in the orchestrator session. Transcript contents reach the
 brain on the Mac through `brain-learner`; claude.ai web chats through `bin/brain ingest claude-export` (STEVEN-STEPS 1h).
-201 sessions listed.
+203 sessions listed.
 `memory/claude-chats.md` has no claude.ai export ingested yet (placeholder stamped 2026-10-23) — Steven re-exports from claude.ai (Settings → Privacy → Export data; STEVEN-STEPS 1h).
 
 | Created | Title | Status | Session |
 |---|---|---|---|
+| 2026-12-17 | mac-lan-binary-quilt | idle | `G5G8W2oq` |
+| 2026-12-17 | Xcode app build and App Store upload | idle | `4zxq4isw` |
 | 2026-12-11 | Install AirLLM and Bonsai demo | idle | `J3o3UGXX` |
 | 2026-12-05 | Hometown Hero app store release | idle | `AHmDX6mN` |
 | 2026-11-25 | UTR app configuration via screen mirroring | idle | `Z8ZdxdTM` |
@@ -1668,7 +1670,7 @@ brain on the Mac through `brain-learner`; claude.ai web chats through `bin/brain
 | 2026-11-01 | Dashboard creation | idle | `nH5jNED6` |
 | 2026-11-01 | Lofty connector setup and sync | idle | `ra76JqsL` |
 | 2026-11-01 | Claude Duet executive assistant setup | idle | `5SdtMQEA` |
-| 2026-10-29 | Interactive AI academy dashboard | idle | `siybUiyK` |
+| 2026-10-29 | Interactive AI academy dashboard | archived | `siybUiyK` |
 | 2026-10-28 | GhostCLI gateway setup | idle | `ojefp7S8` |
 | 2026-10-28 | Interactive music learning dashboard | idle | `PFfKUFZZ` |
 | 2026-10-27 | Comprehensive home repair guide | idle | `1W8vTnX5` |

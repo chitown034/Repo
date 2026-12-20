@@ -1,6 +1,6 @@
 # AI team: org chart, seats, pods, toolkit, push-button system
 
-Second Brain export for NotebookLM · as of 2026-12-13 · bundle `04-wiki-ai-team`.
+Second Brain export for NotebookLM · as of 2026-12-20 · bundle `04-wiki-ai-team`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -1940,7 +1940,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `trader-tax`: >-
 
 **Connectors**
-- `claude.ai connectors` — *ok*: connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7, Acc
+- `claude.ai connectors` — *ok*: connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy (listed connected again 12/20 after refusing its sign-in 12/15–12/19), TidyCal, Strava, Co
 
 **MCP servers**
 - `Composio (cloud)` — *attention*: Zoho CRM, Google Docs, GitHub tool calls through Composio · connected — Zoho 403 until the API box is ticked
@@ -2098,13 +2098,13 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `Ticor Title property search` — *attention*: no API (integrations/ticor/README.md); county records already feed the deck
 - `OpenFlowKit MCP + skill · pr-lens skill · archify skill (the four repos, 2026-10-23)` — *pending*: installed in the repo (skills) / pending on the Macs (MCP by connect-all 6g, archify by install-mac.sh); integrations/skill-packs/REGISTRY-2026-10-23.md
 - `AI-search presence (AEO/GEO/SEO)` — *attention*: planned — playbook written (wiki/real-estate-playbooks/ai-search-visibility.md); monthly presence audit task live (1st, 7:10 AM PT)
-- `Mac runner` — *attention*: last report still 2026-11-18T05:07Z (~25 days); 7 Mac tasks show error/refused; every Mac-written deck feed frozen since then
+- `Mac runner` — *attention*: back: last report 2026-12-18 03:12 UTC (~2 days); logged in. Last-run errors: brain-deck-sync, nightly-self-test (12/17); refused: brain-learn-daily, fabric-deck-sync, feeds-weekly, r4-quantvue-sync (
 - `AnyDesk (Mac 1)` — *attention*: installed; ID [phone masked]; Screen Recording + Accessibility + unattended password are Steven's
 - `Pabbly ↔ Kapso webhooks, six workflows` — *attention*: Kapso login proven; webhook URLs and the six workflows are clicks at connect.pabbly.com
 - `Laya routes, Orca launches the AI team` — *attention*: installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the proof
 - `6D Brain shows all of it` — *attention*: the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it
 - `Command Deck chat box` — *attention*: works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13
-- `Cloud stand-in while the Mac is down` — *attention*: Apple Health (Drive export, current to 2026-12-11), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud; the weather + calendar fallback task still waits on Stev
+- `Cloud stand-in` — *attention*: Apple Health (Drive export, current to 2026-12-19), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud; the weather + calendar fallback task still waits on Stev
 - `Night-time answer latency` — *attention*: up to 60 minutes until the Mac window is widened, then 10 minutes
 - `AnyDesk` — *attention*: install scripted (connect-all 6d)
 - `MyFitnessPal · Strava · BodyPark` — *attention*: all three flow through Apple Health → Health Auto Export → the cloud Health daily sync (Strava also by connector)

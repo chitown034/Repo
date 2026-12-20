@@ -1,6 +1,6 @@
 # Integrations: connections register, Pabbly workflows, per-integration READMEs
 
-Second Brain export for NotebookLM · as of 2026-12-13 · bundle `12-integrations`.
+Second Brain export for NotebookLM · as of 2026-12-20 · bundle `12-integrations`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -732,6 +732,19 @@ Read from ListConnectors and the Command Deck documents (runnerStatus, whatsappK
 | Zoho CRM API | connector answers, but the Lofty session still waits on the Zoho API grant (Developer Permissions → API access) | grant in Zoho Setup | Steven |
 | WhatsApp (Kapso) | unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
 | Fieldy | connected; no recordings since 2026-10-30 | turn on the pendant or the desktop app | Steven |
+| Strava | connected; newest activity 2026-09-12 | phone toggle: Apple Health / Fitbod → Strava | Steven |
+
+## Connection status — checked live, 2026-12-20 11:40 UTC (weekly re-check by the 6D daily rebuild)
+
+Read from ListConnectors and the Command Deck documents (runnerStatus, whatsappKapso). No keys, no numbers. **Change since 2026-12-13: the Mac runner reported again** (runnerStatus synced 2026-12-18 03:12 UTC, logged in, 47 of 61 tasks ok on their last run, 12/17).
+
+| Connection | Status today | Fix | Who |
+|---|---|---|---|
+| Mac runner | back: last report 2026-12-18 03:12 UTC (~2 days); logged in. Last-run errors: brain-deck-sync, nightly-self-test (12/17); refused: brain-learn-daily, fabric-deck-sync, feeds-weekly, r4-quantvue-sync (12/17), plus older brain-weekly-verify, revenue-scan-weekly; older errors r9-feed-freshness-sweep, weekly-self-update | read each task's log in the next connect-all REPORT and fix its spec in integrations/mac-task-specs.md; keep the Mac awake so it reports daily | Derek / Steven |
+| Cloud stand-in | Apple Health (Drive export, current to 2026-12-19), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud; the weather + calendar fallback task still waits on Steven's OK | allow the fallback scheduled task | Steven (OK) |
+| claude.ai connectors | connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy (listed connected again 12/20 after refusing its sign-in 12/15–12/19), TidyCal, Strava, Composio, Inkbox, Canva, Zoom, Pabbly, WhisperAI, You.com, Context7, AccuWeather, Spiral, Hooked Avatar, Eromify and the authless travel/shopping tools. Needs reconnect: Candid, Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb, Distribb. Not connected: Higgsfield | claude.ai Settings → Connectors → Candid / Turo → Reconnect; Lofty → finish Connect (sign-in) | Steven |
+| Zoho CRM API | connector answers, but the Lofty session still waits on the Zoho API grant (Developer Permissions → API access) | grant in Zoho Setup | Steven |
+| WhatsApp (Kapso) | unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
 | Strava | connected; newest activity 2026-09-12 | phone toggle: Apple Health / Fitbod → Strava | Steven |
 
 
