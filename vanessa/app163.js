@@ -12,7 +12,7 @@ vlAdd({id:"buypower",g:"Simulators",n:"Purchasing power: what a fixed payment bu
  <h4 style="margin:12px 0 4px">Max price across rates <span class="sub">gold line = the rate on the slider</span></h4><div id="bp_curve"></div><h4 style="margin:12px 0 4px">Price you can buy at each rate</h4><div id="bp_bars"></div>
  <h4 style="margin:14px 0 4px">Waterfall: buying power lost per ¼-point rise <span class="sub">from the lowest to the highest rate shown</span></h4><div id="bp_wf"></div>
  <p class="vl-note">Max price = loan the P&I payment carries at the rate and term ÷ (1 − down %). P&I only — taxes, insurance, MI and HOA reduce it further. ${vlIll} Today's 30-yr PMMS: ${p?VL.pc(p.y[p.y.length-1])+" ("+VL.iso(p.x[p.x.length-1])+")":"⚑ not available"}.</p></div>`},
- mount(){let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null}$("#bp_play").textContent="▶ Animate 9% → 4%"};try{cleanups.push(stop)}catch(e){}
+ mount(){let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null}const b=document.getElementById("bp_play");if(b)b.textContent="▶ Animate 9% → 4%"};VL.onLeave(stop);
   const draw=(anim)=>{const pay=vlPos("bp_pay"),dn=Math.min(95,vlPos("bp_dn")),n=vlV("bp_term",30)*12,r=VL.n($("#bp_r").value,6.5);const mp=VL.M.maxPrice(pay,r,n,dn);
    $("#bp_rv").textContent=$("#bp_rv2").textContent=r.toFixed(3)+"%";$("#bp_big").textContent=VL.m(mp);$("#bp_sub").textContent=pay>0?`Loan ${VL.m(VL.M.loanFor(pay,r,n))} + down ${VL.m(mp*dn/100)} · each ¼-point here ≈ ${VL.m(Math.abs(mp-VL.M.maxPrice(pay,r+.25,n,dn)))} of price`:"Enter a payment above $0.";
    const rx=[],ry=[];for(let x=3;x<=10.0001;x+=.125){rx.push(+x.toFixed(3));ry.push(VL.M.maxPrice(pay,x,n,dn))}VL.ts($("#bp_curve"),{aria:"Maximum price by rate",xType:"num",fmtX:v=>v.toFixed(3)+"%",fmtXt:v=>v.toFixed(0)+"%",series:[{name:"Max price for this payment",x:rx,y:ry,color:VL.C[0],area:1,fmt:VL.m}],vmarks:[{x:r,label:VL.k(mp),color:"var(--adv-gold,#c9a227)"}],fmtL:VL.k,h:200,markLast:false,noAnim:anim===false});
@@ -21,7 +21,7 @@ vlAdd({id:"buypower",g:"Simulators",n:"Purchasing power: what a fixed payment bu
    const steps=[];const a=rates[0],b=rates[rates.length-1];let prev=VL.M.maxPrice(pay,a,n,dn);steps.push({l:a.toFixed(2)+"%",v:prev,c:"var(--ax-c3)",note:"start"});for(let x=a+.25;x<=b+1e-9;x+=.25){const cur=VL.M.maxPrice(pay,x,n,dn);steps.push({l:"→ "+x.toFixed(2)+"%",v:prev-cur,c:"var(--vl-hot)",note:"lost"});prev=cur}steps.push({l:b.toFixed(2)+"%",v:prev,c:"var(--ax-c1)",note:"end",on:1});
    $("#bp_wf").innerHTML=VL.bars(steps,{fmt:(v,r2)=>(r2.note==="lost"?"−":"")+VL.k(v)})};
   $("#bp_r").addEventListener("input",()=>{stop();draw()});["bp_pay","bp_dn","bp_term"].forEach(id=>$("#"+id).addEventListener("input",()=>draw()));
-  $("#bp_play").onclick=()=>{if(timer)return stop();$("#bp_r").value=9;$("#bp_play").textContent="⏸ Stop";timer=setInterval(()=>{const v=VL.n($("#bp_r").value)-.125;if(v<4){stop();draw();return}$("#bp_r").value=v;draw(false)},VL.rm()?400:110)};draw()}});
+  $("#bp_play").onclick=()=>{if(timer)return stop();$("#bp_r").value=9;$("#bp_play").textContent="⏸ Stop";timer=setInterval(()=>{if(!document.getElementById("bp_r"))return stop();const v=VL.n($("#bp_r").value)-.125;if(v<4){stop();draw();return}$("#bp_r").value=v;draw(false)},VL.rm()?400:110)};draw()}});
 
 /* ---------- 8) Rate-path Monte Carlo ---------- */
 vlAdd({id:"ratemc",g:"Simulators",n:"Rate-path Monte Carlo (lock vs float)",kw:"monte carlo rate path simulation refi threshold probability lock float volatility drift fan chart",

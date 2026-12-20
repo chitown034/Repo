@@ -113,6 +113,8 @@ VL.spreadToday=()=>{const p=VL.ser("pmms30");if(!p)return null;const i=p.x.lengt
  else{const c=VL.D().series.curve;if(c&&c.latest&&c.latest.date&&c.latest.date<=d&&c.latest.date>=VL.iso(p.x[i]-4*864e5)){const j=c.mats.indexOf("10Y");t10=c.latest.v[j]/100;src="10-yr "+c.latest.date+" (H.15 daily)"}}
  if(!isFinite(t10)){const s=VL.spreadSeries();if(s&&s.x.length){const k=s.x.length-1;return{d:VL.iso(s.x[k]),pm:s.pm[k],t10:s.t10[k],s:s.y[k],src:"10-yr weekly average (H.15)"}}return null}
  return{d,pm:p.y[i],t10,s:p.y[i]-t10,src}};
+/* per-tool timers: stopped when the tool changes or the page is left (never throws into route()) */
+VL._lv0=[];VL.onLeave=f=>{VL._lv0.push(f)};VL.leave=()=>{const a=VL._lv0;VL._lv0=[];a.forEach(f=>{try{f()}catch(e){}})};
 VL.loadLive=async()=>{if(VL._lv)return VL._lv;VL._lv=(async()=>{let db=null;try{db=typeof ccDbGet==="function"?await ccDbGet():null;if(!db&&window.claude&&window.claude.use)db=await window.claude.use("db")}catch(e){db=null}if(!db)return false;
   let F=null;try{const s=await db.doc("ratefactors/current").get();if(s&&s.exists)F=(s.data()||{}).factors}catch(e){}
   if(!F)try{const q=await db.collection("ratefactors").limit(5).get();(q.docs||[]).forEach(d=>{const x=d.data&&d.data();if(!F&&x&&x.factors)F=x.factors})}catch(e){}

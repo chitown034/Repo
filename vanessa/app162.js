@@ -75,9 +75,9 @@ vlAdd({id:"curve",g:"Rates & spreads",n:"Animated yield-curve replay",kw:"treasu
     ${P.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--ax-c1)" stroke-width="1.5"><title>${esc(C.mats[C.yrs.indexOf(p[0])]+": "+p[1].toFixed(2)+"%")}</title></circle>`).join("")}</svg>`;
    const s210=(f.v[iy]-f.v[i2])*100,s3m=(f.v[iy]-f.v[i3])*100;$("#yc_d").textContent=f.lab;
    $("#yc_k").innerHTML=vlKpis([[VL.pc(f.v[iy]),"10-yr"],[VL.pc(f.v[i2]),"2-yr"],[isFinite(s210)?Math.round(s210)+" bp":"—","10y − 2y"+(s210<0?" · inverted":""),s210<0?"hot":""],[isFinite(s3m)?Math.round(s3m)+" bp":"—","10y − 3m"+(s3m<0?" · inverted":""),s3m<0?"hot":""]])};
-  let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null}$("#yc_play").textContent="▶ Play"};
-  $("#yc_play").onclick=()=>{if(timer)return stop();if(+sl.value>=F.length-1)sl.value=0;$("#yc_play").textContent="⏸ Pause";timer=setInterval(()=>{const k=+sl.value+1;if(k>F.length-1)return stop();sl.value=k;frame(k)},VL.rm()?600:+$("#yc_sp").value)};
-  $("#yc_sp").onchange=()=>{if(timer){stop();$("#yc_play").click()}};sl.oninput=()=>{stop();frame(+sl.value)};try{cleanups.push(stop)}catch(e){}
+  let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null}const b=document.getElementById("yc_play");if(b)b.textContent="▶ Play"};
+  $("#yc_play").onclick=()=>{if(timer)return stop();if(+sl.value>=F.length-1)sl.value=0;$("#yc_play").textContent="⏸ Pause";timer=setInterval(()=>{if(!document.getElementById("yc_play"))return stop();const k=+sl.value+1;if(k>F.length-1)return stop();sl.value=k;frame(k)},VL.rm()?600:+$("#yc_sp").value)};
+  $("#yc_sp").onchange=()=>{if(timer){stop();$("#yc_play").click()}};sl.oninput=()=>{stop();frame(+sl.value)};VL.onLeave(stop);
   frame(F.length-1);
   const mF=F.filter(f=>!f.day),x=mF.map(f=>f.t),a=mF.map(f=>(f.v[iy]-f.v[i2])*100),b=mF.map(f=>(f.v[iy]-f.v[i3])*100);const sh=[];let st=null;x.forEach((t,j)=>{const inv=a[j]<0;if(inv&&st==null)st=t;if(!inv&&st!=null){sh.push({x0:st,x1:t,label:"10y−2y inverted"});st=null}});if(st!=null)sh.push({x0:st,x1:x[x.length-1]});
   VL.ts($("#yc_c2"),{aria:"10y minus 2y and 10y minus 3m spreads",h:200,series:[{name:"10y − 2y",x,y:a,color:VL.C[0],fmt:v=>Math.round(v)+" bp"},{name:"10y − 3m",x,y:b,color:VL.C[2],fmt:v=>Math.round(v)+" bp"}],shade:sh,shadeName:"10y−2y inverted",hlines:[{v:0,color:"var(--mut)"}],fmtL:v=>Math.round(v)+"bp",brush:true});

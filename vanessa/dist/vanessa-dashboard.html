@@ -53561,6 +53561,8 @@ VL.spreadToday=()=>{const p=VL.ser("pmms30");if(!p)return null;const i=p.x.lengt
  else{const c=VL.D().series.curve;if(c&&c.latest&&c.latest.date&&c.latest.date<=d&&c.latest.date>=VL.iso(p.x[i]-4*864e5)){const j=c.mats.indexOf("10Y");t10=c.latest.v[j]/100;src="10-yr "+c.latest.date+" (H.15 daily)"}}
  if(!isFinite(t10)){const s=VL.spreadSeries();if(s&&s.x.length){const k=s.x.length-1;return{d:VL.iso(s.x[k]),pm:s.pm[k],t10:s.t10[k],s:s.y[k],src:"10-yr weekly average (H.15)"}}return null}
  return{d,pm:p.y[i],t10,s:p.y[i]-t10,src}};
+/* per-tool timers: stopped when the tool changes or the page is left (never throws into route()) */
+VL._lv0=[];VL.onLeave=f=>{VL._lv0.push(f)};VL.leave=()=>{const a=VL._lv0;VL._lv0=[];a.forEach(f=>{try{f()}catch(e){}})};
 VL.loadLive=async()=>{if(VL._lv)return VL._lv;VL._lv=(async()=>{let db=null;try{db=typeof ccDbGet==="function"?await ccDbGet():null;if(!db&&window.claude&&window.claude.use)db=await window.claude.use("db")}catch(e){db=null}if(!db)return false;
   let F=null;try{const s=await db.doc("ratefactors/current").get();if(s&&s.exists)F=(s.data()||{}).factors}catch(e){}
   if(!F)try{const q=await db.collection("ratefactors").limit(5).get();(q.docs||[]).forEach(d=>{const x=d.data&&d.data();if(!F&&x&&x.factors)F=x.factors})}catch(e){}
@@ -53745,9 +53747,9 @@ vlAdd({id:"curve",g:"Rates & spreads",n:"Animated yield-curve replay",kw:"treasu
     ${P.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--ax-c1)" stroke-width="1.5"><title>${esc(C.mats[C.yrs.indexOf(p[0])]+": "+p[1].toFixed(2)+"%")}</title></circle>`).join("")}</svg>`;
    const s210=(f.v[iy]-f.v[i2])*100,s3m=(f.v[iy]-f.v[i3])*100;$("#yc_d").textContent=f.lab;
    $("#yc_k").innerHTML=vlKpis([[VL.pc(f.v[iy]),"10-yr"],[VL.pc(f.v[i2]),"2-yr"],[isFinite(s210)?Math.round(s210)+" bp":"—","10y − 2y"+(s210<0?" · inverted":""),s210<0?"hot":""],[isFinite(s3m)?Math.round(s3m)+" bp":"—","10y − 3m"+(s3m<0?" · inverted":""),s3m<0?"hot":""]])};
-  let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null}$("#yc_play").textContent="▶ Play"};
-  $("#yc_play").onclick=()=>{if(timer)return stop();if(+sl.value>=F.length-1)sl.value=0;$("#yc_play").textContent="⏸ Pause";timer=setInterval(()=>{const k=+sl.value+1;if(k>F.length-1)return stop();sl.value=k;frame(k)},VL.rm()?600:+$("#yc_sp").value)};
-  $("#yc_sp").onchange=()=>{if(timer){stop();$("#yc_play").click()}};sl.oninput=()=>{stop();frame(+sl.value)};try{cleanups.push(stop)}catch(e){}
+  let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null}const b=document.getElementById("yc_play");if(b)b.textContent="▶ Play"};
+  $("#yc_play").onclick=()=>{if(timer)return stop();if(+sl.value>=F.length-1)sl.value=0;$("#yc_play").textContent="⏸ Pause";timer=setInterval(()=>{if(!document.getElementById("yc_play"))return stop();const k=+sl.value+1;if(k>F.length-1)return stop();sl.value=k;frame(k)},VL.rm()?600:+$("#yc_sp").value)};
+  $("#yc_sp").onchange=()=>{if(timer){stop();$("#yc_play").click()}};sl.oninput=()=>{stop();frame(+sl.value)};VL.onLeave(stop);
   frame(F.length-1);
   const mF=F.filter(f=>!f.day),x=mF.map(f=>f.t),a=mF.map(f=>(f.v[iy]-f.v[i2])*100),b=mF.map(f=>(f.v[iy]-f.v[i3])*100);const sh=[];let st=null;x.forEach((t,j)=>{const inv=a[j]<0;if(inv&&st==null)st=t;if(!inv&&st!=null){sh.push({x0:st,x1:t,label:"10y−2y inverted"});st=null}});if(st!=null)sh.push({x0:st,x1:x[x.length-1]});
   VL.ts($("#yc_c2"),{aria:"10y minus 2y and 10y minus 3m spreads",h:200,series:[{name:"10y − 2y",x,y:a,color:VL.C[0],fmt:v=>Math.round(v)+" bp"},{name:"10y − 3m",x,y:b,color:VL.C[2],fmt:v=>Math.round(v)+" bp"}],shade:sh,shadeName:"10y−2y inverted",hlines:[{v:0,color:"var(--mut)"}],fmtL:v=>Math.round(v)+"bp",brush:true});
@@ -53811,7 +53813,7 @@ vlAdd({id:"buypower",g:"Simulators",n:"Purchasing power: what a fixed payment bu
  <h4 style="margin:12px 0 4px">Max price across rates <span class="sub">gold line = the rate on the slider</span></h4><div id="bp_curve"></div><h4 style="margin:12px 0 4px">Price you can buy at each rate</h4><div id="bp_bars"></div>
  <h4 style="margin:14px 0 4px">Waterfall: buying power lost per ¼-point rise <span class="sub">from the lowest to the highest rate shown</span></h4><div id="bp_wf"></div>
  <p class="vl-note">Max price = loan the P&I payment carries at the rate and term ÷ (1 − down %). P&I only — taxes, insurance, MI and HOA reduce it further. ${vlIll} Today's 30-yr PMMS: ${p?VL.pc(p.y[p.y.length-1])+" ("+VL.iso(p.x[p.x.length-1])+")":"⚑ not available"}.</p></div>`},
- mount(){let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null}$("#bp_play").textContent="▶ Animate 9% → 4%"};try{cleanups.push(stop)}catch(e){}
+ mount(){let timer=null;const stop=()=>{if(timer){clearInterval(timer);timer=null}const b=document.getElementById("bp_play");if(b)b.textContent="▶ Animate 9% → 4%"};VL.onLeave(stop);
   const draw=(anim)=>{const pay=vlPos("bp_pay"),dn=Math.min(95,vlPos("bp_dn")),n=vlV("bp_term",30)*12,r=VL.n($("#bp_r").value,6.5);const mp=VL.M.maxPrice(pay,r,n,dn);
    $("#bp_rv").textContent=$("#bp_rv2").textContent=r.toFixed(3)+"%";$("#bp_big").textContent=VL.m(mp);$("#bp_sub").textContent=pay>0?`Loan ${VL.m(VL.M.loanFor(pay,r,n))} + down ${VL.m(mp*dn/100)} · each ¼-point here ≈ ${VL.m(Math.abs(mp-VL.M.maxPrice(pay,r+.25,n,dn)))} of price`:"Enter a payment above $0.";
    const rx=[],ry=[];for(let x=3;x<=10.0001;x+=.125){rx.push(+x.toFixed(3));ry.push(VL.M.maxPrice(pay,x,n,dn))}VL.ts($("#bp_curve"),{aria:"Maximum price by rate",xType:"num",fmtX:v=>v.toFixed(3)+"%",fmtXt:v=>v.toFixed(0)+"%",series:[{name:"Max price for this payment",x:rx,y:ry,color:VL.C[0],area:1,fmt:VL.m}],vmarks:[{x:r,label:VL.k(mp),color:"var(--adv-gold,#c9a227)"}],fmtL:VL.k,h:200,markLast:false,noAnim:anim===false});
@@ -53820,7 +53822,7 @@ vlAdd({id:"buypower",g:"Simulators",n:"Purchasing power: what a fixed payment bu
    const steps=[];const a=rates[0],b=rates[rates.length-1];let prev=VL.M.maxPrice(pay,a,n,dn);steps.push({l:a.toFixed(2)+"%",v:prev,c:"var(--ax-c3)",note:"start"});for(let x=a+.25;x<=b+1e-9;x+=.25){const cur=VL.M.maxPrice(pay,x,n,dn);steps.push({l:"→ "+x.toFixed(2)+"%",v:prev-cur,c:"var(--vl-hot)",note:"lost"});prev=cur}steps.push({l:b.toFixed(2)+"%",v:prev,c:"var(--ax-c1)",note:"end",on:1});
    $("#bp_wf").innerHTML=VL.bars(steps,{fmt:(v,r2)=>(r2.note==="lost"?"−":"")+VL.k(v)})};
   $("#bp_r").addEventListener("input",()=>{stop();draw()});["bp_pay","bp_dn","bp_term"].forEach(id=>$("#"+id).addEventListener("input",()=>draw()));
-  $("#bp_play").onclick=()=>{if(timer)return stop();$("#bp_r").value=9;$("#bp_play").textContent="⏸ Stop";timer=setInterval(()=>{const v=VL.n($("#bp_r").value)-.125;if(v<4){stop();draw();return}$("#bp_r").value=v;draw(false)},VL.rm()?400:110)};draw()}});
+  $("#bp_play").onclick=()=>{if(timer)return stop();$("#bp_r").value=9;$("#bp_play").textContent="⏸ Stop";timer=setInterval(()=>{if(!document.getElementById("bp_r"))return stop();const v=VL.n($("#bp_r").value)-.125;if(v<4){stop();draw();return}$("#bp_r").value=v;draw(false)},VL.rm()?400:110)};draw()}});
 
 /* ---------- 8) Rate-path Monte Carlo ---------- */
 vlAdd({id:"ratemc",g:"Simulators",n:"Rate-path Monte Carlo (lock vs float)",kw:"monte carlo rate path simulation refi threshold probability lock float volatility drift fan chart",
@@ -53941,8 +53943,8 @@ PAGE.vislab={html:()=>{const D=VL.D();const cur=VL_TOOLS.some(t=>t.id===store.ge
  <div class="card"><div class="vl-tabs" role="tablist">${grp}</div><select class="vl-pick" id="vl_pick" aria-label="Choose a chart or simulator">${VL_GROUPS.map(g=>`<optgroup label="${esc(g)}">${VL_TOOLS.filter(t=>t.g===g).map(t=>`<option value="${t.id}" ${t.id===cur?"selected":""}>${esc(t.n)}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div id="vl_body"></div>`},
  mount(v){const show=id=>{const t=VL_TOOLS.find(x=>x.id===id)||VL_TOOLS[0];store.set("vl_tool",t.id);$$("#view .vl-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t.id));const pk=$("#vl_pick");if(pk)pk.value=t.id;
-   const body=$("#vl_body");try{body.innerHTML=`<div class="vl-tool" data-tool="${t.id}"><h3 style="margin:4px 0 8px">${esc(t.n)}</h3>${t.html()}</div>`;t.mount(body)}catch(e){body.innerHTML=`<div class="vl-na">This chart could not be drawn: ${esc(e.message)}</div>`;console.warn("vislab",t.id,e)}};
-  $$("#view .vl-tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));const pk=$("#vl_pick");if(pk)pk.onchange=()=>show(pk.value);show(store.get("vl_tool","overview"));
+   VL.leave();const body=$("#vl_body");try{body.innerHTML=`<div class="vl-tool" data-tool="${t.id}"><h3 style="margin:4px 0 8px">${esc(t.n)}</h3>${t.html()}</div>`;t.mount(body)}catch(e){body.innerHTML=`<div class="vl-na">This chart could not be drawn: ${esc(e.message)}</div>`;console.warn("vislab",t.id,e)}};
+  try{cleanups.push(()=>VL.leave())}catch(e){}$$("#view .vl-tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));const pk=$("#vl_pick");if(pk)pk.onchange=()=>show(pk.value);show(store.get("vl_tool","overview"));
   VL.loadLive().then(ch=>{if(ch&&location.hash==="#vislab"&&$("#vl_body"))show(store.get("vl_tool","overview"))}).catch(()=>{})}};
 /* Market Read page id (built by another module; found by its title so this works with or without it) */
 VL.mrId=()=>{try{return Object.keys(TITLES).find(k=>/market read/i.test(TITLES[k])&&PAGE[k])||null}catch(e){return null}};

@@ -9,8 +9,8 @@ PAGE.vislab={html:()=>{const D=VL.D();const cur=VL_TOOLS.some(t=>t.id===store.ge
  <div class="card"><div class="vl-tabs" role="tablist">${grp}</div><select class="vl-pick" id="vl_pick" aria-label="Choose a chart or simulator">${VL_GROUPS.map(g=>`<optgroup label="${esc(g)}">${VL_TOOLS.filter(t=>t.g===g).map(t=>`<option value="${t.id}" ${t.id===cur?"selected":""}>${esc(t.n)}</option>`).join("")}</optgroup>`).join("")}</select></div>
  <div id="vl_body"></div>`},
  mount(v){const show=id=>{const t=VL_TOOLS.find(x=>x.id===id)||VL_TOOLS[0];store.set("vl_tool",t.id);$$("#view .vl-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t.id));const pk=$("#vl_pick");if(pk)pk.value=t.id;
-   const body=$("#vl_body");try{body.innerHTML=`<div class="vl-tool" data-tool="${t.id}"><h3 style="margin:4px 0 8px">${esc(t.n)}</h3>${t.html()}</div>`;t.mount(body)}catch(e){body.innerHTML=`<div class="vl-na">This chart could not be drawn: ${esc(e.message)}</div>`;console.warn("vislab",t.id,e)}};
-  $$("#view .vl-tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));const pk=$("#vl_pick");if(pk)pk.onchange=()=>show(pk.value);show(store.get("vl_tool","overview"));
+   VL.leave();const body=$("#vl_body");try{body.innerHTML=`<div class="vl-tool" data-tool="${t.id}"><h3 style="margin:4px 0 8px">${esc(t.n)}</h3>${t.html()}</div>`;t.mount(body)}catch(e){body.innerHTML=`<div class="vl-na">This chart could not be drawn: ${esc(e.message)}</div>`;console.warn("vislab",t.id,e)}};
+  try{cleanups.push(()=>VL.leave())}catch(e){}$$("#view .vl-tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));const pk=$("#vl_pick");if(pk)pk.onchange=()=>show(pk.value);show(store.get("vl_tool","overview"));
   VL.loadLive().then(ch=>{if(ch&&location.hash==="#vislab"&&$("#vl_body"))show(store.get("vl_tool","overview"))}).catch(()=>{})}};
 /* Market Read page id (built by another module; found by its title so this works with or without it) */
 VL.mrId=()=>{try{return Object.keys(TITLES).find(k=>/market read/i.test(TITLES[k])&&PAGE[k])||null}catch(e){return null}};
