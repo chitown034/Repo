@@ -1,6 +1,6 @@
 {
- "ts": "2026-12-13T22:47:15Z",
- "date": "2026-12-13",
+ "ts": "2026-12-20T15:06:52Z",
+ "date": "2026-12-20",
  "lenses": [
   {
    "key": "harness",
@@ -160,14 +160,14 @@
    "key": "loop",
    "label": "Loop engineering",
    "about": "whether the system gets better: loop run history, trend, regressions, untested pages",
-   "score": 56,
+   "score": 57,
    "metrics": {
     "runs_last_7_days": 11,
     "bench": "41/43",
-    "bench_trend_7d": 5,
+    "bench_trend_7d": 3,
     "route": "23/23",
     "tune_proposals": 0,
-    "untested_wiki_pages": 24,
+    "untested_wiki_pages": 21,
     "stale_pages": 20,
     "gaps": 0,
     "decisions_learned_30d": 0,
@@ -206,7 +206,7 @@
     {
      "kind": "bench_misses",
      "title": "Fix the 2 gold question(s) the brain misses",
-     "why": "bench 41/43, trend +5 this week",
+     "why": "bench 41/43, trend +3 this week",
      "plan": [
       "bin/brain loop \u2192 the failing questions",
       "write the answer into the routed page; reindex; re-run"
@@ -216,8 +216,8 @@
     },
     {
      "kind": "untested_pages",
-     "title": "Guard 24 wiki page(s) with gold questions",
-     "why": "untested: wiki/mortgage-programs/program-selection.md, wiki/mortgage-programs/lender-directory-notes.md, wiki/mortgage-programs/fha-usda.md",
+     "title": "Guard 21 wiki page(s) with gold questions",
+     "why": "untested: wiki/mortgage-programs/disclosure-timing.md, wiki/dashboard-ops/task-catalog.md, wiki/dashboard-ops/routine-catalog.md",
      "plan": [
       "one question per page in brain/bench/questions.json",
       "bin/brain loop \u2192 count rises"
@@ -228,5 +228,5 @@
    ]
   }
  ],
- "seconds": 1.1
+ "seconds": 0.9
 }

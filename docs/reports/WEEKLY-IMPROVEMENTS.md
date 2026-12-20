@@ -1,12 +1,12 @@
 # Weekly improvements — harness, graph and loop engineering
 
-Run: 2026-12-13T22:47:15Z · 1.1 s · `bin/brain weekly --write`. Plain code, no model calls. Each proposal is carried into the 6D Brain's Self-improvement lane by `bin/brain recs`; nothing here edits a live prompt or task.
+Run: 2026-12-20T15:06:52Z · 0.9 s · `bin/brain weekly --write`. Plain code, no model calls. Each proposal is carried into the 6D Brain's Self-improvement lane by `bin/brain recs`; nothing here edits a live prompt or task.
 
 | Lens | Score | Last week | What it measures |
 |---|---|---|---|
 | Harness engineering | 49/100 | 49 | the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors |
-| Graph engineering | 91/100 | 90 | the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages |
-| Loop engineering | 56/100 | 54 | whether the system gets better: loop run history, trend, regressions, untested pages |
+| Graph engineering | 91/100 | 91 | the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages |
+| Loop engineering | 57/100 | 56 | whether the system gets better: loop run history, trend, regressions, untested pages |
 
 ## Harness engineering
 
@@ -76,10 +76,10 @@ Proposals:
 |---|---|
 | runs last 7 days | 11 |
 | bench | 41/43 |
-| bench trend 7d | 5 |
+| bench trend 7d | 3 |
 | route | 23/23 |
 | tune proposals | 0 |
-| untested wiki pages | 24 |
+| untested wiki pages | 21 |
 | stale pages | 20 |
 | gaps | 0 |
 | decisions learned 30d | 0 |
@@ -100,9 +100,9 @@ Proposals:
 2. **Teach the agents from Steven's edits** — rejections feed the recommendation weights, but edits to drafts are not captured yet
    - when Steven edits a draft, save the before/after as a lesson: bin/brain remember "edit lesson: …"
    - bin/brain weekly → edits captured rises
-3. **Fix the 2 gold question(s) the brain misses** — bench 41/43, trend +5 this week
+3. **Fix the 2 gold question(s) the brain misses** — bench 41/43, trend +3 this week
    - bin/brain loop → the failing questions
    - write the answer into the routed page; reindex; re-run
-4. **Guard 24 wiki page(s) with gold questions** — untested: wiki/mortgage-programs/program-selection.md, wiki/mortgage-programs/lender-directory-notes.md, wiki/mortgage-programs/fha-usda.md
+4. **Guard 21 wiki page(s) with gold questions** — untested: wiki/mortgage-programs/disclosure-timing.md, wiki/dashboard-ops/task-catalog.md, wiki/dashboard-ops/routine-catalog.md
    - one question per page in brain/bench/questions.json
    - bin/brain loop → count rises
