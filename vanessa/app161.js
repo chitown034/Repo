@@ -116,7 +116,7 @@ VL.spreadToday=()=>{const p=VL.ser("pmms30");if(!p)return null;const i=p.x.lengt
 VL.loadLive=async()=>{if(VL._lv)return VL._lv;VL._lv=(async()=>{let db=null;try{db=typeof ccDbGet==="function"?await ccDbGet():null;if(!db&&window.claude&&window.claude.use)db=await window.claude.use("db")}catch(e){db=null}if(!db)return false;
   let F=null;try{const s=await db.doc("ratefactors/current").get();if(s&&s.exists)F=(s.data()||{}).factors}catch(e){}
   if(!F)try{const q=await db.collection("ratefactors").limit(5).get();(q.docs||[]).forEach(d=>{const x=d.data&&d.data();if(!F&&x&&x.factors)F=x.factors})}catch(e){}
-  if(!F||typeof F!=="object")return false;const g=k=>{const f=F[k];return f&&isFinite(+f.v)&&/^\d{4}-\d{2}-\d{2}/.test(String(f.date||""))?{v:+f.v,date:String(f.date).slice(0,10),src:"ratefactors db"+(f.src?" · "+String(f.src).slice(0,120):"")}:null};
+  if(!F||typeof F!=="object")return false;const g=k=>{const f=F[k];return f&&f.ok!==false&&f.v!==null&&f.v!==""&&isFinite(+f.v)&&/^\d{4}-\d{2}-\d{2}/.test(String(f.date||""))?{v:+f.v,date:String(f.date).slice(0,10),src:"ratefactors db"+(f.src?" · "+String(f.src).slice(0,120):"")}:null};
   const m={pmms30:g("pmms30"),pmms15:g("pmms15"),t10w:g("t10"),t10:g("t10"),ffeff:g("effr")};const cv={};[["2Y","t2"],["5Y","t5"],["10Y","t10"],["30Y","t30"]].forEach(([a,b])=>{const v=g(b);if(v&&m.t10&&v.date===m.t10.date)cv[a]=v.v});if(m.t10&&Object.keys(cv).length>=3)m.t10.curve=cv;
   let changed=false;Object.entries(m).forEach(([k,v])=>{if(v){VL.live[k]=v;changed=true}});VL._c={};return changed})();return VL._lv};
 

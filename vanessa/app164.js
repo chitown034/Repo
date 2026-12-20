@@ -32,6 +32,8 @@ VL.xlink=(lead,ids)=>`<div class="card ax-xlink vl-xlink" style="padding:8px 12p
 VL.wrapPage=(pg,lead,ids)=>{const P=PAGE[pg];if(!P||P.__vlx||typeof P.html!=="function")return;const h=P.html;P.html=function(...a){return VL.xlink(lead,ids)+h.apply(this,a)};P.__vlx=1};
 VL.wrapPage("loanadv","📈 Visual Lab:",[["ratehist","Rate history"],["spread","Spread history"],["ratemc","Rate Monte Carlo"],["refibe","Refi break-even heatmap"],["buypower","Purchasing power"],["pack","Client chart pack"]]);
 VL.wrapPage("market","📈 Visual Lab:",[["ratehist","Rate history"],["curve","Yield-curve replay"],["fedvs","Fed vs 10-yr vs mortgage"],["housing","Housing supply"]]);
+/* Market Read lives as a Loan Advisor tab (app155 "marketread"): put the chart links at the top of that tab */
+(function(){const wrapTab=()=>{try{const t=typeof ADV_T!=="undefined"&&ADV_T.find(x=>x.id==="marketread");if(!t||t.__vlx||typeof t.o!=="function")return;const o=t.o;t.o=function(...a){return VL.xlink("📈 Charts behind the read:",[["spread","Spread history"],["curve","Yield curve"],["fedvs","Fed vs mortgage"],["infl","Inflation vs rates"],["housing","Housing supply"],["ratemc","Rate Monte Carlo"]])+o.apply(this,a)};t.__vlx=1}catch(e){}};wrapTab()})();
 (function(){const tryMr=()=>{const id=VL.mrId();if(id)VL.wrapPage(id,"📈 Charts behind the read:",[["spread","Spread history"],["curve","Yield curve"],["fedvs","Fed vs mortgage"],["infl","Inflation vs rates"],["housing","Housing supply"]])};tryMr();window.addEventListener("hashchange",tryMr)})();
 
 /* AI tools (read-only, deterministic) */
