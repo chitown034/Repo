@@ -488,7 +488,7 @@ function normRow(r,map,kind){
 const rowId=o=>hash([o.k,o.la,o.ba,o.ad,o.cd,o.p,o.lo,o.lnd,o.oh,o.ld,o.st,o.mls,o.ag,o.u,o.v].join('|'));
 async function doImport(){
   const p=pendingImport;if(!p)return;
-  if(S.demo){S.demo=null;S.alerts={};Dver=-1}
+  if(S.demo){S.demo=null;Dver=-1;S.alerts=await savedAlerts()}
   const existing=new Set();for(const c of Object.values(S.chunks))for(const r of c.rows||[])existing.add(r.id);
   const rows=[];let skipped=0;
   for(const raw of p.data){const o=normRow(raw,p.map,p.kind);if(p.kind==='r'?!o.ag:!o.la&&!o.ba){skipped++;continue}o.id=rowId(o);if(existing.has(o.id)){skipped++;continue}existing.add(o.id);rows.push(o)}
@@ -525,11 +525,17 @@ async function exportJSON(){
   try{const dl=window.claude&&window.claude.use&&await window.claude.use('downloads');if(dl){await dl.save({filename:name,data:new Blob([data],{type:'application/json'})});toast('Saved '+name+'. Import it in the other dashboard.');return}}catch(e){if(e&&(e.code==='cancelled'||e.code==='declined'))return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Downloading '+name+'. If nothing downloads, use Copy JSON.')}catch(e){toast('Download is not available here — use Copy JSON.')}
 }
+/* leaving the demo: reload the saved done/snoozed alert states (the demo used a throwaway copy), so a later save keeps them */
+async function savedAlerts(){
+  if(S.mode==='local')return lsGet('api_store_v1',null)?.alerts||{};
+  if(db){try{const s=await db.doc(C.alertstate+'/main').get();return s.exists?{...(s.data().s||{})}:{}}catch(e){}}
+  return {};
+}
 async function importJSON(text,label){
   let o;try{o=JSON.parse(text)}catch(e){toast('That is not valid JSON.');return}
   if(!o||(o.kind&&o.kind!=='agent-partner-intel')||(!o.imports&&!o.manual&&!o.agents)){toast('That file is not an Agent Partner Intel export.');return}
   if(S.mode==='db'&&!S.ready){toast('Still loading your saved data — try again in a moment.');return}
-  if(S.demo){S.demo=null;S.alerts={};Dver=-1}
+  if(S.demo){S.demo=null;Dver=-1;S.alerts=await savedAlerts()}
   const existing=new Set();for(const c of Object.values(S.chunks))for(const r of c.rows||[])existing.add(r.id);
   const inRows={};for(const c of Object.values(o.rows||o.chunks||{})){if(!c||!c.imp)continue;(inRows[c.imp]=inRows[c.imp]||[]).push(...(c.rows||[]))}
   let nImp=0,nRows=0,nSkip=0,nMan=0,nAg=0;

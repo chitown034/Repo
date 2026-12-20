@@ -33,7 +33,7 @@ function searchIndex(){if(_searchIndex)return _searchIndex;const out=[];
  coachCorpus().forEach(c=>out.push(c));
  _searchIndex=out;return out}
 function globalSearch(q,n=40){const words=q.toLowerCase().split(/[^a-z0-9%$]+/).filter(w=>w.length>1);if(!words.length)return[];const phrase=q.toLowerCase();
- return searchIndex().map(c=>{const s=(c.src+" "+c.t).toLowerCase();let sc=0;words.forEach(w=>{if(s.includes(w))sc+=w.length>5?2:1;if(c.src.toLowerCase().includes(w))sc+=3});if(s.includes(phrase))sc+=6;if(/^Page/.test(c.src)&&sc)sc+=4;return {c,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,n).map(x=>x.c)}
+ return searchIndex().map(c=>{const s=(c.src+" "+c.t).toLowerCase();let sc=0;words.forEach(w=>{if(s.includes(w))sc+=w.length>5?2:1;if(c.src.toLowerCase().includes(w)||(c.hash&&String(c.t).toLowerCase().includes(w)))sc+=3});if(s.includes(phrase))sc+=6;if(/^Page/.test(c.src)&&sc)sc+=4;return {c,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,n).map(x=>x.c)}
 function searchRoute(c){if(c.hash)return {hash:c.hash,calc:c.calc};for(const [re,r] of SEARCH_ROUTES)if(re.test(c.src))return r;return {hash:"coach"}}
 function searchOpen(c,q){const r=searchRoute(c);if(r.pre)r.pre(c.src);if(r.tab)store.set(r.tab[0],r.tab[1]);if(r.sub)store.set(r.sub[0],r.sub[1]);if(r.calc)store.set("calcTab",r.calc);
  const target=r.hash||"coach";if(target==="coach"&&!c.hash){store.set("coachHist",[...store.get("coachHist",[]),`${c.src}: ${c.t.slice(0,300)} — explain and cite.`])}

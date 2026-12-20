@@ -254,6 +254,15 @@ Operate → ⭐ 7-Star Client Journey: every client tracked Lead → Consult →
 - **Loan Limits page** (app56). **Loan Step Automation Engine + Daily Automation Stack** (app62): 40 steps each with trigger/automation/owner/gate/SLA; file tracker fires automations; one-button daily stack.
 - Seats +16, runbooks +15, playbooks +6, agent tools +20. Coverage grid: 89 processes, 100% owned.
 
+## v155 — 2026-12-20 — Health sweep fixes
+- **Agent Partner Intel (app99):** importing data (JSON or CSV) while the fictional demo was on reset the alert states to empty and then saved only the imported ones, which could wipe your saved Done/Snoozed alerts. Leaving the demo now reloads the saved alert states first (`savedAlerts()`, same as the standalone page) and merges imported ones in without deleting any. Test: `tests/agentintel.test.js` (local and db modes).
+- **Sweep** (`scripts/health-sweep.js`): every page and every tab (all 42 Loan Advisor tabs, all Wealth Lab tools, Agent Partner Intel) at 1280px light and 390px dark — page/console errors, visible NaN/undefined/[object Object]/Infinity, empty cards and charts, broken `#` links, sideways scroll on phones. No errors or bad values were found. Fixed:
+  - Phone sideways scroll on Push-Button Ops, AI Call Center (Build list, Scripts), VA Master quiz, Lender Profiles, Lender Edge, Lender Compare side-by-side, Correspondent guide, Touchpoint sequences, Improvement loop, Ops Command, AI Team, Runbooks ops metrics (app106, CSS only).
+  - Sidebar listed four pages twice (Best Loan Finder, AI Coverage Command, Integration Hub, Service Excellence each had a copy in Operate); each now appears once in its topical section (app106 `navDedupe`, runs before `boot()`).
+  - ⌘K: an exact page title now beats a longer title that starts with it ("Process Improvement" opened "Process Improvement & Scale") (app89).
+  - Global search ("/"): Wealth & Leverage Lab tools are now in the index and open the right tool ("triple compounding", "cost segregation", "1031" used to land on the AI Team seat or a scenario) (app101); a page's own name ranks that page first ("credit simulator" opened an ARIVE lesson) (app14).
+- **Publishing note:** on the live page the `/* app14:` block is followed by unmarked live-only code (ARIVE Mastery and more). `merge-live.py` replaces a module up to the next `/* appNN:` marker, so never pass `app14.js` to it — patch the changed line in place instead.
+
 ## v154 — 2026-12-20 — Loan Advisor: CMA Book coverage, Private Client, visuals
 - **Shown once:** Loan Advisor (#loanadv) is the single nav entry for the advisor. The old Rent vs. Buy page (#rentbuy, app90) is folded into the Loan Advisor "Buy vs Rent" tab (its inputs and chart still work there) and #rentbuy redirects; Favorites are de-duplicated; Calculators, Wealth & Debt and Refi Hunter show a banner pointing to the matching Loan Advisor tab; search lands on Loan Advisor tabs (app103).
 - **Coverage / Index tab** (app103): every tool, chart, report and concept in the CMA Book (Modules A–E, 124 items) with its PDF page and the Loan Advisor tab that implements it; searchable, filter by module, jump buttons. All items mapped.

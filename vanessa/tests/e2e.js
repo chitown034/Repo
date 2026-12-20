@@ -163,5 +163,24 @@ const STUB=`(()=>{window.__prompts=[];window.__mode="ok";window.__n=0;pbCall=asy
  /* layout */
  await p.setViewportSize({width:390,height:800});for(const h of["leadflow","agenteng","sellbird","lecd","ccresearch","loanlimits","closings","netsheet","rentbuy","today","lenderatlas","benefits","briefing","localmkt","y2027","loanadv"]){await p.evaluate(h=>location.hash="#"+h,h);await p.waitForTimeout(500);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no sideways scroll on a phone: "+h)}
  for(const t of NEWT){await p.evaluate(t=>{store.set("adv_tab",t);location.hash="#x";location.hash="#loanadv"},t);await p.waitForTimeout(200);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"no sideways scroll on a phone: Loan Advisor "+t)}
+ /* v155 health sweep: phone overflow on pages/tabs that used to scroll sideways (still 390px here) */
+ const TABSEL="#view .tabs button, #view [role=tab], #view .seg button, #view button[data-t], #view button[data-tab]";
+ for(const [h,k,v] of [["pushbutton"],["callcenter"],["lprofiles"],["lenderedge"],["automation"],["toolkit"],["opscmd"],["aiteam"],["runbooks"],["pricing"],["vamaster"],["lcompare"]]){
+  await p.evaluate(([h,k,v])=>{if(k)store.set(k,v);location.hash="#x";location.hash="#"+h},[h,k,v]);await p.waitForTimeout(350);
+  const tabs=await p.$$eval(TABSEL,x=>x.filter(e=>e.offsetParent).length);let worst=0,where="";
+  for(let i=0;i<Math.min(tabs,12);i++){await p.evaluate(([i,sel])=>{const L=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent);L[i]&&L[i].click()},[i,TABSEL]);await p.waitForTimeout(150);
+   const sw=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(sw>worst){worst=sw;where=await p.evaluate(([i,sel])=>{const L=[...document.querySelectorAll(sel)].filter(e=>e.offsetParent);return L[i]?L[i].textContent.trim().slice(0,30):""},[i,TABSEL])}}
+  const sw0=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(sw0>worst)worst=sw0;
+  ok(worst<=1,`no sideways scroll on a phone: #${h}${v?" › "+v:""} and its tabs (${worst}${where?" on "+where:""})`)}
+ await p.setViewportSize({width:1280,height:1000});
+ /* v155: navigation lists each page once; ⌘K exact titles; global search opens Wealth Lab tools */
+ const NAV=await p.evaluate(()=>{const ids=PAGES.flatMap(g=>g[1].map(x=>x[0]));return{dup:ids.filter((x,i)=>ids.indexOf(x)!==i),missing:ids.filter(x=>!PAGE[x])}});
+ ok(!NAV.dup.length&&!NAV.missing.length,"sidebar lists every page once and every entry opens a page"+(NAV.dup.length?" — duplicates: "+NAV.dup.join(", "):""));
+ for(const [q,id] of [["Process Improvement","improve"],["Process Improvement & Scale","improve2"]]){await p.evaluate(()=>{location.hash="#today"});await p.waitForTimeout(150);await p.keyboard.press("Control+k");await p.waitForTimeout(150);await p.fill("#ap_q",q);await p.waitForTimeout(100);await p.keyboard.press("Enter");await p.waitForTimeout(300);
+  ok(await p.evaluate(id=>location.hash==="#"+id,id),`⌘K: the exact page title "${q}" opens #${id}`)}
+ for(const [q,id] of [["triple compounding","triple"],["cost segregation","costseg"],["1031 exchange calculator","x1031"]]){await p.evaluate(()=>{location.hash="#today"});await p.waitForTimeout(150);await p.fill("#gs_q",q);await p.waitForTimeout(400);await p.press("#gs_q","Enter");await p.waitForTimeout(500);
+  ok(await p.evaluate(id=>location.hash==="#wealthlab"&&store.get("wl_tab","")===id,id),`global search "${q}" opens Wealth Lab › ${id}`)}
+ await p.evaluate(()=>{location.hash="#today"});await p.waitForTimeout(150);await p.fill("#gs_q","credit simulator");await p.waitForTimeout(400);await p.press("#gs_q","Enter");await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>location.hash==="#credit"),"global search: a page's own name ranks that page first (credit simulator → #credit)");
  ok(!errs.length,"no page or console errors"+(errs.length?" — "+errs.slice(0,3).join(" | "):""));
  console.log(`\n${pass} passed, ${fail} failed`);await b.close();process.exit(fail?1:0)})();

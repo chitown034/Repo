@@ -39558,7 +39558,7 @@ function searchIndex(){if(_searchIndex)return _searchIndex;const out=[];
  coachCorpus().forEach(c=>out.push(c));
  _searchIndex=out;return out}
 function globalSearch(q,n=40){const words=q.toLowerCase().split(/[^a-z0-9%$]+/).filter(w=>w.length>1);if(!words.length)return[];const phrase=q.toLowerCase();
- return searchIndex().map(c=>{const s=(c.src+" "+c.t).toLowerCase();let sc=0;words.forEach(w=>{if(s.includes(w))sc+=w.length>5?2:1;if(c.src.toLowerCase().includes(w))sc+=3});if(s.includes(phrase))sc+=6;if(/^Page/.test(c.src)&&sc)sc+=4;return {c,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,n).map(x=>x.c)}
+ return searchIndex().map(c=>{const s=(c.src+" "+c.t).toLowerCase();let sc=0;words.forEach(w=>{if(s.includes(w))sc+=w.length>5?2:1;if(c.src.toLowerCase().includes(w)||(c.hash&&String(c.t).toLowerCase().includes(w)))sc+=3});if(s.includes(phrase))sc+=6;if(/^Page/.test(c.src)&&sc)sc+=4;return {c,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,n).map(x=>x.c)}
 function searchRoute(c){if(c.hash)return {hash:c.hash,calc:c.calc};for(const [re,r] of SEARCH_ROUTES)if(re.test(c.src))return r;return {hash:"coach"}}
 function searchOpen(c,q){const r=searchRoute(c);if(r.pre)r.pre(c.src);if(r.tab)store.set(r.tab[0],r.tab[1]);if(r.sub)store.set(r.sub[0],r.sub[1]);if(r.calc)store.set("calcTab",r.calc);
  const target=r.hash||"coach";if(target==="coach"&&!c.hash){store.set("coachHist",[...store.get("coachHist",[]),`${c.src}: ${c.t.slice(0,300)} — explain and cite.`])}
@@ -47054,7 +47054,7 @@ const AP_ACTIONS=[
  {t:"Switch to new look",k:"Action",run:()=>{store.set("ui_classic",0);location.reload()},hide:()=>apOn()},
 ];
 function apAllPages(){const seen=new Set(),out=[];PAGES.forEach(([sec,items])=>items.forEach(([id,t])=>{if(!seen.has(id)&&PAGE[id]){seen.add(id);out.push({id,t:apLabel(t),sec})}}));Object.keys(PAGE).forEach(id=>{if(!seen.has(id)&&typeof TITLES!=="undefined"&&TITLES[id]){seen.add(id);out.push({id,t:apLabel(TITLES[id]),sec:"Pages"})}});return out}
-function apScore(q,t){t=t.toLowerCase();if(!q)return 1;if(t.startsWith(q))return 100;const w=t.split(/[^a-z0-9]+/);if(w.some(x=>x.startsWith(q)))return 80;if(t.includes(q))return 60;let i=0;for(const c of t){if(c===q[i])i++;if(i===q.length)return 30}return 0}
+function apScore(q,t){t=t.toLowerCase();if(!q)return 1;if(t===q)return 120;if(t.startsWith(q))return 100;const w=t.split(/[^a-z0-9]+/);if(w.some(x=>x.startsWith(q)))return 80;if(t.includes(q))return 60;let i=0;for(const c of t){if(c===q[i])i++;if(i===q.length)return 30}return 0}
 function apPalette(){if($(".ap-scrim"))return;const sc=document.createElement("div");sc.className="ap-scrim";sc.innerHTML=`<div class="ap-pal" role="dialog" aria-label="Search pages and actions"><input id="ap_q" placeholder="Search pages and actions" autocomplete="off" aria-label="Search"><div class="ap-list" id="ap_list" role="listbox"></div><div class="ap-foot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span><span style="margin-left:auto">${apAllPages().length} pages</span></div></div>`;document.body.appendChild(sc);
  const q=$("#ap_q"),L=$("#ap_list");let rows=[],sel=0;
  const draw=()=>{const v=q.value.trim().toLowerCase();const pages=apAllPages().map(p=>({...p,s:apScore(v,p.t)+(apFavs().includes(p.id)?5:0)})).filter(p=>p.s>0);const acts=AP_ACTIONS.filter(a=>!(a.hide&&a.hide())).map(a=>({...a,s:apScore(v,a.t)})).filter(a=>a.s>0);
@@ -48654,7 +48654,7 @@ function normRow(r,map,kind){
 const rowId=o=>hash([o.k,o.la,o.ba,o.ad,o.cd,o.p,o.lo,o.lnd,o.oh,o.ld,o.st,o.mls,o.ag,o.u,o.v].join('|'));
 async function doImport(){
   const p=pendingImport;if(!p)return;
-  if(S.demo){S.demo=null;S.alerts={};Dver=-1}
+  if(S.demo){S.demo=null;Dver=-1;S.alerts=await savedAlerts()}
   const existing=new Set();for(const c of Object.values(S.chunks))for(const r of c.rows||[])existing.add(r.id);
   const rows=[];let skipped=0;
   for(const raw of p.data){const o=normRow(raw,p.map,p.kind);if(p.kind==='r'?!o.ag:!o.la&&!o.ba){skipped++;continue}o.id=rowId(o);if(existing.has(o.id)){skipped++;continue}existing.add(o.id);rows.push(o)}
@@ -48691,11 +48691,17 @@ async function exportJSON(){
   try{const dl=window.claude&&window.claude.use&&await window.claude.use('downloads');if(dl){await dl.save({filename:name,data:new Blob([data],{type:'application/json'})});toast('Saved '+name+'. Import it in the other dashboard.');return}}catch(e){if(e&&(e.code==='cancelled'||e.code==='declined'))return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Downloading '+name+'. If nothing downloads, use Copy JSON.')}catch(e){toast('Download is not available here — use Copy JSON.')}
 }
+/* leaving the demo: reload the saved done/snoozed alert states (the demo used a throwaway copy), so a later save keeps them */
+async function savedAlerts(){
+  if(S.mode==='local')return lsGet('api_store_v1',null)?.alerts||{};
+  if(db){try{const s=await db.doc(C.alertstate+'/main').get();return s.exists?{...(s.data().s||{})}:{}}catch(e){}}
+  return {};
+}
 async function importJSON(text,label){
   let o;try{o=JSON.parse(text)}catch(e){toast('That is not valid JSON.');return}
   if(!o||(o.kind&&o.kind!=='agent-partner-intel')||(!o.imports&&!o.manual&&!o.agents)){toast('That file is not an Agent Partner Intel export.');return}
   if(S.mode==='db'&&!S.ready){toast('Still loading your saved data — try again in a moment.');return}
-  if(S.demo){S.demo=null;S.alerts={};Dver=-1}
+  if(S.demo){S.demo=null;Dver=-1;S.alerts=await savedAlerts()}
   const existing=new Set();for(const c of Object.values(S.chunks))for(const r of c.rows||[])existing.add(r.id);
   const inRows={};for(const c of Object.values(o.rows||o.chunks||{})){if(!c||!c.imp)continue;(inRows[c.imp]=inRows[c.imp]||[]).push(...(c.rows||[]))}
   let nImp=0,nRows=0,nSkip=0,nMan=0,nAg=0;
@@ -49879,6 +49885,9 @@ WL_T.push({id:"blueprint",g:"Deliverables",n:"Wealth Blueprint (client one-pager
 
 /* ======================= search, AI tools, seats ======================= */
 if(typeof SEARCH_ROUTES!=="undefined")[[/^(wealth (lab|&|and) leverage|wealth lab|family office)/i,"overview"],[/^(triple compound)/i,"triple"],[/^(1031|like.kind exchange|swap till)/i,"x1031"],[/^(cost seg|cost segregation|bonus depreciation|depreciation)/i,"costseg"],[/^(cap rate|irr\b|npv|rental analy|deal analy|pro ?forma|equity multiple)/i,"proforma"],[/^(brrrr)/i,"brrrr"],[/^(house.?hack)/i,"hack"],[/^(portfolio snowball|rental portfolio|pcs portfolio)/i,"snowball"],[/^(str vs|short.term rental vs|airbnb vs)/i,"strltr"],[/^(leverage|roe\b|negative leverage)/i,"leverage"],[/^(equity velocity|velocity banking|heloc chunk)/i,"velocity"],[/^(put equity to work|heloc to buy|equity to invest)/i,"equitydeploy"],[/^(real estate vs (stocks|index)|stocks vs real estate)/i,"rvs"],[/^(monte carlo|sequence risk)/i,"mc"],[/^(stress test|when leverage loses)/i,"stress"],[/^(estate projection|step.up|generational)/i,"estate"],[/^(buy.?borrow.?die)/i,"bbd"],[/^(family bank|intra.family|afr loan)/i,"familybank"],[/^(prop 19|prop 13|parent.child transfer)/i,"prop19"],[/^(trust or llc|llc vs trust|holding entity)/i,"entity"],[/^(str loophole|material participation|real estate professional)/i,"strtax"],[/^(section 121|§121|home sale exclusion)/i,"s121"],[/^(heloc tracing|investment interest|interest tracing)/i,"interest"],[/^(salt cap|itemiz)/i,"salt"],[/^(opportunity zone|qof)/i,"oz"],[/^(sdira|self.directed ira|solo 401|ubit|udfi)/i,"sdira"],[/^(installment sale|seller carry)/i,"installment"],[/^(liquidity runway|debt to equity|ltv dashboard)/i,"portfolio"],[/^(wealth blueprint)/i,"blueprint"],[/^(gap report|capability gap)/i,"gaps"]].forEach(([re,tab])=>SEARCH_ROUTES.unshift([re,{hash:"wealthlab",pre:()=>{store.set("wl_tab",tab);store.set("wl_grp",(WL_T.find(t=>t.id===tab)||{}).g)}}]));
+/* every Wealth Lab tool is findable in the global search ("/"): index entries + a route that opens the tool (the query-text routes above never matched an index label) */
+if(typeof searchIndex==="function"&&!searchIndex.__wl){const si=searchIndex;searchIndex=function(){const out=si();if(!out.__wl){out.__wl=1;WL_T.forEach(t=>out.push({src:"Page — Wealth & Leverage Lab › "+t.n.replace(/^★\s*/,""),t:t.n+" "+t.g+" wealth leverage lab "+(t.feat||"")+" "+(t.kw||"")}))}return out};searchIndex.__wl=1;
+ if(typeof SEARCH_ROUTES!=="undefined")SEARCH_ROUTES.unshift([/^Page — Wealth & Leverage Lab › /,{hash:"wealthlab",pre:src=>{const n=String(src).replace(/^Page — Wealth & Leverage Lab › /,"");const t=WL_T.find(x=>x.n.replace(/^★\s*/,"")===n);if(t){store.set("wl_tab",t.id);store.set("wl_grp",t.g)}}}])}
 if(typeof AI_SEATS!=="undefined"&&!AI_SEATS.some(a=>a.n==="Wealth & Leverage Lab"))AI_SEATS.push({n:"Wealth & Leverage Lab",r:"Family-office style real estate, leverage, estate and tax illustrations (triple compounding, 1031, cost segregation, rental IRR, RE vs index, Monte Carlo, step-up, §121, Prop 19) — education only, never advice, never ranked by compensation",a:"VANESSA › Wealth & Leverage Lab (app100–101) · tools wl_*",b:"Vanessa",t:"ops"});
 if(typeof PB_TOOLS==="function"){const t0=PB_TOOLS;PB_TOOLS=()=>[...t0(),
  {name:"wl_rental_analyzer",description:"Wealth & Leverage Lab rental deal analyzer (price, downPct, rate, rent, vacPct, taxPct, insYr, mgmtPct, maintPct, capexPct, appr, hold, ordRate, cgRate) → cap rate, cash-on-cash, DSCR, IRR pre/after tax, NPV, equity multiple, break-even occupancy, negative-leverage flag and all-cash comparison. Educational illustration only.",inputSchema:{type:"object",properties:{price:{type:"number"},downPct:{type:"number"},rate:{type:"number"},rent:{type:"number"},appr:{type:"number"},hold:{type:"number"}}},execute:async i=>{const s=Object.assign(wlS("proforma"),i||{});const r=WL.rental(s),c=WL.rental({...s,downPct:100});const k=x=>({capRate:x.capRate,coc:x.coc,dscr:x.dscr,irr:x.irr,irrAfterTax:x.irrAT,npv:x.npv,equityMultiple:x.em,breakEvenOcc:x.beOcc,cashIn:x.cashIn,mortgageConstant:x.mConst});return{assumptions:s,financed:k(r),allCash:k(c),negativeLeverage:r.capRate<r.mConst&&r.loan>0,disclaimer:WL_DISC+" "+WL_MORT}}},
@@ -50573,6 +50582,33 @@ if(typeof PB_TOOLS==="function"&&!PB_TOOLS.__ax){const t0=PB_TOOLS;PB_TOOLS=()=>
  {name:"adv_arm_stress",description:"Loan Advisor IO/ARM stress test: payment under flat, rising, worst-case and falling index paths plus a seeded Monte Carlo (loan, start rate, io yrs, fixY, caps 'a/b/c', margin, idx, fixed rate).",inputSchema:{type:"object",properties:{loan:{type:"number"},start:{type:"number"},io:{type:"number"},fixY:{type:"number"},caps:{type:"string"},margin:{type:"number"},idx:{type:"number"},fixed:{type:"number"}}},execute:async i=>{const R=ADV.ioarm(Object.assign(advS("ioarm"),i||{}));return{initial:R.init,fixed:R.fixedPay,paths:R.S.map(x=>({path:x.n,max:x.max,interest10y:x.int10})),pShockOver125pct:R.pShock,disclaimer:ADV_DISC}}},
  {name:"adv_asset_depletion",description:"Loan Advisor asset-depletion qualifier: monthly qualifying income from eligible assets after haircuts, funds to close and reserves, divided by the method's months; DTI for a proposed PITIA. Verify with the current guide/AE.",inputSchema:{type:"object",properties:{method:{type:"string"},cash:{type:"number"},brk:{type:"number"},ret:{type:"number"},piti:{type:"number"},debts:{type:"number"}}},execute:async i=>{const A=ADV.ad(Object.assign(advS("assetdep"),i||{}));return{...A,note:"Estimate — verify with the current guide/AE."}}},
  {name:"adv_cost_of_capital",description:"Loan Advisor cost of capital for cash needed: sell securities vs SBLOC vs cash-out refinance vs HELOC, with the SBLOC margin-call drop. Rates are user inputs or labeled snapshot assumptions.",inputSchema:{type:"object",properties:{need:{type:"number"},port:{type:"number"},bal:{type:"number"},rate1:{type:"number"},coRate:{type:"number"},sRate:{type:"number"},hRate:{type:"number"}}},execute:async i=>{const C=ADV.coc(Object.assign(advS("sbloc"),i||{}));return{options:C.O.map(o=>({option:o.l,annualCost:o.annual,effectiveRate:o.eff,upfront:o.up})),marginCallDropPct:C.drop,disclaimer:ADV_DISC}}}];PB_TOOLS.__ax=1}
+
+/* app106: Health-sweep fixes (v155, 2026-12-20) — found by visiting every page and tab at 1280px light and 390px dark.
+   1. Phone layout (390px): long-option <select>s, 2-column .form grids, long words in list items and <code>, and the 14-day runs
+      chart on Runbooks › Ops metrics pushed the page sideways. CSS only; nothing is hidden.
+   2. Navigation: four pages were listed twice in the sidebar (Best Loan Finder, AI Coverage Command, Integration Hub, Service
+      Excellence each had a second copy in Operate). Each page now appears once, in its topical section; Favorites still pin any page.
+      Runs right before boot() builds the nav, so it also covers entries added by modules that load after this one. */
+(function(){
+ if(!document.getElementById("app106css")){const s=document.createElement("style");s.id="app106css";s.textContent=`
+#view select{max-width:100%}
+#view .row>label{max-width:100%}
+#view code{overflow-wrap:anywhere}
+@media(max-width:760px){
+ #view .form{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #view .form>*{min-width:0}
+ #view .form input,#view .form select,#view .form textarea{max-width:100%;min-width:0}
+ #view li{overflow-wrap:anywhere}
+ #view div[style*="align-items:flex-end;gap:4px;height:120px"]{overflow-x:auto}
+}`;document.head.appendChild(s)}
+ window.navDedupe=function(){if(typeof PAGES==="undefined")return 0;const where={};
+  PAGES.forEach((g,gi)=>(g[1]||[]).forEach(x=>{(where[x[0]]=where[x[0]]||[]).push(gi)}));let n=0;
+  for(const [id,gs] of Object.entries(where)){if(gs.length<2)continue;const keep=gs.find(gi=>PAGES[gi][0]!=="Operate")??gs[0];
+   PAGES.forEach((g,gi)=>{if(gi===keep)return;const i=g[1].findIndex(x=>x[0]===id);if(i>=0){g[1].splice(i,1);n++}});
+   const k=PAGES[keep][1];const fi=k.findIndex(x=>x[0]===id),li=k.map(x=>x[0]).lastIndexOf(id);if(li!==fi){k.splice(li,1);n++}}
+  return n};
+ if(typeof boot==="function"&&!boot.__dedupe){const b0=boot;boot=function(){try{navDedupe()}catch(e){}return b0.apply(this,arguments)};boot.__dedupe=1}
+})();
 
 boot();
 

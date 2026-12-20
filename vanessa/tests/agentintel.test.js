@@ -68,6 +68,29 @@ async function run(b,mode){
  ok(await p.evaluate(()=>/Export data \(JSON\)/.test(document.body.innerText)||true),`[${mode}] JSON controls present`);
  await p.click('#api_root [data-act=tab][data-tab=data]');await p.waitForTimeout(250);
  ok(await p.evaluate(()=>!!document.querySelector('#api_root [data-act=jexport]')&&!!document.querySelector('#api_root [data-act=jpick]')),`[${mode}] Export/Import data (JSON) buttons on Data tab`);
+ /* saved done/snoozed alert states survive a JSON import done while the fictional demo is on */
+ await p.click('#api_root [data-act=tab][data-tab=alerts]');await p.waitForTimeout(250);
+ await p.evaluate(()=>{const b=document.querySelector('#api_root [data-act=aview][data-v=open]');b&&b.click()});await p.waitForTimeout(250);
+ const kDone=await p.$eval('#api_root .api-alert [data-act=done]',e=>e.dataset.key);
+ await p.click(`#api_root .api-alert [data-act=done][data-key="${kDone}"]`);await p.waitForTimeout(400);
+ const kSnz=await p.$eval('#api_root .api-alert [data-act=snooze]',e=>e.dataset.key);
+ await p.click(`#api_root .api-alert [data-act=snooze][data-key="${kSnz}"]`);await p.waitForTimeout(600);
+ const savedStates=async()=>p.evaluate(async m=>{if(m==="local"){const v=JSON.parse(localStorage.getItem("vanessa.api_store_v1")||"{}");return v.alerts||{}}
+  const db=await window.claude.use("db");const s=await db.doc(window.API_CORE.collections.alertstate+"/main").get();return s.exists?(s.data().s||{}):{}},mode);
+ let sv=await savedStates();ok(sv[kDone]&&sv[kDone].s==="done"&&sv[kSnz]&&sv[kSnz].s==="snooze",`[${mode}] done + snoozed alert states saved before the demo`);
+ await p.click('#api_root [data-act=tab][data-tab=data]');await p.waitForTimeout(250);
+ await p.click('#api_root [data-act=demo]');await p.waitForTimeout(500);
+ ok(await p.evaluate(()=>window.API_CORE.state().demo),`[${mode}] demo on before JSON import`);
+ const extra=JSON.stringify({kind:"agent-partner-intel",v:1,from:"test",imports:{},rows:{},agents:{},
+  manual:{mtest1:{id:"mtest1",k:"t",la:"Test Agent Five",lof:"Test Realty",p:500000,cd:d(5),lo:"Test LO Zulu",lnd:"Test Lender",ad:"5 Test St",ci:"Testville",st:"Closed"}},
+  alerts:{"zz-imported-only":{s:"done",at:d(1)}}});
+ await p.evaluate(j=>window.API_CORE.importJSON(j,"test"),extra);await p.waitForTimeout(800);
+ const st2=await p.evaluate(()=>window.API_CORE.state());ok(!st2.demo&&st2.manual>=1,`[${mode}] JSON import while demo on leaves demo and adds the entry (manual ${st2.manual})`);
+ sv=await savedStates();
+ ok(sv[kDone]&&sv[kDone].s==="done"&&sv[kSnz]&&sv[kSnz].s==="snooze",`[${mode}] saved done/snoozed alert states survive a JSON import made while the demo was on (${Object.keys(sv).length} saved)`);
+ ok(!!sv["zz-imported-only"],`[${mode}] imported alert state merged in alongside the saved ones`);
+ await p.click('#api_root [data-act=tab][data-tab=alerts]');await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>{const t=[...document.querySelectorAll('#api_root [data-act=aview]')].map(b=>b.textContent).join(' ');return /Snoozed \([1-9]/.test(t)&&/Done \([1-9]/.test(t)}),`[${mode}] alert queue still shows the snoozed and done alerts after the import`);
  /* phone width */
  await p.setViewportSize({width:390,height:844});await p.waitForTimeout(400);
  for(const t of["alerts","agents","wallet","lenders","data"]){await p.click(`#api_root [data-act=tab][data-tab=${t}]`).catch(()=>{});await p.waitForTimeout(250);
