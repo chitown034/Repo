@@ -668,11 +668,11 @@ kbd{white-space:nowrap}
         <li><a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener">BLS Consumer Price Index</a> (November data, released Dec 10, 2026)</li>
         <li><a href="https://treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/" target="_blank" rel="noopener">TreasuryDirect I bond rates</a> (Nov 1, 2026)</li>
         <li><a href="https://www.moaa.org/content/publications-and-media/news-articles/2026-news-articles/finance/ndaa-and-military-pay-house-and-senate-versions-differ-on-your-2027-raise/" target="_blank" rel="noopener">MOAA: House and Senate 2027 pay raise versions</a></li>
-        <li><a href="https://armedservices.house.gov/news" target="_blank" rel="noopener">House Armed Services: final FY2027 NDAA text</a> (Dec 8, 2026)</li>
+        <li><a href="https://armedservices.house.gov/news" target="_blank" rel="noopener">House Armed Services: FY2027 NDAA text</a> (Dec 8) · <a href="https://www.meritalk.com/articles/house-rejects-fy-2027-ndaa-senate-path-remains-uncertain/" target="_blank" rel="noopener">House rejects NDAA 205–216</a> (Dec 16, 2026)</li>
         <li><a href="https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/" target="_blank" rel="noopener">DoD 2027 Basic Allowance for Housing</a> (Dec 10, 2026)</li>
         <li><a href="https://www.irs.gov/pub/irs-drop/rp-26-24.pdf" target="_blank" rel="noopener">Rev. Proc. 2026-24: 2027 HSA and HDHP amounts</a> · <a href="https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf" target="_blank" rel="noopener">CMS 2027 out-of-pocket maximum</a></li>
         <li><a href="https://www.opm.gov/retirement-center/" target="_blank" rel="noopener">OPM retirement: 2027 FERS and CSRS COLAs</a></li>
-      </ul><p class="small muted" style="margin-top:8px">Market figures move daily; check the source before acting. Still pending: the military pay raise (the NDAA is not yet law) and the 2027 GS pay order. Payment dates assume federal holidays as published.</p></div>
+      </ul><p class="small muted" style="margin-top:8px">Market figures move daily; check the source before acting. Still pending: the military pay raise (the House rejected the NDAA December 16; the 7/6/5 plan is the default) and the 2027 GS pay order. Payment dates assume federal holidays as published.</p></div>
     </section>
 
     <section class="view" id="v-outlook" aria-labelledby="h-ol">
@@ -4489,16 +4489,16 @@ function renderMil27(retMo){
   const row = (lbl, p, now, st, note) => [lbl, p.toFixed(1) + '%', now ? fmt(now) + '/mo' : '—', now ? fmt(now*(1 + p/100)) + '/mo' : '—', now ? '+' + fmt(now*p/100*12) + '/yr' : note || '—', st];
   $('#mv27').innerHTML = tbl(['Item', 'Change', '2026', '2027', 'Yearly gain', 'Status'], [
     row(`<b>Basic pay, President's plan</b><br><span class="small muted">Applies Jan 1 if no NDAA is enacted</span>`, r[0], base, pend),
-    row(`<b>Basic pay, final NDAA text</b><br><span class="small muted">Released Dec 8; not yet law</span>`, r[1], base, pend),
+    row(`<b>Basic pay, negotiated NDAA text</b><br><span class="small muted">House rejected it 205–216 on Dec 16</span>`, r[1], base, pend),
     row(`<b>BAH</b><br><span class="small muted">National average; your ZIP and rank differ</span>`, 2.3, bah, fin),
     row(`<b>Retired pay and SBP COLA</b><br><span class="small muted">For retirees already drawing pay</span>`, 3.6, retMo || 0, fin),
     row(`<b>VA disability compensation</b><br><span class="small muted">From the December 2026 payment</span>`, 3.6, 0, fin, 'See Benefits')
   ], [1,2,3,4]);
-  $('#mv27g').innerHTML = tbl(['Grade', "President's plan", 'Final NDAA text', 'Your grade'], ['e15','e6o3','o4'].map(k => [LB[k], R[k][0] + '%', R[k][1] + '%', k === g ? '<span class="pill good">Selected</span>' : '']), [1,2]);
+  $('#mv27g').innerHTML = tbl(['Grade', "President's plan (default)", 'Negotiated NDAA text', 'Your grade'], ['e15','e6o3','o4'].map(k => [LB[k], R[k][0] + '%', R[k][1] + '%', k === g ? '<span class="pill good">Selected</span>' : '']), [1,2]);
   $('#mv27Out').innerHTML = [
-    insight('acc', 'BASIC PAY', `For ${LB[g]}, 2027 basic pay rises ${r[0] === r[1] ? `${r[0]}% under either version` : `${r[1]}% under the final NDAA text or ${r[0]}% under the President's plan`}: about <b>${r[0] === r[1] ? fmt(base*r[0]/100*12) : fmt(base*Math.min(r[0], r[1])/100*12) + '–' + fmt(base*Math.max(r[0], r[1])/100*12)}</b> more a year on your base pay. Because retired pay is figured on base pay, a bigger raise also lifts the pension you would get by staying.`),
+    insight('acc', 'BASIC PAY', `For ${LB[g]}, 2027 basic pay rises ${r[0] === r[1] ? `${r[0]}% under either version` : `${r[0]}% under the President's plan (the default) or ${r[1]}% if the negotiated NDAA text is revived`}: about <b>${r[0] === r[1] ? fmt(base*r[0]/100*12) : fmt(base*Math.min(r[0], r[1])/100*12) + '–' + fmt(base*Math.max(r[0], r[1])/100*12)}</b> more a year on your base pay. Because retired pay is figured on base pay, a bigger raise also lifts the pension you would get by staying.`),
     insight('warn', 'BAH', 'BAH rose 2.3% on average for 2027, the smallest increase since 2018 (2026: 4.2%). Some areas went down; rate protection keeps your current rate as long as you stay at the same duty station with the same dependency status.'),
-    insight('', 'TIMING', 'If the NDAA misses January 3 it dies and the President\'s plan sets January pay. Update Base pay and BAH above once the January 1 LES posts.')
+    insight('', 'TIMING', 'The House rejected the negotiated NDAA on December 16. Unless Congress passes a different raise, the President\'s plan sets January pay. Update Base pay and BAH above once the January 1 LES posts.')
   ].join('');
 }
 function renderMilitary(){
@@ -5085,7 +5085,7 @@ const NEWS = [
   ['Market', 'Fed raised rates to 4.00–4.25%', 'The December 9 increase (12–0) was the second of 2026. Officials\' median projection now puts the rate at 4.6% at the end of 2027, up from 4.1% in September. Money-market, CD and annuity rates follow within weeks.', 'outlook'],
   ['Market', 'November inflation: 3.7% a year, core 2.9%', 'Prices fell 0.1% in November as gasoline dropped 8.6%; core prices rose 0.2%. The core figure is flattered by the 2025 shutdown base effect. December CPI comes out January 13.', 'investing'],
   ['Final', '2027 BAH: +2.3% on average', 'Housing allowance tables came out December 10, effective January 1. It is the smallest increase since 2018 (2026: +4.2%). Some areas go down; rate protection keeps your current BAH while you stay at the same station.', 'military'],
-  ['Next', 'Military pay raise still not law', 'The final NDAA text (December 8) allows 6% through O-3 and 5% for O-4 and above. The bill dies if not enacted by January 3; without a law the President\'s plan (7% E-1 to E-5, 6% E-6 to O-3, 5% O-4+) takes effect January 1.', 'military'],
+  ['Next', 'House rejected the defense bill; 7/6/5 raise is the default', 'The House voted 205–216 on December 16 against the negotiated NDAA (which capped the raise at 6% through O-3 and 5% above). Unless Congress passes a law first, the President\'s plan sets January 1 pay: 7% for E-1 to E-5, 6% for E-6 to O-3, 5% for O-4 and above.', 'military'],
   ['Final', 'FHA 2027 loan limits: $556,010 to $1,283,100', 'HUD raised the one-unit floor from $541,287 (65% of the $855,400 conforming limit) and the high-cost ceiling from $1,249,125, for case numbers from January 1, 2027.', 'rentals'],
   ['Final', 'Roth IRA income limits for 2027', 'Direct Roth contributions phase out between $158,000 and $173,000 (single) and $250,000 and $260,000 (joint), up from $153,000–$168,000 and $242,000–$252,000. The playbook below checks your projected income.', 'accounts'],
   ['Final', '2027 out-of-pocket caps', 'HSA-eligible plans may charge at most $8,700 self / $17,400 family in-network; all ACA plans at most $12,000 / $24,000 (up 13%). Budget the cap, not the deductible, for a bad health year.', 'healthcare'],
@@ -5168,7 +5168,7 @@ const CHG = [
  ['Estate & gifts','529 five-year superfund (per donor)','$95,000','$100,000','F','accounts'],
  ['Veterans & military','VA disability compensation','2026 rates','+3.6% from Dec 1, 2026','F','benefits'],
  ['Veterans & military','Military retired pay and SBP COLA','2.8%','3.6%','F','military'],
- ['Veterans & military','Basic pay raise (Jan 2027)','3.8%','Final NDAA text 6% (to O-3) / 5% (O-4+), not yet law; fallback plan 7% / 6% / 5%','P','military'],
+ ['Veterans & military','Basic pay raise (Jan 2027)','3.8%','President\'s plan 7% / 6% / 5% applies Jan 1 unless a law changes it (House rejected the 6% / 5% NDAA Dec 16)','P','military'],
  ['Veterans & military','BAH average increase','+4.2%','+2.3% (tables out Dec 10)','F','military'],
  ['Federal employees','FERS retiree COLA','2.0%','2.6%','F','pension'],
  ['Federal employees','CSRS retiree COLA','2.8%','3.6%','F','pension'],
@@ -5268,7 +5268,7 @@ function renderToday(){
   renderTdNew(); renderPlaybook(); renderCalendar();
   // Watch list
   $('#tdWatch').innerHTML = [
-    ['NDAA vote before January 3', 'The final defense bill (6% raise through O-3, 5% for O-4 and above) still needs both chambers and a signature. If it misses January 3 it dies, and the President\'s 7% / 6% / 5% plan sets January pay.', 'military'],
+    ['Defense bill after the House defeat', 'The House rejected the negotiated NDAA 205–216 on December 16; senators are weighing other paths before the Congress ends January 3. With no law, the President\'s 7% / 6% / 5% plan sets January pay.', 'military'],
     ['Federal GS pay order', 'The President\'s plan holds most General Schedule pay at 2026 rates (0%) with 3.8% for covered law enforcement. The executive order setting 2027 rates usually comes in the last weeks of December.', 'pension'],
     ['Freddie Mac survey, December 24', 'Weekly mortgage averages post Thursdays; the next is Christmas Eve. The 30-year rate has stayed between 7.1% and 7.3% since late October.', 'rentals'],
     ['December jobs report, early January', 'November payrolls fell 6,000. Another negative month would raise the odds the Fed pauses; a rebound supports more increases.', 'investing'],
