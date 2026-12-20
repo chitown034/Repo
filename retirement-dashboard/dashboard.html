@@ -130,6 +130,8 @@ tr.hl td{background:var(--accent-soft)}
 .insight b{font-weight:600}
 .insight .ic{font-family:var(--f-mono); font-size:11px; font-weight:600; color:var(--muted); padding-top:2px; min-width:44px}
 .inline-fields{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end}
+td .pos{color:var(--good); font-weight:600} td .neg{color:var(--bad); font-weight:600}
+#tdInfCard .inline-fields .field{flex:1 1 120px; min-width:110px}
 .inline-fields .field{width:150px}
 .inline-fields .field.w{width:210px}
 .chips{display:flex; flex-wrap:wrap; gap:6px}
@@ -631,6 +633,39 @@ kbd{white-space:nowrap}
         <div class="card"><div class="card-head"><h3>30-year mortgage rate</h3><p>Freddie Mac weekly average: up a full point from a year ago.</p></div><div class="chart"><canvas id="chTdMort" aria-label="30-year mortgage rate, recent weeks"></canvas></div></div>
         <div class="card"><div class="card-head"><h3>What today's markets mean for you</h3></div><div class="insights" id="tdMktOut"></div></div>
       </div>
+      <div class="card" id="tdInfCard"><div class="card-head"><h3>Inside the 3.7%: your personal inflation rate</h3><p>November CPI by category (BLS, released Dec 10). Enter roughly how your spending splits and see the inflation rate your own budget faced, and whether the 3.6% Social Security raise covers it.</p></div>
+        <div class="inline-fields">
+          <div class="field"><label for="piHou">Housing %</label><input type="number" id="piHou" data-k="piHou" min="0" max="100" step="1"></div>
+          <div class="field"><label for="piGro">Groceries %</label><input type="number" id="piGro" data-k="piGro" min="0" max="100" step="1"></div>
+          <div class="field"><label for="piDin">Dining out %</label><input type="number" id="piDin" data-k="piDin" min="0" max="100" step="1"></div>
+          <div class="field"><label for="piGas">Gasoline %</label><input type="number" id="piGas" data-k="piGas" min="0" max="100" step="1"></div>
+          <div class="field"><label for="piUtl">Electricity &amp; utilities %</label><input type="number" id="piUtl" data-k="piUtl" min="0" max="100" step="1"></div>
+          <div class="field"><label for="piMed">Health care %</label><input type="number" id="piMed" data-k="piMed" min="0" max="100" step="1"></div>
+          <div class="field"><label for="piTrv">Air travel %</label><input type="number" id="piTrv" data-k="piTrv" min="0" max="100" step="1"></div>
+          <div class="field"><label for="piCar">Buying a used car %</label><input type="number" id="piCar" data-k="piCar" min="0" max="100" step="1"></div>
+          <div class="field"><label for="piOth">Everything else %</label><input type="number" id="piOth" data-k="piOth" min="0" max="100" step="1"></div>
+        </div>
+        <div class="kpis" id="tdInfK" style="margin-top:12px"></div>
+        <div class="grid g2" style="margin-top:12px">
+          <div><h4 style="margin:0 0 8px">What drove your rate</h4><div class="chart"><canvas id="chTdInf" aria-label="Contribution of each spending category to your personal inflation rate"></canvas></div></div>
+          <div class="insights" id="tdInfOut"></div>
+        </div>
+        <h4 style="margin:16px 0 8px">November 2026 CPI, category by category</h4>
+        <div class="tbl-wrap"><table id="tdInfTbl"></table></div></div>
+      <div class="card" id="tdSafeCard"><div class="card-head"><h3>Where safe money earns today</h3><p>Yields on cash, Treasuries, CDs, I bonds, TIPS and fixed annuities, after your projected 2027 tax rates and after 3.7% inflation. Treasury and I bond interest is free of state tax.</p></div>
+        <div class="kpis" id="tdSafeK"></div>
+        <div class="tbl-wrap" style="margin-top:12px"><table id="tdSafe"></table></div>
+        <div class="grid g2" style="margin-top:12px">
+          <div><h4 style="margin:0 0 8px">What each one keeps after tax and inflation</h4><div class="chart"><canvas id="chTdSafe" aria-label="After-tax, after-inflation yield of safe investments"></canvas></div></div>
+          <div class="insights" id="tdSafeOut"></div>
+        </div></div>
+      <div class="card" id="tdScoreCard"><div class="card-head"><h3>2026 market scorecard and year-end rebalancing</h3><p>Price change since December 31, 2025, from the latest published readings (dates shown). Use it to see how far your mix has drifted and where tax losses are waiting before December 31.</p></div>
+        <div class="grid g2">
+          <div class="chart"><canvas id="chTdScore" aria-label="2026 year-to-date returns by asset class"></canvas></div>
+          <div class="tbl-wrap"><table id="tdScore"></table></div>
+        </div>
+        <div class="kpis" id="tdMixK" style="margin-top:12px"></div>
+        <div class="insights" id="tdScoreOut" style="margin-top:12px"></div></div>
       <div class="grid g2">
         <div class="card" id="tdYou"></div>
         <div class="card"><div class="card-head"><h3>Yearly effect of the 2027 changes</h3><p>Your household, first year.</p></div><div class="chart"><canvas id="chTdYou" aria-label="Yearly effect of 2027 changes"></canvas></div></div>
@@ -665,6 +700,10 @@ kbd{white-space:nowrap}
         <li><a href="https://www.travel.dod.mil/Allowances/Basic-Allowance-for-Housing/" target="_blank" rel="noopener">DoD 2027 Basic Allowance for Housing</a> (Dec 10, 2026)</li>
         <li><a href="https://www.irs.gov/pub/irs-drop/rp-26-24.pdf" target="_blank" rel="noopener">Rev. Proc. 2026-24: 2027 HSA and HDHP amounts</a> · <a href="https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf" target="_blank" rel="noopener">CMS 2027 out-of-pocket maximum</a></li>
         <li><a href="https://www.opm.gov/retirement-center/" target="_blank" rel="noopener">OPM retirement: 2027 FERS and CSRS COLAs</a></li>
+        <li><a href="https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm" target="_blank" rel="noopener">BLS: consumer prices up 3.7% over the year ended November 2026</a> · <a href="https://www.usinflationcalculator.com/inflation/us-cpi-nov-2026-prices-fall-as-inflation-holds-at-3-7/100073434/" target="_blank" rel="noopener">CPI category detail</a> · <a href="https://www.ajot.com/news/transportation-consumer-price-index-november-2026" target="_blank" rel="noopener">Transportation CPI</a> (Dec 10–11, 2026)</li>
+        <li><a href="https://www.bankrate.com/banking/cds/current-cd-interest-rates/" target="_blank" rel="noopener">Bankrate CD rates and survey averages</a> (Dec 18, 2026) · <a href="https://www.nerdwallet.com/banking/best/cd-rates" target="_blank" rel="noopener">NerdWallet rates</a> · <a href="https://fedratecalc.com/3-month-treasury-bill-rate/" target="_blank" rel="noopener">3-month T-bill</a> (Dec 3, 2026) · <a href="https://hansgoldstein.com/myga-rate-index/" target="_blank" rel="noopener">MYGA rate index</a> (Dec 1–8, 2026)</li>
+        <li><a href="https://www.lpl.com/research/blog/weekly-market-performance-december-11-2026.html" target="_blank" rel="noopener">LPL weekly market performance</a> (Dec 11, 2026) · <a href="https://www.chase.com/personal/investments/learning-and-insights/article/2026-market-recap-stocks-bonds-gold-oil" target="_blank" rel="noopener">J.P. Morgan 2026 market recap</a> · <a href="https://www.omnicalculator.com/insights/finance/what-happened-to-1000-in-bitcoin-and-gold-in-2026" target="_blank" rel="noopener">Gold and bitcoin in 2026</a> · <a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12182026-nid18122026/" target="_blank" rel="noopener">Index closes Dec 18</a></li>
+        <li><a href="https://virginiabusiness.com/feds-williams-signals-more-policy-tightening-likely-in-2027/" target="_blank" rel="noopener">Reuters: Williams says further tightening likely in 2027</a> (Dec 15) · <a href="https://stockanalysis.com/news/fed-williams-ai-demand-higher-rates/" target="_blank" rel="noopener">Williams on AI demand and "somewhat higher" rates</a> (Dec 18, 2026)</li>
       </ul><p class="small muted" style="margin-top:8px">Market figures move daily; check the source before acting. Still pending: the military pay raise (the House rejected the NDAA December 16; the 7/6/5 plan is the default) and the 2027 GS pay order. Payment dates assume federal holidays as published.</p></div>
     </section>
 
@@ -1814,7 +1853,8 @@ const DEFAULTS = {
   clAge:6, clType:'pub', clShare:75, clHave:18000, clInfl:4, clRet:6.5,
   lkF:160, lkA:120, lkS:95, lkT:90, lkRedirect:50, lkCap:10, lkPar:100, lkFloor:0, lkBasis:'price', lkCharges:0,
   apAmt:100000, apStart:2006, apYears:15, apMyga:4.5, apCap:9, apPar:100,
-  mpPay:'', mpCover:'bal'
+  mpPay:'', mpCover:'bal',
+  piHou:33, piGro:9, piDin:6, piGas:3, piUtl:5, piMed:12, piTrv:2, piCar:3, piOth:27
 };
 
 /* ---------- Account directory ---------- */
@@ -4646,7 +4686,7 @@ const GLOSSARY = [
  ['High-3','Pension based on the highest 36 months of basic pay. Legacy military High-3 pays 2.5% × years of service.','military'],
  ['HSA','Health savings account: deductible going in, tax-free growth, tax-free out for medical costs. 2027 limits: $4,500 self, $9,000 family, +$1,000 at 55. After 65 it can be used for anything, taxed like an IRA.','accounts'],
  ['Federal funds rate','The overnight rate the Federal Reserve targets. It sets the tone for cash, CD and money-market yields. Raised to 4.00–4.25% on December 9, 2026.','today'],
- ['CPI','Consumer Price Index: the government\'s main inflation gauge. Headline CPI rose 3.7% in the 12 months to September 2026.','today'],
+ ['CPI','Consumer Price Index: the government\'s main inflation gauge. Headline CPI rose 3.7% in the 12 months to November 2026 (core 2.9%); gasoline +22.2%, airfares +29.7%, medical care +1.6%. See the personal inflation calculator on Rates & rules today.','today'],
  ['I bond','A Treasury savings bond paying a fixed rate plus inflation. Bonds bought November 2026 to April 2027 earn 5.51%, with a 1.40% fixed rate for life. Limit $10,000 per person per year.','today'],
  ['Real yield','The yield after inflation, shown by TIPS. Near 2.9% for 10 years in early December 2026, close to the 2008 record of 3.15%.','today'],
  ['Conforming loan limit','The largest mortgage Fannie Mae and Freddie Mac can buy: $855,400 for one unit in most areas in 2027 ($832,750 in 2026), up to $1,283,100 in high-cost areas.','today'],
@@ -5075,6 +5115,7 @@ const MKT_HIST = { // weekly Freddie Mac 30-year average
 
 /* What changed since the Dec 6 update */
 const NEWS = [
+  ['Market', 'Fed officials signal more increases in 2027', 'New York Fed President John Williams said December 15 that higher borrowing costs will likely be needed next year and that inflation will take longer to fall than he expected; on December 18 he tied it to AI-driven demand, calling for "somewhat higher" rates. Markets broadly expect an increase at the January 26–27 meeting.', 'outlook'],
   ['Market', 'Fed raised rates to 4.00–4.25%', 'The December 9 increase (12–0) was the second of 2026. Officials\' median projection now puts the rate at 4.6% at the end of 2027, up from 4.1% in September. Money-market, CD and annuity rates follow within weeks.', 'outlook'],
   ['Market', 'November inflation: 3.7% a year, core 2.9%', 'Prices fell 0.1% in November as gasoline dropped 8.6%; core prices rose 0.2%. The core figure is flattered by the 2025 shutdown base effect. December CPI comes out January 13.', 'investing'],
   ['Final', '2027 BAH: +2.3% on average', 'Housing allowance tables came out December 10, effective January 1. It is the smallest increase since 2018 (2026: +4.2%). Some areas go down; rate protection keeps your current BAH while you stay at the same station.', 'military'],
@@ -5258,7 +5299,7 @@ function renderToday(){
   $('#tdYe').innerHTML = ye.map(([d, t, why, applies, pg]) => { const n = daysTo(d); const done = !!S.ye[t]; const dt = new Date(d + 'T12:00:00');
     return `<label class="ye ${applies ? '' : 'na'} ${done ? 'done' : ''}"><input type="checkbox" data-ye="${esc(t)}" ${done ? 'checked' : ''}><span class="ye-d"><b>${dt.toLocaleDateString('en-US', {month:'short', day:'numeric'})}</b><span class="${n < 0 ? 'muted' : n <= 14 ? 'due' : 'muted'}">${n < 0 ? 'Passed' : n === 0 ? 'Today' : n + ' days'}</span></span><span><b>${esc(t)}</b>${applies ? '' : ' <span class="pill">May not apply</span>'}<br><span class="small">${why}</span> <a class="small" href="#${pg}">Open ›</a></span></label>`; }).join('');
 
-  renderTdNew(); renderPlaybook(); renderCalendar();
+  renderTdNew(); renderPlaybook(); renderCalendar(); renderInflation(); renderSafeYield(); renderScorecard();
   // Watch list
   $('#tdWatch').innerHTML = [
     ['Defense bill after the House defeat', 'The House rejected the negotiated NDAA 205–216 on December 16; senators are weighing other paths before the Congress ends January 3. With no law, the President\'s 7% / 6% / 5% plan sets January pay.', 'military'],
@@ -5280,6 +5321,126 @@ function renderTdNew(){
   const tone = { Final:'good', Market:'warn', Next:'acc' };
   $('#tdNew').innerHTML = NEWS.map(([tag, t, d, pg]) => `<article class="cat"><h4><span>${t}</span><span class="pill ${tone[tag]}">${tag}</span></h4><p>${d}</p><a class="small" href="#${pg}">Open ›</a></article>`).join('');
 }
+/* November 2026 CPI-U, 12-month change (not seasonally adjusted) and November 1-month change (seasonally adjusted).
+   BLS release Dec 10, 2026, as summarized by BLS TED, US Inflation Calculator and AJOT. null = not published in those summaries. */
+const CPI_PARTS = [
+  { n:'All items (headline)', y:3.7, m:-0.1, why:'The headline rate. Gasoline\'s 8.6% November drop pulled the month negative.' },
+  { n:'Core (less food and energy)', y:2.9, m:0.2, why:'The Fed\'s focus. Flattered by the 2025 shutdown base effect, so the underlying pace is likely a bit higher.' },
+  { n:'Shelter', y:3.7, m:0.4, why:'The biggest share of most budgets; rose faster in November (0.4%) than October (0.3%). Homeowners feel it through insurance and taxes.' },
+  { n:'Food at home', y:3.1, m:null, why:'Groceries. Close to headline; fixed-income households spend a larger share here.' },
+  { n:'Food away from home', y:3.9, m:null, why:'Restaurant prices keep outrunning groceries because of wages.' },
+  { n:'Energy', y:13.9, m:null, why:'Still up sharply from a year ago even after November\'s drop.' },
+  { n:'Gasoline', y:22.2, m:-8.6, why:'The year\'s biggest mover; November\'s fall shows how fast it can reverse.' },
+  { n:'Electricity', y:3.7, m:0.7, why:'Data-center demand is pushing power prices; November alone was +0.7%.' },
+  { n:'Medical care', y:1.6, m:0.0, why:'Unusually mild. Note Medicare Part B still rises to $209.40 a month in 2027.' },
+  { n:'Medical care services', y:2.5, m:null, why:'Doctor and hospital prices.' },
+  { n:'Medical care commodities', y:-2.6, m:null, why:'Prescription and over-the-counter drugs fell, helped by Medicare drug-price negotiation.' },
+  { n:'Airline fares', y:29.7, m:0.0, why:'Travel-heavy retirees feel this most: up nearly 30% in a year.' },
+  { n:'Used cars and trucks', y:-4.9, m:-1.6, why:'Falling for two months; a good time to replace a car if you need to.' },
+  { n:'Motor vehicle insurance', y:null, m:0.8, why:'Up 0.8% in November alone; shop your policy at renewal.' }
+];
+const PI_CATS = [ // [state key, label, 12-mo rate, CPI line used]
+  ['piHou','Housing',3.7,'Shelter'], ['piGro','Groceries',3.1,'Food at home'], ['piDin','Dining out',3.9,'Food away from home'],
+  ['piGas','Gasoline',22.2,'Gasoline'], ['piUtl','Electricity & utilities',3.7,'Electricity'], ['piMed','Health care',1.6,'Medical care'],
+  ['piTrv','Air travel',29.7,'Airline fares'], ['piCar','Used car',-4.9,'Used cars and trucks'], ['piOth','Everything else',2.9,'Core CPI as a proxy']
+];
+/* Safe yields. tx: 'all' federal+state, 'fed' federal only, 'def' tax-deferred (federal+state when withdrawn), real: TIPS-style */
+const SAFE = [
+  { n:'Bank savings, national average', y:0.39, tx:'all', acc:'Any time', safe:'FDIC to $250,000', d:'NerdWallet national average, Dec 2026' },
+  { n:'1-year CD, national average', y:2.15, tx:'all', acc:'1 year; early-withdrawal penalty', safe:'FDIC', d:'Bankrate survey, Dec 18, 2026' },
+  { n:'Top nationally available CD', y:5.00, tx:'all', acc:'Fixed term; penalty to break', safe:'FDIC', d:'Bankrate top rate (Barclays), Dec 2026' },
+  { n:'3-month Treasury bill', y:4.32, tx:'fed', acc:'Sell any day or hold 13 weeks', safe:'U.S. government', d:'Coupon-equivalent, Dec 3, 2026 (before the Dec 9 hike; likely a little higher now)' },
+  { n:'2-year Treasury note', y:4.81, tx:'fed', acc:'Sell any day; price moves', safe:'U.S. government', d:'Dec 18, 2026 close' },
+  { n:'10-year Treasury note', y:4.98, tx:'fed', acc:'Sell any day; price moves', safe:'U.S. government', d:'Dec 18, 2026 close' },
+  { n:'30-year Treasury bond', y:5.37, tx:'fed', acc:'Sell any day; large price swings', safe:'U.S. government', d:'Dec 18, 2026 close' },
+  { n:'10-year TIPS', y:2.86, tx:'fed', real:true, acc:'Sell any day; price moves', safe:'U.S. government, inflation-indexed', d:'Real yield, Dec 17, 2026 (FRED); shown here with 3.7% inflation added' },
+  { n:'Series I savings bond', y:5.51, tx:'fedDef', acc:'Locked 1 year; 3-month interest penalty before 5 years', safe:'U.S. government', d:'Nov 2026–Apr 2027; 1.40% fixed for life; $10,000 per person per year' },
+  { n:'5-year fixed annuity (MYGA)', y:6.30, tx:'def', acc:'5 years; surrender charges (often 10% free yearly)', safe:'Insurer (A- or better) + state guaranty fund', d:'Best A- or better rate, Hans Goldstein survey, Dec 1–8, 2026' }
+];
+/* 2026 price change since Dec 31, 2025 */
+const SCORE = [
+  { n:'Nasdaq Composite', r:7.1, d:'Dec 18 (24,888 vs 23,242)', k:'stock' },
+  { n:'S&P 500', r:6.7, d:'Dec 18 (7,301 vs 6,846)', k:'stock' },
+  { n:'Russell 2000 (small caps)', r:6.6, d:'Dec 11, LPL', k:'stock' },
+  { n:'Emerging-market stocks', r:4.6, d:'Dec 11, LPL (MSCI EM)', k:'stock' },
+  { n:'Treasury bills', r:3.4, d:'Through Nov 30, J.P. Morgan', k:'cash' },
+  { n:'Dow Jones Industrials', r:3.1, d:'Dec 18 (49,575 vs 48,063)', k:'stock' },
+  { n:'Developed international stocks', r:2.5, d:'Dec 11, LPL (MSCI EAFE)', k:'stock' },
+  { n:'U.S. investment-grade bonds', r:-0.5, d:'Slightly negative through Nov 30, J.P. Morgan (estimate)', k:'bond' },
+  { n:'Gold', r:-15, d:'Mid-December, about −15% (−17% at end of November)', k:'alt' },
+  { n:'Bitcoin', r:-47, d:'Mid-December, about half its Jan 1 value', k:'alt' }
+];
+let TD_FED = .22;
+function renderInflation(){
+  const c = COL(), w = PI_CATS.map(([k]) => Math.max(0, +(S[k] ?? 0) || 0)), tot = w.reduce((a, b) => a + b, 0) || 1;
+  const parts = PI_CATS.map(([k, l, r, src], i) => ({ l, r, src, sh: w[i]/tot, con: w[i]/tot*r }));
+  const mine = parts.reduce((a, p) => a + p.con, 0), cola = 3.6, spend = +S.spend || 0;
+  kpis('tdInfK', [
+    { l:'Your inflation rate', text: mine.toFixed(1) + '%', s:`Last 12 months, from your spending mix${Math.abs(tot - 100) > 0.5 ? ` (shares add to ${Math.round(tot)}%, scaled to 100)` : ''}`, pill: mine > 3.7 ? ['warn', 'Above CPI'] : ['good', 'At or below CPI'] },
+    { l:'Official CPI', text:'3.7%', s:'All items, 12 months to November' },
+    { l:'2027 Social Security raise', text:'3.6%', s:`${mine > cola ? 'Falls short of' : 'Covers'} your rate by ${Math.abs(mine - cola).toFixed(1)} pts` },
+    { l:'Extra cost of your budget', v: spend*mine/100, s:`On ${fmtK(spend)} a year of spending, versus a year ago` }
+  ]);
+  const ord = parts.slice().sort((a, b) => b.con - a.con);
+  chart('chTdInf', { type:'bar', data:{ labels: ord.map(p => p.l), datasets:[ bar('Points of inflation', ord.map(p => +p.con.toFixed(2)), ord.map(p => p.con < 0 ? c.roth : p.r > 10 ? c.ss : hexA(c.pre,.8))) ] },
+    options: (() => { const o = baseOpts({ xType:'category', legend:false, tip: v => v.toFixed(2) + ' pts' }); o.indexAxis = 'y'; o.scales.y = { type:'category', grid:{display:false}, ticks:{color:c.muted} }; o.scales.x = { grid:{color:c.grid}, ticks:{ color:c.muted, callback: v => v + ' pt' } }; return o; })() });
+  const top = ord[0], out = [];
+  out.push(insight(mine > cola ? 'warn' : 'good', 'YOU', `Your mix gives <b>${mine.toFixed(1)}%</b> inflation versus 3.7% CPI. The biggest driver is <b>${top.l}</b> (${top.r}% a year, ${pct(top.sh,0)} of your spending), adding ${top.con.toFixed(1)} points.`));
+  const gasTrv = parts.filter(p => p.l === 'Gasoline' || p.l === 'Air travel').reduce((a, p) => a + p.con, 0);
+  out.push(insight(gasTrv > 1 ? 'warn' : '', 'FUEL & TRAVEL', `Gasoline (+22.2%) and airfares (+29.7%) are the outliers this year and add ${gasTrv.toFixed(1)} points for you. Gasoline already fell 8.6% in November, so this part of your rate may fade; airfares have not come down yet.`));
+  out.push(insight(+S.infl < mine ? 'warn' : 'good', 'YOUR PLAN', `Your plan assumes <b>${S.infl}%</b> a year for the long run. ${+S.infl < mine ? `That is ${(mine - S.infl).toFixed(1)} points below what your budget saw this year. One hot year matters less than a decade, but test it: <button type="button" class="btn" data-td-infl="${Math.min(5, Math.round(mine*2)/2)}">Try ${Math.min(5, Math.round(mine*2)/2)}% inflation</button>` : 'That already covers what your budget saw this year.'}`));
+  out.push(insight('acc', 'COLA MATH', `Social Security's 3.6% raise for 2027 uses CPI-W from July to September, so it trails this year's prices. Retirees spend more on housing and health care than CPI-W assumes; health care has been mild (+1.6%), which is why most retirees' rates land close to CPI this year.`));
+  out.push(insight('', 'WHAT HELPS', 'I bonds (5.51%) and TIPS (2.86% plus inflation) rise with CPI. Locking a fixed rate on part of your housing cost (a paid-off or fixed-rate mortgage), shopping auto and home insurance, and planning travel off-peak blunt the categories rising fastest.'));
+  $('#tdInfOut').innerHTML = out.join('');
+  $('#tdInfTbl').innerHTML = tbl(['Category', '12 months', 'November', 'What it means'], CPI_PARTS.map(p => [p.n, p.y == null ? '—' : (p.y > 0 ? '+' : '') + p.y.toFixed(1) + '%', p.m == null ? '—' : (p.m > 0 ? '+' : '') + p.m.toFixed(1) + '%', p.why]), [1, 2]);
+}
+function renderSafeYield(){
+  const c = COL(), fed = TD_FED, st = (STATES[S.state] || {}).rate || 0, infl = 3.7;
+  const rows = SAFE.map(x => { const nom = x.real ? x.y + infl : x.y, t = x.tx === 'all' || x.tx === 'def' ? fed + st : fed, at = nom*(1 - t), rl = (1 + at/100)/(1 + infl/100)*100 - 100; return Object.assign({}, x, { nom, t, at, rl }); });
+  const hold = S.holdings || [], cash = hold.filter(h => h.t === 'cash').reduce((a, h) => a + +h.v, 0);
+  const bill = rows.find(r => r.n.startsWith('3-month')), sav = rows[0], myga = rows.find(r => r.n.includes('MYGA')), t5 = 4.89;
+  kpis('tdSafeK', [
+    { l:'Your tax rates used', text: `${pct(fed,0)} + ${pct(st,1)}`, s:`Federal bracket from your projected 2027 year; ${(STATES[S.state] || {}).name || 'state'} rate` },
+    { l:'Break-even yield', text: (infl/(1 - fed - st)).toFixed(2) + '%', s:'A fully taxed yield must beat this just to keep up with 3.7% inflation' },
+    { l:'Cash in your holdings', v: cash, s: cash ? `About ${fmt(cash*(bill.at - sav.at)/100)}/yr more after tax in T-bills than in average savings` : 'Add cash holdings on the Portfolio page' },
+    { l:'Best fully safe real yield', text: rows.filter(r => r.safe.startsWith('U.S.')).sort((a, b) => b.rl - a.rl)[0].n.replace(/ note| bond$/, ''), s:'Highest after tax and inflation among U.S. government options' }
+  ]);
+  $('#tdSafe').innerHTML = tbl(['Option', 'Yield', 'Taxed by', 'After your taxes', 'After tax and 3.7% inflation', 'Access', 'Backed by', 'As of'], rows.map(r => Object.assign([`<b>${r.n}</b>`, r.real ? `${r.y.toFixed(2)}% + CPI` : r.y.toFixed(2) + '%', r.tx === 'all' ? 'Federal + state' : r.tx === 'fed' ? 'Federal only' : r.tx === 'fedDef' ? 'Federal only, deferred to cashing in' : 'Federal + state, deferred to withdrawal', r.at.toFixed(2) + '%', `<span class="${r.rl < 0 ? 'neg' : 'pos'}">${(r.rl > 0 ? '+' : '') + r.rl.toFixed(2)}%</span>`, r.acc, r.safe, `<span class="small muted">${r.d}</span>`], { _hl: r === bill })), [1, 3, 4]);
+  chart('chTdSafe', { type:'bar', data:{ labels: rows.map(r => r.n.replace(', national average', ' (avg)').replace('Top nationally available CD', 'Top CD').replace(/ note| bond$/, '').replace('Series I savings', 'I bond').replace('5-year fixed annuity (MYGA)', '5-yr MYGA')), datasets:[ bar('After tax and inflation', rows.map(r => +r.rl.toFixed(2)), rows.map(r => r.rl < 0 ? c.ss : c.roth)) ] },
+    options: (() => { const o = baseOpts({ xType:'category', legend:false, tip: v => v.toFixed(2) + '%' }); o.indexAxis = 'y'; o.scales.y = { type:'category', grid:{display:false}, ticks:{color:c.muted} }; o.scales.x = { grid:{color:c.grid}, ticks:{ color:c.muted, callback: v => v + '%' } }; return o; })() });
+  const out = [];
+  out.push(insight('warn', 'BANK CASH', `The average savings account (0.39%) and 1-year CD (2.15%) lose <b>${Math.abs(sav.rl).toFixed(1)}%</b> and ${Math.abs(rows[1].rl).toFixed(1)}% a year to taxes and inflation. Check what your bank and brokerage sweep actually pay; many still pay near the average.`));
+  out.push(insight('acc', 'T-BILLS', `Three-month bills paid about 4.3% before the December 9 hike and skip state tax${st ? ` (worth ${pct(st,1)} to you)` : ''}. Buy at TreasuryDirect or a brokerage, or use a Treasury money-market fund for same-day access.`));
+  out.push(insight('acc', 'LOCK IN', `A 5-year MYGA at 6.30% is ${(myga.y - t5).toFixed(2)} points above the 5-year Treasury (${t5}% on Dec 1) and defers tax, but it is backed by an insurer and a state guaranty fund (often $250,000), not the government. Spread large amounts across insurers and match the term to when you need the money.`));
+  out.push(insight('', 'INFLATION-PROOF', 'TIPS and I bonds are the only options here whose value rises with prices. With the I bond fixed rate at 1.40% and 10-year TIPS paying 2.86% above inflation, both are near their best levels since 2006–2008. I bonds are limited to $10,000 per person a year.'));
+  out.push(insight('', 'RATES ARE RISING', 'Fed officials signaled more increases in 2027, so short terms (bills, 1-year CDs) re-price upward if they hike again; longer terms lock today\'s rate if they do not. A ladder of 1- to 5-year maturities splits the difference.'));
+  $('#tdSafeOut').innerHTML = out.join('');
+}
+function renderScorecard(){
+  const c = COL(), col = { stock: c.pre, bond: c.tax, cash: c.muted, alt: c.ss };
+  chart('chTdScore', { type:'bar', data:{ labels: SCORE.map(x => x.n), datasets:[ bar('2026 so far', SCORE.map(x => x.r), SCORE.map(x => x.r < 0 ? c.ss : col[x.k])) ] },
+    options: (() => { const o = baseOpts({ xType:'category', legend:false, tip: v => (v > 0 ? '+' : '') + v + '%' }); o.indexAxis = 'y'; o.scales.y = { type:'category', grid:{display:false}, ticks:{color:c.muted} }; o.scales.x = { grid:{color:c.grid}, ticks:{ color:c.muted, callback: v => v + '%' } }; return o; })() });
+  $('#tdScore').innerHTML = tbl(['Asset', '2026 so far', 'As of'], SCORE.map(x => [x.n, `<span class="${x.r < 0 ? 'neg' : 'pos'}">${(x.r > 0 ? '+' : '') + x.r}%</span>`, `<span class="small muted">${x.d}</span>`]), [1]);
+  const H = S.holdings || [], tot = H.reduce((a, h) => a + +h.v, 0) || 1;
+  const kind = h => h.t === 'balanced' ? null : ((ASSET_T[h.t] || {}).k || 'stock');
+  let stk = 0, bnd = 0, csh = 0; H.forEach(h => { const v = +h.v; if (h.t === 'balanced'){ stk += v*.55; bnd += v*.45; } else { const k = kind(h); if (k === 'stock') stk += v; else if (k === 'cash') csh += v; else bnd += v; } });
+  // back out where the mix stood Jan 1 with 2026 returns: stocks ~+6%, bonds ~-0.5%, cash ~+3.6%
+  const s0 = stk/1.06, b0 = bnd/0.995, c0 = csh/1.036, t0 = s0 + b0 + c0 || 1, drift = (stk/tot - s0/t0)*100;
+  kpis('tdMixK', [
+    { l:'Stocks in your holdings', text: pct(stk/tot, 0), s:`${fmtK(stk)}; about ${pct(s0/t0,0)} on Jan 1 at 2026 returns`, bar: stk/tot },
+    { l:'Bonds', text: pct(bnd/tot, 0), s: fmtK(bnd), bar: bnd/tot },
+    { l:'Cash', text: pct(csh/tot, 0), s: fmtK(csh), bar: csh/tot },
+    { l:'Drift this year', text: (drift >= 0 ? '+' : '') + drift.toFixed(1) + ' pts', s:'Stock share change from market moves alone', pill: Math.abs(drift) >= 5 ? ['warn', 'Rebalance'] : ['good', 'Within 5 pts'] }
+  ]);
+  const a0 = ageOn(S.birth), out = [];
+  out.push(insight(Math.abs(drift) >= 5 ? 'warn' : 'good', 'DRIFT', `A modest year for stocks (+6–7% for U.S. large caps) moved your stock share about ${Math.abs(drift).toFixed(1)} points. ${Math.abs(drift) >= 5 ? 'That is past the common 5-point band; rebalance back to target.' : 'That is inside the common 5-point band, so no trade is needed just for drift.'}`));
+  out.push(insight('acc', 'WHERE TO TRADE', 'Rebalance inside IRAs, 401(k)s and Roth accounts first: no tax on the trades. In taxable accounts, steer new cash, dividends and any RMD toward the underweight side instead of selling winners.'));
+  out.push(insight('warn', 'TAX LOSSES', 'Gold (about −15%) and bitcoin (about −47%) are 2026\'s losers. A loss sold by <b>Thursday, December 31</b> offsets gains and up to $3,000 of ordinary income, with the rest carried forward. Do not buy the same or a "substantially identical" fund within 30 days before or after (wash-sale rule; a similar but different fund is fine). Bitcoin held directly has not been covered by the wash-sale rule, but check for any 2026 change, and treat bitcoin ETFs as securities.'));
+  out.push(insight('', '0% GAINS', `If your 2026 taxable income stays under $98,900 (joint) or $49,450 (single), long-term gains are taxed at 0% federally. Selling winners up to that line and buying them back resets your cost basis tax-free; the wash-sale rule does not apply to gains.`));
+  if (a0 >= 70) out.push(insight('acc', 'RMD + QCD', `At ${a0}, take any remaining 2026 RMD by December 31. From age 70½, a qualified charitable distribution (up to $111,000 in 2026) counts toward the RMD and stays out of income; ask the custodian to send it now so it clears this year.`));
+  out.push(insight('', 'DEADLINE', 'December 31, 2026 is a Thursday and the last trading day of the year. Trades settle the next business day (T+1), but the trade date decides the tax year for sales. Markets close early (1 p.m. ET) on Thursday, December 24 and are closed Friday, December 25.'));
+  $('#tdScoreOut').innerHTML = out.join('');
+}
 function renderPlaybook(){
   const r = PLAN.rows.find(x => x.year === 2027), el = $('#tdPlay'); if (!el) return;
   if (!r){ el.innerHTML = '<p class="muted">Your plan has no 2027 row.</p>'; $('#tdPlayK').innerHTML = ''; return; }
@@ -5290,7 +5451,7 @@ function renderPlaybook(){
   const oldest = Math.max(age, spA || 0), working = age < S.retireAge;
   const br = T.br[fil]; let top = Infinity, rate = .37, next = .37;
   for (let i = 0; i < br.length; i++){ if (t.taxableOrd <= br[i][0]*k){ top = br[i][0]*k; rate = br[i][1]; next = (br[i+1] || br[i])[1]; break; } }
-  const room = Math.max(0, top - t.taxableOrd);
+  const room = Math.max(0, top - t.taxableOrd); TD_FED = rate;
   const lt0 = T.lt[fil][0]*k - (t.taxableOrd + t.taxableLT);
   const irTh = T.irmaa[fil].map(x => x*k), magi = t.agi; let irT = 0; irTh.forEach(x => { if (magi > x) irT++; });
   const ssAll = r.ss + r.ssSp, n65 = (age >= 65 ? 1 : 0) + (mfj && spA >= 65 ? 1 : 0);
@@ -5477,7 +5638,8 @@ function renderOutlook(){
   $('#olFedOut').innerHTML = [
     insight('acc', 'WHERE RATES ARE', 'The Fed raised its target to <b>4.00–4.25%</b> on December 9 (vote 12–0), its second increase of 2026. Interest on reserves is 4.15% and the discount rate 4.25%.'),
     insight('warn', '2027 PATH', `Officials' median projection puts the rate at <b>4.6%</b> at the end of 2027 (4.1% in September), and futures price about two more increases. Plan on cash near 4% and 30-year mortgages above 7% for most of 2027${+S.infl < 3.2 ? `; your ${S.infl}% inflation assumption is below the 3.7% November reading` : ''}.`),
-    insight('', 'WHAT TO DO', 'Lock part of essential income into a MYGA, SPIA or TIPS ladder while yields are high; keep bond funds short to intermediate; refinance only if a cut cycle starts.')
+    insight('warn', 'FED SPEAKERS', 'New York Fed President John Williams, a permanent voter, said December 15 that higher borrowing costs will likely be needed in 2027 and that inflation will take longer to fall; on December 18 he said AI-driven demand calls for "somewhat higher" rates. Markets broadly expect an increase at the <b>January 26–27</b> meeting.'),
+    insight('', 'WHAT TO DO', 'Lock part of essential income into a MYGA, SPIA or TIPS ladder while yields are high; keep bond funds short to intermediate; refinance only if a cut cycle starts. See "Where safe money earns today" on Rates &amp; rules today for after-tax yields.')
   ].join('');
   $('#olRates').innerHTML = tbl(['If the Fed…', 'Cash, CDs, money market', 'Bonds you own', 'Annuities and TIPS', 'Mortgage, HELOC, HECM', 'Stocks'], [
     ['<b>Raises rates</b>', '<span style="color:var(--good)">Yields rise within weeks</span>', '<span style="color:var(--bad)">Prices fall</span>; new bonds pay more', '<span style="color:var(--good)">More income per dollar</span>', '<span style="color:var(--bad)">Costlier; HECM limits shrink</span>', 'Often weaker, especially growth stocks'],
