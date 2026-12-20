@@ -80,7 +80,7 @@ const BAD=/\bNaN\b|undefined|Infinity|\$-?NaN|\[object Object\]/;
  ok(K.bd21&&K.bd10&&K.bdOrder,"2-1 and 1-0 buydown cost = payment differences; payments step up yearly");
  ok(K.occ.join()==="Principal residence,Second home,Investment property,false","occupancy classifier: primary / second home / 2-unit rental = investment, VA not eligible ("+K.occ.join(", ")+")");
  ok(K.io[0]===2500&&K.io[1],"interest-only $500k @ 6% = $2,500, then amortizes over the remaining 20 years");ok(K.ctp[0]===600000&&K.ctp[1],"construction loan = 80% × $750k cost = $600,000, fully drawn at completion");
- ok(K.blend3,"1st + 2nd tool returns three options with an APR for the fixed second");ok(K.calhfa.join()==="16800,0,1","CalHFA: 3.5% × lesser of price/appraisal ($480k) = $16,800; one open ⚑ item");
+ ok(K.blend3,"1st + 2nd tool returns three options with an APR for the fixed second");ok(K.calhfa.join()==="16800,0,0","CalHFA: 3.5% × lesser of price/appraisal ($480k) = $16,800; no open items (no sales-price limit since 2020)");
  /* sources & compliance text on every tab */
  const C2=await p.evaluate(TABS=>TABS.map(id=>{const t=ADV_T.find(x=>x.id===id);let h="";try{h=t.o(advS(id))}catch(e){h="ERR "+e.message}return{id,src:/lx-src/.test(h)||id==="onepage",verify:/[Vv]erify against the current guide/.test(h)||id==="onepage",nm:id!=="onepage"||(/NMLS 2449246/.test(h)&&/Equal Housing/.test(h)&&/DRAFT/.test(h))}}),TABS);
  C2.forEach(c=>ok(c.src&&c.verify&&c.nm,`${c.id}: cites sources + "verify against the current guide/AE"${c.id==="onepage"?" + NMLS, Equal Housing, DRAFT":""}`));
