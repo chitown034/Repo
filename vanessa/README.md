@@ -254,6 +254,20 @@ Operate → ⭐ 7-Star Client Journey: every client tracked Lead → Consult →
 - **Loan Limits page** (app56). **Loan Step Automation Engine + Daily Automation Stack** (app62): 40 steps each with trigger/automation/owner/gate/SLA; file tracker fires automations; one-button daily stack.
 - Seats +16, runbooks +15, playbooks +6, agent tools +20. Coverage grid: 89 processes, 100% owned.
 
+## v156 — 2026-12-20 — Loan Advisor: 23 more tools, Factors Driving Rates, data refresh
+- **New Loan Advisor tabs** (app107–app111; each lists its sources with "verify against current guide/AE"; ⚑ marks an editable placeholder that could not be verified from a primary source):
+  - Programs & Qualifying: Max Purchase Price by Program, Cash-to-Close Estimator, Seller Concession Limits, Self-Employed & Rental Income, DSCR Investor Qualifier, 203(k) / HomeStyle ARV, VA Entitlement & Second VA Loan, VA Residual Income, Student-Loan Payment Rules, California Escrow Estimator (Prop 13, supplemental bills, Reg X cushion), CalHFA / DPA Checklist (all CalHFA figures ⚑ — calhfa.ca.gov was not reachable), Occupancy Classifier, Construction-to-Perm & Interest-Only.
+  - Refi & Equity Tests: 1st + 2nd Blended Rate, PMI / MIP Removal Planner, VA IRRRL Test (36-month recoupment excludes the funding fee, escrow and prepaids per VA Circular 26-19-22; comparison-statement figure shown separately), FHA Streamline Test, Assumable Loan + Gap Second.
+  - Rate & Lock: Lock vs Float · Extension Cost, ARM Cap Structures, Seller Credit: Buydown vs Price Cut, **Factors Driving Rates** (rate = 10-yr + spread from the MARKET snapshot; spread split with a current-coupon MBS input; historical spread averages calculated from PMMS and Treasury par yields; 12 driver cards with value, date and next release; sensitivity simulator; what-to-watch calendar; DRAFT client explainer — illustrative averages, not a quote; no forecasts).
+  - Index: One-Page Client Summary (DRAFT, NMLS and Equal Housing lines).
+- Rates show APR where relevant and are marked illustrative, not a quote. No compensation is shown or used. Tax and legal items say consult CPA/attorney.
+- Registered in Coverage ("beyond the book"), global search ("/") and ⌘K; cross-link banners on Calculators, VA, VA Guaranty, Refi and Assistance; AI tools adv_irrrl_test, adv_pmi_removal, adv_max_price, adv_seller_concessions, adv_dscr, adv_va_entitlement, adv_student_loan_rules.
+- A non-QM finder was not added: the Niche & Non-QM Studio program matcher (#nonqm) already does it; Coverage links to it.
+- `ADV.armPath` (app105) is unchanged; the new caps path helper is `ADV.capPath`.
+- Data refresh (branch data-refresh-20261220) merged. Y2027: H.R. 9237 cleared Congress Dec 16, 2026 (govinfo bill status, updated Dec 17); not yet law, so it stays unverified until congress.gov confirms it.
+- Tests: `tests/loanadv2.test.js` (every new tab: renders, no errors, blank/zero/negative inputs, known answers, search routes, 390px).
+- **Publishing note:** live v155 carried an inline copy of the Steve/Vanessa photo and voice constants at the top of the main script as well as the `data/*.js` files, which redeclared them and stopped the main script. The v156 publish removes the inline copy; the `data/` files supply the same values.
+
 ## v155 — 2026-12-20 — Health sweep fixes
 - **Agent Partner Intel (app99):** importing data (JSON or CSV) while the fictional demo was on reset the alert states to empty and then saved only the imported ones, which could wipe your saved Done/Snoozed alerts. Leaving the demo now reloads the saved alert states first (`savedAlerts()`, same as the standalone page) and merges imported ones in without deleting any. Test: `tests/agentintel.test.js` (local and db modes).
 - **Sweep** (`scripts/health-sweep.js`): every page and every tab (all 42 Loan Advisor tabs, all Wealth Lab tools, Agent Partner Intel) at 1280px light and 390px dark — page/console errors, visible NaN/undefined/[object Object]/Infinity, empty cards and charts, broken `#` links, sideways scroll on phones. No errors or bad values were found. Fixed:
