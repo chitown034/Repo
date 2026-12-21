@@ -411,3 +411,20 @@ Operate → ⭐ 7-Star Client Journey: every client tracked Lead → Consult →
 ## v92–v93 — 2026-10-26
 - **Lender Match Pro:** per-column lender drop-downs in the side-by-side (swap any lender in, add/remove columns, reset to top 10) (app63).
 - **SkySlope Forms Map** (app64 + carfdeep1-4): all 548 forms mapped to library, base group, category, transaction types, stage, required status, signer, loan step, journey stage and deadline driver; field-by-field walkthroughs for all 314 form groups; package builder by transaction type + stage (→ Board / Word); forms-by-loan-step; form finder from document text (Document Screener hook); entering a loan step adds its forms checklist; agent tools car_form_lookup / forms_for_step / form_package; seat Forms & Disclosure Clerk; runbook formspkg. The form library itself (CARF_*) lives only in the published page.
+
+## 2026-12-21 — Economic Reports guide: when released, how to read, what it means (app157–app159)
+
+- **app157** (data): 22 more reports, for 81 in total: KC, Richmond and Dallas Fed surveys; S&P flash PMI; Census wholesale trade, MTIS business inventories, advance economic indicators and housing vacancies; Fed SLOOS; regional CPI (LA, SF, San Diego, Riverside); CA EDD state and county (Riverside, San Diego) unemployment; C.A.R. sales; Fannie Mae ESR; NAR HAI; CoreLogic; ICE Mortgage Monitor; Realtor.com inventory; NY Fed SCE.
+  - Release rules in plain English, with times in ET and PT (`ECO.ruleTxt`, `ECO.tz`).
+  - Reading-guide templates by report kind, with per-report quirks: birth-death, CPI shelter lag, the PCE vs CPI gap, new-home-sales revisions.
+  - `ECO.trail` flags a reading hot or cool when it is more than 1 sd from the trailing average of up to 12 prior db readings (needs at least 6).
+  - Worked example from db values; the consensus is user-entered only (⚑).
+  - DRAFT talk tracks, a 19-term glossary, a release-day playbook and `ECO.find`.
+  - Reports with no verified rule show ⚑ and get no projected dates.
+- **app158** (UI, wraps `ecoBody`/`ecoCard`/`ecoBind`):
+  - a primer with a 5-step rate chain, a search box over reports and the glossary, the glossary and the playbook;
+  - a "typical release week" chart covering the next 12 months;
+  - on each card: When, a "How to read it" section, a "What it means" section, and a copyable DRAFT talk track.
+- **app159**: `adv_econ_reports` now takes `q` and `ask` (when/read/means/all). The tab also gets new search routes, a ⌘K action, a coverage entry and keywords.
+- The calendar doc gains Census 2027 confirmed dates for wholesale, MTIS, AEI and HVS (`rf/tools/build_cal.py`).
+- Tests: `tests/econguide.test.js`.
