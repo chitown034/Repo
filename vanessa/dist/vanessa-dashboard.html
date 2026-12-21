@@ -52369,6 +52369,473 @@ try{if(typeof PB_TOOLS==="function"&&!PB_TOOLS.__rvm){const t0=PB_TOOLS;const H=
   execute:async i=>{i=i||{};if(i.kind==="vafee")return R.vaFee(i);if(i.kind==="fhamip")return R.fhaMip(i);if(i.kind==="dti")return R.dti(i);return{error:"kind must be dti, vafee or fhamip"}}}];PB_TOOLS.__rvm=1}}catch(e){}
 })(window.RVM);
 
+/* app124: CMA Advisor — conference-slide tools: data + pure engine (window.CMAS), no DOM.
+   1) "Time to Cash-In on Cash-Out": debt-consolidation cash-out refinance vs keep the low-rate first, HELOC/2nd lien, paying
+      debts down directly, and cash-out with the savings redirected to principal; Monte Carlo of re-accumulating debt.
+   2) "Power of Leverage — when 3% > 10%": down payment + appreciation vs the same cash in an investment account; all-in costs
+      (interest, taxes, insurance, MI, maintenance, rent avoided, principal paydown, buy/sell costs); down-market path;
+      Monte Carlo of home appreciation vs stock returns (P10/P50/P90).
+   3) Net Worth Tiers reference: the slide's thresholds (flagged ⚑ where a primary source could not confirm them), where a client
+      falls, and a Monte Carlo "years to reach each tier" projection.
+   The concept was presented at an MBS Highway session; the math, wording and layout here are our own. No affiliation implied.
+   Seedable RNG (mulberry32 + Box–Muller) so every simulation is reproducible; defaults run 2,000 paths. */
+(function(G){
+const R={};
+/* ---------- primitives ---------- */
+R.num=(v,d=0)=>{if(v===""||v==null)return d;const x=typeof v==="number"?v:+String(v).replace(/[$,%\s]/g,"");return isFinite(x)?x:d};
+R.pos=(v,d=0)=>Math.max(0,R.num(v,d));
+R.pmt=(P,ratePct,n)=>{const r=ratePct/1200;if(!(n>0)||!(P>0))return 0;return r?P*r/(1-Math.pow(1+r,-n)):P/n};
+R.balAfter=(P,ratePct,pay,k)=>{const r=ratePct/1200;if(!r)return Math.max(0,P-pay*k);const g=Math.pow(1+r,k);return Math.max(0,P*g-pay*(g-1)/r)};
+R.nper=(B,ratePct,pay)=>{const r=ratePct/1200;if(!(B>0))return 0;if(!(pay>0))return Infinity;if(!r)return Math.ceil(B/pay);if(pay<=B*r)return Infinity;return -Math.log(1-B*r/pay)/Math.log(1+r)};
+/* APR by IRR: amount financed vs the payment stream (prepaid finance charges = af gap). Monthly rate ×12. */
+R.apr=(af,pay,n)=>{if(!(af>0)||!(pay>0)||!(n>0))return null;const pv=i=>i?pay*(1-Math.pow(1+i,-n))/i:pay*n;let lo=0,hi=0.05;for(let t=0;t<90;t++){const m=(lo+hi)/2;pv(m)>af?lo=m:hi=m}return(lo+hi)/2*1200};
+/* seedable RNG */
+R.rng=seed=>{let a=(R.num(seed,1)>>>0)||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+R.normal=rand=>{let u=0,v=0;while(u===0)u=rand();while(v===0)v=rand();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+R.pct=(sorted,p)=>{const n=sorted.length;if(!n)return null;const x=(n-1)*p,lo=Math.floor(x),hi=Math.ceil(x),a=sorted[lo],b=sorted[hi];if(a===b||!isFinite(a)||!isFinite(b))return x-lo>0.5?b:a;return a+(b-a)*(x-lo)};
+R.bands=arr=>{const a=Float64Array.from(arr).sort();const f=[...a].filter(isFinite);return{p10:R.pct(a,.1),p50:R.pct(a,.5),p90:R.pct(a,.9),mean:f.length?f.reduce((s,x)=>s+x,0)/f.length:null}};
+R.clampPaths=n=>Math.min(20000,Math.max(100,Math.round(R.num(n,2000))||2000));
+R.SRC_NOTE="Concept presented at an MBS Highway session; math, wording and layout re-implemented independently — no affiliation or endorsement implied.";
+R.EDU="Educational, not tax/investment advice — consult a CPA/licensed advisor.";
+R.ILL="Illustrative, not a quote.";
+
+/* =====================================================================================================
+   1) CASH-IN ON CASH-OUT
+   ===================================================================================================== */
+R.cashDef=()=>({purchase:500000,yearsAgo:5,origLoan:400000,origRate:3.5,origTerm:30,value:700000,bal:362000,rate:3.5,remY:25,pi:"",ti:1034,
+ debts:[{n:"Car payments",bal:60000,pay:1500,rate:7,inc:true},{n:"Revolving (credit cards)",bal:55000,pay:2000,rate:22,inc:true},{n:"",bal:"",pay:"",rate:"",inc:true}],
+ newRate:7.25,newTerm:30,closing:3000,cap:80,prog:"conv",cashOut:0,income:15000,helRate:8.5,helTerm:15,helCost:500,redirect:100,
+ sim:{p:30,lo:50,hi:100,rate:22,payPct:3,years:10,paths:2000,seed:2026}});
+R.CAPS={conv:[80,"Conventional cash-out: 80% LTV max (1-unit primary; Fannie Eligibility Matrix — verify with AE)"],va:[90,"VA cash-out: up to 90% LTV with many lenders, 100% at some ⚑ verify with AE (VA allows up to 100% per 38 CFR 36.4306; lender overlays commonly cap at 90%)"],fha:[80,"FHA cash-out: 80% LTV (HUD 4000.1 II.A.8.d) — verify with AE"],custom:[null,"Custom LTV cap"]};
+const debtList=i=>(i.debts||[]).map(d=>({n:String(d.n||"Debt"),bal:R.pos(d.bal),pay:R.pos(d.pay),rate:R.pos(d.rate),inc:d.inc!==false})).filter(d=>d.bal>0||d.pay>0);
+/* month-by-month run of a set of loans. loans: [{bal,rate,pay}]; mode "fixed" (each loan its own payment, stops at payoff) or
+   "roll" (constant total budget; freed payments roll to the highest-rate remaining loan). Returns cumulative cost series. */
+R.run=(loans,{mode="fixed",budget=0,upfront=0,maxM=480,seriesM=360}={})=>{
+ const L=loans.map(l=>({bal:R.pos(l.bal),r:R.pos(l.rate)/1200,pay:R.pos(l.pay)})).filter(l=>l.bal>0.005);
+ let cum=upfront,int=0,paid=0,m=0;const cost=[upfront],debt=[L.reduce((s,l)=>s+l.bal,0)],out=[0];let freeM=L.length?null:0;
+ while(m<maxM&&L.some(l=>l.bal>0.005)){m++;let spend=0;
+  L.forEach(l=>{if(l.bal<=0.005)return;const i=l.bal*l.r;int+=i;cum+=i;l.bal+=i});
+  if(mode==="roll"){let avail=budget;L.forEach(l=>{if(l.bal<=0.005)return;const p=Math.min(l.pay,l.bal,avail);l.bal-=p;avail-=p;spend+=p});
+   const order=L.filter(l=>l.bal>0.005).sort((a,b)=>b.r-a.r);for(const l of order){if(avail<=0)break;const p=Math.min(avail,l.bal);l.bal-=p;avail-=p;spend+=p}}
+  else L.forEach(l=>{if(l.bal<=0.005)return;const p=Math.min(l.pay,l.bal);l.bal-=p;spend+=p});
+  paid+=spend;if(m<=seriesM){cost.push(cum);debt.push(L.reduce((s,l)=>s+Math.max(0,l.bal),0));out.push(spend)}
+  if(freeM==null&&!L.some(l=>l.bal>0.005))freeM=m}
+ while(cost.length<=seriesM){cost.push(cum);debt.push(L.reduce((s,l)=>s+Math.max(0,l.bal),0));out.push(0)}
+ const stuck=L.some(l=>l.bal>0.005);
+ return{interest:int,total:int+upfront,paid,months:stuck?Infinity:(freeM??m),cost,debt,out,stuck}};
+R.cashout=(inp={})=>{const i=Object.assign(R.cashDef(),inp);const D=debtList(i),inc=D.filter(d=>d.inc),keepD=D.filter(d=>!d.inc);
+ const origLoan=R.pos(i.origLoan),origRate=R.pos(i.origRate),origN=Math.round(R.pos(i.origTerm,30)*12);
+ const piCalc=R.pmt(origLoan,origRate,origN),pi=R.num(i.pi,0)>0?R.num(i.pi):piCalc;
+ const value=R.pos(i.value),bal=R.pos(i.bal),rate=R.pos(i.rate),ti=R.pos(i.ti);
+ const equity=value-bal,ltv=value>0?bal/value*100:null,purchase=R.pos(i.purchase),yearsAgo=R.pos(i.yearsAgo);
+ const amortBal=R.balAfter(origLoan,origRate,piCalc,Math.round(yearsAgo*12));
+ const debtPay=D.reduce((s,d)=>s+d.pay,0),incPay=inc.reduce((s,d)=>s+d.pay,0),keepPay=keepD.reduce((s,d)=>s+d.pay,0);
+ const outflow=pi+ti+debtPay,payoff=inc.reduce((s,d)=>s+d.bal,0),closing=R.pos(i.closing),cashOut=R.pos(i.cashOut);
+ const capPct=i.prog==="custom"||R.CAPS[i.prog]==null?R.pos(i.cap,80):(R.num(i.cap,0)>0&&i.prog==="va"?R.pos(i.cap):R.CAPS[i.prog][0]);
+ const newLoan=bal+payoff+closing+cashOut,maxLoan=value*capPct/100,newRate=R.pos(i.newRate),newN=Math.round(R.pos(i.newTerm,30)*12);
+ const newPI=R.pmt(newLoan,newRate,newN),newPITI=newPI+ti,after=newPITI+keepPay,change=outflow-after;
+ const newLTV=value>0?newLoan/value*100:null,inc0=R.pos(i.income);
+ const dti={frontB:inc0?(pi+ti)/inc0*100:null,backB:inc0?outflow/inc0*100:null,frontA:inc0?newPITI/inc0*100:null,backA:inc0?after/inc0*100:null};
+ const allD=[{n:"First mortgage",bal,rate},...inc];const sb=allD.reduce((s,d)=>s+d.bal,0),blended=sb?allD.reduce((s,d)=>s+d.bal*d.rate,0)/sb:null;
+ const consBal=inc.reduce((s,d)=>s+d.bal,0),consBlend=consBal?inc.reduce((s,d)=>s+d.bal*d.rate,0)/consBal:null;
+ const apr=R.apr(newLoan-closing,newPI,newN);
+ /* scenarios (equal starting position; keepD debts run in every scenario) */
+ const mort={bal,rate,pay:pi},inD=inc.map(d=>({bal:d.bal,rate:d.rate,pay:d.pay})),kD=keepD.map(d=>({bal:d.bal,rate:d.rate,pay:d.pay}));
+ const A=R.run([mort,...inD,...kD]);
+ const A2=R.run([mort,...inD,...kD],{mode:"roll",budget:pi+debtPay});
+ const B=R.run([{bal:newLoan,rate:newRate,pay:newPI},...kD],{upfront:0});
+ const helAmt=payoff+cashOut,helRate=R.pos(i.helRate),helN=Math.round(R.pos(i.helTerm,15)*12),helCost=R.pos(i.helCost),helPI=R.pmt(helAmt,helRate,helN);
+ const C=R.run([mort,{bal:helAmt,rate:helRate,pay:helPI},...kD],{upfront:helCost});
+ const red=Math.min(100,R.pos(i.redirect))/100,extra=Math.max(0,change)*red;
+ const Dd=R.run([{bal:newLoan,rate:newRate,pay:newPI+extra},...kD]);
+ /* closing costs are financed in the new loan (counted as interest-bearing balance); when paid in cash add them up front */
+ const keepInt=A.interest,cashInt=B.interest;
+ const stretchD=payoff,stretchPI=R.pmt(stretchD,newRate,newN),stretchInt=stretchPI*newN-stretchD;
+ const schedDebtInt=R.run(inD).interest;
+ const mortPartPI=R.pmt(bal,newRate,newN),mortPartInt=mortPartPI*newN-bal,keepMortInt=R.run([mort]).interest;
+ /* what it takes to come out ahead: extra principal/month so cash-out total interest ≤ keep (as scheduled) */
+ const needFor=target=>{const f=x=>R.run([{bal:newLoan,rate:newRate,pay:newPI+x}],{maxM:480}).interest;if(f(0)<=target)return 0;let lo=0,hi=Math.max(20000,newLoan);if(f(hi)>target)return null;for(let t=0;t<50;t++){const m=(lo+hi)/2;f(m)>target?lo=m:hi=m}return hi};
+ const kDInt=R.run(kD).interest;
+ const needA=needFor(keepInt-kDInt),needA2=needFor(A2.interest-kDInt);
+ const simpleBE=change>0?closing/change:null;
+ let cross=null;for(let m=1;m<B.cost.length;m++){if(B.cost[m]>A.cost[m]){cross=m;break}}
+ return{i,D,inc,keepD,pi,piCalc,piGiven:R.num(i.pi,0)>0,value,bal,rate,ti,equity,ltv,purchase,yearsAgo,origLoan,origRate,origN,amortBal,
+  appreciation:value-purchase,debtPay,incPay,keepPay,outflow,payoff,closing,cashOut,capPct,capNote:(R.CAPS[i.prog]||R.CAPS.custom)[1],newLoan,maxLoan,capOK:newLoan<=maxLoan+0.5,
+  newRate,newN,newPI,newPITI,after,change,newLTV,dti,income:inc0,blended,consBlend,apr,
+  sc:{A,A2,B,C,D:Dd},helAmt,helRate,helN,helPI,helCost,extra,red,
+  keepInt,cashInt,stretchD,stretchPI,stretchInt,schedDebtInt,mortPartInt,keepMortInt,needA,needA2,simpleBE,cross}};
+/* Monte Carlo — re-accumulating consumer debt after a cash-out (once per path, annual hazard p). */
+R.cashSim=(inp={},opt={})=>{const c=R.cashout(inp),S=Object.assign(R.cashDef().sim,c.i.sim||{},opt);
+ const N=R.clampPaths(S.paths),rand=R.rng(S.seed),H=Math.max(1,Math.min(30,Math.round(R.pos(S.years,10)))),M=H*12;
+ const p=Math.min(1,R.pos(S.p)/100),lo=R.pos(S.lo)/100,hi=Math.max(lo,R.pos(S.hi)/100),rr=R.pos(S.rate)/1200,payPct=R.pos(S.payPct,3)/100;
+ const r1=c.newRate/1200,pay1=c.newPI+c.extra,base=c.payoff;
+ /* deterministic comparison paths at the horizon: keep as scheduled (A), keep + pay debts down with the same budget (A2), cash-out with no re-accumulation (D) */
+ const at=(s,k)=>s[k][Math.min(M,s[k].length-1)];
+ const keepCost=at(c.sc.A,"cost"),keepDebt=at(c.sc.A,"debt"),rollCost=at(c.sc.A2,"cost"),rollDebt=at(c.sc.A2,"debt"),cleanCost=at(c.sc.D,"cost"),cleanDebt=at(c.sc.D,"debt");
+ const cost=new Float64Array(N),debt=new Float64Array(N),hit=new Uint8Array(N);let worse=0,worse2=0,reacc=0;
+ for(let k=0;k<N;k++){let L=c.newLoan,int=0,re=0,rePay=0,did=false;
+  for(let m=1;m<=M;m++){
+   if(!did&&(m-1)%12===0&&rand()<p){did=true;re=base*(lo+(hi-lo)*rand());rePay=re*payPct}
+   if(L>0){const i=L*r1;int+=i;L=Math.max(0,L+i-pay1)}
+   if(re>0){const i=re*rr;int+=i;re=Math.max(0,re+i-Math.max(rePay,i+1))}}
+  cost[k]=int;debt[k]=L+re;hit[k]=did?1:0;if(did)reacc++;if(L+re>keepDebt+0.5)worse++;if(L+re>rollDebt+0.5)worse2++}
+ return{N,H,seed:S.seed,p:S.p,keepCost,keepDebt,rollCost,rollDebt,cleanCost,cleanDebt,cost:R.bands(cost),debt:R.bands(debt),pReacc:reacc/N,pWorse:worse/N,pWorse2:worse2/N,S}};
+
+/* =====================================================================================================
+   2) POWER OF LEVERAGE
+   ===================================================================================================== */
+R.levDef=()=>({price:600000,downPct:10,invRet:10,appr:3,years:1,allIn:false,rate:6.5,term:30,fees:1,taxPct:1.1,taxGrow:2,insYr:1800,miPct:0.5,
+ maintPct:1,rent:3000,rentGrow:3,buyPct:2.5,sellPct:6,downAppr:-5,sim:{hMean:3,hVol:5,sMean:10,sVol:15,paths:2000,seed:2026}});
+/* year-by-year own path for a given appreciation sequence (array of decimal rates, length ≥ N) */
+R.levPath=(i,apprSeq,N)=>{const price=R.pos(i.price),down=price*R.pos(i.downPct)/100,loan=Math.max(0,price-down),n=Math.round(R.pos(i.term,30)*12);
+ const pi=R.pmt(loan,R.pos(i.rate),n),all=!!i.allIn,buy=all?price*R.pos(i.buyPct)/100:0,sell=all?R.pos(i.sellPct)/100:0;
+ let v=price,b=loan,cumInt=0,cumPrin=0,cumTax=0,cumIns=0,cumMI=0,cumMaint=0,cumRent=0;const rows=[];
+ for(let y=1;y<=N;y++){const a=apprSeq[y-1]??apprSeq[apprSeq.length-1];
+  if(all){for(let m=0;m<12;m++){const it=b*R.pos(i.rate)/1200,pr=Math.min(b,pi-it);cumInt+=b>0?it:0;cumPrin+=b>0?pr:0;b=Math.max(0,b-pr);
+    if(b>price*0.78)cumMI+=b*R.pos(i.miPct)/1200}
+   cumTax+=price*R.pos(i.taxPct)/100*Math.pow(1+R.pos(i.taxGrow)/100,y-1);cumIns+=R.pos(i.insYr)*Math.pow(1.03,y-1);cumMaint+=v*R.pos(i.maintPct)/100;cumRent+=R.pos(i.rent)*12*Math.pow(1+R.pos(i.rentGrow)/100,y-1)}
+  v=v*(1+a);
+  const apprGain=v-price,carry=cumInt+cumTax+cumIns+cumMI+cumMaint,sellCost=v*sell;
+  const net=all?apprGain-carry+cumRent-buy-sellCost:apprGain;
+  /* principal paydown is the owner's own cash moving into equity — it is not a gain on the cash invested, but it does stay in net worth;
+     we report it separately and add it to the equity (net worth) figure, not to the return. */
+  const cashIn=down+buy,equity=v-(all?b:loan)-sellCost;
+  rows.push({y,value:v,apprGain,net,roi:cashIn?net/cashIn*100:null,ann:cashIn&&cashIn+net>0?(Math.pow((cashIn+net)/cashIn,1/y)-1)*100:null,cumInt,cumPrin,cumTax,cumIns,cumMI,cumMaint,cumRent,carry,sellCost,equity,bal:all?b:loan,cashIn})}
+ return{price,down,loan,pi,buy,rows}};
+R.leverage=(inp={})=>{const i=Object.assign(R.levDef(),inp);const N=Math.max(1,Math.min(30,Math.round(R.pos(i.years,1))));
+ const price=R.pos(i.price),down=price*R.pos(i.downPct)/100,r=R.num(i.invRet)/100,a=R.num(i.appr)/100;
+ const invProfit=down*r,homeGain=price*a,roi=down?homeGain/down*100:null,mult=down?price/down:null;
+ const base=R.levPath(i,[a],N),dn=R.levPath(i,[R.num(i.downAppr)/100],N),basic=R.levPath(Object.assign({},i,{allIn:false}),[a],N),basicDn=R.levPath(Object.assign({},i,{allIn:false}),[R.num(i.downAppr)/100],N);
+ const cashIn=base.down+base.buy,inv=[];for(let y=1;y<=N;y++)inv.push(cashIn*(Math.pow(1+r,y)-1));
+ const n=Math.round(R.pos(i.term,30)*12),apr=R.apr(base.loan-base.loan*R.pos(i.fees)/100,base.pi,n);
+ return{i,N,price,down,invRet:r*100,appr:a*100,invProfit,homeGain,roi,mult,base,dn,basic,basicDn,inv,cashIn,apr,
+  dnGain1:price*R.num(i.downAppr)/100,dnRoi1:down?price*R.num(i.downAppr)/down:null}};
+/* Monte Carlo: home appreciation ~ N(hMean,hVol), stocks ~ N(sMean,sVol), annual, floored at −95%; same cash in both. */
+R.levSim=(inp={},opt={})=>{const L=R.leverage(inp),i=L.i,S=Object.assign(R.levDef().sim,i.sim||{},opt);
+ const N=R.clampPaths(S.paths),Y=L.N,rand=R.rng(S.seed),hm=R.num(S.hMean)/100,hv=R.pos(S.hVol)/100,sm=R.num(S.sMean)/100,sv=R.pos(S.sVol)/100;
+ const hR=Array.from({length:Y},()=>new Float64Array(N)),sR=Array.from({length:Y},()=>new Float64Array(N)),hN=Array.from({length:Y},()=>new Float64Array(N)),sN=Array.from({length:Y},()=>new Float64Array(N));
+ let beat=0,loss=0;const cashIn=L.cashIn;
+ for(let k=0;k<N;k++){const seq=[];let st=cashIn;
+  for(let y=0;y<Y;y++){seq.push(Math.max(-0.95,hm+hv*R.normal(rand)));st*=1+Math.max(-0.95,sm+sv*R.normal(rand));sN[y][k]=st;sR[y][k]=cashIn?(st-cashIn)/cashIn*100:0}
+  const P=R.levPath(i,seq,Y);P.rows.forEach((r,y)=>{hR[y][k]=r.roi??0;hN[y][k]=cashIn+r.net+(i.allIn?r.cumPrin:0)});
+  if(hN[Y-1][k]>sN[Y-1][k])beat++;if(P.rows[Y-1].net<0)loss++}
+ const yb=a=>a.map(R.bands);
+ return{N,Y,seed:S.seed,S,cashIn,home:{roi:yb(hR),nw:yb(hN)},stock:{roi:yb(sR),nw:yb(sN)},pBeat:beat/N,pLoss:loss/N}};
+
+/* =====================================================================================================
+   3) NET WORTH TIERS
+   ===================================================================================================== */
+/* Values exactly as printed on the conference slide (sources shown there: "Kiplinger, NAR"). See R.NW_VERIFY. */
+R.NW_TIERS=[{top:1,v:11600000},{top:2,v:2700000},{top:5,v:1200000},{top:10,v:900000},{top:50,v:600000}];
+R.NW_VERIFY=[
+ {k:"tiers",claim:"Top 1% $11.6M · Top 2% $2.7M · Top 5% $1.2M · Top 10% $0.9M · Top 50% $0.6M",status:"flag",
+  text:"Per conference slide (Kiplinger/NAR), ⚑ unverified. The Kiplinger article could not be opened from this session (kiplinger.com is blocked here). A syndicated copy of Kiplinger's figures (Benzinga, 2024) gives Top 1% ≈ $11.6M, Top 2% $2.7M, Top 5% $1.17M and Top 10% $970,900, which matches the slide's top three tiers. The slide's Top 50% figure ($0.6M) was not found in any source and does not match the Federal Reserve's 2022 Survey of Consumer Finances, which puts median net worth for all families at $192,900. Shown as printed on the slide; do not quote as fact until checked."},
+ {k:"half",claim:"On average, half of net worth comes from home equity",status:"flag",
+  text:"Per conference slide (Kiplinger/NAR), ⚑ unverified. The Fed's 2022 SCF report says the balance sheet of middle-net-worth families \"is dominated by housing\" and puts the median net housing value of homeowners at about $201,000 (Box 3 says $200,000). It gives no single 'half of net worth' share."},
+ {k:"x44",claim:"Average homeowner net worth is 44× renter net worth",status:"partial",
+  text:"Verified for the 2016 SCF only: median net worth was $231,400 for homeowners and $5,200 for renters (2016 dollars), ≈ 44.5×. Later SCF years give different multiples: 2019 $295,500 vs $7,300 ≈ 40× and 2022 $396,200 vs $10,400 ≈ 38× (2022 dollars). These are medians, not averages. Mean net worth in 2022 was $1,530,900 for homeowners and $154,900 for renters, ≈ 10×. Say \"about 38× at the median (Fed SCF 2022)\" or cite the year."},
+ {k:"3in5",claim:"3 in 5 don't understand why buying a home is a good investment",status:"flag",
+  text:"Per conference slide (Kiplinger/NAR), ⚑ unverified. No primary survey was found for this figure. Do not quote it until the survey (publisher, year, question wording) is identified."}];
+R.NW_SRC=[["Federal Reserve — Changes in U.S. Family Finances from 2019 to 2022 (SCF, Oct 2023)","https://www.federalreserve.gov/publications/October-2023-Changes-in-US-Family-Finances-from-2019-to-2022.htm"],
+ ["Federal Reserve — Changes in U.S. Family Finances from 2013 to 2016 (SCF bulletin, Sep 2017)","https://www.federalreserve.gov/publications/files/scf17.pdf"],
+ ["Kiplinger — Are You Rich? US Net Worth Percentiles (not opened from this session ⚑)","https://www.kiplinger.com/personal-finance/605075/are-you-rich"]];
+R.SCF={y2022:{own:396200,rent:10400,ownMean:1530900,rentMean:154900,median:192900},y2019:{own:295500,rent:7300},y2016:{own:231400,rent:5200}};
+R.nwDef=()=>({nw:450000,home:700000,mort:362000,save:24000,saveGrow:3,paydown:9000,hMean:3,hVol:5,rMean:7,rVol:15,thrGrow:3,maxY:50,paths:2000,seed:2026});
+R.tierOf=nw=>{const v=R.num(nw,0);const t=R.NW_TIERS.find(x=>v>=x.v);const idx=t?R.NW_TIERS.indexOf(t):R.NW_TIERS.length;const next=idx>0?R.NW_TIERS[idx-1]:null;
+ return{tier:t||null,label:t?`Top ${t.top}%`:"Below the slide's Top 50% line",next,gap:next?next.v-v:0}};
+R.nwSim=(inp={},opt={})=>{const i=Object.assign(R.nwDef(),inp,opt);const N=R.clampPaths(i.paths),rand=R.rng(i.seed),Y=Math.max(1,Math.min(60,Math.round(R.pos(i.maxY,50))));
+ const nw0=R.num(i.nw),home0=R.pos(i.home),mort0=R.pos(i.mort),inv0=nw0-(home0-mort0),save=R.num(i.save),sg=R.num(i.saveGrow)/100,pd=R.pos(i.paydown);
+ const hm=R.num(i.hMean)/100,hv=R.pos(i.hVol)/100,rm=R.num(i.rMean)/100,rv=R.pos(i.rVol)/100,tg=R.num(i.thrGrow)/100;
+ const T=R.NW_TIERS,first=T.map(()=>new Float64Array(N).fill(Infinity)),yr=Array.from({length:Y},()=>new Float64Array(N));
+ T.forEach((t,j)=>{if(nw0>=t.v)first[j].fill(0)});
+ for(let k=0;k<N;k++){let h=home0,b=mort0,iv=inv0;
+  for(let y=1;y<=Y;y++){h*=1+Math.max(-0.95,hm+hv*R.normal(rand));b=Math.max(0,b-pd);const r=Math.max(-0.95,rm+rv*R.normal(rand));iv=iv>0?iv*(1+r):iv;iv+=save*Math.pow(1+sg,y-1);
+   const nw=iv+h-b;yr[y-1][k]=nw;const g=Math.pow(1+tg,y);
+   for(let j=0;j<T.length;j++)if(first[j][k]===Infinity&&nw>=T[j].v*g)first[j][k]=y}}
+ const tiers=T.map((t,j)=>{const a=Float64Array.from(first[j]).sort(),reach=a.filter(x=>isFinite(x)).length/N;return{top:t.top,v:t.v,p10:R.pct(a,.1),p50:R.pct(a,.5),p90:R.pct(a,.9),reach}});
+ return{N,Y,seed:i.seed,i,inv0,eq0:home0-mort0,eqShare:nw0>0?(home0-mort0)/nw0*100:null,tiers,band:yr.map(R.bands),tier:R.tierOf(nw0)}};
+
+/* =====================================================================================================
+   FORMULAS (copyable, with live numbers)
+   ===================================================================================================== */
+const $=x=>x==null||!isFinite(x)?"—":(x<0?"−":"")+"$"+Math.abs(Math.round(x)).toLocaleString("en-US");
+const $2=x=>x==null||!isFinite(x)?"—":(x<0?"−":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pc=(x,d=2)=>x==null||!isFinite(x)?"—":(+x).toFixed(d)+"%";
+const mo=x=>x==null?"—":!isFinite(x)?"never (payment ≤ interest)":Math.ceil(x)+" months ("+(Math.ceil(x)/12).toFixed(1)+" yrs)";
+R.fmt={$,$2,pc,mo};
+R.cashFx=c=>{const r=c.origRate/1200;return[
+ ["Monthly P&I (amortizing payment)","P&I = L·r / (1 − (1 + r)^−n), r = annual rate ÷ 12, n = months",`${$(c.origLoan)}·${(r).toFixed(6)} / (1 − (1 + ${(r).toFixed(6)})^−${c.origN}) = ${$2(c.piCalc)} ≈ ${$(c.piCalc)}${c.piGiven?` (you entered ${$2(c.pi)} — used instead)`:""}`],
+ ["Equity","Equity = Value − Balance",`${$(c.value)} − ${$(c.bal)} = ${$(c.equity)}`],
+ ["LTV (current)","LTV = Balance ÷ Value",`${$(c.bal)} ÷ ${$(c.value)} = ${pc(c.ltv,2)} ≈ ${pc(c.ltv,0)}`],
+ ["Amortized balance check","B_k = L(1+r)^k − P·((1+r)^k − 1)/r",`k = ${Math.round(c.yearsAgo*12)} → ${$(c.amortBal)} (slide/entered balance ${$(c.bal)}; the input balance is used)`],
+ ["Total monthly outflow","Outflow = P&I + T&I + Σ debt payments",`${$2(c.pi)} + ${$(c.ti)} + ${$(c.debtPay)} = ${$(c.outflow)}`],
+ ["New loan amount","New loan = Balance + Σ payoffs + closing costs + extra cash",`${$(c.bal)} + ${$(c.payoff)} + ${$(c.closing)} + ${$(c.cashOut)} = ${$(c.newLoan)}`],
+ ["New LTV and cap","New LTV = New loan ÷ Value; max loan = Value × cap",`${$(c.newLoan)} ÷ ${$(c.value)} = ${pc(c.newLTV,1)}; ${$(c.value)} × ${c.capPct}% = ${$(c.maxLoan)} → ${c.capOK?"within cap":"OVER cap"}`],
+ ["New P&I","P&I = L·r / (1 − (1 + r)^−n)",`${$(c.newLoan)} at ${pc(c.newRate,3)} for ${c.newN} months = ${$2(c.newPI)}`],
+ ["New PITI","PITI = new P&I + T&I",`${$2(c.newPI)} + ${$(c.ti)} = ${$(c.newPITI)}`],
+ ["Monthly cash-flow change","Δ = current outflow − (new PITI + debts not paid off)",`${$(c.outflow)} − ${$(c.after)} = ${$(c.change)}`],
+ ["DTI","Front = housing ÷ gross income; Back = all debt payments ÷ gross income",c.income?`front ${pc(c.dti.frontB,1)} → ${pc(c.dti.frontA,1)}; back ${pc(c.dti.backB,1)} → ${pc(c.dti.backA,1)} (income ${$(c.income)}/mo)`:"enter gross monthly income"],
+ ["Blended rate (all current debt)","Blended = Σ(balance × rate) ÷ Σ balance",`(${[{bal:c.bal,rate:c.rate},...c.inc].map(d=>`${$(d.bal)}×${pc(d.rate,2)}`).join(" + ")}) ÷ ${$([{bal:c.bal},...c.inc].reduce((s,d)=>s+d.bal,0))} = ${pc(c.blended,3)} vs new ${pc(c.newRate,3)}`],
+ ["APR estimate (new loan)","Solve r: Amount financed = Σ P&I/(1+r)^t, APR = 12r",`amount financed ${$(c.newLoan-c.closing)} (closing costs treated as prepaid finance charges ⚑) → APR est. ${pc(c.apr,3)}`],
+ ["Cost of stretching short-term debt","Interest = P&I × n − principal",`${$(c.stretchD)} over ${c.newN} months at ${pc(c.newRate,3)}: ${$2(c.stretchPI)} × ${c.newN} − ${$(c.stretchD)} = ${$(c.stretchInt)} vs ${$(c.schedDebtInt)} if paid as scheduled`],
+ ["Simple breakeven","Months = closing costs ÷ monthly savings",c.simpleBE!=null?`${$(c.closing)} ÷ ${$(c.change)} = ${c.simpleBE.toFixed(1)} months — cash-flow only; ignores the higher rate on the existing balance`:"no monthly savings"],
+ ["True cost crossover month","First m where cumulative interest+costs(cash-out) > cumulative interest(keep)",c.cross?`month ${c.cross}`:"cash-out never costs more within 30 years"],
+ ["To come out ahead","Find x: interest(new loan, payment P&I + x) ≤ interest(keep as scheduled)",c.needA==null?"not reachable":`x = ${$(c.needA)}/mo extra principal (you have ${$(Math.max(0,c.change))}/mo of savings)`]]};
+R.levFx=L=>{const b=L.base.rows[L.N-1],bb=L.basic.rows[L.N-1];return[
+ ["Investment profit (1 yr)","Profit = Cash × return",`${$(L.down)} × ${pc(L.invRet,1)} = ${$(L.invProfit)}`],
+ ["Down payment","Down = Price × down %",`${$(L.price)} × ${pc(R.num(L.i.downPct),1)} = ${$(L.down)}`],
+ ["Home gain (1 yr)","Gain = Price × appreciation",`${$(L.price)} × ${pc(L.appr,1)} = ${$(L.homeGain)}`],
+ ["Leverage ROI","ROI = (Price × appreciation) ÷ down payment",`${$(L.homeGain)} ÷ ${$(L.down)} = ${pc(L.roi,1)}`],
+ ["Leverage multiple","Multiple = Price ÷ down = 1 ÷ down %",`${$(L.price)} ÷ ${$(L.down)} = ${(L.mult||0).toFixed(1)}× → ${pc(L.appr,1)} × ${(L.mult||0).toFixed(1)} = ${pc(L.roi,1)}`],
+ ["Down market (1 yr)","Loss = Price × (−5%) ÷ down",`${$(L.price)} × ${pc(R.num(L.i.downAppr),1)} = ${$(L.dnGain1)} → ${pc(L.dnRoi1,1)} of the cash`],
+ [`Multi-year (year ${L.N})`,"Value_N = Price × Π(1 + a_y); Gain = Value_N − Price",`${$(L.price)} → ${$(bb.value)}; gain ${$(bb.apprGain)}; investment ${$(L.cashIn)} × ((1 + ${pc(L.invRet,1)})^${L.N} − 1) = ${$(L.inv[L.N-1])}`],
+ ["All-in net gain","Net = appreciation − (interest + taxes + insurance + MI + maintenance) + rent avoided − buy costs − selling costs",L.i.allIn?`${$(b.apprGain)} − (${$(b.cumInt)} + ${$(b.cumTax)} + ${$(b.cumIns)} + ${$(b.cumMI)} + ${$(b.cumMaint)}) + ${$(b.cumRent)} − ${$(L.base.buy)} − ${$(b.sellCost)} = ${$(b.net)}; principal paid ${$(b.cumPrin)} (your own cash, kept as equity)`:"switch on All-in to see it"],
+ ["Cash-on-cash ROI","ROI = Net ÷ (down + buy costs); annualized = (1 + ROI)^(1/N) − 1",`${$(b.net)} ÷ ${$(b.cashIn)} = ${pc(b.roi,1)}; annualized ${pc(b.ann,2)}`],
+ ["Mortgage P&I / APR",`P&I = L·r / (1 − (1 + r)^−n)`,`${$(L.base.loan)} at ${pc(R.num(L.i.rate),3)} = ${$2(L.base.pi)}/mo · APR est. ${pc(L.apr,3)} (lender fees ${pc(R.num(L.i.fees),2)} of loan ⚑)`],
+ ["Monte Carlo draws","a_y ~ Normal(μ_home, σ_home), s_y ~ Normal(μ_stock, σ_stock), floored at −95%","seeded mulberry32 + Box–Muller; percentiles P10/P50/P90 across paths"]]};
+R.nwFx=(i,r)=>[
+ ["Where the client falls","Tier = highest slide threshold ≤ net worth",`${$(R.num(i.nw))} → ${r.tier.label}${r.tier.next?`; ${$(r.tier.gap)} to Top ${r.tier.next.top}%`:""}`],
+ ["Home-equity share","Share = (Home value − mortgage) ÷ net worth",`(${$(R.num(i.home))} − ${$(R.num(i.mort))}) ÷ ${$(R.num(i.nw))} = ${pc(r.eqShare,1)}`],
+ ["Investable start","Investable = Net worth − home equity",`${$(R.num(i.nw))} − ${$(r.eq0)} = ${$(r.inv0)}`],
+ ["Yearly step","Home_y = Home_{y−1}(1 + h_y); Mortgage_y = max(0, Mortgage_{y−1} − paydown); Inv_y = Inv_{y−1}(1 + r_y) + Savings·(1 + g)^{y−1}",`h ~ N(${pc(R.num(i.hMean),1)}, ${pc(R.num(i.hVol),1)}), r ~ N(${pc(R.num(i.rMean),1)}, ${pc(R.num(i.rVol),1)}), savings ${$(R.num(i.save))}/yr growing ${pc(R.num(i.saveGrow),1)}, paydown ${$(R.num(i.paydown))}/yr`],
+ ["Net worth","NW_y = Inv_y + Home_y − Mortgage_y","per path, per year"],
+ ["Moving thresholds","Threshold_y = Threshold × (1 + t)^y",`t = ${pc(R.num(i.thrGrow),1)} ⚑ assumption (wealth thresholds rise over time)`],
+ ["Years to tier","first y with NW_y ≥ Threshold_y; P10/P50/P90 across paths",`${r.N.toLocaleString()} paths, seed ${r.seed}`]];
+R.fxText=(title,rows)=>title+"\n"+rows.map(([a,b,c])=>`• ${a}\n  ${b}\n  = ${c}`).join("\n");
+G.CMAS=R;
+})(typeof window!=="undefined"?window:globalThis);
+
+/* app125: CMA Advisor — Loan Advisor tabs for the conference-slide tools (engine: CMAS in app124):
+   cmas_cashout "Cash-In on Cash-Out", cmas_lev "Power of Leverage (3% > 10%)", cmas_nw "Net Worth Tiers".
+   Each tab has three panels: Calculator · Formulas (every formula with live numbers, copyable) · Simulations (sliders, seeded Monte Carlo).
+   Client-facing text is DRAFT and carries NMLS 2449246, PPFC NMLS 1921615, Equal Housing Opportunity, "Illustrative, not a quote",
+   APR next to any rate, and "educational, not tax/investment advice". Concept presented at an MBS Highway session; no branding copied. */
+(function(R){
+if(typeof ADV_T==="undefined"||!R)return;
+const F=R.fmt,$=F.$,$2=F.$2,pc=F.pc,mo=F.mo,N=R.num;
+const NM=typeof ADV_NMLS!=="undefined"?ADV_NMLS:"Steven Shearrill · NMLS 2449246 · Patriot Pacific Financial Corp · NMLS 1921615 · Equal Housing Opportunity";
+R.NM=NM;
+R.foot=(extra="")=>`<p class="adv-note cmas-foot"><b>${R.ILL}</b> Rates are shown with an APR estimate; your Loan Estimate governs. ${esc(R.EDU)} ${extra}<br>Never chosen or ranked by loan officer compensation (12 CFR 1026.36(e)). ${esc(R.SRC_NOTE)}<br>${esc(NM)}</p>`;
+R.FOOT_TXT=`${R.ILL} Rates shown with APR estimates; your Loan Estimate governs. ${R.EDU}\n${R.SRC_NOTE}\n${NM}`;
+try{if(typeof document!=="undefined"&&!document.getElementById("cmas_css")){const st=document.createElement("style");st.id="cmas_css";st.textContent=".cmas-tl td,.cmas-tl th{white-space:normal!important;text-align:left!important;vertical-align:top}.cmas-tl td:first-child{min-width:120px;font-weight:600}.cmas-fx td,.cmas-fx th{vertical-align:top}.cmas-fx code{white-space:normal;font-size:12px}.cmas-rg input[type=range]{width:100%;accent-color:var(--adv-navy)}@media(max-width:560px){.cmas-tl td:first-child{min-width:90px}}";document.head.appendChild(st)}}catch(e){}
+const TL=(head,rows)=>advTable(head,rows).replace('class="adv-t"','class="adv-t cmas-tl"');
+const VIEWS=[["calc","Calculator"],["fx","Formulas"],["sim","Simulations"]];
+const vbar=s=>`<div class="cmas-vbar" role="tablist" aria-label="Panels" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px">${VIEWS.map(([k,n])=>`<button type="button" role="tab" class="adv-tab ${(s.view||"calc")===k?"on":""}" data-cmv="${k}" aria-selected="${(s.view||"calc")===k}">${n}</button>`).join("")}</div>`;
+const rg=(k,label,v,min,max,step,fmt=x=>x)=>`<label class="adv-f cmas-rg"><span>${esc(label)}: <b>${esc(String(fmt(N(v))))}</b></span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${esc(String(N(v)))}" aria-label="${esc(label)}"></label>`;
+const sec=t=>`<div class="adv-sec">${esc(t)}</div>`;
+const fxBlock=(title,rows)=>{const txt=R.fxText(title,rows)+"\n\n"+R.FOOT_TXT;return`<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><b class="sp">Every formula used, with your numbers</b><button type="button" class="btn ghost sm" data-cmcopy>Copy formulas</button></div>
+ <div class="adv-tw"><table class="adv-t cmas-fx"><thead><tr><th>Step</th><th style="text-align:left">Formula</th><th style="text-align:left">With your numbers</th></tr></thead><tbody>${rows.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td style="text-align:left;white-space:normal"><code>${esc(b)}</code></td><td style="text-align:left;white-space:normal">${esc(c)}</td></tr>`).join("")}</tbody></table></div>
+ <pre class="cmas-pre" style="white-space:pre-wrap;user-select:text;font-size:12px;background:var(--adv-soft);padding:10px;border-radius:8px;max-width:100%;overflow-x:auto" tabindex="0" aria-label="Formulas as text">${esc(txt)}</pre>`};
+R.fxCopyText="";
+const bandRow=(l,b,f=$)=>`<tr><td>${l}</td><td>${f(b.p10)}</td><td>${f(b.p50)}</td><td>${f(b.p90)}</td></tr>`;
+const yrs=x=>x==null?"—":isFinite(x)?(x===0?"already there":x+" yrs"):"not within horizon";
+const timed=fn=>{const t=(typeof performance!=="undefined"?performance:Date).now();const r=fn();r.ms=Math.round((typeof performance!=="undefined"?performance:Date).now()-t);return r};
+const bind=(s,re,save)=>{$$("[data-cmv]").forEach(b=>b.onclick=()=>{s.view=b.dataset.cmv;save();re()});
+ $$("[data-cmcopy]").forEach(b=>b.onclick=()=>{const p=document.querySelector(".cmas-pre");copy(p?p.textContent:"")})};
+const yl=n=>Array.from({length:n+1},(_,i)=>"Y"+i);
+
+/* ================================= 1) CASH-IN ON CASH-OUT ================================= */
+ADV_T.push({id:"cmas_cashout",g:"CMA Advisor",n:"Cash-In on Cash-Out",kw:"cash-in on cash-out cash out refinance debt consolidation car payment revolving credit card blended rate heloc second mortgage keep 3.5% re-accumulate debt monte carlo cma advisor slide",
+ d:()=>Object.assign(R.cashDef(),{view:"calc"}),
+ f:s=>{const sim=s.view==="sim";const D=s.debts||[];return`${vbar(s)}<div class="adv-form">
+  ${sec("Today — slide example (edit any field)")}
+  ${advF("purchase","Original purchase price",s.purchase)}${advF("yearsAgo","Years ago",s.yearsAgo)}${advF("origLoan","Original loan",s.origLoan)}${advF("origRate","Original rate %",s.origRate)}${advF("origTerm","Original term (yrs)",s.origTerm)}
+  ${advF("value","Today's value",s.value)}${advF("bal","Remaining balance",s.bal)}${advF("rate","Current note rate %",s.rate)}${advF("pi","P&I (blank = computed)",s.pi,{ph:"auto"})}${advF("ti","Taxes & insurance /mo",s.ti)}${advF("income","Gross monthly income (demo ⚑)",s.income)}
+  ${sec("Debts to pay off — balances and rates are demo defaults; the slide shows payments only ⚑")}
+  ${[0,1,2].map(j=>{const d=D[j]||{};return`${advF(`debts.${j}.n`,`Debt ${j+1} name`,d.n,{t:"text"})}${sim?rg(`debts.${j}.bal`,`Debt ${j+1} balance`,d.bal,0,150000,1000,$):advF(`debts.${j}.bal`,`Debt ${j+1} balance`,d.bal)}${advF(`debts.${j}.pay`,`Debt ${j+1} payment /mo`,d.pay)}${advF(`debts.${j}.rate`,`Debt ${j+1} rate %`,d.rate)}${advF(`debts.${j}.inc`,"Pay off with cash-out",d.inc!==false,{chk:1})}`}).join("")}
+  ${sec("New loan")}
+  ${advF("prog","LTV cap",s.prog,{sel:[["conv","Conventional 80%"],["va","VA 90% (up to 100% ⚑ verify with AE)"],["fha","FHA 80%"],["custom","Custom"]]})}${s.prog==="va"||s.prog==="custom"?advF("cap","Cap % (LTV)",s.cap):""}
+  ${sim?rg("newRate","New rate %",s.newRate,4,10,0.125,x=>x.toFixed(3)+"%"):advF("newRate","New rate %",s.newRate)}${advF("newTerm","New term (yrs)",s.newTerm)}${advF("closing","Closing costs (financed)",s.closing)}${advF("cashOut","Extra cash out",s.cashOut)}
+  ${sec("Alternatives")}
+  ${advF("helRate","HELOC / 2nd rate % (demo ⚑)",s.helRate)}${advF("helTerm","2nd lien term (yrs)",s.helTerm)}${advF("helCost","2nd lien costs",s.helCost)}${sim?rg("redirect","Savings redirected to principal",s.redirect,0,100,5,x=>x+"%"):advF("redirect","Savings redirected to principal %",s.redirect)}
+  ${sim?`${sec("Monte Carlo — re-accumulating debt (assumptions ⚑, not forecasts)")}${rg("sim.p","Chance per year of running balances back up",s.sim.p,0,100,5,x=>x+"%")}${rg("sim.lo","Re-accumulated amount — low (% of debt paid off)",s.sim.lo,0,150,5,x=>x+"%")}${rg("sim.hi","Re-accumulated amount — high",s.sim.hi,0,150,5,x=>x+"%")}${advF("sim.rate","Rate on new balances %",s.sim.rate)}${advF("sim.payPct","Payment (% of new balance /mo)",s.sim.payPct)}${advF("sim.years","Horizon (yrs)",s.sim.years)}${advF("sim.paths","Paths",s.sim.paths)}${advF("sim.seed","Seed",s.sim.seed)}`:""}
+ </div>`},
+ o:s=>{const c=R.cashout(s),v=s.view||"calc";
+  if(v==="fx")return fxBlock("Cash-In on Cash-Out — formulas",R.cashFx(c))+R.foot();
+  const sc=c.sc,heAPR=R.apr(c.helAmt-c.helCost,c.helPI,c.helN);
+  const altRows=[["Keep the "+pc(c.rate,2)+" first, pay debts as scheduled",sc.A,c.pi+c.debtPay,0],["Keep the first, pay debts down directly (same "+$(c.pi+c.debtPay)+"/mo budget, highest rate first)",sc.A2,c.pi+c.debtPay,0],
+   [`HELOC / second lien ${pc(c.helRate,2)} (APR est. ${pc(heAPR,2)}) for ${$(c.helAmt)}, keep the first`,sc.C,c.pi+c.helPI+c.keepPay,c.helCost],[`Cash-out refi ${pc(c.newRate,3)} (APR est. ${pc(c.apr,3)}), minimum payment`,sc.B,c.newPI+c.keepPay,0],[`Cash-out refi + ${Math.round(c.red*100)}% of savings to principal`,sc.D,c.newPI+c.extra+c.keepPay,0]];
+  const best=Math.min(...altRows.map(r=>r[1].total));
+  if(v==="sim"){const S=timed(()=>R.cashSim(s)),Y=30,pick=a=>Array.from({length:Y+1},(_,y)=>a[Math.min(y*12,a.length-1)]);
+   return`<div class="adv-warn">Simulations use your inputs and seeded random draws. Probabilities are assumptions ⚑ you set, not forecasts. ${S.N.toLocaleString()} paths · seed ${esc(String(S.seed))} · computed in ${S.ms} ms.</div>
+   <h4 style="margin:10px 0 4px">Total cost over time — cumulative interest + costs</h4>
+   ${advLine([{name:"Keep 3.5% + pay debts as scheduled",vals:pick(sc.A.cost),color:"var(--good)"},{name:"Cash-out refi",vals:pick(sc.B.cost),color:"var(--bad)"},{name:"HELOC / 2nd lien",vals:pick(sc.C.cost),color:"var(--adv-gold)"},{name:"Cash-out + savings to principal",vals:pick(sc.D.cost),color:"var(--adv-navy)",dash:1}],yl(Y),{h:220})}
+   <h4 style="margin:10px 0 4px">Debt remaining</h4>
+   ${advLine([{name:"Keep as scheduled",vals:pick(sc.A.debt),color:"var(--good)"},{name:"Keep + pay down directly",vals:pick(sc.A2.debt),color:"var(--mut)",dash:1},{name:"Cash-out refi",vals:pick(sc.B.debt),color:"var(--bad)"},{name:"HELOC / 2nd",vals:pick(sc.C.debt),color:"var(--adv-gold)"},{name:"Cash-out + redirect",vals:pick(sc.D.debt),color:"var(--adv-navy)",dash:1}],yl(Y),{h:200})}
+   <h4 style="margin:12px 0 4px">Monte Carlo — what if balances run back up after the cash-out? (${S.H} years)</h4>
+   <div class="adv-kpis">${advK((S.pReacc*100).toFixed(1)+"%","paths that re-accumulated debt","bad")}${advK((S.pWorse*100).toFixed(1)+"%","paths ending with more total debt than keeping the "+pc(c.rate,1)+" first (as scheduled)")}${advK((S.pWorse2*100).toFixed(1)+"%","paths ending with more debt than paying debts down directly")}</div>
+   ${advTable(["At year "+S.H,"P10","P50","P90"],[["Cash-out path: interest paid (with re-accumulation)",S.cost],["Cash-out path: total debt left",S.debt]].map(([l,b])=>[l,$(b.p10),$(b.p50),$(b.p90)]))}
+   ${advTable(["Deterministic comparison at year "+S.H,"Interest + costs","Debt left"],[["Keep first, pay debts as scheduled",$(S.keepCost),$(S.keepDebt)],["Keep first, pay debts down directly",$(S.rollCost),$(S.rollDebt)],["Cash-out + redirect, no re-accumulation",$(S.cleanCost),$(S.cleanDebt)]])}
+   <p class="adv-note">Model: each year, with the chance you set, the client runs consumer balances back up once, to a random share (between your low and high) of the debt that was paid off, at the rate you set, repaid at the payment % you set. The cash-out loan keeps its payment (plus the redirected savings). Seeded, so the same inputs give the same answer.</p>${R.foot()}`}
+  /* calculator */
+  const slide=Math.round(c.pi)===1796&&Math.round(c.outflow)===6330&&c.equity===338000&&Math.round(c.ltv)===52;
+  return`<div class="adv-kpis">${advK($(c.pi),"Current P&I ("+pc(c.rate,2)+" note rate, existing loan)")}${advK($(c.outflow),"Total monthly outflow","navy")}${advK($(c.equity),"Current equity")}${advK(pc(c.ltv,0),"Current LTV")}</div>
+  <p class="sm mut">Slide example check: P&amp;I $1,796 · taxes &amp; insurance $1,034 · car $1,500 · revolving $2,000 · outflow $6,330 · equity $338,000 · LTV 52% — ${slide?"✔ reproduced":"inputs changed from the slide"}. Appreciation since purchase ${$(c.appreciation)}. The balance amortized from ${$(c.origLoan)} at ${pc(c.origRate,2)} would be about ${$(c.amortBal)} after ${c.yearsAgo} years; the entered balance is used.</p>
+  <div class="adv-kpis">${advK($(c.newLoan),"New loan amount")}${advK($(c.newPITI),`New PITI (${pc(c.newRate,3)}, APR est. ${pc(c.apr,3)})`)}${advK((c.change>=0?"+":"")+$(c.change),"Monthly cash-flow change",c.change>=0?"good":"bad")}${advK(pc(c.newLTV,1),`New LTV (cap ${c.capPct}%) ${c.capOK?"✔":"✖ over cap"}`,c.capOK?"":"bad")}</div>
+  ${c.income?advTable(["DTI","Today","After cash-out"],[["Front-end (housing)",pc(c.dti.frontB,1),pc(c.dti.frontA,1)],["Back-end (all debts)",pc(c.dti.backB,1),pc(c.dti.backA,1)]]):""}
+  ${c.capOK?"":`<div class="adv-warn">The new loan ${$(c.newLoan)} is over the ${c.capPct}% cap (${$(c.maxLoan)}). Pay off less, or bring cash.</div>`}
+  <p class="adv-note">${esc(c.capNote)}</p>
+  <h4 style="margin:14px 0 4px">The honest trade-offs, side by side</h4>
+  ${TL(["Question","Answer"],[
+   ["Blended rate of all current debt vs new rate",`${pc(c.blended,3)} blended today (consumer debts alone ${pc(c.consBlend,2)}) vs ${pc(c.newRate,3)} new — ${c.blended<c.newRate?"the new rate is HIGHER than what you pay on average today":"the new rate is lower than today's blended rate"}`],
+   ["Total interest over the remaining horizon",`Keep: ${$(c.keepInt)} (debt-free in ${mo(sc.A.months)}) · Cash-out: ${$(c.cashInt)} over ${c.newN} months`],
+   ["Cost of stretching short-term debt over "+(c.newN/12)+" years",`${$(c.stretchD)} of car/card debt at ${pc(c.newRate,3)} for ${c.newN} months costs ${$(c.stretchInt)} interest vs ${$(c.schedDebtInt)} if paid on schedule`],
+   ["Cost of re-pricing the existing first mortgage",`${$(c.bal)} moves from ${pc(c.rate,2)} to ${pc(c.newRate,3)}: ${$(c.mortPartInt)} interest over a new ${c.newN/12}-year term vs ${$(c.keepMortInt)} if kept`],
+   ["What it takes to come out ahead",c.needA==null?"Not reachable with extra principal alone at this rate.":c.needA===0?"The cash-out already costs less interest than keeping the first.":`Pay at least ${$(c.needA)}/mo extra principal on the new loan to match keeping the first as scheduled${c.needA2!=null?`; ${$(c.needA2)}/mo to match paying debts down directly`:""}. Monthly savings available: ${$(Math.max(0,c.change))}.`],
+   ["Breakeven",c.simpleBE!=null?`Simple cash-flow breakeven ${c.simpleBE.toFixed(1)} months (closing ÷ savings). True cost crossover: ${c.cross?`month ${c.cross} — from then on, cumulative interest + costs are higher than keeping the first`:"none within 30 years"}.`:"No monthly savings."]])}
+  <h4 style="margin:14px 0 4px">Alternatives</h4>
+  ${advTable(["Path","P&I + debt payments today","Upfront","Debt-free","Total interest + costs"],altRows.map(([n,r,p,u])=>[esc(n),$(p),$(u),mo(r.months),$(r.total)]),r=>"")}
+  <p class="sm">Lowest total cost: <b>${esc(altRows.find(r=>r[1].total===best)[0])}</b>. A HELOC is usually variable-rate (often interest-only during the draw) ⚑ — the fixed 2nd-lien amortization here is a simplification; verify product terms with the AE.</p>
+  <div class="adv-warn" role="note"><b>⚠ Risk: re-accumulating debt.</b> Paying off cards and a car with home equity only helps if the balances stay at zero. If the cards run back up, the client has the bigger mortgage and the debt again, and the home now secures what used to be unsecured debt. Ask about the cause of the debt, close or lower limits where sensible, and see the Simulations panel.</div>
+  ${R.foot("Tax treatment of mortgage interest on cash-out proceeds used for consumer debt is limited — consult a CPA.")}`},
+ b:bind,
+ txt:s=>{const c=R.cashout(s);return`DRAFT — Cash-in on cash-out review\nToday: P&I ${$(c.pi)} + T&I ${$(c.ti)} + debts ${$(c.debtPay)} = ${$(c.outflow)}/mo; equity ${$(c.equity)}; LTV ${pc(c.ltv,0)}\nCash-out: new loan ${$(c.newLoan)} at ${pc(c.newRate,3)} (APR est. ${pc(c.apr,3)}), PITI ${$(c.newPITI)}, change ${$(c.change)}/mo, LTV ${pc(c.newLTV,1)}\nBlended rate today ${pc(c.blended,3)} vs new ${pc(c.newRate,3)}\nTotal interest: keep ${$(c.keepInt)} · cash-out ${$(c.cashInt)} · HELOC/2nd ${$(c.sc.C.total)} · cash-out + redirect ${$(c.sc.D.total)}\nRisk: re-accumulating debt.\n${R.FOOT_TXT}`}});
+
+/* ================================= 2) POWER OF LEVERAGE ================================= */
+ADV_T.push({id:"cmas_lev",g:"CMA Advisor",n:"Power of Leverage (3% > 10%)",kw:"power of leverage 3% beats 10% down payment appreciation return on cash investment account stocks monte carlo all-in carrying costs rent avoided down market cma advisor slide",
+ d:()=>Object.assign(R.levDef(),{view:"calc"}),
+ f:s=>{const sim=s.view==="sim",a=!!s.allIn;return`${vbar(s)}<div class="adv-form">
+  ${sec("Slide example (edit any field)")}
+  ${advF("price","Home price",s.price)}${advF("downPct","Down payment %",s.downPct)}${advF("invRet","Investment account return %/yr",s.invRet)}${advF("appr","Home appreciation %/yr",s.appr)}
+  ${sim?rg("years","Years",s.years,1,30,1,x=>x+" yrs"):advF("years","Years (1–30)",s.years)}${advF("downAppr","Down-market appreciation %/yr",s.downAppr)}${advF("allIn","All-in costs (carrying, principal, buy/sell)",a,{chk:1})}
+  ${a?`${sec("All-in costs (demo defaults ⚑ — use the client's numbers)")}${advF("rate","Mortgage rate %",s.rate)}${advF("term","Term (yrs)",s.term)}${advF("fees","Lender fees % of loan (for APR)",s.fees)}${advF("taxPct","Property tax % of price",s.taxPct)}${advF("taxGrow","Tax growth %/yr",s.taxGrow)}${advF("insYr","Insurance $/yr",s.insYr)}${advF("miPct","MI %/yr (until 78% LTV)",s.miPct)}${advF("maintPct","Maintenance % of value/yr",s.maintPct)}${advF("rent","Rent avoided $/mo",s.rent)}${advF("rentGrow","Rent growth %/yr",s.rentGrow)}${advF("buyPct","Buyer closing costs % of price",s.buyPct)}${advF("sellPct","Selling costs % of value",s.sellPct)}`:""}
+  ${sim?`${sec("Monte Carlo assumptions ⚑ — assumptions, not forecasts")}${advF("sim.hMean","Home appreciation mean %",s.sim.hMean)}${advF("sim.hVol","Home volatility %",s.sim.hVol)}${advF("sim.sMean","Stock return mean %",s.sim.sMean)}${advF("sim.sVol","Stock volatility %",s.sim.sVol)}${advF("sim.paths","Paths",s.sim.paths)}${advF("sim.seed","Seed",s.sim.seed)}`:""}
+ </div>`},
+ o:s=>{const L=R.leverage(s),v=s.view||"calc",Y=L.N,b=L.base.rows,dn=L.dn.rows;
+  const edu=`<div class="adv-warn" role="note"><b>Educational only — not investment advice.</b> No guarantee of appreciation or returns; past appreciation doesn't predict future appreciation. Leverage magnifies losses as well as gains.</div>`;
+  if(v==="fx")return edu+fxBlock("Power of Leverage — formulas",R.levFx(L))+R.foot();
+  const rateLine=s.allIn?`<p class="sm">Mortgage ${$(L.base.loan)} at ${pc(N(s.rate),3)} (APR est. ${pc(L.apr,3)}), P&amp;I ${$(L.base.pi)}/mo.</p>`:"";
+  if(v==="sim"){const S=timed(()=>R.levSim(s));const hb=S.home.nw,sb=S.stock.nw,lab=Array.from({length:Y},(_,y)=>"Y"+(y+1));
+   const dnNW=dn.map(r=>L.cashIn+r.net+(s.allIn?r.cumPrin:0));
+   return edu+`<div class="adv-warn">Monte Carlo: home appreciation ~ Normal(${pc(N(S.S.hMean),1)}, ${pc(N(S.S.hVol),1)}), stocks ~ Normal(${pc(N(S.S.sMean),1)}, ${pc(N(S.S.sVol),1)}) per year — default assumptions ⚑, not forecasts. ${S.N.toLocaleString()} paths · seed ${esc(String(S.seed))} · ${S.ms} ms · ${s.allIn?"all-in costs ON":"appreciation only (all-in OFF)"}.</div>
+   ${Y>1?`<h4 style="margin:10px 0 4px">Net worth from the same ${$(S.cashIn)} — P10 / P50 / P90 bands</h4>${advLine([{name:"Home P90",vals:hb.map(x=>x.p90),color:"var(--adv-navy)",dash:1},{name:"Home P50",vals:hb.map(x=>x.p50),color:"var(--adv-navy)"},{name:"Home P10",vals:hb.map(x=>x.p10),color:"var(--adv-navy)",dash:1},{name:"Stocks P90",vals:sb.map(x=>x.p90),color:"var(--adv-gold)",dash:1},{name:"Stocks P50",vals:sb.map(x=>x.p50),color:"var(--adv-gold)"},{name:"Stocks P10",vals:sb.map(x=>x.p10),color:"var(--adv-gold)",dash:1},{name:`Down market (${pc(N(s.downAppr),0)}/yr)`,vals:dnNW,color:"var(--bad)"}],lab,{h:240})}`:"<p class='sm mut'>Set Years above 1 to see the bands over time.</p>"}
+   <div class="adv-kpis">${advK((S.pBeat*100).toFixed(1)+"%","paths where the home beat stocks at year "+Y)}${advK((S.pLoss*100).toFixed(1)+"%","paths where the home lost money at year "+Y,"bad")}</div>
+   <h4 style="margin:10px 0 4px">Distribution at year ${Y}</h4><p class="sm mut">All-in: the owner also pays principal from their own pocket each month; a renter could invest that money instead — compare net worth with that in mind.</p>
+   <table class="adv-t"><thead><tr><th></th><th>P10</th><th>P50</th><th>P90</th></tr></thead><tbody>${bandRow("Home — cash-on-cash ROI (excl. principal paid)",S.home.roi[Y-1],x=>pc(x,1))}${bandRow("Stocks — return on the same cash",S.stock.roi[Y-1],x=>pc(x,1))}${bandRow("Home — net worth from the cash (incl. principal paid"+(s.allIn?"":", n/a")+")",S.home.nw[Y-1])}${bandRow("Stocks — account value",S.stock.nw[Y-1])}</tbody></table>
+   <h4 style="margin:10px 0 4px">Year by year (deterministic, ${pc(L.appr,1)} appreciation)</h4>
+   ${advTable(["Year","Home value","Net gain","ROI on cash","Annualized","Investment gain","Down-market gain"],b.map((r,y)=>[r.y,$(r.value),$(r.net),pc(r.roi,1),pc(r.ann,1),$(L.inv[y]),$(dn[y].net)]))}
+   ${R.foot()}`}
+  return edu+`<div class="cmas-two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+   <div class="adv-k"><div class="l">Investment account</div><div class="v">${$(L.invProfit)}</div><div class="l">${$(L.down)} × ${pc(L.invRet,1)} = ${$(L.invProfit)} profit · ${pc(L.invRet,0)} on cash</div></div>
+   <div class="adv-k navy"><div class="l">Same cash as a ${pc(N(s.downPct),0)} down payment</div><div class="v">${$(L.homeGain)}</div><div class="l">${$(L.price)} × ${pc(L.appr,1)} = ${$(L.homeGain)} · ${pc(L.roi,0)} return on cash (${(L.mult||0).toFixed(0)}× leverage)</div></div>
+   <div class="adv-k bad"><div class="l">Down market (${pc(N(s.downAppr),0)})</div><div class="v">${$(L.dnGain1)}</div><div class="l">${pc(L.dnRoi1,0)} of the cash — leverage magnifies losses too</div></div></div>
+  <p class="sm mut">Slide example check: $60,000 × 10% = $6,000; $600,000 × 3% = $18,000 = 30% on $60,000 — ${Math.round(L.invProfit)===6000&&Math.round(L.homeGain)===18000&&Math.round(L.roi)===30?"✔ reproduced":"inputs changed from the slide"}. That headline ignores interest, taxes, insurance, MI, maintenance, rent you no longer pay, and buy/sell costs — switch on <b>All-in</b>.</p>
+  ${rateLine}
+  ${s.allIn?`<div class="adv-kpis">${advK($(b[Y-1].net),`All-in net gain, year ${Y}`,b[Y-1].net>=0?"good":"bad")}${advK(pc(b[Y-1].roi,1),"Cash-on-cash ROI (on "+$(L.cashIn)+")")}${advK($(b[Y-1].cumPrin),"Principal paid (your cash, kept as equity)")}${advK($(L.inv[Y-1]),"Same cash invested at "+pc(L.invRet,0))}</div>
+   ${advTable(["Through year "+Y,"Amount"],[["Appreciation",$(b[Y-1].apprGain)],["− Interest",$(b[Y-1].cumInt)],["− Property taxes",$(b[Y-1].cumTax)],["− Insurance",$(b[Y-1].cumIns)],["− Mortgage insurance",$(b[Y-1].cumMI)],["− Maintenance",$(b[Y-1].cumMaint)],["+ Rent avoided",$(b[Y-1].cumRent)],["− Buyer closing costs",$(L.base.buy)],["− Selling costs",$(b[Y-1].sellCost)],["= Net gain",$(b[Y-1].net)]])}`:""}
+  ${Y>1?`<h4 style="margin:10px 0 4px">${Y} years: gain on the same cash</h4>${advLine([{name:s.allIn?"Home (all-in)":"Home (appreciation only)",vals:[0,...b.map(r=>r.net)],color:"var(--adv-navy)"},{name:"Investment account",vals:[0,...L.inv],color:"var(--adv-gold)"},{name:`Down market ${pc(N(s.downAppr),0)}/yr`,vals:[0,...dn.map(r=>r.net)],color:"var(--bad)",dash:1}],yl(Y),{h:220})}`:`<p class="sm mut">Set Years above 1 to chart the multi-year comparison.</p>`}
+  ${R.foot()}`},
+ b:bind,
+ txt:s=>{const L=R.leverage(s),b=L.base.rows[L.N-1];return`DRAFT — Power of leverage (educational, not investment advice)\nInvestment: ${$(L.down)} × ${pc(L.invRet,1)} = ${$(L.invProfit)}\nHome: ${$(L.price)} × ${pc(L.appr,1)} = ${$(L.homeGain)} → ${pc(L.roi,0)} on ${$(L.down)}\nDown market: ${$(L.dnGain1)} (${pc(L.dnRoi1,0)})\n${s.allIn?`All-in year ${L.N}: net ${$(b.net)} (${pc(b.roi,1)}); mortgage ${pc(N(s.rate),3)} APR est. ${pc(L.apr,3)}\n`:""}No guarantee; past appreciation doesn't predict future appreciation.\n${R.FOOT_TXT}`}});
+
+/* ================================= 3) NET WORTH TIERS ================================= */
+ADV_T.push({id:"cmas_nw",g:"CMA Advisor",n:"Net Worth Tiers",kw:"net worth tiers top 1% 2% 5% 10% 50% homeowner vs renter net worth 44x 38x home equity share survey of consumer finances kiplinger nar where does your client fall years to reach cma advisor slide",
+ d:()=>Object.assign(R.nwDef(),{view:"calc"}),
+ f:s=>{const sim=s.view==="sim";return`${vbar(s)}<div class="adv-form">
+  ${sec("Where does your client fall?")}
+  ${advF("nw","Client net worth",s.nw)}${advF("home","Home value",s.home)}${advF("mort","Mortgage balance",s.mort)}
+  ${sim?`${sec("Projection inputs (assumptions ⚑, not forecasts)")}${advF("save","Savings $/yr",s.save)}${advF("saveGrow","Savings growth %/yr",s.saveGrow)}${advF("paydown","Mortgage principal paid $/yr",s.paydown)}${advF("hMean","Home appreciation mean %",s.hMean)}${advF("hVol","Home volatility %",s.hVol)}${advF("rMean","Investment return mean %",s.rMean)}${advF("rVol","Investment volatility %",s.rVol)}${advF("thrGrow","Tier thresholds grow %/yr",s.thrGrow)}${advF("maxY","Horizon (yrs)",s.maxY)}${advF("paths","Paths",s.paths)}${advF("seed","Seed",s.seed)}`:""}
+ </div>`},
+ o:s=>{const v=s.view||"calc",t=R.tierOf(s.nw),eq=N(s.home)-N(s.mort),share=N(s.nw)>0?eq/N(s.nw)*100:null;
+  if(v==="fx"){const r=R.nwSim(s,{paths:200});return fxBlock("Net Worth Tiers — formulas",R.nwFx(Object.assign(R.nwDef(),s),r))+R.foot()}
+  const ladder=`<div class="cmas-ladder" style="display:grid;gap:6px;margin:8px 0">${R.NW_TIERS.map(x=>{const on=t.tier&&t.tier.top===x.top;const w=Math.max(4,Math.log10(x.v/1e5)/Math.log10(11.6e6/1e5)*100);return`<div class="row" style="gap:8px;align-items:center"><b style="min-width:72px">Top ${x.top}%</b><div style="flex:1;min-width:0;background:var(--line);border-radius:6px;height:18px;position:relative"><div style="width:${w.toFixed(1)}%;height:100%;border-radius:6px;background:${on?"var(--good)":"var(--adv-navy)"}"></div></div><span style="min-width:84px;text-align:right">${$(x.v)} ⚑</span></div>`}).join("")}</div>`;
+  const ver=`<div class="cmas-ver" style="display:grid;gap:8px">${R.NW_VERIFY.map(x=>`<div class="card" style="padding:8px 10px;margin:0;border-left:4px solid ${x.status==="partial"?"var(--good)":"var(--adv-gold)"}"><b>${esc(x.claim)}</b> <span class="sm">— ${x.status==="partial"?"partly verified":"⚑ unverified"}</span><div class="sm" style="margin-top:4px">${esc(x.text)}</div></div>`).join("")}</div>`;
+  if(v==="sim"){const S=timed(()=>R.nwSim(s));const lab=Array.from({length:S.Y},(_,y)=>"Y"+(y+1));
+   return`<div class="adv-warn">Projection with seeded random returns — assumptions ⚑ you set, not forecasts. Thresholds are the slide's (⚑ unverified), rising ${pc(N(s.thrGrow),1)}/yr. ${S.N.toLocaleString()} paths · seed ${esc(String(S.seed))} · ${S.ms} ms.</div>
+   ${advTable(["Tier (slide ⚑)","Threshold today","P10 (faster)","P50","P90 (slower)","Paths reaching it"],S.tiers.map(x=>[`Top ${x.top}%`,$(x.v),yrs(x.p10),yrs(x.p50),yrs(x.p90),(x.reach*100).toFixed(1)+"%"]))}
+   <h4 style="margin:10px 0 4px">Net worth — P10 / P50 / P90</h4>
+   ${advLine([{name:"P90",vals:S.band.map(x=>x.p90),color:"var(--adv-navy)",dash:1},{name:"P50",vals:S.band.map(x=>x.p50),color:"var(--adv-navy)"},{name:"P10",vals:S.band.map(x=>x.p10),color:"var(--adv-navy)",dash:1},{name:"Top 10% line (rising)",vals:S.band.map((_,y)=>900000*Math.pow(1+N(s.thrGrow)/100,y+1)),color:"var(--adv-gold)",dash:1}],lab,{h:220})}
+   <p class="sm">Home equity is ${pc(S.eqShare,1)} of today's net worth; investable start ${$(S.inv0)}.</p>${R.foot()}`}
+  return`<div class="adv-kpis">${advK(esc(t.label),"Client ("+$(N(s.nw))+") on the slide's ladder","navy")}${advK(t.next?$(t.gap):"—",t.next?"to reach Top "+t.next.top+"%":"top of the ladder")}${advK(pc(share,1),"of net worth is home equity ("+$(eq)+")")}</div>
+  ${ladder}
+  <p class="adv-note">Thresholds as printed on the conference slide (sources shown there: Kiplinger, NAR) ⚑ unverified — see below. Bars use a log scale.</p>
+  <h4 style="margin:12px 0 4px">Checking the slide's figures</h4>${ver}
+  <p class="sm">Fed SCF medians — 2022: homeowners ${$(R.SCF.y2022.own)} vs renters ${$(R.SCF.y2022.rent)} (${(R.SCF.y2022.own/R.SCF.y2022.rent).toFixed(1)}×) · 2019: ${$(R.SCF.y2019.own)} vs ${$(R.SCF.y2019.rent)} (${(R.SCF.y2019.own/R.SCF.y2019.rent).toFixed(1)}×, 2022 dollars) · 2016: ${$(R.SCF.y2016.own)} vs ${$(R.SCF.y2016.rent)} (${(R.SCF.y2016.own/R.SCF.y2016.rent).toFixed(1)}×, 2016 dollars).</p>
+  <ul class="sm">${R.NW_SRC.map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul>
+  <h4 style="margin:12px 0 4px">Talk track (DRAFT)</h4>
+  <div class="card" style="padding:10px;white-space:pre-wrap;font-size:13px">${esc(R.nwTalk(s))}</div>
+  ${R.foot()}`},
+ b:bind,
+ txt:s=>R.nwTalk(s)});
+R.nwTalk=s=>{const t=R.tierOf(s.nw),eq=N(s.home)-N(s.mort),share=N(s.nw)>0?eq/N(s.nw)*100:null;return`DRAFT — talk track, not reviewed by compliance
+"For most families, the home is the biggest piece of their balance sheet. The Federal Reserve's 2022 Survey of Consumer Finances found the median homeowner's net worth was about $396,000, versus about $10,000 for renters — roughly 38 times. That's a correlation, not a promise: owners also tend to be older and earn more.
+Right now about ${share==null?"—":share.toFixed(0)+"%"} of your net worth (${$(N(s.nw))}) is home equity (${$(eq)}). On the ladder from a conference slide I'll share with you, that's ${t.label.replace("Below the slide's","below the")}${t.next?`, about ${$(t.gap)} from the next step`:""} — I'm still confirming those tier figures, so treat them as rough.
+I'm not a financial advisor. What I can do is show you how a mortgage decision affects that balance sheet, and you can take it to your CPA or advisor."
+${R.ILL} ${R.EDU}
+${NM}`};
+/* "CMA Advisor" group right after "CMA Lab" */
+try{if(!ADV_GROUPS.includes("CMA Advisor")){const i=ADV_GROUPS.indexOf("CMA Lab");ADV_GROUPS.splice(i>=0?i+1:ADV_GROUPS.length,0,"CMA Advisor")}}catch(e){}
+})(typeof CMAS!=="undefined"?CMAS:null);
+
+/* app126: CMA Advisor registration — "/" search routes, ⌘K actions, Coverage rows, an AI seat note and read-only AI tools
+   (cma_cashout, cma_leverage, cma_networth) for the conference-slide tools in app124/app125. Hooks only — guarded, idempotent. */
+(function(R){
+if(!R||typeof ADV_T==="undefined")return;
+R.TABS=["cmas_cashout","cmas_lev","cmas_nw"];
+const pre=(id,view)=>()=>{store.set("adv_tab",id);if(view){const s=advS(id);s.view=view;store.set("adv_"+id,s)}};
+try{if(typeof SEARCH_ROUTES!=="undefined"&&!SEARCH_ROUTES.__cmas){
+ [[/^(cash.?in on cash.?out|cash.?out (refi(nance)?|debt consolidation)( calculator)?|debt consolidation cash.?out|blended rate (of )?(all )?debt)/i,"cmas_cashout"],
+  [/^(re.?accumulat(e|ing) debt|cash.?out monte carlo|cash.?out simulation)/i,"cmas_cashout","sim"],
+  [/^(power of leverage|leverage (calculator|roi)|3% ?> ?10%|when 3% beats 10%|down payment leverage|home vs stocks)/i,"cmas_lev"],
+  [/^(leverage monte carlo|home vs stock(s)? simulation|appreciation vs stock returns)/i,"cmas_lev","sim"],
+  [/^(net worth tiers?|top 1% net worth|net worth percentile|homeowner (vs|versus) renter net worth|where does (my|your) client fall)/i,"cmas_nw"],
+  [/^(years to (reach )?(top|tier)|net worth projection)/i,"cmas_nw","sim"],
+  [/^(cma advisor|cma slides|cma formulas)/i,"cmas_cashout"]].forEach(([re,id,v])=>SEARCH_ROUTES.unshift([re,{hash:"loanadv",pre:pre(id,v)}]));SEARCH_ROUTES.__cmas=1}}catch(e){}
+try{if(typeof AP_ACTIONS!=="undefined"&&!AP_ACTIONS.__cmas){R.TABS.forEach(id=>{const t=ADV_T.find(x=>x.id===id);if(t&&!AP_ACTIONS.some(a=>a.t==="Loan Advisor › "+t.n))AP_ACTIONS.push({t:"Loan Advisor › "+t.n,k:"Action",run:()=>advGo(id)})});AP_ACTIONS.__cmas=1}}catch(e){}
+try{if(typeof ADV_ELITE!=="undefined")[["CMA Advisor — Cash-In on Cash-Out (debt-consolidation cash-out vs keep / HELOC / pay down; re-accumulation Monte Carlo)","cmas_cashout"],["CMA Advisor — Power of Leverage, 3% > 10% (all-in costs, down market, home vs stocks Monte Carlo)","cmas_lev"],["CMA Advisor — Net Worth Tiers (where the client falls, years-to-tier projection, figure checks)","cmas_nw"]].forEach(r=>{if(!ADV_ELITE.some(x=>x[1]===r[1]))ADV_ELITE.push(r)})}catch(e){}
+try{if(typeof AI_SEATS!=="undefined"){const L=AI_SEATS.find(a=>a.n==="Loan Advisor");if(L&&!/cma_cashout/.test(L.a||""))L.a=(L.a||"")+" · CMA Advisor tools cma_cashout, cma_leverage, cma_networth"}}catch(e){}
+try{if(typeof PB_TOOLS==="function"&&!PB_TOOLS.__cmas){const t0=PB_TOOLS,num={type:"number"},r=v=>v==null||!isFinite(v)?null:Math.round(v*100)/100;
+ const NOTE=R.ILL+" "+R.EDU+" Concept presented at an MBS Highway session; math re-implemented. DRAFT for any client use.";
+ PB_TOOLS=()=>[...t0(),
+ {name:"cma_cashout",description:"CMA Advisor 'Cash-In on Cash-Out' (read-only): debt-consolidation cash-out refinance vs keeping the low-rate first. Inputs (all optional; defaults are the conference-slide example): value, bal, rate, origLoan, origRate, origTerm, pi, ti, income, debts [{n,bal,pay,rate,inc}], newRate, newTerm, closing, cashOut, prog (conv|va|fha|custom), cap, helRate, helTerm, helCost, redirect (% of savings to principal), simulate (bool), sim {p,lo,hi,rate,payPct,years,paths,seed}. Returns new loan, PITI, APR estimate, cash-flow change, DTI, LTV, blended rate, total cost of each path and optional Monte Carlo.",
+  inputSchema:{type:"object",properties:{value:num,bal:num,rate:num,origLoan:num,origRate:num,pi:num,ti:num,income:num,debts:{type:"array",items:{type:"object"}},newRate:num,newTerm:num,closing:num,cashOut:num,prog:{type:"string"},cap:num,helRate:num,helTerm:num,helCost:num,redirect:num,simulate:{type:"boolean"},sim:{type:"object"}}},
+  execute:async i=>{i=i||{};const x=Object.assign({},i);if(i.sim)x.sim=Object.assign(R.cashDef().sim,i.sim);const c=R.cashout(x);const P=k=>({totalInterestAndCosts:r(c.sc[k].total),debtFreeMonths:isFinite(c.sc[k].months)?c.sc[k].months:null});
+   const o={currentPI:r(c.pi),outflow:r(c.outflow),equity:r(c.equity),ltv:r(c.ltv),newLoan:r(c.newLoan),newPI:r(c.newPI),newPITI:r(c.newPITI),aprEstimate:r(c.apr),monthlyChange:r(c.change),newLTV:r(c.newLTV),capPct:c.capPct,withinCap:c.capOK,dti:{frontBefore:r(c.dti.frontB),backBefore:r(c.dti.backB),frontAfter:r(c.dti.frontA),backAfter:r(c.dti.backA)},blendedRate:r(c.blended),newRate:c.newRate,
+    paths:{keepAsScheduled:P("A"),keepPayDownDirectly:P("A2"),helocOrSecond:P("C"),cashOut:P("B"),cashOutRedirect:P("D")},stretchInterest:r(c.stretchInt),extraPrincipalToComeOutAhead:r(c.needA),simpleBreakevenMonths:r(c.simpleBE),costCrossoverMonth:c.cross,risk:"Re-accumulating debt erases the benefit and leaves a larger mortgage.",note:NOTE};
+   if(i.simulate){const S=R.cashSim(x);o.monteCarlo={paths:S.N,seed:S.seed,years:S.H,pReaccumulate:r(S.pReacc),pMoreDebtThanKeep:r(S.pWorse),pMoreDebtThanPayDown:r(S.pWorse2),interestP10P50P90:[r(S.cost.p10),r(S.cost.p50),r(S.cost.p90)],debtP10P50P90:[r(S.debt.p10),r(S.debt.p50),r(S.debt.p90)]}}return o}},
+ {name:"cma_leverage",description:"CMA Advisor 'Power of Leverage — when 3% > 10%' (read-only, educational, not investment advice). Inputs: price, downPct, invRet, appr, years (1–30), allIn (bool) with rate, term, fees, taxPct, insYr, miPct, maintPct, rent, rentGrow, buyPct, sellPct; downAppr; simulate (bool) with sim {hMean,hVol,sMean,sVol,paths,seed}. Returns investment profit, home gain, ROI on cash, down-market result, all-in year-N net and optional Monte Carlo P10/P50/P90.",
+  inputSchema:{type:"object",properties:{price:num,downPct:num,invRet:num,appr:num,years:num,allIn:{type:"boolean"},rate:num,rent:num,downAppr:num,simulate:{type:"boolean"},sim:{type:"object"}}},
+  execute:async i=>{i=i||{};const x=Object.assign({},i);if(i.sim)x.sim=Object.assign(R.levDef().sim,i.sim);const L=R.leverage(x),b=L.base.rows[L.N-1];const o={down:r(L.down),investmentProfit1yr:r(L.invProfit),homeGain1yr:r(L.homeGain),roiOnCash1yr:r(L.roi),downMarket1yr:{gain:r(L.dnGain1),roi:r(L.dnRoi1)},years:L.N,yearN:{net:r(b.net),roi:r(b.roi),annualized:r(b.ann),principalPaid:r(b.cumPrin)},investmentGainYearN:r(L.inv[L.N-1]),mortgageAPRestimate:x.allIn?r(L.apr):null,note:"Educational only — no guarantee; past appreciation doesn't predict future. "+NOTE};
+   if(i.simulate){const S=R.levSim(x),Y=S.Y-1;o.monteCarlo={paths:S.N,seed:S.seed,homeROI:[r(S.home.roi[Y].p10),r(S.home.roi[Y].p50),r(S.home.roi[Y].p90)],stockROI:[r(S.stock.roi[Y].p10),r(S.stock.roi[Y].p50),r(S.stock.roi[Y].p90)],pHomeBeatsStocks:r(S.pBeat),pHomeLoss:r(S.pLoss),assumptions:"default means/volatilities are assumptions ⚑, not forecasts"}}return o}},
+ {name:"cma_networth",description:"CMA Advisor Net Worth Tiers (read-only): where a net worth falls on the conference slide's ladder (Top 1% $11.6M … Top 50% $0.6M — ⚑ unverified, see figureChecks), the home-equity share, and optionally a Monte Carlo of years to reach each tier. Inputs: nw, home, mort, simulate (bool), save, saveGrow, paydown, hMean, hVol, rMean, rVol, thrGrow, maxY, paths, seed.",
+  inputSchema:{type:"object",properties:{nw:num,home:num,mort:num,simulate:{type:"boolean"},save:num,paydown:num,hMean:num,rMean:num,paths:num,seed:num}},
+  execute:async i=>{i=i||{};const x=Object.assign(R.nwDef(),i),t=R.tierOf(x.nw);const o={tier:t.label,nextTier:t.next?"Top "+t.next.top+"%":null,gapToNext:r(t.gap),homeEquityShare:x.nw>0?r((x.home-x.mort)/x.nw*100):null,figureChecks:R.NW_VERIFY.map(v=>({claim:v.claim,status:v.status==="partial"?"partly verified":"unverified ⚑",detail:v.text})),sources:R.NW_SRC.map(s=>s[1]),note:NOTE};
+   if(i.simulate){const S=R.nwSim(x);o.yearsToTier=S.tiers.map(z=>({tier:"Top "+z.top+"%",p10:isFinite(z.p10)?z.p10:null,p50:isFinite(z.p50)?z.p50:null,p90:isFinite(z.p90)?z.p90:null,reach:r(z.reach)}));o.paths=S.N;o.seed=S.seed}return o}}];PB_TOOLS.__cmas=1}}catch(e){}
+})(typeof CMAS!=="undefined"?CMAS:null);
+
+/* app127: CMA area integration for the CMA Advisor tools (app124–app126). Adds an "Advisor tools" tab and section to the CMA
+   member-library view (#cma-view, when the page has it), a banner on the CMA Course Hub page (PAGE.cmahub, when present), and
+   cross-links from the CMA Lab tabs. Everything is guarded: on a build without those views it does nothing. No branding copied. */
+(function(R){
+if(!R||typeof ADV_T==="undefined")return;
+const TOOLS=[["cmas_cashout","Time to Cash-In on Cash-Out","Debt-consolidation cash-out refi on the slide example ($500k bought 5 yrs ago, $700k today, $362k at 3.5%, $6,330/mo outflow): new loan, PITI, cash flow, DTI, LTV — and the honest trade-offs: blended rate, total interest, stretching short-term debt, HELOC/2nd and pay-down alternatives, re-accumulation risk."],
+ ["cmas_lev","Power of Leverage — when 3% > 10%","$60,000 at 10% = $6,000 vs the same $60,000 down on $600,000 at 3% = $18,000 (30% on cash). All-in toggle (carrying costs, rent avoided, principal, buy/sell costs), down-market path, home-vs-stocks Monte Carlo."],
+ ["cmas_nw","Net Worth Tiers","The slide's net-worth ladder with each figure checked against the Fed's Survey of Consumer Finances (⚑ where unverified), where your client falls, years-to-tier projection and a DRAFT talk track."]];
+R.open=(id,view)=>{try{const s=advS(id);s.view=view||"calc";store.set("adv_"+id,s)}catch(e){}
+ const v=document.getElementById("cma-view");if(v&&v.classList.contains("on")){v.classList.remove("on");document.querySelectorAll("main .cma-hid").forEach(c=>c.classList.remove("cma-hid"));document.querySelectorAll("nav button[data-cma]").forEach(b=>b.classList.remove("on"))}
+ advGo(id)};
+const btns=id=>[["calc","Calculator"],["fx","Formulas"],["sim","Simulations"]].map(([v,n])=>`<button type="button" class="btn ${v==="calc"?"":"ghost "}sm" data-cmasgo="${id}" data-cmasv="${v}">${n}</button>`).join("");
+const wire=root=>root.querySelectorAll("[data-cmasgo]").forEach(b=>{if(b.__c)return;b.__c=1;b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();R.open(b.dataset.cmasgo,b.dataset.cmasv)})});
+R.cmaSection=()=>`<div class="cma-sec cmas-sec" data-g="advtools"><h3>CMA Advisor tools — formulas &amp; simulations</h3><p class="cma-blurb">Calculators built from conference slides (concept presented at an MBS Highway session; our own math and layout). Each one has a Calculator, a Formulas panel with every formula and your numbers, and seeded Simulations. Educational, illustrative, not a quote.</p><div class="cma-gridc">${TOOLS.map(([id,n,d])=>`<div class="cma-card" data-q="${esc((n+" "+d+" cma advisor formulas simulations").toLowerCase())}"><h4>${esc(n)}</h4><p>${esc(d)}</p><div class="cma-links" style="justify-content:flex-start;flex-wrap:wrap;gap:6px">${btns(id)}</div></div>`).join("")}</div></div>`;
+/* 1) CMA member-library view (built by a separate inline script on the published page) */
+function enhanceView(){const view=document.getElementById("cma-view");if(!view)return false;if(view.querySelector(".cmas-sec"))return true;
+ const tabs=view.querySelector("#cma-tabs");if(tabs&&!tabs.querySelector('[data-t="advtools"]'))tabs.insertAdjacentHTML("beforeend",'<button type="button" data-t="advtools">Advisor Tools</button>');
+ const hero=view.querySelector(".cma-hero");const html=R.cmaSection();
+ if(tabs)tabs.insertAdjacentHTML("afterend",html);else if(hero)hero.insertAdjacentHTML("afterend",html);else view.insertAdjacentHTML("afterbegin",html);
+ wire(view);return true}
+R.enhanceView=enhanceView;
+try{if(typeof document!=="undefined"&&!window.__cmasView){window.__cmasView=1;let n=0;const tick=setInterval(()=>{if(enhanceView()||++n>120)clearInterval(tick)},500);window.addEventListener("load",()=>setTimeout(enhanceView,300))}}catch(e){}
+/* 2) CMA Course Hub page */
+R.banner=()=>`<div class="card cmas-banner" style="padding:8px 12px;border-left:4px solid var(--adv-gold,#b8860b)"><div class="row" style="flex-wrap:wrap;gap:6px;align-items:center"><b class="sm">CMA Advisor tools (formulas &amp; simulations):</b>${TOOLS.map(([id,n])=>`<button class="btn ghost sm" type="button" data-cmasgo="${id}" data-cmasv="calc">${esc(n)}</button>`).join("")}</div></div>`;
+function wrapHub(){try{if(typeof PAGE==="undefined"||!PAGE.cmahub||typeof PAGE.cmahub.html!=="function")return false;if(PAGE.cmahub.__cmas)return true;const P=PAGE.cmahub,h=P.html,m=P.mount;P.html=function(...a){return R.banner()+h.apply(this,a)};P.mount=function(...a){const r=m?m.apply(this,a):undefined;try{wire(document.getElementById("view")||document)}catch(e){}return r};P.__cmas=1;
+ /* the hub page may already be on screen (defined after this module, rendered before the wrap) */
+ if(location.hash==="#cmahub"){const v=document.getElementById("view");if(v&&!v.querySelector(".cmas-banner")){v.insertAdjacentHTML("afterbegin",R.banner());wire(v)}}return true}catch(e){return false}}
+R.wrapHub=wrapHub;
+try{if(!wrapHub()&&typeof window!=="undefined"){let n=0;const t=setInterval(()=>{if(wrapHub()||++n>120)clearInterval(t)},250);window.addEventListener("DOMContentLoaded",wrapHub);window.addEventListener("load",wrapHub)}}catch(e){}
+/* 3) Loan Advisor: CMA Lab tabs get a one-line pointer to the CMA Advisor group */
+try{ADV_T.filter(t=>t.g==="CMA Lab"&&!t.__cmas).forEach(t=>{const o=t.o;t.o=function(s){return o.call(this,s)+`<p class="sm cmas-xl" style="margin-top:10px">More CMA tools: ${TOOLS.map(([id,n])=>`<a href="#loanadv" onclick="advGo('${id}');return false">${esc(n)}</a>`).join(" · ")}</p>`};t.__cmas=1})}catch(e){}
+})(typeof CMAS!=="undefined"?CMAS:null);
+
 /* app130: Wealth & Leverage Lab, part 3 — verified tax constants (each with its IRS source), shared math and visuals for the
    tools in app131.js (investing · equity · risk) and app132.js (tax · generational); app139.js registers them in the Gap Report,
    the "/" search index, ⌘K and the agent tools. Requires app100.js + app101.js (WL, WL_T, wlK, wlCh …).
