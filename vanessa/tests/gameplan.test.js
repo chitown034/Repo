@@ -23,6 +23,14 @@ const MOCK=()=>{const K="__mockdb";const load=()=>{try{return JSON.parse(session
  /* nav + title */
  const nav=await p.evaluate(()=>{const G=PAGES.find(g=>g[1].some(x=>x[0]==="gameplan"));const i=G?G[1].findIndex(x=>x[0]==="gameplan"):-1;return{has:!!G,today:G?G[1].some(x=>x[0]==="today"):false,after:G?G[1][i-1]&&G[1][i-1][0]:"",el:!!document.querySelector('#nav [data-p="gameplan"]'),title:document.getElementById("title").textContent}});
  ok(nav.has&&nav.today&&nav.after==="today","nav: Game Plan sits in the Today group, right after Today");ok(nav.el,"nav button rendered");ok(nav.title==="2027 Game Plan","title \"2027 Game Plan\"");
+ const one=await p.evaluate(()=>({nav:PAGES.reduce((n,g)=>n+g[1].filter(x=>x[0]==="gameplan").length,0),btn:document.querySelectorAll('#nav .ap-grp [data-p="gameplan"]').length,route:Object.keys(PAGE).filter(k=>k==="gameplan"||/^gameplan/i.test(k)).length,same:PAGE.gameplan&&/gp_root/.test(PAGE.gameplan.html())}));
+ ok(one.nav===1&&one.btn===1&&one.route===1&&one.same,`exactly one gameplan nav entry (${one.nav}; ${one.btn} button in the section list, Recent/Favorites aside) and one route (${one.route}), served by this page`);
+ const dup=await p.evaluate(()=>{const c={};document.querySelectorAll("[id]").forEach(e=>c[e.id]=(c[e.id]||0)+1);return Object.keys(c).filter(k=>c[k]>1)});ok(dup.length===0,"no duplicate element ids on the page"+(dup.length?" — "+dup.join(","):""));
+ const ro=await p.evaluate(()=>({has:!!window.GP_ROLLOUT,sec:!!document.getElementById("gp_rollout"),body:(document.getElementById("gp_rollout_body")||{}).innerText||"",tabs:document.querySelectorAll("#gp_rollout_body .tabs button").length,jump:!!document.querySelector('[data-jump="rollout"]')}));
+ if(ro.has){ok(ro.sec&&ro.jump&&ro.tabs>=5&&ro.body.length>200,`published page: earlier "2027 Rollout" view kept as the Rollout playbook section (${ro.tabs} tabs)`);
+  const rt=await p.evaluate(async()=>{const b=document.querySelector("#gp_rollout_body .tabs button:nth-child(2)");b.click();await new Promise(r=>setTimeout(r,150));return{on:!!document.querySelector("#gp_rollout_body .tabs button:nth-child(2).on"),root:!!document.getElementById("gp_root"),hash:location.hash}});
+  ok(rt.on&&rt.root&&rt.hash==="#gameplan","Rollout playbook tabs switch inside the section without leaving the page")}
+ else ok(!ro.sec,"repo build: no Rollout playbook section without a rollout view");
  const t0=await txt();ok(t0.length>3000&&!BAD.test(t0),"page text clean"+(BAD.test(t0)?" — "+t0.match(BAD)[0]:""));
  /* three lanes + guardrails */
  const lanes=await p.evaluate(()=>[...document.querySelectorAll(".gp-lane")].map(x=>x.dataset.lane));ok(JSON.stringify(lanes)==='["mlo","npo","lpt"]',"three colour-coded lanes: "+lanes.join(","));

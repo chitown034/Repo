@@ -1,9 +1,13 @@
 /* app195: 2027 Game Plan — the #gameplan page (assembly, events, styles) and its registration: sidebar top group next to Today,
    "/" search index + routes, ⌘K actions, Loan Advisor Coverage rows, AI tools gp_today / gp_status / gp_draft_outreach and a Today
    widget (this week's tasks + overdue follow-ups). Drafts only — nothing is sent, booked or posted. */
-GP.html=()=>`<div class="gp" id="gp_root" data-focus="${GP.focusN()}">${GP.hdr()}${GP.lanes()}${GP.daily()}${GP.mkt()}${GP.pillars()}${GP.timeline()}${GP.kpi()}${GP.prio()}${GP.comp()}${GP.drafter()}</div>`;
+GP.html=()=>`<div class="gp" id="gp_root" data-focus="${GP.focusN()}">${GP.hdr()}${GP.lanes()}${GP.daily()}${GP.mkt()}${GP.pillars()}${GP.timeline()}${GP.kpi()}${GP.prio()}${GP.comp()}${GP.drafter()}</div>${GP.rolloutShell()}`;
+/* Rollout playbook: if the page already carries an earlier "2027 Rollout" plan view (exposed as window.GP_ROLLOUT = {html, mount}),
+   show it as one section of this page instead of a second #gameplan route. It renders outside #gp_root, so its own handlers stay separate. */
+GP.rolloutShell=()=>{const R=window.GP_ROLLOUT;if(!R||typeof R.html!=="function")return"";return`<section class="gp-roll" id="gp_rollout"><div class="card"><h3 style="margin:0">Rollout playbook</h3><p class="sm mut" style="margin:4px 0 0">The earlier rollout view of this plan. Its checklists, sponsor statuses and metrics keep their saved values.</p></div><div id="gp_rollout_body"></div></section>`};
+GP.mountRollout=()=>{const R=window.GP_ROLLOUT,b=document.getElementById("gp_rollout_body");if(!R||!b)return;try{b.innerHTML=R.html();if(typeof R.mount==="function")R.mount(b)}catch(e){console.warn("gameplan rollout",e);b.innerHTML=`<div class="card sm">Couldn't draw the rollout playbook: ${GP.e(e.message)}</div>`}};
 GP.applyFocus=()=>{const N=GP.focusN();$$("#gp_root [data-pr]").forEach(el=>{if(el.classList.contains("gp-pillar"))el.classList.toggle("gp-dim",+el.dataset.pr>N);else el.classList.toggle("gp-hide",+el.dataset.pr>N)})};
-GP.repaint=()=>{const v=document.getElementById("view");if(!v||location.hash!=="#gameplan")return;const y=window.scrollY;const open=$$("#gp_root details[open]").map(d=>d.querySelector("summary")?.textContent||"");try{v.innerHTML=PAGE.gameplan.html();$$("#gp_root details").forEach(d=>{const s=d.querySelector("summary")?.textContent||"";if(open.includes(s))d.open=true});GP.bind(v)}catch(e){console.warn("gameplan repaint",e)}window.scrollTo(0,y)};
+GP.repaint=()=>{const v=document.getElementById("view");if(!v||location.hash!=="#gameplan")return;const y=window.scrollY;const open=$$("#gp_root details[open]").map(d=>d.querySelector("summary")?.textContent||"");try{v.innerHTML=PAGE.gameplan.html();$$("#gp_root details").forEach(d=>{const s=d.querySelector("summary")?.textContent||"";if(open.includes(s))d.open=true});GP.bind(v);GP.mountRollout()}catch(e){console.warn("gameplan repaint",e)}window.scrollTo(0,y)};
 GP.trSet=(id,rowId,col,val)=>{const T=GP.TRK[id]||{};const R=GP.rows(id,T.seed).map(r=>Object.assign({},r));const r=R.find(x=>x._id===rowId);if(!r)return;r[col]=val;GP.setRows(id,R)};
 GP.bind=v0=>{GP.applyFocus();const v=(v0&&v0.querySelector&&v0.querySelector("#gp_root"))||document.getElementById("gp_root");if(!v||v.__gpb)return;v.__gpb=1;
  v.addEventListener("change",e=>{const el=e.target;
@@ -33,7 +37,7 @@ GP.bind=v0=>{GP.applyFocus();const v=(v0&&v0.querySelector&&v0.querySelector("#g
   if(b.id==="gp_dg"){const d=GP.draft($("#gp_dk").value,$("#gp_do").value,$("#gp_dc").value);const o=$("#gp_dout");o.hidden=false;o.textContent=d.body;$("#gp_dcp").hidden=false;return}
   if(b.id==="gp_dcp"){GP.copy($("#gp_dout").textContent);return}})};
 PAGE.gameplan={html:()=>{try{return GP.html()}catch(e){console.warn("gameplan",e);return`<div class="card"><b>2027 Game Plan</b><p class="sm">Couldn't draw this page: ${GP.e(e.message)}</p></div>`}},
- mount(v){GP.bind(v);if(!GP.ready)GP.load().then(()=>GP.repaint()).catch(()=>{});const j=store.get("gp_jump","");if(j){store.set("gp_jump","");setTimeout(()=>document.getElementById("gp_"+j)?.scrollIntoView({block:"start"}),60)}}};
+ mount(v){GP.bind(v);GP.mountRollout();if(!GP.ready)GP.load().then(()=>GP.repaint()).catch(()=>{});const j=store.get("gp_jump","");if(j){store.set("gp_jump","");setTimeout(()=>document.getElementById("gp_"+j)?.scrollIntoView({block:"start"}),60)}}};
 GP.go=sec=>{store.set("gp_jump",sec||"");if(location.hash==="#gameplan"){try{route()}catch(e){}}else location.hash="gameplan"};
 setTimeout(()=>{GP.load().catch(()=>{})},1800);
 
