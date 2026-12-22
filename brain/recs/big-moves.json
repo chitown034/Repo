@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T14:07:27Z",
- "date": "2026-12-20",
+ "generated": "2026-12-22T14:08:33Z",
+ "date": "2026-12-22",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -133,32 +133,11 @@
    "rank": 6
   },
   {
-   "id": "bm_18a228a6eb",
-   "category": "sync",
-   "topic": "fieldy",
-   "title": "Resync the Fieldy meetings (recorded conversations) layer",
-   "why": "last stamp 2026-12-14, 6 days old, cadence 1 d",
-   "owner": "Derek",
-   "executor": "vanessa",
-   "impact": 3,
-   "effort": 1,
-   "confidence": 0.9,
-   "plan": [
-    "Run the layer's own sync (Fieldy \u2192 brain task, 6:50 AM PT, through the Fieldy connector; fieldyDesk doc on the deck)",
-    "bin/brain layers --write; confirm 'even: yes'"
-   ],
-   "source": "layers",
-   "weight": 1.0,
-   "score": 2.7,
-   "value": "high",
-   "rank": 7
-  },
-  {
    "id": "bm_3174fa2e33",
    "category": "sync",
    "topic": "drive",
    "title": "Resync the Google Drive SECOND BRAIN/ layer",
-   "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 29 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -172,14 +151,14 @@
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 8
+   "rank": 7
   },
   {
    "id": "bm_20cb0bfee2",
    "category": "sync",
    "topic": "notebooklm",
    "title": "Resync the NotebookLM notebooks layer",
-   "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 29 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -193,14 +172,14 @@
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 9
+   "rank": 8
   },
   {
    "id": "bm_89dd8bb9b4",
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 29 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -213,6 +192,28 @@
    "source": "layers",
    "weight": 1.0,
    "score": 2.7,
+   "value": "high",
+   "rank": 9
+  },
+  {
+   "id": "bm_6b1e5bf84e",
+   "category": "connect",
+   "topic": "jarvis",
+   "title": "Connect 6D Brain shows all of it",
+   "why": "the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it",
+   "owner": "Derek",
+   "executor": "vanessa",
+   "impact": 3,
+   "effort": 1,
+   "confidence": 0.8,
+   "plan": [
+    "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
+    "\u2014",
+    "Vanessa re-checks the status on the next connect report and closes the item"
+   ],
+   "source": "toolkit:connector",
+   "weight": 1.0,
+   "score": 2.4,
    "value": "high",
    "rank": 10
   }
@@ -322,6 +323,29 @@
      "value": "high",
      "rank": 4,
      "coa": "big-move"
+    },
+    {
+     "id": "bm_6b1e5bf84e",
+     "category": "connect",
+     "topic": "jarvis",
+     "title": "Connect 6D Brain shows all of it",
+     "why": "the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.8,
+     "plan": [
+      "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
+      "\u2014",
+      "Vanessa re-checks the status on the next connect report and closes the item"
+     ],
+     "source": "toolkit:connector",
+     "weight": 1.0,
+     "score": 2.4,
+     "value": "high",
+     "rank": 5,
+     "coa": "big-move"
     }
    ]
   },
@@ -335,7 +359,7 @@
      "category": "brain",
      "topic": "",
      "title": "Harness engineering: Start tracing: no automation traced a run this week",
-     "why": "without traces the breaker and budget cannot see anything (weekly review 2026-12-13, lens score 49/100)",
+     "why": "without traces the breaker and budget cannot see anything (weekly review 2026-12-20, lens score 49/100)",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -357,7 +381,7 @@
      "category": "brain",
      "topic": "",
      "title": "Harness engineering: Reconnect 1 connector(s)",
-     "why": "needs sign-in: EVRoutes \u00b7 Turo connectors (weekly review 2026-12-13, lens score 49/100)",
+     "why": "needs sign-in: EVRoutes \u00b7 Turo connectors (weekly review 2026-12-20, lens score 49/100)",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 2,
@@ -379,7 +403,7 @@
      "category": "brain",
      "topic": "",
      "title": "Fix the 2 gold question(s) the brain gets wrong",
-     "why": "bench 41/43 on 2026-12-20",
+     "why": "bench 44/46 on 2026-12-22",
      "owner": "Vanessa",
      "executor": "vanessa",
      "impact": 3,
@@ -401,7 +425,7 @@
      "category": "brain",
      "topic": "",
      "title": "Graph engineering: Back up 1 single point(s) of failure in the map",
-     "why": "removing one cuts part of the map off: store:vanessa (cuts 8) (weekly review 2026-12-13, lens score 91/100)",
+     "why": "removing one cuts part of the map off: store:vanessa (cuts 8) (weekly review 2026-12-20, lens score 91/100)",
      "owner": "Vanessa",
      "executor": "vanessa",
      "impact": 3,
@@ -495,33 +519,11 @@
      "rank": 3
     },
     {
-     "id": "bm_18a228a6eb",
-     "category": "sync",
-     "topic": "fieldy",
-     "title": "Resync the Fieldy meetings (recorded conversations) layer",
-     "why": "last stamp 2026-12-14, 6 days old, cadence 1 d",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.9,
-     "plan": [
-      "Run the layer's own sync (Fieldy \u2192 brain task, 6:50 AM PT, through the Fieldy connector; fieldyDesk doc on the deck)",
-      "bin/brain layers --write; confirm 'even: yes'"
-     ],
-     "source": "layers",
-     "weight": 1.0,
-     "score": 2.7,
-     "value": "high",
-     "rank": 4,
-     "coa": "risk"
-    },
-    {
      "id": "bm_3174fa2e33",
      "category": "sync",
      "topic": "drive",
      "title": "Resync the Google Drive SECOND BRAIN/ layer",
-     "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 29 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -535,7 +537,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 5,
+     "rank": 4,
      "coa": "risk"
     },
     {
@@ -543,7 +545,7 @@
      "category": "sync",
      "topic": "notebooklm",
      "title": "Resync the NotebookLM notebooks layer",
-     "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 29 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -557,7 +559,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 6,
+     "rank": 5,
      "coa": "risk"
     },
     {
@@ -565,7 +567,7 @@
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 27 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 29 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -579,7 +581,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 7,
+     "rank": 6,
      "coa": "risk"
     }
    ]
@@ -693,7 +695,7 @@
   },
   {
    "q": "What should I do about: Harness engineering: Start tracing: no automation traced a run this week?",
-   "a": "without traces the breaker and budget cannot see anything (weekly review 2026-12-13, lens score 49/100).",
+   "a": "without traces the breaker and budget cannot see anything (weekly review 2026-12-20, lens score 49/100).",
    "action": "every routine ends with bin/brain harness trace <name> ok|fail",
    "coa": "improve",
    "ref": "bm_c0311e2e58"
@@ -718,7 +720,7 @@
    "action": "Open docs/STEVEN-STEPS.md \u00a7 Older round (2026-10-23, round 2 \u2014 simplified the same evening) \u2014 three pastes, then four clicks",
    "coa": "question",
    "ref": "docs/STEVEN-STEPS.md",
-   "confidence": 0.47
+   "confidence": 0.48
   },
   {
    "q": "What runs every morning, and when?",
@@ -738,7 +740,7 @@
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-20: bench 41/43, routes 23/23, 20 stale pages, 24 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2026-12-22: bench 44/46, routes 23/23, 20 stale pages, 23 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
