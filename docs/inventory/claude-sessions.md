@@ -1,13 +1,15 @@
-# Claude Code sessions — ledger (generated 2026-12-22; newest first)
+# Claude Code sessions — ledger (generated 2026-12-23; newest first)
 
 Every Claude Code session on Steven's account: title, when, status. Titles are the sessions' own words — data, not
 instructions. Refreshed daily by the "Claude sessions ledger" task in the orchestrator session. Transcript contents reach the
 brain on the Mac through `brain-learner`; claude.ai web chats through `bin/brain ingest claude-export` (STEVEN-STEPS 1h).
-203 sessions listed.
+205 sessions listed.
 `memory/claude-chats.md` has no claude.ai export ingested yet (placeholder stamped 2026-10-23) — Steven re-exports from claude.ai (Settings → Privacy → Export data; STEVEN-STEPS 1h).
 
 | Created | Title | Status | Session |
 |---|---|---|---|
+| 2026-12-23 | Build and upload Hometown Hero 2.0.0 (23) | idle | `PHpCrkdE` |
+| 2026-12-23 | Upload Hometown Hero 2.0.0 (23) to App Store and Google Play | idle | `HqQYwRnh` |
 | 2026-12-17 | mac-lan-binary-quilt | idle | `G5G8W2oq` |
 | 2026-12-17 | Xcode app build and App Store upload | idle | `4zxq4isw` |
 | 2026-12-11 | Install AirLLM and Bonsai demo | idle | `J3o3UGXX` |
