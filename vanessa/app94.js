@@ -4,7 +4,7 @@
    (CA/AZ/NV/FL/IL). Also refreshes Data Freshness and the 2027 limits card now that FHFA's county file is loaded.
    Sources: FHFA (read directly), CFPB (read directly), HUD/VA/GSE/state items from search summaries of dated pages — each item
    carries its source link and a status. Verify before quoting. Compensation is never discussed. */
-const WB_ASOF="Fri Dec 11, 2026";
+const WB_ASOF="Thu Dec 24, 2026";
 const WB_TIMELINE=[
  {d:"2026-11-24",t:"FHFA 2027 conforming limits + county file",s:"final",w:"Baseline $855,400 · ceiling $1,283,100 · San Diego $1,143,100 · Riverside $855,400 · LA/Orange $1,283,100 · Ventura $1,043,050 · Santa Barbara $1,063,750. All 3,235 counties loaded in VANESSA.",a:"Re-run any near-jumbo file; many lenders already accept 2027 limits for loans closing now.",u:"https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027"},
  {d:"2026-11-24",t:"FHFA approves FICO 10T for Fannie/Freddie",s:"announced",w:"Adoption on a timeline that mirrors VantageScore 4.0; Classic FICO and VS4 remain lender options. No delivery dates yet.",a:"Nothing to change today; watch for GSE delivery dates.",u:"https://www.fhfa.gov/news/news-release/u.s.-federal-housing-approves-fico-10t"},
