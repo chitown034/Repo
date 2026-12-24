@@ -58,7 +58,7 @@ const BAD=/\bNaN\b|undefined|Infinity|\$-?NaN|\[object Object\]/;
   r.rfExp=/NMLS 2449246/.test(ADV.rfExplainer({}))&&/Equal Housing/.test(ADV.rfExplainer({}))&&/illustrative averages, not a quote/.test(ADV.rfExplainer({}))&&/DRAFT/.test(ADV.rfExplainer({}));
   const WW=ADV.rfWatch(new Date("2026-12-20T12:00:00"));r.rfWatch=[WW.week.some(x=>/PCE/.test(x[1])),WW.month.some(x=>/Employment/.test(x[1])),WW.later.some(x=>/FOMC/.test(x[1]))];
   return r},TABS);
- ok(K.rf.join()==="true,true,2.16,true,1.21,0.95,true","factors driving rates: reads PMMS 7.15% and 10-yr 4.99% from MARKET, spread 2.16, parts sum to the rate ("+K.rf.join()+")");
+ ok(K.rf.join()==="true,true,2.18,true,1.21,0.95,true","factors driving rates: reads PMMS 7.21% and 10-yr 5.03% from MARKET, spread 2.18, parts sum to the rate ("+K.rf.join()+")");
  ok(K.rfSim.every(Boolean)&&K.rfSim2,"rate simulator: today's inputs reproduce today's rate/payment; +1 pt 10-yr raises P&I and cuts purchasing power");
  ok(K.rfExp,"rate explainer is a DRAFT with NMLS, Equal Housing and 'illustrative averages, not a quote'");ok(K.rfWatch.every(Boolean),"what-to-watch buckets: PCE this week, jobs this month, FOMC later ("+K.rfWatch+")");
  ok(K.blend===4.5,"blended rate 300k@3% + 100k@9% = 4.50% ("+K.blend+")");

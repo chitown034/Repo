@@ -49,7 +49,7 @@ const seed=()=>{const now=Date.now(),D=864e5;
  /* UI */
  await E(seed);await E(()=>{AL.draftCall({lead_id:"l1",campaign:"va"});const P=AL.partners();AL.setPartner(P[0].id,"Replied","Asked for a call");AL.propose({kind:"email",title:"Email <img src=x onerror=window.__x=1>",subject:"Hi",body:"Hello <b>x</b>",leadId:"l1"});AL.remember("Keep first emails under eighty words","you")});
  const tk=AL=>AL;await E(()=>{location.hash="agentloop"});await p.waitForTimeout(400);
- ok(await E(()=>document.querySelectorAll(".al-mis button").length===6&&/not contacted yet/.test(document.getElementById("al_v").innerText)),"console shows missions and next actions");
+ ok(await E(()=>document.querySelectorAll(".al-mis button").length===7&&/not contacted yet/.test(document.getElementById("al_v").innerText)),"console shows missions and next actions");
  await p.click('.al-mis [data-v="speed"]');await E(()=>{window.__n=0});await p.click('[data-al="start"]');await p.waitForTimeout(800);ok(await E(()=>/Goal met/.test(document.getElementById("al_run").innerText)),"Start button runs the loop to a result");
  if(SHOT)await p.screenshot({path:path.join(SHOT,"al-loop-1280.png"),fullPage:true});
  for(const t of["loop","inbox","channels","memory","how"]){await E(t=>AL.ui.tab(t),t);await p.waitForTimeout(150);const x=await E(()=>document.getElementById("al_v").innerText);ok(x.length>200&&!/undefined|NaN|\[object|couldn't load/.test(x),`tab ${t} renders clean`);if(SHOT)await p.screenshot({path:path.join(SHOT,`al-${t}-1280.png`),fullPage:true})}

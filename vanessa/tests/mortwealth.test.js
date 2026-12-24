@@ -32,7 +32,7 @@ const mkPdf=lines=>{const tx="BT /F1 11 Tf 50 750 Td 14 TL "+lines.map(l=>"("+l.
  { const t=await p.evaluate(()=>document.getElementById("view").innerText);ok(/Documents contain NPI; process only with borrower consent; don't upload SSNs you don't need/.test(t),"NPI notice shown");ok(/not stored by default/.test(t),"privacy: not stored by default");ok(await p.evaluate(()=>document.querySelectorAll("#view .mw-tabs [data-mwt]").length)===7,"7 section tabs") }
 
  /* 2) blank snapshot: every field ⚑, nothing invented */
- await p.click("#mw_clear");await tab("snap");
+ await p.click("#mw_clear");{const y=await p.$("dialog[open] button:last-of-type");if(y)await y.click()}await tab("snap");
  { const r=await p.evaluate(()=>({miss:document.querySelectorAll("#mw_body .mw-fld.mw-miss").length,all:document.querySelectorAll("#mw_body .mw-fld").length,vals:[...document.querySelectorAll("#mw_body input[data-mwf]")].filter(i=>i.value).length}));ok(r.all>=30&&r.miss===r.all&&r.vals===0,`blank snapshot: ${r.miss}/${r.all} fields ⚑, no values invented`) }
  await tab("assess");{ const t=await body();ok(/What's missing/.test(t)&&/⚑/.test(t)&&!BAD.test(t),"blank assessment: ⚑ missing list, clean text") }
  await tab("coa");{ const t=await body();ok(!BAD.test(t),"blank COAs: clean text") }
@@ -46,7 +46,7 @@ const mkPdf=lines=>{const tx="BT /F1 11 Tf 50 750 Td 14 TL "+lines.map(l=>"("+l.
  await tab("assess");{ const t=await body();ok(/25\.0%/.test(t)&&/\$100,000/.test(t)&&!BAD.test(t),"assessment scorecard shows 25.0% DTI and $100,000 usable equity") }
 
  /* 4) uploads: CSV (debts + key/value), text statement with SSN/account → masked, PDF */
- await p.click("#mw_clear");await tab("docs");
+ await p.click("#mw_clear");{const y=await p.$("dialog[open] button:last-of-type");if(y)await y.click()}await tab("docs");
  await up("debts.csv","text/csv",Buffer.from("Creditor,Type,Balance,Monthly Payment,APR,Opened\nVisa,card,12000,360,22.9,2017-03-01\nAuto loan,auto,18000,450,6.4,2022-01-15\n"));
  { const r=await p.evaluate(()=>MW.S.debts.map(d=>({n:d.name,bal:d.bal,apr:d.apr,o:d.opened,doc:d.doc})));ok(r.length===2&&r[0].bal===12000&&r[0].apr===22.9&&r[0].o==="2017-03-01"&&r[0].doc==="debts.csv","CSV debts table → 2 debts with balance, APR, date taken out, source");}
  await up("figures.csv","text/csv",Buffer.from("field,value\nGross monthly income,9000\nProperty value,650000\nChecking balance,25000\n"));
@@ -67,7 +67,7 @@ const mkPdf=lines=>{const tx="BT /F1 11 Tf 50 750 Td 14 TL "+lines.map(l=>"("+l.
  { await tab("docs");await p.setInputFiles("#mw_file",{name:"scan.png",mimeType:"image/png",buffer:Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4b00000000049454e44ae426082","hex")});await p.waitForTimeout(800);
    const t=await body();ok(/Read with AI/.test(t),"image upload → 'Read with AI' offered (no figures invented)");ok(await p.evaluate(()=>{const d=MW.S.docs.find(x=>x.name==="scan.png");return d&&!(d.found||[]).length}),"image: no figures until AI read + verify") }
  { const e0=errs.length;await p.click("#mw_save");await p.waitForTimeout(200);const t=await p.evaluate(()=>document.getElementById("mw_savemsg").textContent);ok(/nothing was saved|Choose a client/i.test(t),"save without client/consent → nothing saved");ok(errs.length===e0,"no errors on save attempt") }
- await p.click("#mw_clear");ok(await p.evaluate(()=>MW.S.docs.length===0&&!Object.keys(MW.S.f).length&&!MW.S.debts.length),"Clear all removes documents and figures");
+ await p.click("#mw_clear");{const y=await p.$("dialog[open] button:last-of-type");if(y)await y.click()}ok(await p.evaluate(()=>MW.S.docs.length===0&&!Object.keys(MW.S.f).length&&!MW.S.debts.length),"Clear all removes documents and figures");
 
  /* 5) DEMO: assessment known answers, strategies, 4 COAs */
  await p.click("#mw_demo");
