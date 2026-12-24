@@ -45,12 +45,21 @@ and a line card, all built live from the statement.
 Plus a past performance line builder (adds to the statement), a meeting follow-up email, a 10-slide briefing
 outline, and 10-second and 2-minute intros in the pitch kit.
 
+Round 17 (as of Dec 24, 2026): AGI & Agents page with 12 tabs: AGI outlook (definitions, levels, forecasts, scenario
+weights that re-rank the ventures), loop engineering guide, a library of 27 agent loop blueprints, a live loop runner
+(plans, reads dashboard records, calculates, then an independent check tries to fail the result; step limit, stop button,
+visible trace, nothing changes without a click), loop designer with readiness score and exportable spec, cost and
+reliability calculators, testing, security and rules, build stack, offers to sell and a 12-week plan. Every other working
+page and all eleven venture pages gained an AI & agents panel. Also adds the Atlas teammate, 18 glossary terms, an AI area in
+Today's Briefing, and refreshed rates, loan limits, home sales, VA pay, defense bill and tax status throughout.
+The live runner needs the page open on claude.ai; each step uses one Claude request.
+
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,
 incentive negotiation terms, workforce grants, tax credit stack, 12-month scale sequence), Programs Max
 (SDVOSB/8(a)/HUBZone/MBE/DBE/state/OZ maximization checklist, subcontracting playbook, partnering options,
 teaming tracker), Elite Playbooks (Trump, Musk, sports owners, stadium and mega-project financing),
-Today's Briefing (as of Nov 29, 2026: rates, SBA SOP 50 10 8.1, VetCert and the 10% FY2027 veteran goal, 8(a) rule, SBIR, 2027 tax figures, new Opportunity Zones, housing market, nonprofit rules, key dates and pending items, with sources). Every page and venture shows "Current as of" notes. App-style navigation: grouped sidebar with icons and your eleven ventures, toolbar with breadcrumb, back/forward, pin (☆) and page guide (ⓘ), "On this page" links, previous/next page links, and a bottom tab bar on phones. Shortcuts: ⌘K or / search, C capture, [ and ] previous/next page, \ sidebar. New pages: Start Here (orientation, first-week path, sitemap) and Glossary (90+ terms). 100 Industries (filterable resilient industries with AI/defense upside), Deal Playbook (1,000 deal structures: 240 core + 760 ranked combinations, each with definition, how to use, pros/cons and documented users; weighted ranking by goal, side-by-side compare of up to 4, stacking recipes), Funding Finder (35 programs filling gaps: SSBCI, SBICs, surety bonds, DoD OSC, DPA Title III, VETS 2, OASIS+, SSVF, GPD, HVRP, LIHTC, FHLB, CDBG, PRIs and more), Incentives & Tax (state incentives with TX/NC/GA/OH/LA examples, how to find and apply,
+Today's Briefing (as of Dec 24, 2026: rates, SBA SOP 50 10 8.1, VetCert and the 10% FY2027 veteran goal, 8(a) rule, SBIR, 2027 tax figures, new Opportunity Zones, housing market, nonprofit rules, key dates and pending items, with sources). Every page and venture shows "Current as of" notes. App-style navigation: grouped sidebar with icons and your eleven ventures, toolbar with breadcrumb, back/forward, pin (☆) and page guide (ⓘ), "On this page" links, previous/next page links, and a bottom tab bar on phones. Shortcuts: ⌘K or / search, C capture, [ and ] previous/next page, \ sidebar. New pages: Start Here (orientation, first-week path, sitemap) and Glossary (90+ terms). 100 Industries (filterable resilient industries with AI/defense upside), Deal Playbook (1,000 deal structures: 240 core + 760 ranked combinations, each with definition, how to use, pros/cons and documented users; weighted ranking by goal, side-by-side compare of up to 4, stacking recipes), Funding Finder (35 programs filling gaps: SSBCI, SBICs, surety bonds, DoD OSC, DPA Title III, VETS 2, OASIS+, SSVF, GPD, HVRP, LIHTC, FHLB, CDBG, PRIs and more), Incentives & Tax (state incentives with TX/NC/GA/OH/LA examples, how to find and apply,
 SBA loan types and 2025-26 SOP changes, QSBS, Section 179 and bonus depreciation, historic
 rehabilitation credit, New Markets Tax Credit, Opportunity Zones, R&D credit, government-backed
 acquisition financing, debt leverage calculator, incentives tracker), Overview (with a Needs Attention alerts panel), Scorecard (13-week weekly measures with
