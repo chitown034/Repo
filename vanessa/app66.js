@@ -87,7 +87,7 @@ async function acApprove(ids){const Q=acQ();const pick=Q.filter(e=>ids.includes(
  acLog(`${c.dry?"Dry-run":"Approved"} ${ok.length} call(s) → Sheet${bad.length?` · ${bad.length} blocked`:""}`);return ok.length}
 /* sync + Claude analysis */
 async function acSync(prog){const V=await acReadSheet();if(!V.length)throw{message:"Calls tab is empty or missing — run setup() in the relay"};const H=V[0].map(String);const ix=k=>H.indexOf(k);const Q=acQ();let up=0;
- V.slice(1).forEach((r,i)=>{const id=r[ix("id")];const e=Q.find(x=>x.id===id);if(!e)return;const st=String(r[ix("status")]||"");const map={approved:"queued","dry-run":"dry-run",dialing:"dialing",done:"done",failed:"failed",blocked:"blocked",cancelled:"cancelled"};const ns=map[st]||e.st;
+ V.slice(1).forEach((r,i)=>{const id=r[ix("id")];const e=Q.find(x=>x.id===id);if(!e)return;const st=String(r[ix("status")]||"");const map={approved:"queued","dry-run":"dry-run",dialing:"dialing",stop:"dialing",done:"done",failed:"failed",blocked:"blocked",cancelled:"cancelled"};const ns=map[st]||e.st;
   const res={callId:r[ix("call_id")]||"",status:r[ix("call_status")]||"",answeredBy:r[ix("answered_by")]||"",len:r[ix("length_min")]||"",summary:r[ix("summary")]||"",transcript:r[ix("transcript")]||"",rec:r[ix("recording_url")]||"",dispo:r[ix("disposition")]||"",price:r[ix("price")]||"",err:r[ix("error")]||"",row:i+2};
   if(ns!==e.st||res.callId!==(e.res||{}).callId||res.transcript.length!==((e.res||{}).transcript||"").length){e.st=ns;e.res=Object.assign(e.res||{},res);up++}});
  acSetQ(Q);const todo=Q.filter(e=>e.st==="done"&&!e.ai&&(e.res||{}).transcript).slice(0,8);if(todo.length){prog&&prog(`Claude is reviewing ${todo.length} call(s)…`);try{await acAnalyze(todo)}catch(err){acLog("Claude review skipped: "+(err.message||err.code||err),false)}}
@@ -140,7 +140,10 @@ function set(s,row,o){Object.keys(o).forEach(function(k){if(C[k]!=null)s.getRang
 function dncSet(){var d=SpreadsheetApp.getActive().getSheetByName("DNC");var out={};if(!d)return out;d.getDataRange().getValues().slice(1).forEach(function(r){var p=String(r[0]).replace(/\D/g,"").slice(-10);if(p)out[p]=1});return out}
 function hoursOk(tz,st){tz=tz||"America/Los_Angeles";var d=new Date();var h=+Utilities.formatDate(d,tz,"H")+(+Utilities.formatDate(d,tz,"m"))/60;var dow=+Utilities.formatDate(d,tz,"u");
  if(dow===7&&P().getProperty("SUNDAY")!=="true")return false;var s=Math.max(8,+(P().getProperty("START_HOUR")||9));var e=Math.min(STRICT[st]||21,+(P().getProperty("END_HOUR")||19));return h>=s&&h<e}
-function dispatch(){var lock=LockService.getScriptLock();if(!lock.tryLock(5000))return;try{var key=P().getProperty("BLAND_API_KEY");if(!key)return;var s=sh();if(!s)return;var v=s.getDataRange().getValues();var dnc=dncSet();
+// STOP: the dashboard sets a dialing row to "stop"; end that call with Bland's stop endpoint (POST /v1/calls/{call_id}/stop).
+function stops(s,v,key){for(var i=1;i<v.length;i++){if(v[i][C.status]!=="stop"||!v[i][C.call_id])continue;var x=UrlFetchApp.fetch("https://api.bland.ai/v1/calls/"+v[i][C.call_id]+"/stop",{method:"post",headers:{authorization:key},muteHttpExceptions:true});
+  if(x.getResponseCode()<300)set(s,i+1,{status:"cancelled",call_status:"stopped",updated:now()});else set(s,i+1,{status:"dialing",error:"Stop failed: "+String(x.getContentText()).slice(0,200),updated:now()})}}
+function dispatch(){var lock=LockService.getScriptLock();if(!lock.tryLock(5000))return;try{var key=P().getProperty("BLAND_API_KEY");if(!key)return;var s=sh();if(!s)return;var v=s.getDataRange().getValues();stops(s,v,key);var dnc=dncSet();
  var cap=+(P().getProperty("DAILY_CAP")||40);var today=Utilities.formatDate(new Date(),"America/Los_Angeles","yyyy-MM-dd");var used=0;v.forEach(function(r,i){if(i&&r[C.dialed_at]&&Utilities.formatDate(new Date(r[C.dialed_at]),"America/Los_Angeles","yyyy-MM-dd")===today)used++});
  var n=0;for(var i=1;i<v.length&&n<5;i++){var r=v[i];if(r[C.status]!=="approved")continue;var row=i+1;var ph=String(r[C.phone]).replace(/[^\d+]/g,"");
   if(dnc[ph.replace(/\D/g,"").slice(-10)]){set(s,row,{status:"blocked",error:"Internal DNC",updated:now()});continue}
