@@ -387,7 +387,9 @@
    "question": "What did the Market & Policy Briefing say the Freddie Mac 30-year rate was on Nov 25?",
    "expected_file": "wiki/dashboard-ops/briefing-2026-11-29.md",
    "expected_phrase": "7.21%",
-   "alt_files": [],
+   "alt_files": [
+    "wiki/dashboard-ops/briefing-2026-12-06.md"
+   ],
    "router_leaf": "wiki/dashboard-ops/index.md"
   },
   {

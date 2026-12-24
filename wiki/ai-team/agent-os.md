@@ -1,7 +1,7 @@
-# Agent OS — every agent through Laya, Jarvis and Orca
+# Agent OS — run any AI agent through Laya, Jarvis and Orca
 
 How the org chart works as an operating system: **Laya** picks the lane, **Jarvis** recalls first, **Orca** runs the
-agents side by side, and the dispatch planner (`bin/brain route`) holds the rules. To run any agent: `bin/brain os run "<request>"`, then start each agent in its own Orca worktree with `claude --agent <slug>`. Written 2026-10-12.
+agents side by side, and the dispatch planner (`bin/brain route`) holds the rules. To run any AI agent: `bin/brain os run "<request>"`, then start each agent in its own Orca worktree with `claude --agent <slug>`. Written 2026-10-12.
 
 ## The four steps for any request
 

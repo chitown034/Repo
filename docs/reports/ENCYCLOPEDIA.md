@@ -72,7 +72,7 @@ Opus 5.5 · Marketing squad · Expert in AI Engine Optimization infrastructure �
 `agent:agency-aeo-foundations-architect` · AI agents · newest date stamp undated  
 Linked from: `squad:Marketing`  
 
-### Agent OS — every agent through Laya, Jarvis and Orca
+### Agent OS — run any AI agent through Laya, Jarvis and Orca
 How the org chart works as an operating system: Laya picks the lane, Jarvis recalls first, Orca runs the agents side…  
 `wiki/ai-team/agent-os.md` · AI team · newest date stamp 2026-10-22  
 Sections: The four steps for any request; The commands (plain code, no model call); Control from Orca and Jarvis (added 2026-10-12); Agent files — the org chart as 172 launchable seats (added 2026-10-12); Coverage and limits; Seats added after the Mac snapshot  
@@ -2036,7 +2036,7 @@ Vanessa · [ok] zero-token local router in front of Vanessa (lane, tier, HALT wo
 See also: `integrations/MCP-SERVERS.md`
 
 ### Laya routes, Orca launches the AI team
-Derek · [attention] installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the proof  
+Derek · [attention] how to run any agent: see wiki/ai-team/agent-os.md · installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-r  
 `connector:Laya routes, Orca launches the AI team` · Connectors · newest date stamp undated  
 See also: `integrations/CONNECTIONS.md`
 

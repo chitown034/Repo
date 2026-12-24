@@ -1,16 +1,20 @@
 # Code validation — last run
 
-Deterministic checks by `scripts/validate-code.sh`; the agent review (VibeBreaker 20-pass, code-validator) for change-set `bee0c3a0476f96f2`: **not yet**.
+Deterministic checks by `scripts/validate-code.sh`; the agent review (VibeBreaker 20-pass, code-validator) for change-set `9f15714c720354ab`: **not yet**.
 
 ```
-code validation 2026-12-24T05:59:13Z - change-set bee0c3a0476f96f2
+code validation 2026-12-24T06:01:41Z - change-set 9f15714c720354ab
 files:
   brain/bench/questions.json
   brain/synonyms-learned.json
   dashboard/brain-4d.html
+  integrations/CONNECTIONS.md
+  wiki/ai-team/agent-os.md
+  wiki/ai-team/toolkit.md
 PASS json brain/bench/questions.json
 PASS json brain/synonyms-learned.json
 PASS quickcheck dashboard/brain-4d.html
 PASS 6D page tests (passages script-safe + private, merge-live)
-verdict: PASS (4 passed, 0 failed)
+PASS brain doctor
+verdict: PASS (5 passed, 0 failed)
 ```
