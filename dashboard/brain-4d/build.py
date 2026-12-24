@@ -202,6 +202,54 @@ _bm = ROOT / "brain/recs/big-moves.json"  # Vanessa's top 10 big moves (bin/brai
 out = out.replace("/*RECS*/null", j(json.loads(_bm.read_text(encoding="utf-8")) if _bm.exists() else None), 1)
 out = out.replace("/*SEC*/null", j(passages(ROOT, _idx_for_sec, {n["id"] for n in g["nodes"]})), 1)
 out = out.replace("/*LINKS*/null", j(_links.all_links(ROOT)), 1)
+
+
+# Agentic loop + AGI track panel (Steven, 2026-12-24: "improve dashboard with AGI and agentic loop engineering").
+# Everything here is read from the loop's own files: no model call, no client data, no health data.
+def agentic(root):
+    import re as _re
+    hist = []
+    for line in (root / "brain/loop-history.jsonl").read_text(encoding="utf-8").splitlines():
+        try:
+            hist.append(json.loads(line))
+        except ValueError:
+            pass
+    keep = ("ts", "doctor", "bench_correct", "bench_total", "route_correct", "route_total", "org_covered", "org_total",
+            "agents_reachable", "agents_total", "stale_pages", "untested_wiki_pages", "gaps", "tune_proposals",
+            "learned_promoted", "learned_candidates")
+    hist = [{k: h.get(k) for k in keep} for h in hist[-30:]]
+    fixes = []
+    try:
+        rep = (root / "docs/reports/BRAIN-LOOP.md").read_text(encoding="utf-8")
+        m = _re.search(r"## Next fixes, in order\n(.*?)(\n## |\Z)", rep, _re.S)
+        if m:
+            fixes = [_re.sub(r"^\d+\.\s*", "", l).strip() for l in m.group(1).splitlines() if _re.match(r"^\d+\.", l.strip())][:8]
+        run = _re.search(r"Run: (\S+)", rep)
+    except OSError:
+        run = None
+    ledger = []
+    try:
+        ledger = [json.loads(l) for l in (root / "brain/recs/ledger.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    except (OSError, ValueError):
+        pass
+    try:
+        weights = json.loads((root / "brain/recs/weights.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        weights = {}
+    try:
+        claude = (root / "CLAUDE.md").read_text(encoding="utf-8")
+        halt = len([l for l in claude.split("## HALT", 1)[1].splitlines() if l.startswith("- ")]) if "## HALT" in claude else 0
+    except OSError:
+        halt = 0
+    return {"history": hist, "fixes": fixes, "loopRun": run.group(1) if run else None,
+            "decisions": {"approved": sum(1 for d in ledger if d.get("decision") == "approved"),
+                          "declined": sum(1 for d in ledger if d.get("decision") == "declined"),
+                          "last": max((d.get("at") or "" for d in ledger), default="")},
+            "weightsMoved": {k: round(v, 2) for k, v in weights.items() if isinstance(v, (int, float)) and abs(v - 1.0) > 1e-6},
+            "halt": halt}
+
+
+out = out.replace("/*AGENTIC*/null", j(agentic(ROOT)), 1)
 (ROOT / "dashboard/brain-4d.html").write_text(out, encoding="utf-8")
 print(f"wrote dashboard/brain-4d.html: {len(g['nodes'])} nodes, {len(g['links'])} links, {len(seats)} seats, {len(enc)} encyclopedia entries, "
       f"ask index {len(ask['v'])} terms / {sum(len(f['t']) for f in ask['f'])} postings / {len(ask_json):,} bytes, {len(out):,} bytes")

@@ -115,6 +115,35 @@ button, input { font: inherit; color: inherit; }
 #bmWrap > summary::after { content: "+"; margin-left: auto; } #bmWrap[open] > summary::after { content: "–"; }
 #bmQWrap > summary { cursor: pointer; color: var(--cool); font-size: 12.5px; min-height: var(--hit); display: flex; align-items: center; }
 .bmGroups { display: grid; gap: 10px; max-height: 60vh; overflow: auto; }
+/* agentic loop + AGI track (2026-12-24) */
+.ag { display: grid; gap: 12px; }
+.agTop { display: grid; grid-template-columns: 168px 1fr; gap: 12px; align-items: center; }
+@media (max-width: 720px) { .agTop { grid-template-columns: 1fr; justify-items: center; } }
+.agRing { width: 168px; height: 168px; }
+.agRing text { font: 600 9.5px var(--f-data); fill: var(--ink); text-anchor: middle; }
+.agRing .lbl { font: 500 8.5px var(--f-body); fill: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.agRing .core { font: 600 22px var(--f-data); fill: var(--ink); } .agRing .coreL { font: 9px var(--f-body); fill: var(--muted); }
+.agRing .pulse { transform-origin: 84px 84px; animation: agSpin 9s linear infinite; }
+@keyframes agSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .agRing .pulse { animation: none; } }
+.agLadder { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-top: 6px; }
+.agLadder span { font: 10px var(--f-data); text-align: center; padding: 4px 0; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+.agLadder span.on { color: var(--void); background: var(--good); border-color: var(--good); font-weight: 600; }
+.agLadder span.next { border-color: var(--warn); color: var(--warn); }
+.agCaps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.agCaps li { display: grid; grid-template-columns: 9.5em 1fr 3.2em; gap: 8px; align-items: center; font-size: 12.5px; }
+.agCaps li .bar { height: 7px; border-radius: 4px; background: rgba(160,175,215,.14); overflow: hidden; }
+.agCaps li .bar i { display: block; height: 100%; border-radius: 4px; background: var(--c, var(--good)); }
+.agCaps li b { font: 500 12px var(--f-data); text-align: right; font-variant-numeric: tabular-nums; }
+.agCaps li small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; margin-top: -3px; }
+.agTrends { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.agTrend { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+.agTrend i { font-style: normal; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; }
+.agTrend b { font: 500 14px var(--f-data); }
+.agTrend svg { width: 100%; height: 26px; display: block; }
+.agFix { margin: 0; padding-left: 1.3em; font-size: 12.5px; display: grid; gap: 3px; }
+.agFix li::marker { color: var(--warn); font-family: var(--f-data); }
+
 .bmGroups h3 { margin: 0; font: 600 13px var(--f-ui, inherit); color: var(--cool); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .bmGroups h3 small { font: 11px var(--f-data); color: var(--muted); font-weight: 400; }
 .bm { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -267,6 +296,23 @@ body.enc #enc { max-width: 720px; }
     </details>
     <p class="seatnote" id="bmHow">Score = impact × confidence ÷ effort × a weight the brain learns from your approvals and declines. Approve: Vanessa starts on it right away (her items), or the plan stands by for you (yours). Decline: hidden for 30 days and its kind weighs less tomorrow.</p>
   </details>
+  <details id="agWrap" open><summary>Agentic loop &amp; AGI track — how the brain improves itself</summary>
+    <div class="ag">
+      <div class="agTop">
+        <svg id="agRing" class="agRing" viewBox="0 0 168 168" role="img" aria-labelledby="agRingT"><title id="agRingT">The agentic loop</title></svg>
+        <div>
+          <p class="seatnote" id="agNote"></p>
+          <div class="agLadder" id="agLadder" role="list" aria-label="Autonomy ladder, L0 to L5"></div>
+          <p class="seatnote" id="agLevel"></p>
+        </div>
+      </div>
+      <h3 class="sr">Capability scorecard</h3>
+      <ul class="agCaps" id="agCaps" aria-label="AGI-track capability scorecard"></ul>
+      <div class="agTrends" id="agTrends" aria-label="Loop trends, last 30 runs"></div>
+      <details id="agFixWrap" open><summary>What the loop will fix next</summary><ol class="agFix" id="agFix"></ol></details>
+      <p class="seatnote">A scorecard of the loop's own measurements — sense, remember, plan, act, verify, learn — computed in this page from <code>bin/brain loop</code>, the decision ledger and the layers register. It tracks how close the system runs to general, self-improving autonomy; it is not a claim of AGI. Every licensed, paid, irreversible or client-facing step stays behind the HALT list and your approval.</p>
+    </div>
+  </details>
   <details id="vanWrap" open><summary>Ask Vanessa — AI chat over this brain</summary>
     <div class="presence" id="vanPresence" data-state="idle">
       <div class="presence-stage"><div class="presence-ring presence-ring-b"></div><div class="presence-ring presence-ring-a"></div><div class="presence-head"><div class="presence-breath"><div class="presence-photo" role="img" aria-label="Vanessa" style="background-image:url(/*VANESSA_PHOTO*/);"></div></div></div><div class="presence-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -338,6 +384,7 @@ const LINKS = /*LINKS*/null;
 const SEC = /*SEC*/null;
 const RECS = /*RECS*/null;
 const LOOP = /*LOOP*/null;
+const AGENTIC = /*AGENTIC*/null; // agentic loop history, next fixes, decisions, learned weights, HALT count (build.py agentic())
 const AGENTS = /*AGENTS*/null;  // AI-agent head count from integrations/agent-os/agents.json (2026-11-09)
 const SEATS = /*SEATS*/null;   // seat -> {a: agents (agents.json laya.lane), s: "starts from" prefixes (cross-functional.md)}
 const ENC = /*ENC*/null;       // A-Z encyclopedia entries from brain/index.json + graph backlinks
@@ -989,6 +1036,76 @@ try {
   $("layersNote").textContent = stale.length ? `Not even: ${stale.join(", ")} behind its cadence.` : "Even: every stamped layer is inside its cadence. Dates are each layer's own last sync.";
   if (innerWidth <= 720) $("layersWrap").open = false;
 } catch (_) {}
+
+// ---- Agentic loop & AGI track (2026-12-24): six loop stages and an AGI-track scorecard, all from the loop's own data.
+try { (function agenticPanel() {
+  const A = AGENTIC; if (!A || !A.history || !A.history.length) { $("agWrap").hidden = true; return; }
+  const H = A.history, L = H[H.length - 1];
+  const r = (a, b) => (b ? Math.max(0, Math.min(1, a / b)) : 0);
+  const lay = LAYERS || []; const layFresh = lay.filter(x => x.verdict === "fresh").length, layStamped = lay.filter(x => x.verdict === "fresh" || x.verdict === "stale").length;
+  const lanes = bmGroups(); const moves = lanes.reduce((n, g) => n + (g.items ? g.items.length : 0), 0);
+  const filled = lanes.filter(g => g.items && g.items.length).length;
+  const pages = (G && G.files) || 1;
+  const weightsMoved = Object.keys(A.weightsMoved || {}).length;
+  const ago = t => { const d = (Date.parse(BUILD) - Date.parse(t)) / 864e5; return isFinite(d) ? Math.max(0, Math.round(d)) : null; };
+  const decAge = A.decisions && A.decisions.last ? ago(A.decisions.last) : null;
+  // capability scores (0..1); each says where its number comes from
+  const caps = [
+    { k: "Sense", n: "Perception", v: r(layFresh, layStamped), d: `${layFresh}/${layStamped} stamped layers inside their cadence` },
+    { k: "Remember", n: "Memory", v: 1 - r(L.stale_pages || 0, pages), d: `${L.stale_pages || 0} of ${pages} pages carry live facts older than 21 days` },
+    { k: "Recall", n: "Reasoning recall", v: r(L.bench_correct, L.bench_total), d: `${L.bench_correct}/${L.bench_total} gold questions answered with no model call` },
+    { k: "Plan", n: "Planning", v: lanes.length ? r(filled, lanes.length) * r(moves, 16) : 0, d: `${moves} moves across ${filled}/${lanes.length || 4} courses of action` },
+    { k: "Act", n: "Tool use", v: r(L.agents_reachable, L.agents_total), d: `${L.agents_reachable}/${L.agents_total} agents reachable through Laya, Jarvis and Orca` },
+    { k: "Route", n: "Delegation", v: r(L.route_correct, L.route_total), d: `${L.route_correct}/${L.route_total} org-routing self-tests (who leads, who joins, HALT)` },
+    { k: "Verify", n: "Self-evaluation", v: (L.doctor ? 0.5 : 0) + 0.5 * (1 - r(L.untested_wiki_pages || 0, pages)), d: `doctor ${L.doctor ? "PASS" : "FAIL"} · ${L.untested_wiki_pages || 0} wiki pages without a gold question` },
+    { k: "Learn", n: "Self-improvement", v: Math.min(1, 0.25 * Math.min(2, weightsMoved) + 0.25 * Math.min(1, (L.learned_promoted || 0)) + (decAge !== null && decAge <= 14 ? 0.25 : 0)), d: `${weightsMoved} learned weights moved · ${L.learned_promoted || 0} synonyms promoted · last decision ${decAge === null ? "never" : decAge + " days ago"}` },
+    { k: "Align", n: "Human alignment", v: A.halt >= 6 ? 1 : r(A.halt, 6), d: `${A.halt} HALT rules · ${A.decisions ? A.decisions.approved : 0} approvals, ${A.decisions ? A.decisions.declined : 0} declines recorded` },
+  ];
+  const col = v => v >= 0.85 ? "var(--good)" : v >= 0.6 ? "var(--warn)" : "var(--bad)";
+  const idx = caps.reduce((s, c) => s + c.v, 0) / caps.length;
+  // the ring: six loop stages around the AGI-track index
+  const ring = $("agRing"), NS = "http://www.w3.org/2000/svg", el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const stages = ["Sense", "Remember", "Plan", "Act", "Verify", "Learn"].map(k => caps.find(c => c.k === k));
+  ring.append(el("circle", { cx: 84, cy: 84, r: 56, fill: "none", stroke: "rgba(160,175,215,.14)", "stroke-width": 2 }));
+  const arc = el("circle", { cx: 84, cy: 84, r: 56, fill: "none", stroke: "var(--cool)", "stroke-width": 2, "stroke-dasharray": "22 330", "stroke-linecap": "round", class: "pulse" }); ring.append(arc);
+  stages.forEach((c, i) => {
+    const a = -Math.PI / 2 + i * Math.PI / 3, x = 84 + 56 * Math.cos(a), y = 84 + 56 * Math.sin(a);
+    const g = el("g", {}); const t = el("title", {}); t.textContent = `${c.k}: ${Math.round(c.v * 100)}% — ${c.d}`; g.append(t);
+    g.append(el("circle", { cx: x, cy: y, r: 15, fill: "var(--void-2)", stroke: col(c.v), "stroke-width": 2 }));
+    const tv = el("text", { x, y: y + 3.5 }); tv.textContent = Math.round(c.v * 100); g.append(tv);
+    const tl = el("text", { x, y: y + (Math.sin(a) > 0.2 ? 25 : -19), class: "lbl" }); tl.textContent = c.k; g.append(tl); ring.append(g);
+  });
+  const ct = el("text", { x: 84, y: 88, class: "core" }); ct.textContent = Math.round(idx * 100); ring.append(ct);
+  const cl = el("text", { x: 84, y: 102, class: "coreL" }); cl.textContent = "AGI-track index"; ring.append(cl);
+  // autonomy ladder: each level needs the one below it plus its own evidence
+  const lv = [
+    ["L0", "manual", true],
+    ["L1", "assisted recall", r(L.bench_correct, L.bench_total) >= 0.8],
+    ["L2", "plans its day", moves >= 8 && filled >= 3],
+    ["L3", "acts on approval", (A.decisions && A.decisions.approved > 0) && r(L.agents_reachable, L.agents_total) >= 0.9],
+    ["L4", "verifies itself", !!L.doctor && r(L.route_correct, L.route_total) >= 0.95 && (L.untested_wiki_pages || 0) <= 5],
+    ["L5", "improves itself", weightsMoved > 0 && (L.learned_promoted || 0) > 0 && (L.tune_proposals || 0) === 0],
+  ];
+  let level = 0; for (let i = 1; i < lv.length && lv[i][2]; i++) level = i;
+  $("agLadder").replaceChildren(...lv.map((x, i) => { const s = mk("span", i <= level ? "on" : i === level + 1 ? "next" : "", x[0]); s.setAttribute("role", "listitem"); s.title = x[0] + " · " + x[1]; s.setAttribute("aria-label", x[0] + " " + x[1] + (i <= level ? ", reached" : ", not yet")); return s; }));
+  const blocker = level + 1 < lv.length ? { 2: `fill 3 of 4 lanes with 8+ moves`, 3: `record an approval and keep 90% of agents reachable`, 4: `doctor PASS, routing ≥95%, and ≤5 wiki pages without a gold question (now ${L.untested_wiki_pages || 0})`, 5: `promote a learned synonym and clear the self-tune queue (weights moved: ${weightsMoved}, promoted: ${L.learned_promoted || 0})` }[level + 1] : "";
+  $("agLevel").textContent = `Autonomy ${lv[level][0]} — ${lv[level][1]}.` + (blocker ? ` Next, ${lv[level + 1][0]} ${lv[level + 1][1]}: ${blocker}.` : " Top of the ladder.");
+  $("agNote").textContent = `Loop run ${String(A.loopRun || L.ts || "").slice(0, 16).replace("T", " ")} UTC · ${H.length} runs charted · the ring is the loop: sense → remember → plan → act → verify → learn.`;
+  $("agCaps").replaceChildren(...caps.map(c => { const li = mk("li"); li.append(mk("span", "", c.n)); const bar = mk("span", "bar"); const i = mk("i"); i.style.width = Math.round(c.v * 100) + "%"; i.style.setProperty("--c", col(c.v)); bar.append(i); bar.setAttribute("role", "img"); bar.setAttribute("aria-label", Math.round(c.v * 100) + " percent"); li.append(bar, mk("b", "", Math.round(c.v * 100) + "%"), mk("small", "", c.d)); return li; }));
+  // trends over the last runs
+  const spark = (vals, good) => { const s = el("svg", { viewBox: "0 0 100 26", preserveAspectRatio: "none", "aria-hidden": "true" }); const v = vals.filter(x => x !== null && isFinite(x)); if (v.length < 2) return s; const lo = Math.min(...v), hi = Math.max(...v), sp = hi - lo || 1; const pts = vals.map((x, i) => x === null || !isFinite(x) ? null : `${(i / (vals.length - 1) * 100).toFixed(1)},${(24 - (x - lo) / sp * 22).toFixed(1)}`).filter(Boolean).join(" "); s.append(el("polyline", { points: pts, fill: "none", stroke: good, "stroke-width": 1.6, "vector-effect": "non-scaling-stroke" })); return s; };
+  const series = [
+    ["gold Qs right", h => h.bench_total ? 100 * h.bench_correct / h.bench_total : null, v => Math.round(v) + "%", "var(--good)"],
+    ["routing self-test", h => h.route_total ? 100 * h.route_correct / h.route_total : null, v => Math.round(v) + "%", "var(--good)"],
+    ["agents reachable", h => h.agents_total ? h.agents_reachable : null, v => String(Math.round(v)), "var(--cool)"],
+    ["stale pages", h => h.stale_pages === undefined ? null : h.stale_pages, v => String(Math.round(v)), "var(--warn)"],
+    ["untested wiki pages", h => h.untested_wiki_pages === undefined ? null : h.untested_wiki_pages, v => String(Math.round(v)), "var(--warn)"],
+  ];
+  $("agTrends").replaceChildren(...series.map(([n, f, fmt, c]) => { const vals = H.map(h => { const x = f(h); return x === null || x === undefined ? null : x; }); const last = [...vals].reverse().find(x => x !== null); const d = mk("div", "agTrend"); d.append(mk("i", "", n), mk("b", "", last === undefined ? "—" : fmt(last)), spark(vals, c)); return d; }));
+  const fx = A.fixes || []; $("agFixWrap").hidden = !fx.length;
+  $("agFix").replaceChildren(...fx.map(t => mk("li", "", t)));
+  if (innerWidth <= 720) $("agFixWrap").open = false;
+})(); } catch (e) { try { $("agWrap").hidden = true; } catch (_) {} }
 
 // ---------- dim 5: freshness legend and toggles
 $("legend").replaceChildren(...Object.entries(FRESH).map(([k, v]) => { const li = document.createElement("li"); li.innerHTML = "<i></i><span></span><b></b>"; li.querySelector("i").style.setProperty("--c", v.c); li.children[1].textContent = v.l; li.children[2].textContent = String(fCount[k]); return li; }));
