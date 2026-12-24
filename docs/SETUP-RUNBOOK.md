@@ -549,7 +549,7 @@ until its variable is set — this is the correct state today, not a fault to fi
 | `builderpages` | `CLI_ANYTHING_TOS_REVIEWED_BUILDERPAGES` | D.R. Horton, Lennar, Richmond American (the three builder recipes) |
 
 Each row's exact question — what Alexandra drafts and Steven decides, never a date set "to make a
-command run" — is in `integrations/cli-anything-harnesses/publicfeeds/PUBLICFEEDS.md`. The
+command run" — is in `integrations/cli-anything-harnesses/publicfeeds/agent-harness/PUBLICFEEDS.md`. The
 `builderpages` question notes a real overlap worth resolving in the same sitting: `MAC-INSTALL-comms-data.md`
 §3 already scoped Scrapling/Scrapegraph-ai for the same builder pages, under a lane
 (`incentives-daily-scan`) that in practice writes a different document — pick one tool as the standard
@@ -935,3 +935,7 @@ Sources, each carrying its own date: `MAC-INSTALL-comms-data.md` ·
 `docs/NEEDS-STEVEN.md` · `integrations/CONNECTIONS.md` ·
 `integrations/cli-anything-harnesses/*/agent-harness/`. Nothing here is stamped with today's date
 unless it was checked today.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: which of the steps below are done, and the store contents named in "Before you start" — needs Steven, the Mac, and a read of the live stores. Since the `setup.sh` decision in `context/decisions.md`, the current only-you list is the Start-here in `docs/STEVEN-STEPS.md`; this runbook is the older long form._

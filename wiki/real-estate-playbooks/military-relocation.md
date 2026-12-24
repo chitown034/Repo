@@ -1,7 +1,5 @@
 # Military relocation
 
-_As of 2026-09-27 (date of the last content change)._
-
 PCS-driven transactions: the ownership-versus-rent question, base-area intelligence, and the dual-licensed referral opportunity that is unique to Steven holding both a real-estate license and a VA-focused MLO license.
 
 ## The seat that owns this
@@ -27,3 +25,7 @@ The deck's dashboard also runs a separate "Rent, Buy or Wait" military-housing g
 - `wiki/ai-team/org-chart.md` — Rosa's full seat description.
 
 Source: Command Deck, AI Team org chart (Rosa, Military & Corporate Relocation) and the VA house-hacking narrative card (VA Loan Mastery Playbook, Ch. 41).
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `wiki/ai-team/org-chart.md` and `docs/inventory/org-chart.json` (Rosa), `context/about-me.md` (licence states), and the wiki for PCS/BAH tables (the gap below is still open); the VA and RESPA content is unchanged._

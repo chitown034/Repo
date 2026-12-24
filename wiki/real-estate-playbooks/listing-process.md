@@ -41,3 +41,7 @@ Day-of call, Day 3 gift + review request, Day 7 thank-you, Day 30 check-in, then
 - `wiki/ai-team/org-chart.md` — Marguerite (Listing Agent) and Simone (Listing Marketing Specialist), the two seats that prep this work.
 
 Source: Command Deck, "Real estate transaction — lead to close" card, from The Ultimate Realtor Playbook (SPACE/LPT operating manual).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Simone (Listing Marketing Specialist) is not in `wiki/ai-team/org-chart.md` or `docs/inventory/org-chart.json` — needs Steven to confirm the seat; Marguerite (Listing Agent, under Victor, Listing Pod) is verified there._

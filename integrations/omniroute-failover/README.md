@@ -1,6 +1,6 @@
 # OmniRoute failover — subscription first, free providers only while limited, never with client data
 
-**Written 2026-09-22 · design + scripts · not yet installed on the Mac.** Owner: Integration Engineer
+**Written 2026-09-22 · design + scripts · no Mac install reported.** Owner: Integration Engineer
 (under CTO Innovator). Security lens: Elena / ecc-security-steward. Replaces the older `claude-auto`
 already on the Mac (`docs/inventory/mac-task-descriptions.md`: "Claude subscription first; when its limit
 is hit, Claude Code runs on FREE providers via OmniRoute (loopback :20128, combo free-only) with a
@@ -576,3 +576,7 @@ may reach `:20128`**; 9 and 10 must reach it (the legitimate path); 11 is the ho
   anything that needs a real Mac — see that file's F-P7-10.
 - Known residual (F-H3b-02, **not** fixed): `LIMIT_RE` is matched against the error envelope, and in `--output-format json` that envelope includes the CLI's `result` field, which on a failed run is the model's own text. A task that both **fails** and produces text such as "the escrow usage limit reached its cap" still flips the route to `free-fallback`. It cannot leak anything — the gate is closed on the new route and client tasks defer — and the 15-minute probe restores the subscription, so it costs one deferred cycle. Narrowing it further means guessing at the real limit wording, which this file has said twice is unconfirmed; tighten it from `limit-samples.log`'s `branch=` field once a real hit is recorded on the Mac, not before.
 - Not verified: the exact wording of today's usage-limit message as `claude -p` prints it on the Mac — `LIMIT_RE` is built from the strings in the 2.1.278 binary, and `limit-samples.log` records which branch fired on each real hit, so it can be tightened from the log; whether a free combo answers Claude Code's tool-use format well enough for the runner's prompts (expect degraded, not equal, output); OmniRoute's local-Ollama provider id for Jarvis (set `OMNIROUTE_LOCAL_MODEL` only after `omniroute providers list` shows it).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether this launcher (`~/.local/bin/claude-auto` + `probe.sh`) is installed on either Mac — needs the Mac (`claude-auto --doctor`). The Mac's toolkit snapshot still lists the older `claude-auto` in `~/Applications/claude-fallback` and OmniRoute on :20128; the runner now has 61 tasks, not the 59 counted below._

@@ -42,3 +42,7 @@ Once a purchase contract is accepted, the California-side clock runs independent
 - `wiki/real-estate-playbooks/transaction-stages.md` — the CA-side disclosure and closing deadlines this clock runs alongside.
 
 Source: Command Deck, "Compliance quick-reference" card (The Ultimate Mortgage Broker SOP) and the VA scenario checklists (VA Loan Mastery Playbook, pp. 271–280).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: every TRID / Reg Z / RESPA / ECOA timing, tolerance and LO-comp rule, the CA 7-day disclosure clock and the VA Tidewater window — needs Alexandra / Steven to re-check against the source (the regulation and the current VA Lender's Handbook)._

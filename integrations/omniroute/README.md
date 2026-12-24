@@ -215,3 +215,7 @@ both cases.
 ## On the Command Deck (2026-11-24)
 
 The **Local models — Bonsai and AirLLM** card (Orchestration, above the engineering card) shows both engines: cloud vs Mac install status, the proof facts, the Mac install paste and the PII rule. It reads the deck doc `state/localModels`; update that doc (not the page) when the Mac install lands or the fail-closed test passes (`piiRoute`).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: OmniRoute, the `local` combo and Bonsai on the Mac — needs the Mac (`setup-local-llm.sh`, then the fail-closed test). Newest record, the deck doc `state/localModels`: Bonsai 2 27B Mac status **pending**, `piiRoute` false, so the local tier is still off, as CLAUDE.md says._

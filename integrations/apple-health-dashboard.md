@@ -54,9 +54,9 @@ What Steven does: one phone step, once (see docs/STEVEN-STEPS.md click E): MyFit
 Health → on (Nutrition, Weight); Strava → Settings → Applications/Health → Apple Health → on; Health Auto Export → the Google
 Drive automation → Metrics: select all (or at least Active Energy, Exercise Minutes, Resting HR, VO₂ Max, Weight, Dietary
 Energy, Protein, Carbohydrates, Total Fat, Dietary Water) and Workouts: on. Then nothing daily. If the badge goes stale, open Health Auto Export on the iPhone → Automations → the Google
-Drive export → check it is on and signed in. `r8-apple-health-snapshot` on the Mac should be disabled so it can never
-overwrite this document with the daemon's frozen September data (`runnerctl pause r8-apple-health-snapshot`, in
-`integrations/mac-task-specs.md` §9). The Notion path below stays as an optional manual source; it is no longer needed.
+Drive export → check it is on and signed in. `r8-apple-health-snapshot` on the Mac is disabled (runner task list, `runnerStatus`)
+so it can never overwrite this document with the daemon's frozen September data; keep it paused (`runnerctl pause
+r8-apple-health-snapshot`, in `integrations/mac-task-specs.md` §9). The Notion path below stays as an optional manual source; it is no longer needed.
 
 ---
 
@@ -272,3 +272,7 @@ copying a schema verbatim. Nothing was installed and nothing in this chain chang
 ## The one line Steven has to do
 **Open Claude on your iPhone, say "update my health stats in Notion", and approve the Apple Health
 read + Notion write prompts once.**
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: which metrics the phone's Health Auto Export automation now includes, and whether the one-time phone step (MyFitnessPal / Strava → Apple Health, Workouts on) was done — needs Steven's iPhone. Checked from the cloud without reading any health value: the 6:15 AM PT routine `trig_01YPmyQiy1SMzFfr1SzEoLoe` is still enabled and firing daily, the deck's `healthDriveSync` status doc reads `ok`, and the Mac's `r8-apple-health-snapshot` and `strava-daily-sync` are disabled in the runner's task list._

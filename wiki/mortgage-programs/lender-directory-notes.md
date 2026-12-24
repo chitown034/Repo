@@ -41,3 +41,7 @@ Every lender applies its own overlay on top of the agency or VA/FHA/USDA base gu
 - `wiki/mortgage-programs/program-selection.md` — which category sends you to this directory.
 
 Source: Command Deck, "Lender Directory" card, verified-status notes dated 2026-09.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: each lender's programs, rankings, state count and status, and the four verification flags (Change Wholesale, Kings Mortgage Services, Oval Mortgage, Liberty Reverse) — needs a live check with the lender / NMLS Consumer Access, then Steven._

@@ -33,17 +33,17 @@ marks each item done or needs-Steven with where the draft is, and folds the rest
 
 | When | What | Routine / task |
 |---|---|---|
-| 3:30 AM daily | 6D Brain rebuild + republish | `trig_01MQ7HRYTh27b8uUM4BtnFXE` |
+| 3:30 AM daily | 6D Brain rebuild + republish | first trigger `trig_01MQ7HRYTh27b8uUM4BtnFXE` retired 2026-10-25 (bound to an old session); the successor's id is not in the repo |
 | 6:05 AM weekdays | Transaction & Showing desk → `tcDesk` (timelines from `tcDeals`, due-in-7, overdue, drafts) | `trig_011iofWVNizNQ1SNujNcp5tL` |
 | 6:25 AM weekdays | Vanessa's Chief-of-Staff cycle: `vanessaQueue` first, ≤8 pod squads in parallel → `cosBrief`, `twinQueue`, ISA `isaToday` | `trig_019whypw6EeNu2G8xxY5xE5N` |
 | 6:34 AM daily | Morning brief across the three dashboards → push + `morningBrief {text, voiceScript}`, `morningBriefStatus` | `trig_01Q9VPMwrKwNUW3kZL54rKgy` |
 | 6:40 AM daily (Mac) | iMessage text of that brief, then Vanessa's voice note on the same thread | Mac task `vanessa-morning-brief-text` + §8/§8b |
 | 7:20 AM Mon | Refi watch prep list (`refi-review-prep.md`) | `trig_014ipr6x9z35psmtHJCPVqj1` |
 | 7:40 AM, 11th monthly | Sphere & past-client touches (`sphere-nurture.md`) | `trig_01Pn8xLNKTVVFYjYTj8d8JTd` |
-| 8:40 AM daily (15:40 UTC) | Freshness sweep, per-key cadence 8 d / 4 d / 80 h / 26 h | `trig_01Y1zZ3bmawgi4Mw2jNw9ZFM` |
-| Sun 2:07 PM (21:07 UTC) | Weekly backup after the allowance reset; watchdog 4:41 PM | `trig_01JcPh3AM2z21Bsv34SvSkqM` |
+| 8:40 AM daily (`CRON_TZ=America/Los_Angeles`) | Freshness sweep, per-key cadence 8 d / 4 d / 80 h / 26 h | `trig_01Y1zZ3bmawgi4Mw2jNw9ZFM` |
+| Sun 21:07 UTC (1:07 PM PST, 2:07 PM PDT; the cron is UTC) | Weekly backup after the allowance reset; watchdog 4:41 PM | `trig_01JcPh3AM2z21Bsv34SvSkqM` |
 
-Cloud routines carry no connectors on this account, so the text and the voice stay Mac-side. Budget after the
+These routines carry no connectors (their `mcp_connections` is empty; some later scheduled tasks do carry them), so the text and the voice stay Mac-side. Budget after the
 2026-10-22 cuts: about 133 runs a week (−34%); all 14 October failures were `USAGE_LIMIT_REACHED`
 (`docs/ROUTINE-BUDGET-2026-10-22.md`). The Mac runner was frozen from 2026-10-13 until the paste below.
 
@@ -118,3 +118,7 @@ cycle allows at most three a day.
 `always-on/README.md` · `wiki/ai-team/cross-functional.md` · `wiki/ai-team/desk-seats.md` ·
 `docs/AUTOMATION-MAP-2026-10-20.md` · `docs/ROUTINE-BUDGET-2026-10-22.md` · `integrations/pabbly/WORKFLOWS.md` ·
 `integrations/mods/RECOMMENDATIONS.md` · `wiki/dashboard-ops/db-docs.md` (the docs named above).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the 6:40 AM Mac text + voice note, the backup watchdog slot, which Pabbly workflows Steven has switched on, the deck and ISA Portal versions, and the Mac paste's results — needs the Mac, Steven and a live deck read. The cloud routine rows were re-read live (`get_trigger`)._

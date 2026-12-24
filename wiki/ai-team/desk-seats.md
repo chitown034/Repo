@@ -80,7 +80,7 @@ and pod membership live in `cross-functional.md`; the launchable agent file is `
 - **Starts from:** this page, then `always-on/README.md` for the recap schedule; skill `.claude/skills/meeting-recap-to-crm`.
 
 Source: Steven's seat list, 2026-10-22. Mac snapshot (`roster-tiers.json`) does not know these seven yet — add them there
-(tier 2, model sonnet, leads as above) before the next snapshot, as `agent-os.md` § Seats added after the Mac snapshot says.
+(tier 2, model opus since 2026-11-08, leads as above) before the next snapshot, as `agent-os.md` § Seats added after the Mac snapshot says.
 
 ## Booking Concierge
 
@@ -405,3 +405,7 @@ H/F/C/T/O/M jumps to Today, Daily Flow, Clients, Tasks, Offers, Mileage; ? lists
 summary (greeting, the next four things that need Steven, overdue/due-today/new-lead/open-escrow counts). Mileage Log
 (Broker section) records business trips at the IRS standard rate, 72.5¢/mi for 2026 (Notice 2026-10), with CSV export
 and the Vanessa tool `mileage_log`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Broker Command Center panels, tools and jobs each later seat describes (Live Role Play, the call desk, Sellbird, the Engineering Core loops), and whether the Mac's `roster-tiers.json` knows these seats — needs a live read of the Broker Command Center and the Mac. Models re-read from the agent files (`model: opus`) and `context/decisions.md` (2026-11-08)._

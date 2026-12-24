@@ -2,7 +2,7 @@
 
 What happens after a real-estate close (Lofty stage → Closed) or a mortgage funding (Zoho deal → Funded):
 the three-email sequence, the review-request rules, the twelve-month care touches, who drafts and who sends.
-As of 2026-10-22. Sources: skill `.claude/skills/review-request` (2026-10-22), `integrations/pabbly/WORKFLOWS.md`
+Sources: skill `.claude/skills/review-request` (2026-10-22), `integrations/pabbly/WORKFLOWS.md`
 § B row 7, `wiki/real-estate-playbooks/transaction-stages.md` (the Funded / Post-close rows),
 `wiki/ai-team/desk-seats.md`, `wiki/ai-team/cross-functional.md` (Client Care Pod).
 
@@ -63,7 +63,7 @@ the street stays in the draft. Re-running for the same close updates the item ra
 CRM deal → Funded**) → Gmail **drafts** on day 1, day 10 and day 30 through Pabbly's Delay step → a **Google
 Calendar task for the ISA** on each of those days. Runs on Pabbly, so it costs no Claude allowance. Status: a
 workflow Steven clicks together in Pabbly's editor (§ C of that file); off until he turns it on and says
-"Pabbly workflow 7 on". The templates it needs are the ones the skill writes to `workflow-7.md`. Zoho's side
+"Pabbly workflow 7 on". The templates it needs are the ones the skill writes to `workflow-7.md` (not written yet as of the re-check — the skill has not had a first run). Zoho's side
 waits on the API permission Steven has to tick (`docs/STEVEN-STEPS.md` 2b). Until the workflow is on, the
 `review-request` skill runs in an attended session whenever `tcDesk` shows a deal at COE with no review item.
 
@@ -96,3 +96,7 @@ No touch carries a rate, a refi suggestion or a home-value figure. The refi list
 - `wiki/real-estate-playbooks/sphere-nurture.md` — where the client goes after day 30.
 - `wiki/real-estate-playbooks/referral-reciprocity.md` — RESPA §8 and the referral ledger.
 - `wiki/ai-team/push-button-system.md` — the `vanessaQueue` the day-1/10/30 item lands in.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the `review-request` skill (Carmen, Delia), `wiki/ai-team/org-chart.md` and `desk-seats.md` (Harrison, Refi Watch Analyst), `integrations/pabbly/WORKFLOWS.md` and `integrations/CONNECTIONS.md` (workflow 7 still off), `wiki/ai-team/toolkit.md` (Zoho API grant still pending) and `context/about-me.md` (licence line)._

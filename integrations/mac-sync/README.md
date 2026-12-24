@@ -1,5 +1,11 @@
 # mac-sync — the "same information" half of two equal Macs
 
+> **Since this was written:** the runner's task files are now located and packed — `scripts/runner-export.sh` (Mac 1)
+> zips `~/Applications/claude-runner` (supervisor, `schedule.json`, task files; never tokens or logs) for an AirDrop to
+> Mac 2, and `scripts/runner-import.sh` unpacks it there (`docs/STEVEN-STEPS.md` 1e). The 30-minute repo catch-up is now
+> `scripts/repo-sync.sh` (connect-all step 1), which replaced `pull --rebase --autostash` because that left half-finished
+> rebases on the Mac. Treat the "manual, and why" section below as history for prompts.
+
 **Written 2026-09-24 (R6).** Steven, verbatim: *"Ensure both of my MacBooks can access the same information
 and equally have control of this dashboard setup infrastructure."* The **lease**
 (`integrations/omniroute-failover/claude-auto.sh` — `peer` role, `--take-lease`/`--release-lease`) is the
@@ -53,7 +59,7 @@ counts (this Mac)
 its exact role-file validation, so the two never disagree). `.env` lines are NAMES only — grep your own
 output for a value and it will not be there; that is the point, not an accident.
 
-**`skills` counts `~/.claude/skills`, the globally-installed set — not the 22 vendored in `.claude/skills/`
+**`skills` counts `~/.claude/skills`, the globally-installed set — not the 60 vendored in `.claude/skills/`
 inside this repo.** The repo-vendored ones travel with git and are identical the instant both Macs are on
 the same commit; they are not a sync problem. The globally-installed ones are exactly what can drift.
 
@@ -129,7 +135,7 @@ based on a guess. So: **no scripted export/import of prompts. The exact manual s
    lacks — that is as far as automation safely goes.
 2. For each missing task, check whether its prompt is already **version-controlled and paste-ready** in this
    repo: `integrations/mac-task-specs.md` and `routines/mac-task-repairs.md` carry exact, paste-ready prompt
-   text for most of the 59 tasks, precisely because that text is operational (cron, tool calls, document
+   text for most of the runner's tasks (61 in the deck's `runnerStatus`), precisely because that text is operational (cron, tool calls, document
    shapes) and holds no client data — it was written to be copied, and copying it is not a guess.
 3. For anything **not** covered by a repo spec (a task built ad hoc, directly in the runner UI or CLI, that
    never had its prompt written down anywhere else): open it on the Mac that has it (the desktop app's
@@ -214,3 +220,7 @@ lost either way).
   the exact commands to resolve it — the same discipline this repo's `git-workflow-and-versioning` skill
   already asks for.
 - **Vault detection never reads a note.** Paths and config presence only, always.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether `mac-sync.sh` and its two LaunchAgents are installed and loaded on either Mac — needs the Mac (`launchctl list | grep mac-sync`). No `mac-config/<machineId>/` export exists in the repo, so no scheduled `export --push` has reached GitHub yet._

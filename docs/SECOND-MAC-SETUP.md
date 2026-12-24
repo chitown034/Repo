@@ -414,3 +414,7 @@ If step 3 fails but the badge on both says `Synced across devices`, the two brow
 the point), `ahLogFilledFor`, `hlAutoTried`, `openTerminalSnapshot` (a live local read, never written
 back to the shared store) and `voicePlayed` (per viewer). Everything else syncs — including
 `hlPrefs`, the health-lab metric/range/auto choices, which moved to the synced path on 2026-09-22.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the first Mac's MCP server list (§ 8, a September `toolkitSnapshot` reading), and how far each Mac has got through these steps (`wiki/ai-team/toolkit.md` lists Mac 2's Laya + Jarvis engine as unproven) — needs the Mac (`claude mcp list`, `runnerctl status`, `mac-sync.sh status`)._

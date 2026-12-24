@@ -1,6 +1,6 @@
 # Perplexica (Vane) — private AI search on the Mac
 
-Installed 2026-11-09 at Steven's request ("install https://github.com/BunsDev/perplexica-search-engine-ai.git").
+Added 2026-11-09 at Steven's request ("install https://github.com/BunsDev/perplexica-search-engine-ai.git").
 It's BunsDev's copy of **Vane** (formerly Perplexica, MIT licence), version 1.12.2. It's a self-hosted answer engine:
 SearxNG searches the web without tracking, and an LLM you choose writes a cited answer. It has speed, balanced and quality
 modes, academic and discussion sources, file upload, image/video search and a local search history.
@@ -26,3 +26,7 @@ detail or any other PII into a search: queries go out to public search engines t
 **Security review (2026-11-09):** source pinned to commit `348feca`. Checked the Dockerfile, entrypoint.sh and
 package.json scripts: no install-time hooks, no remote script downloads, and SearxNG runs inside the container. The image
 is built from the reviewed source rather than pulled from Docker Hub. Bump `PIN` in install.sh only after a re-review.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `install.sh` (pin `348feca`, port 3010 on 127.0.0.1) and the upstream repo (its HEAD is still `348feca`, so the security review still covers the newest code). Whether it is running on the Mac is not recorded._

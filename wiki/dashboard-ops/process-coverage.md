@@ -18,7 +18,7 @@ them) are his by design and are never counted as gaps.
 | Panel map | `docs/inventory/deck-doc-panels.json` — doc → tab, panel, render functions, scanned from the live deck | `bin/brain coverage --scan <deck.html>` after a deck change |
 | Report | `docs/inventory/process-coverage.md` + `.json` — gaps first, then every document by tab, scored against a database export | `bin/brain coverage --db <export dir> --write` (the Big-moves routine, daily 6:05 AM PT, once it carries the step; any session otherwise) |
 | Deck | `processCoverage` document (the register without statuses) and the **Process coverage** card, first section of Orchestration & Loop Engineering: the page computes each automated document's status from that document's own stamp in the database, right now, in the browser — no routine and no tokens | `bin/brain coverage --deck-doc out.json` + ArtifactData set |
-| Sweep | The daily freshness sweep's STEP 1b reads the register, checks up to 60 automated documents and writes the gaps (with owner seats) into `feedFreshness.coverage` | cloud routine, 15:40 UTC daily |
+| Sweep | The daily freshness sweep's STEP 1b reads the register, checks up to 60 automated documents and writes the gaps (with owner seats) into `feedFreshness.coverage` | cloud routine `trig_01Y1zZ3bmawgi4Mw2jNw9ZFM`, once daily at 8:40 AM PT |
 | Moves | Each gap becomes a "Cover <doc>" risk signal in the Big moves run, owned by the row's seat, so Vanessa's four courses of action carry it until the writer is fixed | Big moves routine (its prompt is bound to the session that created it; the step is written in this page and in `docs/inventory/daily-updates.md` for that session to adopt) |
 
 Owner of the whole thing: **Nova — Coverage & Process Auditor** (reports to Owen in Derek's line, Ops Pod; `wiki/ai-team/desk-seats.md`).
@@ -67,3 +67,7 @@ computed when the page renders, so a register that is a week old still shows tod
 - `wiki/dashboard-ops/freshness-routines.md` — the writers' schedules.
 - `docs/AUTOMATION-MAP-2026-10-26.md` — the panel-level map `bin/brain owner` answers from.
 - `wiki/ai-team/desk-seats.md` § Nova, `wiki/ai-team/org-chart.md`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the counts and the gap table below are the 2026-10-26 export, and whether the Big-moves run carries the coverage step — needs a fresh database export and `bin/brain coverage --db <export> --write` (or the deck's Process coverage card, which computes today's statuses itself)._

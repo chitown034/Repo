@@ -2,6 +2,11 @@
 
 # Mac: remove Perplexity, run everything on the Claude subscription (2026-10-05)
 
+> **The "Now" column below is the plan, not what the Mac shows.** The deck's `runnerStatus` (the Mac runner's own
+> report) still lists `openrouter-feeds-refresh`, `feeds-weekly` and `feeds-market-close` as **enabled and running** —
+> the pause was never applied (`context/decisions.md`, 2026-10-13). The runner does report
+> `researchProvider = claude`. The Mac's toolkit snapshot still lists a `perplexity` MCP server entry.
+
 Steven, 2026-10-05: *"remove everything running on Perplexity and replace with Claude subscription"* and
 *"ensure entire dashboard routines and task are updated using Claude"*.
 
@@ -53,3 +58,7 @@ Never delete a task, never touch a client-facing system, never edit anything thi
 | `perplexity` MCP server | installed (user scope) | removed |
 | OmniRoute `research` route | Perplexity combo | none — research routes direct on the Claude subscription; leftover combo/provider deleted |
 | `mortgage-rates-daily`, `r5-rates-market-refresh` | FRED / Optimal Blue (no Perplexity) | unchanged |
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the paste was ever run, and whether the `perplexity` MCP server is gone — needs the Mac (`runnerctl list`, `claude mcp list`)._

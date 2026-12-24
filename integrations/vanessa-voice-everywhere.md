@@ -1,5 +1,10 @@
 # Vanessa speaks on every channel, not only at the dashboard
 
+> **Channel status below is history — `integrations/CONNECTIONS.md` is current.** iMessage: linked and live since
+> 2026-10-23 23:54 UTC; the voice note after each text was still not delivering (Inkbox key + voice allow-list from
+> `fix-mine.sh` step 3a2, and §6a in the Mac task). WhatsApp: moved to Kapso on 2026-10-13 (`context/decisions.md`;
+> `whatsapp-cli` and the OpenWA bridge retired) — number connected, Mac sign-in pending. Discord: bot token still missing.
+
 > **CORRECTION 2026-09-24 — read before anything below.** The delivery design in *The three changes*
 > (change 2) and in `mac-task-specs.md` §6b as first written passed the MP3's base64 through the model
 > into `inkbox_media_stage`. That cannot work: the one real clip in the store is 27 s, 108,284 bytes,
@@ -416,3 +421,7 @@ deleting an artifact is Steven's call.
 
 If the text arrives and the voice does not, read `voiceReplyStatus` — `status` says whether it
 rendered, `delivered` says whether it sent, and `error` says which of the two failed.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether §6b voice delivery is applied in the Mac's `voice-reply-render` / `vanessa-imessage-inbox` tasks — needs the Mac (fix-mine REPORT)._

@@ -1,9 +1,10 @@
 # Agent OS — turn it on for Mac 1, Mac 2 and the Alienware
 
-Every roster agent (172) reachable through **Laya** (lane), **Jarvis** (recall) and **Orca** (launch), run as one
-operating system the way the org chart describes. Design and commands: `wiki/ai-team/agent-os.md`.
-Built 2026-10-12 in the cloud sandbox. **Not yet run on any of your computers** — these installers are read-only by
-default and were tested here only against a throwaway home folder.
+Every roster agent (185 in `integrations/agent-os/agents.json`) reachable through **Laya** (lane), **Jarvis** (recall)
+and **Orca** (launch), run as one operating system the way the org chart describes. Design and commands:
+`wiki/ai-team/agent-os.md`. Built 2026-10-12 in the cloud sandbox. **Run on Mac 1 and Mac 2** (Agent OS done on both,
+`integrations/CONNECTIONS.md` 2026-10-23); **not yet on the Alienware** (`alienware-setup.ps1` never run). The
+installers are read-only by default.
 
 ## On each Mac (do this on Mac 1, then on Mac 2)
 
@@ -39,3 +40,7 @@ two pairing commands. Pairing itself is yours: the link is a secret you paste on
 
 Install, log in, pair or spend; send anything to a client; decide a licensed matter; edit a live prompt or task.
 The Windows script was only syntax-checked here, never executed on Windows.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: that `brain os check` still passes on Mac 1 and Mac 2 — needs the Macs._

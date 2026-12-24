@@ -1,6 +1,8 @@
 # MAC-INSTALL — communications, data & model-routing tools (FR5b)
 
-**Written 2026-09-22 in the cloud sandbox. Nothing here is installed on the Mac yet.** Companion to
+**Written 2026-09-22 in the cloud sandbox** as a sandbox evaluation; which tools later landed on the Mac is not recorded here.
+
+ Companion to
 `MAC-INSTALL.md` (the brain tree) and `MAC-INSTALL-tooling.md`. Every command below was run here in a
 throwaway prefix — `/tmp/fr5b-venv` (Python 3.11), `/tmp/fr5b-venv312` (3.12), `/tmp/fr5b-npm`,
 `/tmp/fr5b-go` — and the result sits next to it. Keys are **named, never valued**. Binding rules for every
@@ -264,3 +266,7 @@ costs. The decision and the reasoning are in `context/decisions.md`.
 
 The "Reach Vanessa" row wording in §1 is likewise superseded; `REMOTE-ACCESS.md` carries the current
 one.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: what is installed on each Mac (Scrapling, Scrapegraph-ai, OmniRoute) — needs the Mac (`./mac-verify.sh`). Superseded since: **WhatsApp runs through Kapso** (`context/decisions.md` 2026-10-13; line connected, webhook paste and Mac sign-in pending per `integrations/CONNECTIONS.md` 2026-12-20), so §1 and its 2026-09-23 amendment are history; **Apple Health** flows Health Auto Export → Drive → the cloud Health daily sync (`integrations/CONNECTIONS.md` 2026-10-27, 2026-12-20); the OmniRoute failover is not recorded as enabled on either Mac (`docs/NEEDS-STEVEN.md` #36, `integrations/omniroute/README.md`); Higgsfield is still not connected on claude.ai (2026-12-20)._

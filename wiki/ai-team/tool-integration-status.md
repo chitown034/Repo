@@ -4,11 +4,11 @@ What is actually connected, installed, or merely proposed — read this before a
 
 ## Connectors (claude.ai)
 
-**Connected + enabled:** Gmail (read + drafts) · Google Calendar (read) · Notion · Slack (Patriot Pacific workspace, read-only) · Strava · Context7 · Inkbox (iMessage, email, Discord relay) · Google Docs/Sheets/Tasks · GitHub · YouTube · Discord · Magica (media).
-**API-blocked, connection active:** Composio → Zoho CRM — every call returns 403 `NO_PERMISSION` until Steven enables "Zoho CRM API Access" on the connected profile.
+**Connected and answering** (newest section of `integrations/CONNECTIONS.md`): Gmail · Google Calendar · Drive · Docs · Sheets · Slides · Notion · Slack · Zoho CRM · Fieldy · TidyCal · Strava · Composio · Inkbox · Canva · Zoom · Pabbly · WhisperAI · Context7 · AccuWeather · Spiral · Hooked Avatar · Eromify, plus the authless travel/shopping tools. **Needs reconnect:** Candid, Turo.
+**API-blocked, connection active:** Zoho CRM — the connector answers, but the API path still waits on the Zoho API grant (Developer Permissions → API access, "Zoho CRM API Access") that only Steven can give.
 **Mac only, live:** Lofty — `lofty-bridge` MCP + `lofty-cli`, no Composio toolkit; key in place and syncing since 2026-10-07 (54 leads). Speed to lead is not measurable yet: the bridge's lead list carries no lead id (`integrations/mac-fix-isa-kpi-2026-10-08.md`).
-**Retired:** You.com (replaced by the Claude subscription's own search). **Never completed:** GoHighLevel.
-**Not connected:** Canva (needs reconnect) · BlackRock Advisor Center · Health Data Avatar · Microsoft 365 · PlayMCP.
+**Retired as a research path:** You.com (replaced by the Claude subscription's own search; its connector is still listed as connected, but no surface may call it). **Never completed:** GoHighLevel.
+**Connect incomplete:** Lofty (claude.ai connector) · Microsoft 365 · BlackRock Advisor Center · Health Data Avatar · Plaid · PlayMCP · Similarweb · Distribb. **Not connected:** Higgsfield.
 
 ## Local MCP / bridges (Mac)
 
@@ -18,11 +18,15 @@ TradingView · Apple Health (+ apple-health-xml, health-export — the ingest da
 
 Both run under their own status doctrine — see `wiki/dashboard-ops/task-catalog.md` and `routine-catalog.md` for the current per-task/per-routine state. In short: the daily research cadence (weather/news, calendar, rates) is the layer that reliably holds; the weekly review/self-improvement layer is the one that has repeatedly failed and needs fixing first.
 
-## Orca — proposed, not integrated
+## Orca — installed on both Macs; the older proposal below is history
+
+Newer record (`integrations/CONNECTIONS.md`, 2026-10-23 sections): Orca is installed on Mac 1 and Mac 2 by `connect-all.sh` step 6c and opened on the Repo folder, and the Agent OS wires the roster into it (`wiki/ai-team/agent-os.md`); phone pairing is still Steven's scan, and the Alienware has not been set up. What follows was the 2026-10-08 reading.
 
 **Orca Computer Use v1.4.220 (Stably AI; Mac toolkit snapshot 2026-10-05, v1.4.203 on 09-16) is reported installed on the Mac as a standalone computer-use app — unverified from the cloud — NOT integrated with Claude Code.** The separate `stablyai/orca` parallel-worktree IDE is **not installed**. This is a **proposal only**: an "Anything/Orca computer-use executor" seat under Elon, for sites without an API, vetted by the CTO Innovator (and Elena, for security) before it becomes real. Do not report Orca as a working executor seat, and do not confuse the installed standalone app with the unbuilt IDE integration.
 
-## Laya — proposed, not installed
+## Laya — installed on Mac 1; the older proposal below is history
+
+Newer record (`integrations/CONNECTIONS.md`, 2026-10-23 sections): Laya is installed on Mac 1 with its MCP server registered and routed a real test question after the `score_label` fix; on Mac 2 its install stalled (Intel, no wheel) and is unproven; the Alienware has not been set up. What follows was the 2026-10-08 reading.
 
 **Laya** (`github.com/NandhaKishorM/laya`, Apache-2.0) is a local, non-autoregressive "System 1" decision model: typed choice/score/yes-no answers in a single forward pass, roughly 33 ms on GPU, with an MCP server available via `pip install "laya[mcp]"`. It is **proposed** as the brain's zero-token router/ingest classifier under Derek — a fast local pre-filter ahead of a full LLM call — and is **not yet installed on the Mac**. Treat any mention of Laya doing live routing today as wrong until this status changes.
 
@@ -32,7 +36,7 @@ Both run under their own status doctrine — see `wiki/dashboard-ops/task-catalo
 
 ## Skills actually in the repo today
 
-Three skills Steven asked for exist as `SKILL.md` files in this repo's `.claude/skills/`: **interview-me**, **prompt-master**, **skills-refresh**. Installing them onto each Mac is the job of `scripts/brain-sync.sh` (being written by another agent, not yet confirmed run) — a skill existing in this repo is not the same as it being live on Steven's Mac until that script has actually run there.
+The three skills Steven asked for — **interview-me**, **prompt-master**, **skills-refresh** — are among the 60 `SKILL.md` skills now in this repo's `.claude/skills/` (`bin/brain toolkit`). Installing them onto each Mac is the job of `scripts/brain-sync.sh` (now in the repo; its run on each Mac is not confirmed from the cloud) — a skill existing in this repo is not the same as it being live on Steven's Mac until that script has actually run there.
 
 ## See also
 
@@ -71,9 +75,13 @@ Steven asked for remote control of his two Macs ("this computer" and the other) 
 |---|---|---|
 | OpenStock market viewer (AGPL) | installer + Panel 41 card published (deck v190); loopback only; needs Steven's free Finnhub key | `integrations/openstock/` |
 | n8n workflow library (2,061, MIT) | read-only catalog + gated inactive staging; 1,013 with no unsafe flag; nothing activated | `integrations/n8n/WORKFLOW-LIBRARY.md` |
-| Agent files for Orca / Claude Code | 172 generated, linked by `install-mac.sh` (never overwrites); `claude --agent <seat>` on any machine | `integrations/agent-os/agents/` |
+| Agent files for Orca / Claude Code | 172 generated then (179 agent files in `integrations/agent-os/agents/` now, for the 185-seat roster), linked by `install-mac.sh` (never overwrites); `claude --agent <seat>` on any machine | `integrations/agent-os/agents/` |
 | setup-health CI | green since run #19 (shellcheck + buffered-output fixes) | `.github/workflows/setup-health.yml` |
 
 ## WhatsApp — Kapso (2026-10-13)
 
 Installed by `go.sh` step 11 (`integrations/kapso/install-mac.sh`): Kapso plugin + user-scope MCP `kapso` for every Claude Code session, Orca included. Status: **installed on the next go.sh run, sign-in needed** (Steven: `claude` → `/mcp` → kapso). Phase 1 = sandbox number + Steven's phone; Phase 2 (business number, clients) = Needs-Steven packet. Deck card "WhatsApp — Kapso" reads `whatsappKapso`, written by the `kapso-inbox-sync` task (spec §5b); replies live in any session or unattended by `vanessa-whatsapp-inbox` (§5c, Kapso mode: reads only Steven's number, sends only to it). Rules: `.claude/skills/whatsapp-kapso`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Mac's local MCP bridges, Lofty's `lofty-bridge` lead sync, Laya and Orca on Mac 2 and the Alienware, and the Mac installs of browser-use, OpenDesign, OpenStock, the browser agents and Kapso — needs the Mac (a fresh `connect-all.sh` REPORT). The claude.ai connector lines were re-read from the newest dated section of `integrations/CONNECTIONS.md`._

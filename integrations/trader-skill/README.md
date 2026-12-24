@@ -30,3 +30,7 @@ standing-rules block saying so, and no scheduled task calls it. Nothing here is 
 `trader/config.json` (`"sec_user_agent": "Name email"`) or the `SEC_USER_AGENT` environment variable on the Mac. The
 skills write their working files to a `trader/` folder in the project where they run. `trader-pelosi` needs
 `pdftotext` (Homebrew `poppler`).
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `.claude/skills/trader-*` (11 skills), `LICENSE`, the Mac runner's task list (`runnerStatus`), `docs/inventory/cloud-routines.json` and `always-on/README.md` (no scheduled task calls any trader skill)._

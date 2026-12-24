@@ -18,6 +18,7 @@ borrower.
 | `fha-usda.md` | FHA (500-FICO floor, 6% concession cap) and USDA (map-first, guarantee fee) — where each beats VA |
 | `disclosure-timing.md` | TRID/RESPA/Reg Z clocks, tolerance buckets, anti-steering, CA disclosure clock, VA Tidewater — Alexandra's lane |
 | `lender-directory-notes.md` | Lender directory grouped by what each lender is actually good for, plus live verification flags |
+| `loan-task-agents.md` | The tax assessor and loan pricing prep agents — they prepare, Steven decides (2026-10-11) |
 | `refi-review-prep.md` | Who could refi, as a prep list: `refiWatchList` fields, the 0.75 / 0.50 spread thresholds, the Monday routine, the VA IRRRL pointer, and Steven's licensed step — market average, not a quote (2026-10-22) |
 
 ## What belongs here
@@ -39,3 +40,7 @@ borrower.
 Anything in this topic that reads as a rule set or a disclosure library is **safe to vectorize** —
 it is high-volume, and a retrieved clause is still a clause. See `vector-index/README.md`.
 Anything that reads as a decision about a person is not.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `context/about-me.md`, `projects/isa-portal.md`, `wiki/dashboard-ops/panel-map.md`, `INDEX.md` and the files in this folder._

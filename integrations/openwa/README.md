@@ -1,9 +1,14 @@
 # WhatsApp for Vanessa — OpenWA setup walkthrough
 
+> **Retired 2026-10-13 — WhatsApp for Vanessa is Kapso now (`integrations/kapso/README.md`).** The self-chat bridge
+> below never went live. On the Mac, OpenWA 0.24.0 is installed natively (no Docker, 127.0.0.1:2785, per the Mac's
+> toolkit snapshot) and the runner's `vanessa-whatsapp-inbox` task is registered but **disabled and has never run**.
+> Keep this page as history; do not follow it unless Steven reopens OpenWA.
+
 This is the step-by-step for Steven's Mac. It was written 2026-09-28 from OpenWA's own source (commit
 `2552557`) and from this package. The package was **tested in a cloud sandbox**: install, health,
 admin-key bootstrap, chat-scoped key and scope enforcement (`SECURITY-REVIEW.md`, last section). It
-**has not run on a Mac yet**, and nothing here is installed until you run it.
+**never went live on a Mac** (OpenWA itself was later installed natively — see the banner above).
 
 ## What you get, and the two things to know first
 
@@ -218,3 +223,7 @@ there is no webhook, no n8n and no extra port.
 3. `cd ~/Applications/openwa && docker compose down -v`. The `-v` also deletes its stored data.
 4. `security delete-generic-password -s openwa-admin-key` and
    `security delete-generic-password -s openwa-vanessa-operator-key`.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `context/decisions.md` (2026-10-13 Kapso entry) and the deck's `toolkitSnapshot` and `runnerStatus` documents._

@@ -35,3 +35,7 @@ Whether a panel's number is **current** — that is a freshness question, answer
 - `wiki/ai-team/org-chart.md` — the AI Team panel's content in full.
 
 Source: Command Deck source, `PAGE_DEFS` array (the fifteen tabs) and the `<!-- PANEL: ... -->` markers throughout the document.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the fifteen-tab list, the panel names and which docs each panel reads — needs a read of the live deck source (`PAGE_DEFS` and the `<!-- PANEL: ... -->` markers); the repo holds no copy of it._

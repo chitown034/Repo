@@ -20,8 +20,8 @@ recorded on the deck: 2026-08-28).
 | **Week 4 — Assignment & Participation** | **2026-09-27** |
 | **Week 8 — Final Assessment** | **2026-10-19** |
 
-As of 2026-09-22, Weeks 1–3 have passed; the next two deadlines are **tomorrow (Sep 23)** and
-**Sep 27**. Rows dated before today must render as passed, not upcoming.
+Every row above is now past — the last, the Week 8 Final Assessment, was due 2026-10-19 — so the course's
+eight weeks are over. Rows dated before today must render as passed, not upcoming.
 
 ## Why it is in the brain
 
@@ -34,3 +34,7 @@ As of 2026-09-22, Weeks 1–3 have passed; the next two deadlines are **tomorrow
 
 `uscDeadlines` and `uscSchedule` in the deck's `state` collection, plus `calendarSnapshot` for the
 week's actual calendar. Read the doc; do not re-type the table.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether PJMT 530 is still the current course, the next term's course, its deadlines and live-class time, and the August 2027 graduation date — needs Steven or a fresh Canvas sync. The deck's `uscDeadlines` and `uscSchedule` docs still hold only PJMT 530 (last written 2026-10-27, no new rows)._

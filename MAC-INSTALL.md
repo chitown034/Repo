@@ -17,6 +17,9 @@ With A, point Claude Code at the vault folder as the project. With B, symlink it
 
 ## 1. Copy the tree
 
+Current practice: clone the repo from GitHub (`docs/SECOND-MAC-SETUP.md` §6) and keep it current with
+`scripts/repo-sync.sh` (every 30 minutes). The copy below is the original bootstrap.
+
 ```bash
 VAULT=~/Shearrill-Vault
 mkdir -p "$VAULT/00-Brain"
@@ -35,7 +38,7 @@ In Claude Code, from the project root:
 /memory on
 ```
 
-`memory.md` is the store. It starts empty on purpose. Confirm Claude appends to it after the first
+`memory.md` is the store. It started empty on purpose (it now carries 72 dated entries, and is past its 100-line cap). Confirm Claude appends to it after the first
 session rather than creating a second memory file somewhere else.
 
 ## 3. Duplicate AGENTS.md wherever a non-Claude agent starts
@@ -54,9 +57,11 @@ Obsidian → Open folder as vault → `~/Shearrill-Vault`. The brain then sits n
 folders (`50-AI-Team`, `60-Knowledge`, `70-Briefs`). Obsidian is the **visual layer** and Jarvis's
 index source — it is not a second store, and nothing is authored twice.
 
-## 5. Fix the write that is currently refused
+## 5. Fix the write that used to be refused
 
-`steve-twin-sweep` last **refused**: a Bash write to `~/Shearrill-Vault` is not on the runner's
+**Done, by output:** `steve-twin-sweep` last ended `ok` (12/17) and `ops-knowledge-graph` wrote the graph into
+`~/Shearrill-Vault/60-Knowledge` on 2026-11-15 (`runnerStatus` 2026-12-18; `knowledgeGraph` doc). The original
+problem, kept for a new Mac: `steve-twin-sweep` **refused** a Bash write to `~/Shearrill-Vault` that was not on the runner's
 allow-list. Until that path is allow-listed in the runner config, no task can write into the vault —
 which means `ops-knowledge-graph` and the twin cannot populate the brain even once they run.
 Do this before expecting anything in `always-on/README.md` to fill the tree.
@@ -65,12 +70,13 @@ Do this before expecting anything in `always-on/README.md` to fill the tree.
 
 No new tasks are needed. The five L5 tasks already exist (`always-on/README.md`). What they need:
 
-- `brain-deck-sync` — already ok, hourly.
-- `brain-learn-daily` — daily cron, **no completion recorded since 2026-09-15**. Run it once by hand
-  to prove it.
-- `brain-weekly-verify` — the Sunday gate. Confirm its review list lands somewhere Steven reads.
-- `ops-knowledge-graph` — **never run**. Needs step 5 first.
-- `fabric-deck-sync` — last completion **error**. Fix before trusting the store counts.
+As of `runnerStatus` 2026-12-18 03:12 UTC:
+
+- `brain-deck-sync` — hourly :20, 7 AM–10 PM; last ended **error** (12/17).
+- `brain-learn-daily` — daily cron, last ended **refused** (12/17). Run it once by hand to prove it.
+- `brain-weekly-verify` — the Sunday gate; last ended **refused** 2026-11-15. Confirm its review list lands somewhere Steven reads.
+- `ops-knowledge-graph` — ran `ok` 2026-11-15 (the 728-node build); nothing since, while the runner was silent.
+- `fabric-deck-sync` — last ended **refused** (12/17), yet `knowledgeFabric` moved on 12/18; judge it by the doc.
 
 **Run each one manually once to prove it** before believing its schedule.
 
@@ -120,8 +126,10 @@ exits 2 rather than saying "unknown step" — so "was this ever looked at?" alwa
 It writes no key: where a tool needs one it creates `~/.config/<tool>/.env` (`chmod 600`) holding the
 variable **names** only, and prints what is still missing. Everything on a HALT row — a key's value,
 an account, a LaunchAgent, a live task or a live prompt — is reported as NEEDS-STEVEN and left to you.
-Log: `~/Library/Logs/vanessa-setup/<date>.log`. Neither script has ever been run on a Mac —
-`docs/findings/findings-M3.json` lists line by line what is untested.
+Log: `~/Library/Logs/vanessa-setup/<date>.log`. `connect-all.sh` now calls both on the Mac
+(`MAC-SETUP.sh --only inkbox-voice`, and `./mac-verify.sh` as its step 9 health check), and connect-all
+has reported from Mac 1 (`integrations/CONNECTIONS.md`, 2026-10-23). A full `MAC-SETUP.sh` run is not
+recorded in the repo; `docs/findings/findings-M3.json` lists line by line what was untested.
 
 ## 10. Reconciliation — every tool Steven named, and its true state
 
@@ -137,7 +145,7 @@ re-litigating whether something was done; read the table below for what was deci
 
 | What Steven asked for | True state | Where |
 |---|---|---|
-| WhatsApp → Vanessa (`marcelrgberger/whatsapp-cli`) | in `MAC-SETUP.sh` (`whatsapp-cli`) — installed **from the clone**, never by name. **PyPI `whatsapp-cli` is a different project** (`yausername`, 0.1.3); never "simplify" it to `pip install whatsapp-cli` (P6) | FR5b §1 |
+| WhatsApp → Vanessa (`marcelrgberger/whatsapp-cli`) | **Superseded 2026-10-13: WhatsApp runs through Kapso** (`context/decisions.md`, `integrations/kapso/README.md`). Was: in `MAC-SETUP.sh` (`whatsapp-cli`) — installed **from the clone**, never by name. **PyPI `whatsapp-cli` is a different project** (`yausername`, 0.1.3); never "simplify" it to `pip install whatsapp-cli` (P6) | FR5b §1 |
 | Headroom · Graphify · CodeBurn | in `MAC-SETUP.sh` | FR5a §1, §2, §3 |
 | OmniRoute + switch to free models on limit, back on refresh | in `MAC-SETUP.sh` (`omniroute`) + `integrations/omniroute-failover/` | FR5b §2 |
 | Scrapling · Scrapegraph-ai | in `MAC-SETUP.sh` | FR5b §3a/3b |
@@ -154,7 +162,7 @@ re-litigating whether something was done; read the table below for what was deci
 | **`tashfeenahmed/freellmapi`** | **evaluated and DECLINED** — a second aggregator, not a key source. The verdict existed but was unfindable; now in `--list` and FR5b §6 | FR5b §6 |
 | **`cheahjs/free-llm-api-resources`** | **repo is gone — HTTP 404, re-verified.** Wanted only as a catalogue; covered by OmniRoute's `FREE_TIERS.md` and `freellmapi.co/models` | FR5b §6 |
 | openalternative.co | reference only, nothing to install | FR5a §13 |
-| **"…with Notion + Drive"** | Notion wired. **Update 2026-10-09: Google Drive connected read-only through the claude.ai connector** — 1 file (69-row Notion export, 2026-09-22); Steven approved indexing it 2026-10-09; the Mac's fabric tile still counts 0 (`references/google-drive.md`). *Was (2026-09-22):* **Google Drive NEVER ADDRESSED** — no connector, no key, no client; two tasks claim to read it and the fabric tile counts **0 files**. Spec written, decision owed | `references/google-drive.md`; `integrations/google-drive-brain.md` |
+| **"…with Notion + Drive"** | Notion wired. Since 2026-10-23 the weekly export also writes the 13 `SB` Google Docs into a separate SECOND BRAIN folder (`integrations/notebooklm/README.md`). **Update 2026-10-09: Google Drive connected read-only through the claude.ai connector** — 1 file (69-row Notion export, 2026-09-22); Steven approved indexing it 2026-10-09; the Mac's fabric tile still counts 0 (`references/google-drive.md`). *Was (2026-09-22):* **Google Drive NEVER ADDRESSED** — no connector, no key, no client; two tasks claim to read it and the fabric tile counts **0 files**. Spec written, decision owed | `references/google-drive.md`; `integrations/google-drive-brain.md` |
 | `vphone-cli` · `Agent402` · `whatscli` · the media-inference worker · the Agent-Reach *skill* · the WhatsApp *plugin* · the addyosmani *plugin* | **REFUSED**, each with its reason, enforced by a runtime guard | `MAC-SETUP.sh --list` |
 
 ## What NOT to do
@@ -164,3 +172,7 @@ re-litigating whether something was done; read the table below for what was deci
 - Do not put a key in a `.md` file. Lofty's key belongs in `~/.config/lofty/.env`; everything else
   in the Mac keychain. Reference the location, never the value.
 - Do not let two copies of the tree exist. Symlink.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the vault path, Obsidian, `/memory`, the runner's allow-list and whatever `MAC-SETUP.sh` actually installed on each Mac — needs the Mac (`./mac-verify.sh`, the next connect-all REPORT). Today the one paste is `bash setup.sh` (`scripts/fix-mine.sh` then `connect-all.sh`; `integrations/CONNECTIONS.md` 2026-10-27); a new Mac starts at `docs/SECOND-MAC-SETUP.md`._

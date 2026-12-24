@@ -3,7 +3,7 @@
 **What.** Steven's 501(c)(3). Mission: getting active-duty, veteran and hometown-hero families into
 homes. Tracked on the Command Deck's Nonprofit & Future Ventures panel (Panel 31).
 
-## Status (2026-09-22) — honest, from the deck's own counters
+## Status — honest, from the deck's own counters (docs last written 2026-10-27, values unchanged since 2026-09-22)
 
 | Metric | Value |
 |---|---|
@@ -29,7 +29,7 @@ No amounts and no deadlines are recorded yet on any of the three.
 
 **Paloma** — grant writer (501(c)(3)), under Marcus. **Corinne** — nonprofit & grants lead.
 **Hazel** — incentives & programs scout, feeds the `incentives-daily-scan` task (daily 7:50 AM PT,
-last ok 2026-09-21).
+still enabled and reporting ok in the mid-December `runnerStatus`).
 
 ## Open work
 
@@ -41,3 +41,7 @@ last ok 2026-09-21).
 
 `grantPipeline`, `npFamilies`, `npGrantFunding`, `npHours` in the deck's `state` collection.
 Never hand-type these numbers into a document — read the doc.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the two "Open work" items (website redesign artifact, the Ad Grant kanban card and its priority) — needs Steven or an attended session reading `kanbanCards`._

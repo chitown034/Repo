@@ -1,6 +1,7 @@
 # Computer Hub — reaching every computer
 
 Written 2026-10-11. Steven's computers: **Mac 1**, **Mac 2**, the **Alienware PC**, plus a tablet and phone. Each gets the same three doors.
+To reach all of the computers remotely, the Alienware included, use these doors:
 
 | Door | What it gives | How | Where it lives |
 |---|---|---|---|
@@ -29,3 +30,7 @@ Bonsai 2 needs PrismML's llama.cpp fork; stock Ollama may not run it. The local 
 ## Remote access from anywhere — AnyDesk (added 2026-10-12)
 
 Panel 40 opens with a "Remote access — every computer" card: one Connect button per computer, driven by the AnyDesk IDs saved in each device card. IDs are stored in the deck's shared store (`anydeskIds`) so the phone, tablet and both Macs see the same list; an ID is an address, never a secret. The password stays inside AnyDesk on the computer being reached (Settings → Security → unattended access, set on that machine). Source: `dashboard/wave2/splice-anydesk.py`; local tool `integrations/anydesk/anydesk-links.py`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Orca phone pairing, AnyDesk permissions and IDs, Remote Control on each Mac, and the Alienware run — needs Steven and each device. Newer record (`integrations/CONNECTIONS.md`, 2026-10-23 sections): Orca and AnyDesk installed on both Macs, pairing and permissions still Steven's; Alienware not started._

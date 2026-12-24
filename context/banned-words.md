@@ -1,7 +1,5 @@
 # Banned words — hook-writer never uses these (add your own at the bottom)
 
-_As of 2026-10-31 (date of the last content change)._
-
 Owner: Sofia (CMO) · read by the `hook-writer` agent. Words and phrases that make copy sound AI-written or break
 mortgage/real-estate advertising rules. One per line; case does not matter.
 
@@ -36,3 +34,7 @@ everyone qualifies
 perfect neighborhood for
 
 ## Steven's own (add below)
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `.claude/agents/hook-writer.md` (it still reads this file) — list content unchanged since 2026-10-31; Steven's own section is still empty._

@@ -77,3 +77,7 @@ anniversary e-mail + text (`post-close-care.md`, `review-request` skill).
 
 Open items to confirm in-app: Lofty stage/tag triggers, Lofty tag/note/enrolment endpoints and webhooks, the 2026
 status of the TCPA revoke-all deferral.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Lofty and Zoho menu paths, Lofty's 10DLC handling and the 2026 TCPA revoke-all status — needs a live check in-app and Alexandra / Steven; the footer's `DRE #____` and `Patriot Pacific Financial NMLS #____` placeholders, and whether #1921615 is Steven's own NMLS ID or the company's (`context/about-me.md` lists it as Patriot Pacific's) — needs Alexandra / Steven. Verified in the repo: Pabbly workflows 7–10 are written and still off, `connect-all.sh` step 7b is the Lofty key step, and the Zoho API-access tick is still pending (`wiki/ai-team/toolkit.md`)._

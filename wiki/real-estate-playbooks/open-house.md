@@ -2,7 +2,7 @@
 
 How an open house is run on Steven's listing side and what happens to every visitor afterwards: the
 sign-in capture, the Open House Captain's output, Pabbly workflow 9, and the line between what the ISA
-does and what only Steven does. As of 2026-10-22. Sources: skill `.claude/skills/open-house-follow-up`
+does and what only Steven does. Sources: skill `.claude/skills/open-house-follow-up`
 (2026-10-22), `wiki/ai-team/desk-seats.md` § Open House Captain, `integrations/pabbly/WORKFLOWS.md` § B
 row 9, `wiki/ai-team/cross-functional.md` (Client Care Pod, Listing Pod).
 
@@ -54,7 +54,7 @@ first name + last initial only), `tcDeals` (the listing's dates), `reClients` (p
 | Thank-you drafts | Gmail `create_draft`, one per visitor with an email and no "have an agent" | two sentences, the one thing they liked, an offer of comparable homes or the disclosures, Alexandra's line — never sent by the skill |
 | ISA call list | `vanessaQueue` item `Open house <street> — ISA call list` | first name, interest, has-agent?, best time, draft id; `p1` for "buying in 30 days" |
 | Seller feedback | `vanessaQueue` item `Open house <street> — seller feedback` | visitor count, three themes — themed, never attributed to a named visitor |
-| Workflow 9 field map | `integrations/pabbly/templates/workflow-9.md` (first run only) | Forms columns → Lofty lead fields, the 24-hour draft body, the ISA task title |
+| Workflow 9 field map | `integrations/pabbly/templates/workflow-9.md` (first run only — not written yet as of the re-check) | Forms columns → Lofty lead fields, the 24-hour draft body, the ISA task title |
 
 Deck text carries first names, last initials and interest level only — no phone, email or employer.
 Re-running on the same sheet creates no new drafts (dedupe on draft subject `<street> — <first name> <initial>`).
@@ -102,3 +102,7 @@ wording or practice is compliant is Alexandra's draft and Steven's decision (HAL
 - `wiki/real-estate-playbooks/post-close-care.md` — what happens once one of these visitors closes.
 - `wiki/real-estate-playbooks/sphere-nurture.md` — neighbours and past clients who signed in join the sphere list.
 - `wiki/ai-team/push-button-system.md` — where the `vanessaQueue` items go and when the cycle works them.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `wiki/ai-team/desk-seats.md` and `wiki/ai-team/org-chart.md` (Open House Captain, Marguerite, Gwen; Opus 5.5 since 2026-11-08), `projects/isa-portal.md` (ISA hours), `integrations/pabbly/WORKFLOWS.md` § B/C and `integrations/CONNECTIONS.md` (workflow 9 still off), and the `open-house-follow-up` skill._

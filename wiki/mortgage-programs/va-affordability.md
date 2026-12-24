@@ -36,3 +36,7 @@ BAH and BAS are entered separately from base pay on the 1003 (never blended), th
 - `wiki/real-estate-playbooks/military-relocation.md` — PCS timing and the ownership-vs-rent question.
 
 Source: Command Deck, "VA loan specialty — the Six-Step Pre-Approval Analysis" card and VA scenario checklist 1 (VA Loan Mastery Playbook, pp. 271–280).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the 125% gross-up, the 41% DTI guideline, the 5% active-duty residual reduction, family-size rule and the 4% concession cap — needs Alexandra / Steven to re-check against the source (the current VA Lender's Handbook)._

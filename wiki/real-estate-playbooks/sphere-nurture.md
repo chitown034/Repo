@@ -2,7 +2,7 @@
 
 How past clients and the wider sphere are kept warm without anything being sent by a machine: what the
 sphere list holds, which touches go out each month, how the 11th-of-month routine and Pabbly workflow 8
-divide the work, and what Steven alone does. As of 2026-10-22. Sources: skill
+divide the work, and what Steven alone does. Sources: skill
 `.claude/skills/past-client-nurture` (2026-10-22), cloud routine `trig_01Pn8xLNKTVVFYjYTj8d8JTd`
 (`docs/inventory/cloud-routines-2026-10.md`), `integrations/pabbly/WORKFLOWS.md` § B row 8,
 `wiki/ai-team/desk-seats.md` § Sphere Nurture Coordinator, `wiki/ai-team/org-chart.md` § What the desks run on,
@@ -39,7 +39,7 @@ intake form writes them, 2026-10-22):
 
 Three ways a row gets in: Steven tells Claude "sphere list: <first name>, <relation>, <birthday>, <home
 anniversary>" (`docs/STEVEN-STEPS.md` 6b); the deck's own form; or the ISA Portal's intake form, which writes
-`listOutbox.v.sphere` — the 6:25 AM daily cycle moves pending rows to `sphereList.v.people`, de-duplicated by first
+`listOutbox.v.sphere` — the 6:25 AM weekday cycle moves pending rows to `sphereList.v.people`, de-duplicated by first
 name + month, and marks them `moved`. Addresses and emails live in Steven's records and the Gmail draft, not here.
 The older inputs the skill also reads: `reClients` (past real-estate clients) and `pipeline` (funded mortgage clients).
 
@@ -66,8 +66,9 @@ Running it again the same month adds nothing (dedupe on client + kind + month).
 ## The 11th-of-month routine — `trig_01Pn8xLNKTVVFYjYTj8d8JTd`
 
 "Sphere & past-client touches — monthly drafts (day 11, 7:40 AM PT, drafts only)". Cron
-`CRON_TZ=America/Los_Angeles 40 7 11 * *`, created 2026-10-22, enabled, **first run 2026-11-11** — nothing has run
-yet. It reads `sphereList` and the housing feeds in `liveFeeds`, writes `sphereTouches` (the month's list),
+`CRON_TZ=America/Los_Angeles 40 7 11 * *`, created 2026-10-22, enabled. **It has run:** the deck's `sphereTouches` was
+last written 2026-12-11 with three city market-note drafts and no birthday, anniversary or check-in touches — because
+`sphereList` does not exist on the deck yet (nobody has supplied the list; `docs/STEVEN-STEPS.md` 6b). It reads `sphereList` and the housing feeds in `liveFeeds`, writes `sphereTouches` (the month's list),
 `marketingQueue` drafts and the `vanessaQueue` ISA call list; Alexandra's line on every draft; nothing sent. It runs
 on the 11th because the 1st and 2nd were the days the weekly Claude allowance was already spent
 (`docs/ROUTINE-BUDGET-2026-10-22.md`). Before the 11th each month the same job can be run by hand: "who should I
@@ -103,3 +104,7 @@ check-ins and the ISA call list. Pabbly's drafts are drafts too — the ISA send
 - `wiki/real-estate-playbooks/referral-reciprocity.md` — when a referral ask fits, and the ledger.
 - `wiki/mortgage-programs/refi-review-prep.md` — the Monday refi watch; a different list, never mixed in.
 - `wiki/ai-team/push-button-system.md` — the queue, the schedule and the ISA Portal's `listOutbox`.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the deck's `sphereTouches` (last written 2026-12-11) and `sphereList` (does not exist yet), `always-on/README.md`, `wiki/ai-team/desk-seats.md`, `integrations/pabbly/WORKFLOWS.md` and `integrations/CONNECTIONS.md` (workflow 8 still off)._

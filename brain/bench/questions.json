@@ -125,7 +125,7 @@
     "Sunday 4:00 PM",
     "4:00 PM review"
    ],
-   "alt_files": [],
+   "alt_files": ["knowledge-graph/README.md"],
    "router_leaf": "always-on/README.md",
    "note": "Either the schedule table row or the Sunday review gate section answers this; both state Sunday and 4:00 PM."
   },
@@ -688,6 +688,15 @@
    "question": "What is the one job per layer of the second brain?",
    "expected_file": "wiki/ai-team/second-brain-layers.md",
    "expected_phrase": "One job per layer",
+   "alt_files": [],
+   "router_leaf": "wiki/ai-team/index.md"
+  },
+  {
+   "id": "q72",
+   "kind": "leaf",
+   "question": "Which autonomy level does the Agent Loop use by default, and is auto-send allowed?",
+   "expected_file": "wiki/ai-team/agent-loop.md",
+   "expected_phrase": "This is the default",
    "alt_files": [],
    "router_leaf": "wiki/ai-team/index.md"
   }

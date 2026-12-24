@@ -6,6 +6,15 @@ store (`https://claude.ai/code/artifact/1624daae-d683-405a-971d-c5828dce0f8d`, c
 between **02:47 and 02:56 UTC** on 2026-09-23. Where the brief that commissioned this file disagrees
 with the live platform, the platform wins and the difference is called out.
 
+feed freshness watchdog `trig_01AcWPY2aSQZay5e2DBCfczD` **disabled 2026-10-22** (its job moved to the daily freshness sweep
+`trig_01Y1zZ3bmawgi4Mw2jNw9ZFM`, 8:40 AM PT, last SUCCEEDED 2026-12-23); Books Reconciliation and Ops Issue Review still
+disabled (since 2026-09-23); Real Estate Weekly Brief **disabled 2026-10-05**; Rent, Buy, or Wait enabled with the durable-trace
+text appended, but its 2026-12-21 run is **waiting on a permission prompt** in its own session; Project Risk Review, Elite
+Affluent Tracker, the strategy cycle and the old Pipeline Sync **disabled 2026-10-05**; Financial Summary and SEO Content Gap
+Audit disabled 2026-10-07; Next Big Moves weekly review (`trig_01Lb3aYRQZSLsAkcnDpZ8zEL`) **no longer exists**; Vanessa ops
+review, Weekly Loop QA, weekly improvement loop, weekly opportunity audit and weekly self-improvement loop are enabled and
+SUCCEEDED on their latest slots (2026-12-19 / 2026-12-20).
+
 Unlike `routines/mac-task-repairs.md`, **this file is not a paste list.** A cloud routine created by
 an agent can be edited by an agent, so the five items below were *applied*, not written out for
 Steven. Each section says what the routine does now and the document or run that proves it.
@@ -524,3 +533,6 @@ speak in the chat"*.
   created it and the API refused the edit from here; the step it should adopt is written in
   `wiki/dashboard-ops/process-coverage.md` and `docs/inventory/daily-updates.md`.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routines (get_trigger). This file is a dated log; the sections below are kept as written. Where each routine stands now:_

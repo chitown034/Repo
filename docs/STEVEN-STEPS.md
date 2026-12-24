@@ -43,11 +43,13 @@ changed or asked: `bash setup.sh --check`. Run it again any time; it only does w
 7. AnyDesk: System Settings → Privacy & Security → Screen Recording + Accessibility ON; unattended password; type each
    computer's AnyDesk **ID** (never the password) into the Command Deck's Computer Hub card.
 8. Orca phone pairing: `bash integrations/remote-control/orca-remote.sh serve --phone`, scan the QR in the Orca app.
-9. Pabbly Connect: build the workflows in `integrations/pabbly/WORKFLOWS.md` in Pabbly's editor (click-together); say
-   "yes build the kapso connection" to Claude for the custom WhatsApp app.
+9. Pabbly Connect: build the workflows in `integrations/pabbly/WORKFLOWS.md` in Pabbly's editor (click-together). The
+   custom Kapso WhatsApp app is already built and tested (2026-10-31, `integrations/CONNECTIONS.md`); what is left is the
+   webhook paste in step 5 of the older round below, and your test number for the send step (5b).
 10. Ticor Title: ask your San Diego rep for Ticor Online Pro (no API exists; the deck's property search already uses the
     free county records).
-11. claude.ai → Settings → Connectors: Reconnect or remove EVRoutes and Turo; add "Gondola" https://mcp.gondola.ai/mcp.
+11. claude.ai → Settings → Connectors: Reconnect or remove EVRoutes and Turo, and reconnect Candid ("needs reconnect" in the
+    newest `integrations/CONNECTIONS.md` check); add "Gondola" https://mcp.gondola.ai/mcp.
 
 Not possible from any script, so not promised: a Hume AI voice for Vanessa (her voice is the recorded set; a Hume key
 is stored for a later proposal only), BodyPark (no API; it reaches the deck through Apple Health), Ticor (no API).
@@ -384,3 +386,7 @@ Reply "done N" (or "skip N") after each step and Claude keeps the dashboards in 
 ### 1i. Fieldy meeting digests — your call (added 2026-10-23)
 
 The daily "Fieldy → brain" task writes a digest of each recorded meeting (first names, Fieldy's summary, action items) to `memory/fieldy-meetings.md` in the repo. The repo is public today (step 1g). The digest never reaches the 6D page or Drive, but it is in the repo. Say "keep the Fieldy digest" or "make the repo private first" — until then the task runs and the file stays first-names-only.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether each step below is done (repo visibility, the phone, Mac, account and connector steps) — needs Steven or the Mac's `setup.sh` REPORT. Corrected from the newest `integrations/CONNECTIONS.md`: the Pabbly Kapso app is built (step 9); Candid needs a reconnect (step 11); the Zoho tick, the Kapso webhook paste and Mac sign-in, and the Strava toggle are still open there._

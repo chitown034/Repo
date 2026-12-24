@@ -25,3 +25,7 @@ Mentors are **on call through Vanessa**, not part of the ≤8-parallel executive
 - `wiki/ai-team/model-tiering-dispatch.md` — dispatch limits and proposal-only rules.
 
 Source: Command Deck, `ORG_CHART.mentors` and `AI_TEAM_ORG` "Mentors" group (AI Team panel).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the old `cole-mentor` Desktop skill is retired (a `cole-mentor` skill is still listed among Steven's claude.ai skills when read from a cloud session) and whether Maxwell's Monday recommendations task runs — needs Steven (upload `integrations/claude-desktop/kevin-mentor.zip`, remove `cole-mentor`) and the Mac. The `kevin-mentor` skill is in `.claude/skills/`._

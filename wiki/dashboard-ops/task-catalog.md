@@ -32,3 +32,7 @@ The per-task cron expression, last-write target, and current status are read fro
 - `wiki/dashboard-ops/db-docs.md` — how to verify a task's claimed write actually happened.
 
 Source: Command Deck, "Mac scheduled tasks" toolbox card (`AI_TEAM_TOOLBOX`) and `runnerStatus` doc structure as read via `projects/command-deck.md`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the daily and weekly rhythm below (which slots exist, which complete) — needs the Mac (`runnerStatus` per-task history or a `connect-all.sh` REPORT). The runner now lists 61 tasks in `runnerStatus.v.tasks`._

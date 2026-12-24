@@ -25,3 +25,7 @@ page and sample BOE-19-B; SCO Property Tax Postponement; VA.gov home loans and h
 
 Design: all four boards (Broker Command Center, LO dashboard, Command Deck, 6D Brain) now share the Apple-style system
 font, palette (system blue, true-black dark mode) and radii, applied 2026-11-28.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: every Status and Deadline cell — notably Prop 37 (its certification date has passed), H.R. 9237, CalHFA Dream For All and MyHome funding, and the SCO 2026-27 postponement income limit — needs a live check against the cited official sources, then Alexandra / Steven._

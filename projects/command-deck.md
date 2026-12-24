@@ -8,9 +8,9 @@ entry 2026-09-20. This cycle is Loop Cycle 6.
 
 ## Where the live data lives
 
-Not in this repo. The deck reads an **artifact database, collection `state`** — **175 documents** at
-a read on 2026-09-23 03:10 UTC (the 2026-09-22 08:10 UTC export that most of this cycle's audit was
-written against held 161; anything quoting 161 is an artefact of that export, not a current count).
+Not in this repo. The deck reads an **artifact database, collection `state`** — **217 documents** by the
+latest weekly backup's live count (`backupStatus.liveDocCount`; it was 175 at a read on 2026-09-23 and 161 in the
+2026-09-22 export — anything quoting those is an old count).
 Ask the doc, never the page source, for a current number.
 
 | Question | Doc |
@@ -42,19 +42,17 @@ doc whose top level is not a single `v` key is a **writer bug to fix**, not a sh
 
 ## Known open items (listed 2026-09-22 · re-verified 2026-09-23 03:10 UTC)
 
-- `stravaSnapshot`: the document was repaired to `{v:…}` on 2026-09-22 and **is still wrapped** at
-  version 9 (`syncedAt 2026-09-22T13:05:00Z`). The Mac task `strava-daily-sync` (`20 5 * * *` PT)
-  still writes it bare and its prompt is on the Mac, so only Steven can fix the cause. A cloud
-  routine, *Command Deck — Strava wrapper guard* (`47 12 * * *`, enabled, created 2026-09-22
-  23:27 UTC), now stands behind it and repairs a bare write 27 minutes after the task fires; it has
-  **never run** — its first firing is 2026-09-23 12:47 UTC.
-- `openrouterFeeds` is frozen at 2026-09-13 while its writer `openrouter-feeds-refresh` reports
-  `ok` — a silent no-write success, found by the first `feedFreshness` sweep (2026-09-23 00:50 UTC).
-  Four documents are stale by that sweep: `appleHealth`, `strategySnapshot`, `openrouterFeeds`,
-  `knowledgeGraph`.
-- Still broken on the runner at the 2026-09-23 02:10 UTC `runnerStatus`: `nightly-self-test`
-  (error), and `r4-quantvue-sync`, `lead-triage-daily`, `feeds-weekly` (refused). 18 weekly/monthly
-  slots have still never run.
+- `stravaSnapshot`: repaired to `{v:…}` on 2026-09-22 and still wrapped at the guard's last check
+  (2026-10-22: `foundBare false`, 0 activities). The Mac task `strava-daily-sync` is now **disabled**
+  (last end 2026-10-23) and the cloud *Strava wrapper guard* was disabled on 2026-10-22 — re-enable them
+  together, after the `routines/mac-task-repairs.md` §1 paste.
+- `openrouterFeeds` was frozen at 2026-09-13 while its writer `openrouter-feeds-refresh` reported
+  `ok`; the cloud checks now treat the doc as retired (no page reads it), and the Mac task still runs and
+  reports `ok`.
+- Still broken on the runner in the mid-December `runnerStatus`: `nightly-self-test` and `brain-deck-sync`
+  (error); `r4-quantvue-sync`, `feeds-weekly`, `fabric-deck-sync`, `brain-learn-daily`, `revenue-scan-weekly`
+  (refused). `lead-triage-daily` is fixed (ok). Every weekly task has run at least once, but none has completed
+  since mid-November.
 - The Orca card says "Not installed yet". The stack reports "Orca Computer Use" v1.4.220 (Mac snapshot 2026-10-05; v1.4.203 on 09-16) (Stably AI)
   installed on the Mac as a standalone computer-use app, with the IDE/worktree integration **not**
   done — but that install has never been verified from anywhere but the Mac (`./mac-verify.sh`).
@@ -83,10 +81,14 @@ version carries, all drafts-only (`wiki/ai-team/push-button-system.md`, `context
 - **Morning brief** read from `morningBrief` (6:34 AM PT, three dashboards) — the same text the Mac sends by
   iMessage and voice at 6:40.
 - **Refi list and sphere list forms** writing `refiWatchList` and `sphereList`; cards for `refiWatchDesk` and
-  `sphereTouches` (both routines live, first runs 2026-10-26 and 2026-11-11 — nothing has run yet).
+  `sphereTouches` (both routines live and running on schedule — refi watch Mondays, sphere touches on the 11th).
 - **WhatsApp — Kapso** card (`whatsappKapso`), Zoom beside Fieldy in the meeting recap, Gondola travel desk through
   connect-all 4b.
 - Freshness sweep once a day (15:40 UTC) with per-key cadence; routine usage cut about 34%; backup moved to Sunday
   21:07 UTC after the allowance reset.
-- Still open from the earlier lists: the Mac runner silent 2026-10-13 → the 2026-10-22 paste restarts it; Zoho waits
-  on the API tick; Strava guard disabled until the Mac task runs again.
+- Still open from the earlier lists: the Mac runner was silent from 2026-10-13 (it reports again — see the
+  mid-December `runnerStatus`); Zoho waits on the API tick; Strava guard disabled until the Mac task runs again.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the footer build stamp and page size, the dashboards-menu count, the list of daily writers, `appleHealth`'s last real ingest, `zohoSync`'s body, and the Orca install — needs an attended read of the page, or the Mac (`./mac-verify.sh`). The live published version is now `1797819545-4ad9` (late December); what changed since version 271 is not recorded here._

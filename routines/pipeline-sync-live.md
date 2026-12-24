@@ -1,6 +1,7 @@
 # Command Deck ↔ ISA Portal — Pipeline Sync (live, writes)
 
-`trig_01M5zR1Po44gnHvTwA9ogZaB` · cron `0 4,10,16,22 * * *` (UTC) · created 2026-09-22
+`trig_01M5zR1Po44gnHvTwA9ogZaB` · cron **`7 20,23 * * 1-5`** (UTC — weekdays 12:07 and 3:07 PM PST, twice a day;
+was `0 4,10,16,22 * * *` until the 2026-10-22 usage cut) · created 2026-09-22 · enabled
 · needs no connectors, because `ArtifactData` is a built-in tool
 
 ## Why this routine was created
@@ -28,15 +29,13 @@ was authored and are false now:
 
 The old routine cannot be repaired in place: it was created through the web
 interface (`created_via: http_api`), and an agent may only update routines it
-created itself. **Steven needs to disable it** at
-https://claude.ai/code/routines/trig_018BSAYiYzvtyaUkpAY4SnqE — otherwise it
-keeps writing a green row into the log for work it is not doing, which is worse
-than no row at all.
+created itself. **Done:** it is disabled (`enabled: false`, last fired
+2026-10-05 13:21 UTC) — https://claude.ai/code/routines/trig_018BSAYiYzvtyaUkpAY4SnqE.
 
 ## What this one does
 
-Four keys, both directions, on the live databases: `reClients`, `pipeline`,
-`isaGradingScores`, `isaKpiSopActuals`.
+Five keys, both directions, on the live databases: `reClients`, `pipeline`,
+`isaGradingScores`, `isaKpiSopActuals`, `isaScorecard` (union by `date`; ISA Portal wins a tie).
 
 - Reads each key from both artifacts with `ArtifactData`, never from the seed.
 - Copies a document to whichever side is missing it.
@@ -47,7 +46,7 @@ Four keys, both directions, on the live databases: `reClients`, `pipeline`,
   person who fills those in.
 - Pins every write with the `if_version` it just read, so a concurrent edit
   makes the write fail rather than silently win. No force, ever.
-- Re-reads all four keys from both sides afterwards and confirms they match.
+- Re-reads all five keys from both sides afterwards and confirms they match.
   **A sync that did not change a document it claimed to change is a failure.**
 - Appends one `ciLog` entry naming which keys moved, in which direction, and how
   many rows.
@@ -58,6 +57,10 @@ The test is the `ciLog` entry and the documents themselves, never the routine's
 own status. Check that `reClients` and `pipeline` carry the same rows on both
 artifacts. If the routine reports `verified: false`, believe it.
 
-Schedule is offset from the old routine's hours (01/07/13/19 UTC) to 04/10/16/22
-UTC so the two never contend, and to stay clear of the Friday-evening and
-Sunday-afternoon windows where quota contention killed thirteen runs this cycle.
+Schedule was first offset from the old routine's hours (01/07/13/19 UTC) to 04/10/16/22
+UTC so the two never contend; it now runs weekdays only at 20:07 and 23:07 UTC,
+clear of the weekend allowance windows.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routines (get_trigger): this one last SUCCEEDED 2026-12-23 23:10 UTC; the old `trig_018BSAYiYzvtyaUkpAY4SnqE` is **disabled** (since 2026-10-05)._

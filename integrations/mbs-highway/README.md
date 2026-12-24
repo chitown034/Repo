@@ -15,3 +15,7 @@ and report links. The team never creates a client-facing send; a Home Report enr
 
 **Steven, once:** sign in, confirm the plan, e-mail the rep (draft in the Vanessa queue when he says "draft the MBS
 Highway rep email"), and export the past-client CSV from Lofty/Zoho for the bulk enrolment.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: MBS Highway pricing, plan limits and integrations, and whether the rep has answered about a webhook/CSV path — needs a live check and Steven. The RESPA co-branding note is regulatory: needs Alexandra / Steven to re-check against the source. Repo record unchanged: not connected, no public API (`integrations/CONNECTIONS.md`)._

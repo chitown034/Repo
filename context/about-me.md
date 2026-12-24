@@ -18,7 +18,7 @@ no balances, no membership numbers, no client names. Those live in the deck, beh
 | Real estate | CA Real Estate **Broker**, DRE **#01988316** (personal licence, given by Steven 2026-10-09), acting as **Broker Associate with LPT Realty** (Space RE team) |
 | Mortgage | **MLO**, personally licensed in **CA, NV, AZ, FL, IL** |
 | Mortgage entity | **Patriot Pacific Financial Corp**, NMLS **#1921615**, licensed in 43 states |
-| Public brand | thevaloanmastermind.com |
+| Public brand | thevaloanmastermind.com · listing site temeculahomefinder.com (`docs/reports/PRESENCE.md`) |
 
 Renewal dates for every licence and credential live in the deck's licence tracker, not here — one
 source, so they cannot drift. Ask the deck.
@@ -53,3 +53,7 @@ see `references/index.md`.
 Credentials, API keys, account or membership numbers, balances, client names, client addresses,
 loan numbers, or anything that identifies a borrower. If a fact needs one of those to be useful, it
 belongs in the deck or a `wiki/clients/` full-context page — and that page never leaves the Mac.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: every licence and credential line (DRE broker status, the MLO states, the company's 43 states and its NMLS id), the current USC course and the Booth start date — needs Steven and a licence lookup (CA DRE public licence lookup; NMLS Consumer Access). Open question for that lookup: Steven's **personal** NMLS id is not on this page; `integrations/sellbird/` (2026-11-15) and the playbook title page (`references/drive-second-brain-notes.md`) give him NMLS 2449246, while 1921615 here is the company's — Steven confirms which goes on ads._

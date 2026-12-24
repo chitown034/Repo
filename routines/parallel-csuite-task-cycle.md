@@ -4,11 +4,12 @@ Drives the `vanessa-orchestrator` skill: intake → decompose → delegate → c
 → conflict resolution → QA → consolidate → report.
 
 ## Where it runs
-**Mac runner (`claude-runner`) only.** An unattended cloud run cannot write the artifact DB — the
-write parks on a permission prompt (confirmed three times, Sep 2026). The cloud twin
+**Mac runner (`claude-runner`)** is the cycle of record. The old belief that an unattended cloud run
+cannot write the artifact DB was disproved on 2026-09-22 (`docs/CLOUD-WRITE-ARCHITECTURE.md`). The cloud twin
 "Command Deck — Vanessa orchestrated ops review (C-suite in parallel, Fri 4 PM PT)"
-(`0 23 * * 5` UTC) **FAILED 2026-09-18**; leave it report-only or disabled rather than running two
-cycles that disagree.
+(`trig_01V6QrF6yENWiccduk94ubbs`, `http_api`, now `CRON_TZ=America/Los_Angeles 0 16 * * 5`) is enabled and
+**SUCCEEDED 2026-12-19**; its STEP 0 skips the run when the Mac already wrote this week's `vanessaRuns` entry,
+so the two do not both produce a cycle.
 
 ## Schedule
 | | Cron | Local (America/Los_Angeles) | UTC |
@@ -16,8 +17,8 @@ cycles that disagree.
 | Primary (Mac, local cron) | `35 22 * * 5` | **Fri 10:35 PM PT** | Sat 05:35 UTC (PDT, UTC−7) |
 | On demand | — | Steven asks for a cycle | — |
 
-Re-point the **existing** `vanessa-ops-review` task (enabled, **never run** as of 2026-09-22) at this
-prompt. Do not create a second Friday task. Mac crons are local PT and do not drift at the
+Re-point the **existing** `vanessa-ops-review` task (enabled; it has run since — last ok 2026-11-13, and the weekly
+slots have not completed since mid-November) at this prompt. Do not create a second Friday task. Mac crons are local PT and do not drift at the
 Nov 1 2026 PDT→PST change; the UTC column does.
 
 ## Models
@@ -25,14 +26,14 @@ Nov 1 2026 PDT→PST change; the UTC column does.
 |---|---|
 | Vanessa — orchestration, council chair, final synthesis | Claude Fable 5.2 (masterminds) |
 | Executive seats — Victor, Sofia, Marcus, Derek, Alexandra, Elena, Nadia, Elon | Claude Opus 5.5 |
-| Reports / benches (tier 2–3) | Claude Sonnet 5 |
-| Research wave | Claude web research — Sonnet 5 with WebSearch/WebFetch on Steven's Claude subscription (Perplexity removed 2026-10-05), ≤4 per wave |
+| Reports / benches (tier 2–3) | Claude Opus 5.5 (Sonnet tier retired 2026-11-08) |
+| Research wave | Claude web research — the web-research seat on Opus 5.5 since 2026-11-08, WebSearch/WebFetch on Steven's Claude subscription (Perplexity removed 2026-10-05), ≤4 per wave |
 
 Caps: **≤8 sub-agents in flight, ≤4 web-research sub-agents per wave.**
 
 ## Tools
 - `Artifact` `read_db` / `write_db` against `1624daae-d683-405a-971d-c5828dce0f8d`, collection `state`.
-- Sub-agent dispatch (the Mac agent roster: 172 agents, tiers/leads in `aiTeamRoster`).
+- Sub-agent dispatch (the agent roster: 185 agents — 184 on Opus 5.5 + Vanessa on Fable 5.2 — per `agents.json`; tiers/leads in `aiTeamRoster`).
 - `WebSearch` / `WebFetch` (research wave, on Steven's Claude subscription). Calendar/Gmail/Notion/Slack
   connectors read-only in this cycle.
 - No outbound messaging tool is enabled for this routine — drafts only.
@@ -70,6 +71,11 @@ Perplexity was removed 2026-10-05 (research runs on Claude WebSearch); there are
 Plaid keys. Never send anything to a client, partner or the ISA.
 ```
 
+> **Out of date inside the prompt above (do not paste as-is):** its honest-status line dates from 2026-10-05.
+> Lofty is live on the Mac since 2026-10-07 (`lofty-crm-sync` reports ok on the runner, 2026-12-17), though
+> `bin/brain toolkit` still lists its MCP sign-in as needing attention; `r7-plaid-balances` and
+> `openrouter-credits-refresh` report ok too. Zoho still waits on the API grant (`bin/brain toolkit`). Re-read the toolkit before pasting and correct that line.
+
 ## Success condition
 A run is a **success** only when all of these hold:
 1. `vanessaRuns` gained exactly one entry for this cycle with a non-empty `headline`, `agents[]` and
@@ -85,5 +91,9 @@ fabricated seat answer, or a write that parked on a permission prompt (which mea
 cloud — re-run it on the Mac).
 
 ## First run
-Run it once manually ("Run now") and confirm `vanessaRuns` gains an entry — `vanessa-ops-review` has
-never run, so nothing about this schedule is proven until that happens.
+Run it once manually ("Run now") and confirm `vanessaRuns` gains an entry. `vanessa-ops-review` has run (last ok
+2026-11-13), but not since mid-November — check `vanessaRuns` before trusting the Friday slot.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `runnerStatus` (synced 2026-12-18), the live cloud routine `trig_01V6QrF6yENWiccduk94ubbs` (get_trigger), `integrations/agent-os/agents.json` and `context/decisions.md` (2026-11-08, 2026-11-10)._

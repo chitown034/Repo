@@ -64,3 +64,7 @@ It ends with a self-test (opens a local page, types an address, clicks Search, r
 - skills CLI 1.7.2: `--help` runs; its search reached no results from this sandbox (network policy).
 - `install.sh --dry-run`: every step asks, nothing changes.
 - **Not verified (Mac only):** the real installs, Claude Desktop picking up the config, sign-ins in the agent profile.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `install.sh` (agent-browser 0.43.0, Playwright MCP 0.0.83, skills CLI 1.7.2) and `.claude/skills/` (`agent-browser`, `find-skills`, `web-design-guidelines`, `writing-guidelines` present). The Mac installs stay unverified, as the last section says._

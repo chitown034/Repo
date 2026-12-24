@@ -1,5 +1,10 @@
 # n8n — Steven's Mac, loopback only
 
+> **Correction:** n8n **is installed on the Mac** — the Mac's own toolkit snapshot (deck `toolkitSnapshot`) lists a
+> source build, v2.39.0, in `~/Applications/repos/n8n`, with a loopback launcher in `~/Applications/n8n-local`
+> (127.0.0.1:5678, Node 24, telemetry off). Workflow 1 (OpenWA self-chat) is obsolete: WhatsApp moved to Kapso on
+> 2026-10-13 and the OpenWA bridge was retired (`context/decisions.md`).
+
 **What this is not:** a connector for Zoho, Lofty, Showami, ShowingTime, homes.com, CRMLS,
 zipForms, SkySlope or dotloop. The R9 routing table (`$S/r9/C2-routing.md`, merged into
 `integrations/CONNECTIONS.md` by the integrator) gives all nine of those one existing owner
@@ -61,5 +66,9 @@ file's sticky note). Read `.env.example` before `install.sh`.
 Run `./install.sh` (npm-global, default) or `./install.sh --docker`, then follow the "NEXT"
 block it prints: create the owner account yourself in the first-run wizard, import every file in
 `workflows/` from the UI, create the credentials each workflow's sticky note names, and
-coordinate the OpenWA webhook URL/secret with the OpenWA install. Nothing here is connected,
-installed or running until Steven does that on his own Mac.
+coordinate the OpenWA webhook URL/secret with the OpenWA install. n8n itself is on the Mac (see the correction
+above); no workflow here is connected or running until Steven does the steps above.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the two workflows are imported, credentialed or active, and whether n8n is running — needs the Mac._

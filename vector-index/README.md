@@ -1,6 +1,6 @@
 # L3 — Semantic search
 
-**Semantic search is for high-volume corpora only.** It is level 3 of the recall order, not level 1.
+**Semantic search is for high-volume corpora only.** It is L3 of the brain's five levels — in `CLAUDE.md`'s recall order it is reached only through Jarvis (level 5) or the five-store sweep (level 6), never level 1.
 If the wiki index line answers the question, this layer costs tokens and adds risk for nothing.
 
 ## What gets chunked
@@ -50,13 +50,13 @@ if the marker is missing and the file is in `wiki/clients/`, the path rule wins.
 
 ## Who serves it today — honest
 
-| Component | Role | Status 2026-09-23 |
+| Component | Role | Status (Mac-reported, `knowledgeFabric` 2026-12-18 03:12 UTC) |
 |---|---|---|
-| Jarvis (OpenJarvis `memory.db`) | Local index and on-device voice | **1,761 documents** (knowledgeFabric 2026-09-23 02:10 UTC; unverified from the cloud) |
-| Graphify embeddings | Embeddings alongside the graph in `vault/60-Knowledge` | Graph built 2026-09-13 |
-| Ruflo | Research-and-memory bench; weekly graph summaries | **238 entries** |
+| Jarvis (OpenJarvis `memory.db`) | Local index and on-device voice | **4,066 documents** (unverified from the cloud) |
+| Graphify embeddings | Embeddings alongside the graph in `vault/60-Knowledge` | Graph built 2026-11-15 (728 nodes, `knowledgeGraph` doc) |
+| Ruflo | Research-and-memory bench; weekly graph summaries | **239 entries** |
 
-Counts are from the `knowledgeFabric` doc, stamp 2026-09-23 02:10 UTC. **There is no separate
+Counts are from the `knowledgeFabric` doc, stamp 2026-12-18 03:12 UTC; the graph build date from `knowledgeGraph`, 2026-11-15. **There is no separate
 production vector service in this repo** — this directory is the specification and the rules; the
 serving is done by the three components above, on the Mac. Do not describe it as more than that.
 
@@ -66,3 +66,7 @@ Re-embed on change, not on a schedule. A corpus whose source changed and whose i
 one failure mode that produces a confident, cited, wrong answer. The index manifest records
 `{corpus, docs, chunks, model, dim, builtAt}`; `brain-weekly-verify` checks `builtAt` against the
 source's own stamp and raises a stale-store alert. See `always-on/README.md`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether Jarvis and the Graphify embeddings actually serve a query on the Mac (the counts below are what the Mac reported to the deck) — needs the Mac (`integrations/jarvis/jarvis-setup.sh --verify`)._

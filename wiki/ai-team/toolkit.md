@@ -45,11 +45,11 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `Fieldy · Gmail · Google Calendar · Google Drive · Notion · Slack · Zoom · WhisperAI · Inkb` — *ok*: the connector set every cloud routine and the Command Deck page can call · connected (see integrations/CONNECTIONS.md)
 
 **APIs**
-- `TidyCal (tidycal.com/api)` — *pending*: read bookings, booking types, contacts; writes are HALT · ready — token not created yet
+- `TidyCal (tidycal.com/api)` — *pending*: read bookings, booking types, contacts; writes are HALT · ready — token not created yet; the claude.ai TidyCal connector is connected (integrations/
 - `Inkbox (iMessage, e-mail, voice)` — *ok*: send Vanessa's texts and voice notes to Steven only · connected
 - `Google Drive (SECOND BRAIN/)` — *ok*: rewrite the 13 SB Docs weekly · connected
 - `Notion (Second Brain DB)` — *ok*: rows + the layer directory page · connected
-- `Fieldy` — *ok*: read recordings, summaries · connected — no recordings yet
+- `Fieldy` — *ok*: read recordings, summaries · connected — newest recording 2026-10-30 (memory/fieldy-meetings.md)
 - `Claude (sample capability)` — *ok*: the Ask Vanessa chat on the 6D Brain · connected (v41+)
 
 **Cloud routines**
@@ -138,7 +138,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `claude.ai connectors` — *ok*: connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy (listed connected again 12/20 after refusing its sign-in 12/15–12/19), TidyCal, Strava, Co
 
 **MCP servers**
-- `Composio (cloud)` — *attention*: Zoho CRM, Google Docs, GitHub tool calls through Composio · connected — Zoho 403 until the API box is ticked
+- `Composio (cloud)` — *attention*: Zoho CRM, Google Docs, GitHub tool calls through Composio · connected — Zoho 403 until the API box is ticked (Developer Permissions → API access)
 
 **APIs**
 - `Zoho CRM (Composio)` — *pending*: read pipeline, write notes (drafts only) · pending — 403 until "Zoho CRM API Access" is ticked
@@ -308,10 +308,10 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 
 **MCP servers**
 - `playwright` — *ok*: browser automation for sites with no API · installed
-- `browser-use` — *ok*: second browser agent path (DOMShell-backed) · installed
-- `api-anything` — *ok*: turns any documented REST API into tools · installed
-- `openflowkit` — *pending*: architecture, flow, sequence and ER diagrams the agent draws and saves as `.openflow.json` · pending — step added 2026-10-23, runs on the next paste
-- `github (cloud)` — *ok*: repository read/write, PRs, issues · connected
+- `browser-use` — *pending*: second browser agent path (hidden, logged-out agent Chrome on 127.0.0.1:9333) · pending — no Mac install reported (integrations/CONNECTIONS.md: not yet on the Mac)
+- `api-anything` — *pending*: learned website operations called over plain HTTP (read-only) · pending — no Mac install reported (integrations/CONNECTIONS.md: not yet on the Mac)
+- `openflowkit` — *ok*: architecture, flow, sequence and ER diagrams the agent draws and saves as `.openflow.json` · registered on Mac 1 — connect report #3 (2026-10-23) ran the OpenFlowKit MCP step; Mac 2 n
+- `github (cloud)` — *attention*: repository read/write, PRs, issues · retired — the built-in GitHub MCP server is retired for the organization; cloud sessions u
 
 **APIs**
 - `SkySlope (api.skyslope.com, BETA)` — *pending*: read users/me, files (sales + listings), a file, its documents, checklist types; writes are HALT · ready — client built 2026-10-24; keys land with the paste (Steven has the access pair; Cli

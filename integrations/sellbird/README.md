@@ -76,3 +76,7 @@ settings Claude chooses. Alexandra drafts the compliance read; Steven decides.
 
 ## Finish setup with Claude on the Mac
 Open Claude Code (or the Claude desktop app) in the Repo folder on the Mac and say **"finish setting up Sellbird"**. The `sellbird-setup` skill (`.claude/skills/sellbird-setup/`) checks what is done, runs the installer if needed, asks only for what you must supply (sending mailbox, postal address, Gmail sign-in, a verifier key), runs the checks and opens Sellbird's dashboard.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `install.sh` (pin `25ec839`, v0.4.0), `.claude/skills/sellbird-setup/` and `wiki/ai-team/desk-seats.md` (Hollis, Growth → Sellbird Outreach). Nothing records a Mac install or any send._

@@ -1,5 +1,10 @@
 # Google Drive → the second brain
 
+> **Since the update below:** a second Drive folder, `SECOND BRAIN/`, holds the brain itself as 13 Google Docs that
+> the weekly layers sync rewrites (13/13 on 2026-11-02; `integrations/notebooklm/README.md`) — the one scoped place
+> anything writes to Drive. The Drive connector is still listed connected in `integrations/CONNECTIONS.md`.
+> `brain-learn-daily`'s latest run in the deck's `runnerStatus` is still `refused`, so acceptance test 2 has not passed.
+
 > **UPDATE 2026-10-09 — connected, read-only, pointer level.** The claude.ai **Google Drive connector**
 > (Steven's own Google sign-in, read-only search/read) now reaches the folder from cloud sessions, so
 > path C below exists without a new key. Found: the **Second Brain** folder
@@ -89,3 +94,7 @@ Not "the connector says connected". Three things, in order:
 
 Until all three pass, the honest deck state is "not connected", and the Drive line should be removed
 from the fabric counts rather than shown at 0.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: what the "Second Brain" folder holds now and when the Mac's Notion export last refreshed it — needs a live Drive check and the Mac._

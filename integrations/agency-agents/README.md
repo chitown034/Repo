@@ -25,7 +25,7 @@ running on Opus 5.5. The full list, squad by squad, is `wiki/ai-team/agency-team
 | Innovation | Elon | 5 | 0 | 44 |
 | **Total** | | **122** | **39** | **122** |
 
-- **Active (122)**: installed on the Mac as `agency-<slug>` subagents. Vanessa (or any session) calls them by name.
+- **Active (122)**: installed on the Mac by `install.sh` as `agency-<slug>` subagents (no Mac run is recorded yet). Vanessa (or any session) calls them by name.
 - **Already covered (39)**: a seat already does this job (for example The Agency's Chief Financial Officer is Marcus,
   its Code Reviewer is `code-reviewer`, its Real Estate Buyer & Seller is `buyers-agent-elite`, its Legal Document
   Review is Alexandra). Not installed, so
@@ -61,3 +61,7 @@ roughly 6k tokens per session. `--all` roughly doubles that. `uninstall` takes t
   unsafe name is refused before anything is written; `--refresh` refuses a clone not at `8ae6164`.
 - `bin/brain agency`: roster and page current; 8 unit tests in `brain/tests/test_agency.py`.
 - **Not verified (Mac only):** Claude Code on the Mac loading the files and Vanessa dispatching one of them.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `bin/brain agency` (283 → 122 active, 39 covered, 122 parked; roster + page current) and `roster.json` (every squad count in the table matches)._

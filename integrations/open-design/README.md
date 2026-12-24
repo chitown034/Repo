@@ -11,7 +11,7 @@ local daemon plus a web app on your own Mac (127.0.0.1 only). Version **0.23.1**
 | Place | State |
 |---|---|
 | Cloud sandbox | Installed with Node 24.21 and pnpm 10.33.2 and started: daemon `/api/health` answered `ok`, the web app returned 200, and Claude Code showed as an available engine. pnpm skipped native build scripts that upstream does not allow-list (node-pty and others); the daemon and web app ran without them. |
-| Steven's Mac | **Not installed yet — one command, below.** Nothing here has run on a Mac. |
+| Steven's Mac | **No Mac install reported** — one command, below (also `mac-bootstrap.sh` phase 5). |
 
 ## Steven: one command on the Mac
 
@@ -36,3 +36,7 @@ Undo: `rm -rf ~/Applications/open-design`.
 4. **Nothing published from it** to a client-facing place without Steven's approval.
 
 Owner: Derek (automation). Upstream: <https://github.com/nexu-io/open-design>.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether it is installed on either Mac — needs the Mac. No connect-all REPORT and no Mac toolkit snapshot in the repo lists it; `integrations/CONNECTIONS.md` still says "not yet on the Mac"._

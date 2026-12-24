@@ -34,3 +34,7 @@ panel. It replaces nothing already installed; Canva stays for stills.
 
 **AGPL note.** Running it for your own videos is fine. Do not host a modified copy for other people without
 publishing the source.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: which commit is on the Mac and whether `doctor` passes — needs the Mac. The Mac's toolkit snapshot lists OpenMontage at `~/Applications/repos/OpenMontage` with 11 pipelines, not at `~/Applications/OpenMontage` (this script's path) with 13 — so it may have been installed outside `openmontage.sh` and the skill's path may not match._

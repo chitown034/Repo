@@ -10,27 +10,30 @@ Drives the `loop-engineering` skill and the sub-skills it calls: `prompt-master`
 Nadia's disruption brief and Elon's feasibility gate.
 
 ## Where it runs
-**Mac runner (`claude-runner`)** — it must write `loopLog`, `trustLevels` and `selfTest`, and an
-unattended cloud run's DB write parks on a permission prompt. The cloud routine
-"Command Deck & ISA Portal Weekly Loop Engineering QA" (`0 16 * * 0` UTC, **FAILED 2026-09-20**) stays
-**report-only QA**: it may read and report, it may not be the cycle of record.
+**Mac runner (`claude-runner`)** — it must write `loopLog`, `trustLevels` and `selfTest`. (The belief that an
+unattended cloud run's DB write parks on a permission prompt was disproved 2026-09-22; the Mac stays the cycle of
+record by choice.) The cloud routine "Command Deck & ISA Portal Weekly Loop Engineering QA" (`http_api`, now
+`CRON_TZ=America/Los_Angeles 0 9 * * 0`, enabled, **SUCCEEDED 2026-12-20**) stays **report-only QA** — it reads the
+pages and appends one `ciLog` row; it may not be the cycle of record.
 
 ## Schedule
 | | Cron | Local (America/Los_Angeles) | UTC |
 |---|---|---|---|
-| Weekly cycle (Mac, existing task `loop-engineering-weekly`) | `30 4 * * 6` | **Sat 4:30 AM PT** | Sat 11:30 UTC (PDT) |
-| Nightly self-test suite (Mac, existing task `nightly-self-test`) | `0 23 * * *` | **11:00 PM PT daily** | 06:00 UTC next day |
-| Cloud QA (report-only, existing) | `0 16 * * 0` UTC | Sun 9:00 AM PT | Sun 16:00 UTC |
+| Weekly cycle (Mac, existing task `loop-engineering-weekly`) | `30 7 * * 6` | **Sat 7:30 AM PT** | Sat 15:30 UTC (PST) |
+| Nightly self-test suite (Mac, existing task `nightly-self-test`) | `0 23 * * *` | **11:00 PM PT daily** | 07:00 UTC next day (PST) |
+| Cloud QA (report-only, existing) | `CRON_TZ=America/Los_Angeles 0 9 * * 0` | Sun 9:00 AM PT | Sun 17:00 UTC (PST) |
+| Cloud loop + self-test report (`trig_01W1KHiBfVXZ5Xwd1aCFJM72`) | `CRON_TZ=America/Los_Angeles 5 13 * * 0` | Sun 1:05 PM PT | Sun 21:05 UTC (PST) |
 
-Status as of 2026-09-22: `loop-engineering-weekly` enabled, **never run**; `nightly-self-test`
-**error — timeout, exit 124**, last end 2026-09-15. Fix the timeout before adding tests: every
-registered self-test must be offline, dispatch no sub-agents, and finish in ≤60 s.
+Status (`runnerStatus`, synced 2026-12-18): `loop-engineering-weekly` enabled, has run — **last ok 2026-11-14**,
+nothing since (every weekly Mac slot's last completion is 2026-11-13 → 11-16); `nightly-self-test` still
+**error**, last end 2026-12-17. Fix the error before adding tests: every registered self-test must be offline,
+dispatch no sub-agents, and finish in ≤60 s.
 
 ## Models
-Vanessa chairs on **Claude Fable 5.2**; Elon (CTO Innovator), `sandbox-qa`, `stress-test-engineer`
-and the prompt review run on **Claude Opus 5.5**; report/compile seats on **Claude Sonnet 5**;
-research on **Claude web research** — Sonnet 5 with WebSearch/WebFetch on Steven's Claude subscription
-(Perplexity removed 2026-10-05), ≤4 web-research sub-agents per wave. Sub-agent fan-out ≤8.
+Vanessa chairs on **Claude Fable 5.2**; Elon (CTO Innovator), `sandbox-qa`, `stress-test-engineer`,
+the prompt review and the report/compile seats run on **Claude Opus 5.5** (the Sonnet tier was retired
+2026-11-08); research on **Claude web research** — the Opus 5.5 web-research seat with WebSearch/WebFetch on
+Steven's Claude subscription (Perplexity removed 2026-10-05), ≤4 web-research sub-agents per wave. Sub-agent fan-out ≤8.
 
 ## Tools
 - `Artifact` `read_db` / `write_db` against `1624daae-d683-405a-971d-c5828dce0f8d`, collection `state`.
@@ -99,9 +102,13 @@ triage[]}} and print the counts. Heal only known, reversible breakage; everythin
 6. Every `needsSteven` line has a matching `twinQueue` packet.
 
 **Failure**: no `loopLog` entry, a promotion without a measurement, a holdout item that was touched,
-a straight-to-L3 promotion, a halt that was worked around, or a self-test suite that timed out
-(today's actual state — report it as a failure, do not skip it).
+a straight-to-L3 promotion, a halt that was worked around, or a self-test suite that errored or timed out
+(the nightly suite's state in the latest `runnerStatus` — report it as a failure, do not skip it).
 
 ## First run
-`loop-engineering-weekly` has never run. Run it once manually, confirm the `loopLog` entry appears
-and the nightly suite completes inside its timeout, before trusting any of this schedule.
+`loop-engineering-weekly` has run (last ok 2026-11-14) but not since mid-November. Run it once manually, confirm
+the `loopLog` entry appears and the nightly suite completes without error, before trusting this schedule again.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routines `trig_01W1KHiBfVXZ5Xwd1aCFJM72` and `trig_013ocJfEDdmSAgDPVaiCzMZY` (get_trigger), `runnerStatus` (synced 2026-12-18), `.github/workflows/scout.yml` and `context/decisions.md` 2026-11-08._ The cloud loop routine is enabled and last SUCCEEDED 2026-12-20 21:05 UTC.

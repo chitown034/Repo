@@ -11,13 +11,13 @@ Which model each seat runs on, and the rules that bound how many run at once —
 | Reports, benches, execution and report-only seats | Claude Opus 5.5 (Steven, 2026-11-08: every seat on Opus 5.5) |
 | Research heavy lifting | Claude web research — Opus 5.5 with WebSearch/WebFetch on Steven's subscription (Perplexity removed 2026-10-05) |
 
-The deck's own toolkit snapshot (2026-09-16) shows this roughly reflected in the live agent roster: 1 agent on Fable 5.1 (Vanessa), 93 on Opus 5 (the executives have since moved to Opus 5.5), 78 on Sonnet 5. Model tiering is **decided and recorded** but, as of the same snapshot, **not yet enforced by tooling** — a seat's actual runtime model can drift from this table until that enforcement is built. Check the live roster before assuming a seat is on the model this table says it should be.
+The Agent OS manifest (`integrations/agent-os/agents.json`) now carries 185 seats: 184 on Opus 5.5 and Vanessa on Fable 5.2, and the generated agent files set `model: opus` (Vanessa's `claude-fable-5-2`) (the 2026-09-16 deck snapshot read 1 Fable 5.1, 93 Opus 5, 78 Sonnet 5). Model tiering is **decided and recorded** in the agent files, but nothing in the repo proves each Mac runs a seat on that model — a seat's actual runtime model can drift from this table until that enforcement is built. Check the live roster before assuming a seat is on the model this table says it should be.
 
 ## Dispatch rules
 
 - Vanessa dispatches **one sub-agent per agent**. **≤8 in parallel. ≤4 web-research sub-agents per wave.**
 - A sub-agent that stalls gets **2 retries**, then a **re-route** to another seat, then a **Needs-Steven packet**. Never a third retry.
-- Every sub-agent gets the router (`CLAUDE.md`) and its **one** leaf file — never the whole wiki tree, and never the 172-agent roster dump.
+- Every sub-agent gets the router (`CLAUDE.md`) and its **one** leaf file — never the whole wiki tree, and never the 185-agent roster dump.
 - Vanessa routes; the seat answers; Vanessa consolidates into **one** answer back to Steven.
 
 ## Proposal-only seats
@@ -45,3 +45,7 @@ Graduation L1 → L2 → L3 is earned through a run of consecutive correct runs 
 - `CLAUDE.md` — the HALT list (irreversible actions, money, credentials, licensed decisions) that bounds every seat regardless of trust level.
 
 Source: Command Deck, model-tiering table and dispatch rules (AI Team panel); `context/decisions.md`, 2026-09-22 entry.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `context/decisions.md` (2026-11-08, 2026-11-10) and `integrations/agent-os/agents.json`._

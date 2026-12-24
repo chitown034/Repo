@@ -16,3 +16,7 @@ the developer docs. Keep the three values in `~/.config/arive/.env` on the Mac (
 **Plan:** Arive status → Zapier (or a Pabbly custom app built with the Integration Builder once docs are in hand) →
 Zoho stage change → the Zoho workflow sends the approved template (`wiki/real-estate-playbooks/drip-and-text-follow-up.md`).
 A connect-all step is added the day the credentials and the token endpoint are confirmed.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Arive's API/Zapier details (v4.6 gateway, plan gating, developer portal) and whether the three credentials are in `~/.config/arive/.env` — needs a live check against Arive's docs and the Mac. Newest repo record (`integrations/CONNECTIONS.md`, one-paste section): credentials prompt in `setup.sh`, no call made yet._

@@ -1,5 +1,10 @@
 # `Command Deck — Strava wrapper guard` — cloud routine
 
+**State now: DISABLED.** `enabled: false` since 2026-10-22 14:32 UTC. Its last run (2026-10-22 12:57 UTC) SUCCEEDED
+and wrote `stravaWrapGuard` = `foundBare: false`, `action: "none-needed"`, `activityCount: 0`. The Mac task it
+guarded, `strava-daily-sync`, is itself **disabled** on the runner (last end 2026-10-23), so there is nothing to
+guard until that task is turned back on. Re-enable this guard only together with it.
+
 **Created 2026-09-22 23:27 UTC** by the orchestrator, as a **stopgap**. Trigger id
 `trig_01Nqu4xFXLqtTB2oSdGXEi4X`. Schedule `47 12 * * *` (UTC) — first fire **2026-09-23T12:47:00Z**.
 Provenance `meta_mcp`, so an agent can edit or delete it. Notifications: **email only**, and the
@@ -44,7 +49,7 @@ It may touch **only** `stravaSnapshot`, `stravaWrapGuard` and `ciLog`, on artifa
 
 So: a wrapped-but-thin panel instead of a broken one. That is the whole of the improvement.
 
-## Evidence it can run at all
+## Evidence it can run at all (written 2026-09-22; since proven — it ran daily until it was disabled)
 
 Cloud routines can write the artifact DB unattended — proven this session by `cloudWriteProbe` v1 at
 **2026-09-22T09:05:56Z**. `ArtifactData` is a first-party tool, not an `mcp__*` connector, so the
@@ -57,3 +62,7 @@ that document does not exist, the routine did not run and this page is wrong.
 Once `strava-daily-sync` carries the fixed prompt and has written a correctly wrapped document on
 two consecutive days, delete the trigger (`trig_01Nqu4xFXLqtTB2oSdGXEi4X`). Leaving it costs one
 read a day and does no harm, but a guard nobody retires becomes a guard nobody checks.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routine (get_trigger), the `stravaWrapGuard` doc and `runnerStatus` (synced 2026-12-18)._

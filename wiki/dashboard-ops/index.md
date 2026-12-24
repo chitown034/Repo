@@ -21,10 +21,10 @@ Source of truth: the `runnerStatus` doc and the routine-health export, not the t
 | Question | Source |
 |---|---|
 | Did a Mac task run? | `runnerStatus` (last end + last status per task) |
-| Did a cloud routine run? | The routines list — **57 total, 53 enabled**, counted 2026-09-23 (the long-standing "50 / 46" was stale) |
+| Did a cloud routine run? | The routines list, counted live (`list_triggers`) — the repo register lists 72 (`bin/brain toolkit`, from `docs/inventory/cloud-routines*.md`); the 2026-09-23 count of 57 total / 53 enabled is long stale |
 | Did the deck get the data? | The target doc's own `syncedAt` / `checkedAt` stamp |
 | Is a feed stale? | Compare the doc stamp to the task's cadence, not to today |
-| Did a backup happen? | `backupStatus` — GREEN, `lastBackup 2026-09-22`, `verified:true`, taken by the cloud writer (170+13 docs); the Sunday watchdog re-checks it |
+| Did a backup happen? | `backupStatus` — read its own `lastBackup`: at its latest stamp GREEN, `verified:true`, 217 Command Deck + 17 ISA Portal docs, 8 weeks kept, taken by the Sunday cloud writer (21:07 UTC) |
 
 ## Standing facts (2026-09-22)
 
@@ -38,14 +38,13 @@ Source of truth: the `runnerStatus` doc and the routine-health export, not the t
   (measured 2026-09-23: 14 `meta_mcp` routines carry 11 connectors each, 7 carry none; connectors
   are inherited from the session that created the routine).
   A cloud routine that "succeeded" may still have written nothing — judge it by the doc stamp.
-- **The Mac runner bounds everything L5.** `claude-runner` is headless with pre-approved tools, **59
-  tasks** — that is what `runnerStatus` itself lists (`v.tasks`, read at its 2026-09-23 02:10 UTC
-  stamp); the "60" some surfaces still carry has never been reconciled against the runner and the
+- **The Mac runner bounds everything L5.** `claude-runner` is headless with pre-approved tools, **61
+  tasks** — that is what `runnerStatus` itself lists (`v.tasks`, at its latest sync); the repo's
+  `docs/inventory/mac-task-descriptions.md` (60) has not been reconciled against the runner, and the
   document is the better authority. If the Mac is asleep, nothing in `always-on/README.md` happens.
   That is the single biggest availability risk in the brain.
-- **"Task ok" is not "document written".** At the 2026-09-23 02:10 UTC `runnerStatus` the runner is
-  healthy on its face — 36 ok, 1 error (`nightly-self-test`), 3 refused (`r4-quantvue-sync`,
-  `lead-triage-daily`, `feeds-weekly`), 18 weekly/monthly slots never run — but the first
+- **"Task ok" is not "document written".** At its latest sync `runnerStatus` reads 47 ok, 6 refused, 4 error, 2 limited, 1 no-work
+  (at the 2026-09-23 02:10 UTC read it was 36 ok, 1 error, 3 refused, 18 never run) — and the first
   `feedFreshness` sweep (2026-09-23 00:50 UTC) found `openrouterFeeds` frozen since 2026-09-13 while
   its writer `openrouter-feeds-refresh` reports `ok`. A silent no-write success is the failure this
   wiki page exists to make visible: check the doc stamp, never the task status.
@@ -55,12 +54,12 @@ Source of truth: the `runnerStatus` doc and the routine-health export, not the t
   (`integrations/mac-fix-isa-kpi-2026-10-08.md`). Never carry an old CRM's figure under a Lofty label.
 - **Zoho is API-blocked** pending a permission only Steven can grant. Deck Zoho data is the Sep 14 paste.
 - **You.com is retired.** No surface may call it. Research = Claude subscription (WebSearch/WebFetch); Perplexity removed 2026-10-05.
-- **Knowledge fabric counts** (`knowledgeFabric`, its own stamp 2026-09-23 02:10 UTC): Second Brain 71
-  rows · vault 832 notes · Jarvis 1,761 documents · graph 750 nodes / 1,104 edges · Ruflo 238 entries ·
-  **Drive folder 0 files** (deck count; on 2026-10-09 the claude.ai connector found 1 file there — see `references/google-drive.md`). `fabric-deck-sync` has recovered — last completion ok 2026-09-22 17:08,
-  and it was running again at the 02:10 stamp — so the earlier "ended in error" note is spent. Two
-  counts on that row are still not what they look like: the **graph** figure is the 2026-09-13 build
-  (`knowledgeGraph` has not moved since; `ops-knowledge-graph` has never run), and the **Drive**
+- **Knowledge fabric counts** (`knowledgeFabric`, read at its own latest stamp, the same runner pass as `runnerStatus`): Second Brain 90
+  rows · vault 867 notes · Jarvis 4,066 documents · graph 728 nodes / 1,074 edges · Ruflo 239 entries ·
+  **Drive folder 0 files** (deck count; on 2026-10-09 the claude.ai connector found 1 file there — see `references/google-drive.md`). The doc is still being written, though the runner's own line for `fabric-deck-sync` reads
+  refused at its last run (`integrations/CONNECTIONS.md`, newest section) — judge it by the doc stamp. Two
+  counts on that row are still not what they look like: the **graph** figure was the 2026-09-13 build
+  (`knowledgeGraph` had not moved and `ops-knowledge-graph` had never run, as of 2026-10-26 — not re-checked), and the **Drive**
   figure is the Mac's count (0), while the claude.ai connector (cloud sessions, read-only) finds 1
   file — the 69-row Notion export, synced 2026-09-22. Steven approved indexing it on 2026-10-09; see
   `references/google-drive.md`.
@@ -82,3 +81,7 @@ count, per the "one rule" above.
 | `connections.md` | Is a connector, CRM or integration actually working — links to `integrations/CONNECTIONS.md` |
 
 - `integrations/n8n/WORKFLOW-LIBRARY.md` — 2,061 ready-made n8n workflows as a read-only catalog (`workflow-library.sh find/show/stage`); staged inactive only, client-facing writes are Steven's switch (2026-10-12).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Lofty's Mac bridge (lofty-bridge, lead count), whether the knowledge-graph build is still the old one, and every Mac task's real slot history — needs the Mac (a fresh `connect-all.sh` REPORT). The counts below were re-read from the Command Deck docs at their own stamps._

@@ -66,3 +66,7 @@ link never see them.
 
 Built from session scratch files (`assemble.py` + `wave4.js` / `wave5.js` / `wave6.js`), not from this repo. A change to a
 seat here should be mirrored on the crew page in its next wave.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the 355-card count, the 23 workflows, the 20 connectors the page reads and the MausBots groups — needs a read of the Bot Crew page itself (not done here; the repo holds its build, not its live state). Note: the page's sharing currently reads public (anyone with the link); whether that is intended is Steven's call._

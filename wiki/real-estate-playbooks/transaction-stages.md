@@ -1,7 +1,5 @@
 # Transaction stages
 
-_As of 2026-09-27 (date of the last content change)._
-
 Stage definitions on both sides of a deal — the real-estate closing checklist and the parallel mortgage-file stage table — with the deadline that actually defines each stage, computed from the contract date rather than a template default.
 
 ## The six-phase Transaction Coordinator checklist
@@ -48,3 +46,7 @@ All wiring instructions, on either table, are confirmed by an **outbound phone c
 - `wiki/real-estate-playbooks/buyer-process.md` / `listing-process.md` — the consultation flow that feeds into this table.
 
 Source: Command Deck, "Real estate transaction — lead to close" card (6-phase TC SOP) and the stage-based service playbook data (RE_STAGE_PLAYBOOK / MLO_STAGE_PLAYBOOK), from The Ultimate Realtor Playbook and The Ultimate Mortgage Broker SOP.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `buyer-process.md`, `listing-process.md`, `wiki/mortgage-programs/disclosure-timing.md` (cross-references); the SOP day offsets and TRID/CD rows are the playbook's and unchanged._

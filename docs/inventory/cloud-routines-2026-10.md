@@ -27,3 +27,7 @@ The 2026-09-22 listing is `cloud-routines.md`; this file carries what was create
 | Big moves — Vanessa's four courses of action (4 each: big moves · self-improvement/loop engineering · risks · opportunities) + questions block + top 10, learn, queue approved, org sync, 6D republish; also fired by the 6D Approve button (EXECUTE NOW mode, since 2026-10-23) | `CRON_TZ=America/Los_Angeles 5 6 * * *` | True | — | 2026-10-24 | 2026-10-23 | trig_014QQGp4WQfWGDVB827R4Qb9 |
 | Claude sessions ledger (docs/inventory/claude-sessions.md, daily) | `CRON_TZ=America/Los_Angeles 52 3 * * *` | True | ran 2026-10-23 | daily | 2026-10-23 | trig_01THsaAdhiWX1zauBQX23LrX |
 | Second Brain layers weekly sync (export → Drive SB Docs → Notion directory → layers report) | `CRON_TZ=America/Los_Angeles 45 14 * * 0` | True | — | 2026-10-26 | 2026-10-23 | trig_01MR463NSmSAcA84zJHjerUp |
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Enabled, Last run and Next columns are the October readings — needs a live read of the cloud trigger list (claude.ai/code/routines). The repo's own commits show the 6D rebuild, Big moves, sessions ledger, Fieldy digest and weekly layers sync still committing on schedule._

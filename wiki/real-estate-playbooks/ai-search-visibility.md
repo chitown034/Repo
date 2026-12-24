@@ -74,5 +74,9 @@ Legend: **S** = Steven (sign-in, verification, licensed act) · **AI** = Sofia d
 ## What Steven does first (30 minutes)
 
 1. Claim or verify Google Business Profile and Bing Places; 2. claim Zillow (agent and lender), Realtor.com, Homes.com,
-Yelp; 3. send Sofia the DRE number and the site's host login path (never the password) so the entity page and llms.txt can
+Yelp; 3. send Sofia the site's host login path (never the password; the DRE number is already in `context/about-me.md`) so the entity page and llms.txt can
 be drafted for his review; 4. record one 60-second VA explainer on the phone.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the vendor citation statistics, llms.txt support by each engine, and which profiles Steven has claimed — needs a live check and Steven. Verified in the repo: the `presence-audit` task (1st, 7:10 AM PT, `wiki/ai-team/toolkit.md`) and the latest audit in `docs/reports/PRESENCE.md` (0 of 16 scored searches)._

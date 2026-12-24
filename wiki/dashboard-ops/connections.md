@@ -11,4 +11,6 @@ the one thing Steven must do, in one line, per system.
 Do not duplicate its rows here. That file is updated as connectors change; a second copy in the
 wiki would drift the first time one of them did.
 
-— 2026-09-28
+## Freshness check
+
+_Re-checked 2026-12-24 against `integrations/CONNECTIONS.md` (its rule line and its newest dated status section)._

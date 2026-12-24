@@ -24,7 +24,7 @@ Steven (Principal)
 │   ├─ Browser hands + skill finder — `agent-browser`, Playwright MCP, `find-skills` (any seat asks Vanessa; Integration Engineer owns, Elena gates; stop before submit/send/pay) — `integrations/browser-agents/`
 │   ├─ Computer Hub — Claude Remote Control + Orca + AnyDesk on Mac 1, Mac 2, the Alienware PC, tablet and phone (`wiki/ai-team/computer-hub.md`)
 │   ├─ Weekly scout — `integrations/scout/scout.py` → `docs/reports/SCOUT.md`: new repos, skills, MCP servers, upgrades, CLIs, free tools (Disruption Scout → Nadia grades → Elon gates → Steven approves)
-│   ├─ Agent OS — `bin/brain os`: all 172 roster agents reachable via Laya lane, Jarvis recall and an Orca launch command (`wiki/ai-team/agent-os.md`)
+│   ├─ Agent OS — `bin/brain os`: all 185 roster agents reachable via Laya lane, Jarvis recall and an Orca launch command (`wiki/ai-team/agent-os.md`)
 │   ├─ Dispatch planner — `bin/brain route`: lead seat, cross-functional joins, ≤8-wide parallel waves, gates, HALTs (rules: `wiki/ai-team/cross-functional.md`)
 │   ├─ Broker Command Center — realtor/broker OS (https://claude.ai/artifact/XFx2H7cf8mnS8e8hjFzxNg), connected 2026-10-22
 │   ├─ The Bot Crew — 355 chat agents mirroring this chart: 13 executive/mentor cards, 21 named + desk seats, 8 pods and
@@ -126,7 +126,7 @@ copied for them:
 | Wiki Maintainer | Lenora + `bin/brain reindex` / `loop` |
 
 Two changes, the only gaps:
-- **New seat: `ux-designer`** (under Derek, Sonnet 5). Owns how Steven's own screens work: the Command Deck, the 6D
+- **New seat: `ux-designer`** (under Derek; Sonnet 5 when added, Opus 5.5 since 2026-11-08). Owns how Steven's own screens work: the Command Deck, the 6D
   Brain, the ISA Portal, Broker Command Center and his site. Brand look stays with Sofia's mktg-creative-designer.
 - **Updated seat: `agent-evaluator`** (under Nadia) gains Paperclip's reflection loop: it reads one seat's recent work,
   finds repeated misses and proposes the smallest fix. It is proposal-only, never reflects on itself, and applies nothing
@@ -168,7 +168,7 @@ are unchanged. Seats with a hand-written `.claude/agents/` file keep their own p
 - **Rosa** (Military & Corporate Relocation) — see `wiki/real-estate-playbooks/military-relocation.md`.
 - **Disruption Scout** (under Nadia) — runs the weekly internet scout (`integrations/scout/scout.py`): GitHub, the official MCP registry, npm, Hacker News and releases of tools already in the stack. Its shortlist feeds Nadia's weekly brief; Elon gates every ADOPT/PILOT; nothing installs without Steven. See `wiki/ai-team/tool-integration-status.md`.
 - **Wren** / **Garrett** — referral reciprocity and LPT recruiting; see `wiki/real-estate-playbooks/referral-reciprocity.md`.
-- **Desk seats (2026-10-22)** — Refi Watch Analyst, Sphere Nurture Coordinator, Voicemail & Inbox Triage, Document Intake Clerk, Open House Captain, Travel Desk, Meeting Scribe: Sonnet 5 report seats, drafts only; see `wiki/ai-team/desk-seats.md`.
+- **Desk seats (2026-10-22)** — Refi Watch Analyst, Sphere Nurture Coordinator, Voicemail & Inbox Triage, Document Intake Clerk, Open House Captain, Travel Desk, Meeting Scribe: report seats (Opus 5.5 since 2026-11-08), drafts only; see `wiki/ai-team/desk-seats.md`.
 - **Five agents (2026-10-31)** — `chief-of-staff` (the boss: one front door that runs the specialists in parallel) with `inbox-triage`, `calendar-prep`, `competitor-watch` and `hook-writer`: hand-written in `.claude/agents/`, drafts only; see `wiki/ai-team/five-agents.md`.
 
 ## What "bench" means
@@ -235,3 +235,7 @@ shows the same.
 - `wiki/ai-team/bot-crew.md` — The Bot Crew: every seat above as a chat card, pods as runnable workflows.
 
 Source: Command Deck, `ORG_CHART` / `AI_TEAM_ORG` data (AI Team panel), toolkit snapshot referenced 2026-09-16. Tree last updated 2026-10-09 (Laya, Brain loop, Google Drive mirror, Jarvis verify script; dispatch planner, keep-going failover and weekly scout added the same day; browser control + skill finder 2026-10-10; trading desk, loan-task agents, events scout, Computer Hub, third-party packs 2026-10-11; Broker Command Center seats, the ISA's "Today from Vanessa" list and the Transaction & Showing desk node 2026-10-22; seven desk seats and the Client Care Pod 2026-10-22; The Bot Crew surface under Vanessa 2026-10-22). `bin/brain orgcheck` proves every seat above resolves to a brain page.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Bot Crew page's card and connector counts, OpenMausBot and the Agency squads as installed on the Mac, and the third-party packs Steven installed — needs the Mac and a live read of the Bot Crew artifact. Seat counts and models were re-read from `integrations/agent-os/agents.json` and `context/decisions.md` (2026-11-08)._

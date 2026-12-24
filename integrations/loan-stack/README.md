@@ -30,3 +30,7 @@ Gates run in the order Alexandra, ECC review of any change, Vanessa last (`wiki/
 ## Rules
 Prep only; licensed acts stay Steven's. Public records only for county data. Rate and points come from the lender sheet.
 CLAUDE.md HALT list applies unchanged. Brain page: `wiki/mortgage-programs/loan-task-agents.md`.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `.claude/skills/` (all three skills present), `wiki/ai-team/org-chart.md` (seats and gate order) and `wiki/mortgage-programs/loan-task-agents.md`._

@@ -26,7 +26,7 @@ class ToolkitTests(unittest.TestCase):
         names = [(it["kind"], it["name"]) for it in inv["items"] if it["kind"] in ("plugin", "mod")]
         self.assertEqual(len(names), len({n for _k, n in names}), "a Claude mod must be counted once (plugin), never also as 'mod'")
         m = {it["name"]: it for it in inv["items"] if it["kind"] == "mcp"}
-        self.assertEqual(m["openflowkit"]["state"], "pending"); self.assertEqual(m["laya"]["state"], "ok"); self.assertEqual(m["laya"]["seat"], "Vanessa")
+        self.assertEqual(m["openflowkit"]["state"], "ok"); self.assertEqual(m["laya"]["state"], "ok"); self.assertEqual(m["laya"]["seat"], "Vanessa")  # openflowkit: registered on Mac 1, connect report #3 (2026-12-24)
         a = {it["name"]: it for it in inv["items"] if it["kind"] == "api"}
         self.assertEqual(a["TidyCal (tidycal.com/api)"]["state"], "pending"); self.assertEqual(a["Pivo · Ticor Title"]["state"], "none")
         self.assertIn("halt-guard", {it["name"] for it in inv["items"] if it["kind"] == "plugin"})

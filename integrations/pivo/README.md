@@ -13,3 +13,7 @@ to install on the Mac.
 
 **Steven, once:** Pod + tripod paired by Bluetooth in the Pivo app, a Pivo account, the Tour licence if 360° tours are
 wanted (spends money — his call).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Pivo Tour pricing/limits and the lack of an API or Matterport link, and whether the Pod is paired — needs a live check and Steven. Repo record unchanged: no API, tour link / video file only (`integrations/CONNECTIONS.md`)._

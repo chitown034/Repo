@@ -102,11 +102,11 @@ duplicated. Vanessa's daily cycle forms its squads from these pods.
 
 **Every seat is cross-functional (Steven, 2026-10-23: "enable all agents to be cross functionable").** A pod is the
 default crew, never a wall: the planner also brings in any seat whose lane words appear in the request (the Lane
-keywords table) and any Join below, and Vanessa may pull any of the 198 roster agents into any pod through the Agent OS
+keywords table) and any Join below, and Vanessa may pull any of the 185 roster agents into any pod through the Agent OS
 (`bin/brain route "<request>"` prints the crew; `integrations/agent-os/`). The lead stays the lane owner; the gates
 still run after the wave. The org chart every dashboard shows is one JSON — `bin/brain org` — written daily to the
 Command Deck doc `aiTeamOrg` by the Big-moves task, embedded in the 6D Brain's seat lens, and mirrored by the Mac's
-`aiTeamRoster` snapshot (198 agents).
+`aiTeamRoster` snapshot (326 rows: the 185 roster seats plus the Agency squad agents of `agency-teams.md`).
 
 ## Joins — a seat that must come along
 
@@ -163,3 +163,7 @@ run while the licensed or irreversible step waits for Steven.
 - `wiki/ai-team/model-tiering-dispatch.md` — the ≤8 / ≤4 dispatch limits and model per seat.
 
 Written 2026-10-09; desk seats (`desk-seats.md`), Client Care Pod and the fraud join added 2026-10-22. Routing self-test: `brain/bench/routes.json`, checked by `bin/brain loop`.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `integrations/agent-os/agents.json` (185 seats), the Command Deck's `aiTeamOrg` (rewritten daily) and `aiTeamRoster` documents, and a `bin/brain route` run._

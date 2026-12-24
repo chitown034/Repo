@@ -10,7 +10,7 @@ honest "cannot refresh from the cloud" stamp. Judge a block by the stamp on the 
 |---|---|---|
 | Global + local news (`newsSnapshot`), city lists, housing lists | Command Deck — weather & news (writer) | 01:35 and 13:35 daily |
 | Headlines, AI news, on-this-day, Bears news, opp radar (`liveFeeds`) | Command Deck — morning feeds (writer, Claude) | **13:05** daily (moved 2026-10-13 to land after the Mac's 12:50 UTC overwrite) |
-| Morning brief to the phone (push; reads `twinBrief`, calendar, weather, the six morning keys, market, rates) | Vanessa — morning brief to Steven's phone (cloud) — `trig_01Q9VPMwrKwNUW3kZL54rKgy` | 13:48 daily (6:48 AM PT) |
+| Morning brief to the phone (push; reads `twinBrief`, calendar, weather, the six morning keys, market, rates) | Vanessa — morning brief across the dashboards (cloud) — `trig_01Q9VPMwrKwNUW3kZL54rKgy` | 6:34 AM PT daily (`CRON_TZ=America/Los_Angeles 34 6 * * *`) |
 | Econoday live note | Command Deck — Econoday note (writer) | 12:35 daily |
 | Elite rewards scan note | Command Deck — Elite Rewards scan note (writer, **daily** since 2026-10-12, was Mondays) | 12:56 daily |
 | Top performers / session read | Command Deck — top performers note (writer) | 13:26 Tue–Sat |
@@ -18,7 +18,7 @@ honest "cannot refresh from the cloud" stamp. Judge a block by the stamp on the 
 | Builder incentives note (+ ISA mirror) | Command Deck — builder incentives note (writer, **daily** since 2026-10-12, was Wednesdays) | 13:53 daily |
 | Elite Affluent note | Command Deck — Elite Affluent note (writer, **daily** since 2026-10-12, was Sundays) | 15:51 daily |
 | Market close (`marketSnapshot`, mkt movers/sectors) | Command Deck — market close (writer, Claude) | 21:20 Mon–Fri |
-| **Safety net: every stale doc/key >26 h, market-close catch-up, ISA Portal mirror (4 liveFeeds keys + ratesSnapshot), `feedFreshness` report** | Command Deck — daily freshness sweep (writer, Claude) — `trig_01Y1zZ3bmawgi4Mw2jNw9ZFM` | 03:40 and 15:40 daily |
+| **Safety net: every stale doc/key >26 h, market-close catch-up, ISA Portal mirror (4 liveFeeds keys + ratesSnapshot), `feedFreshness` report** | Command Deck — daily freshness sweep (writer, Claude) — `trig_01Y1zZ3bmawgi4Mw2jNw9ZFM` | once daily, 8:40 AM PT (`CRON_TZ=America/Los_Angeles 40 8 * * *`; was 03:40 + 15:40 UTC until 2026-10-22), per-key cadence limits |
 
 The sweep was created from a cloud session that holds no connector grants, so it runs **without** the
 AccuWeather connector: its weather step skips itself and weather stays with the Mac task plus the
@@ -64,3 +64,7 @@ the morning feeds routine runs after the 12:50 UTC slot. Record: `routines/cloud
 Cloud runs fail with `USAGE_LIMIT_REACHED` when the subscription is capped (market close Oct 9,
 top performers Oct 10, Elite Affluent Oct 11, Gridiron game-day Oct 12). The sweep exists to backfill
 after such a miss; if the sweep itself hits the cap, the stamps on the cards stay honest.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the schedules of the weather & news, morning feeds, Econoday, Elite Rewards, top performers, PE & Defense, builder incentives, Elite Affluent and market-close writers (several were cut back on 2026-10-22 — see `always-on/README.md`), the ISA mirror pass, and every Mac task row — needs a live routines read per routine and the Mac. The freshness sweep and morning brief rows were re-read live._

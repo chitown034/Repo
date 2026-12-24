@@ -25,7 +25,7 @@ Code session in this directory and routes the agent to exactly one leaf file per
 | `REMOTE-ACCESS.md` | Every live path to this system from a phone or another machine. |
 | `OPTIMIZATION.md` | How Orca, Jarvis, Ruflo, Graphify, Obsidian, RAG and ECC resolve into one recall path and one dispatch path under Vanessa. |
 | `MAC-INSTALL.md` | Laying this tree onto the Mac, enabling auto-memory, opening the vault in Obsidian. |
-| `.claude/skills/` | The installable skills: orchestration, backup, improvement, scale, loop engineering, stress testing, and the four integration syncs. |
+| `.claude/skills/` | The installable skills (60 today): orchestration, backup, improvement, scale, loop engineering, stress testing, the integration syncs, and the trading, listing and content packs. |
 | `integrations/` | Connection status per outside system, the Apple Health recipe, and the exact Mac task definitions. |
 | `routines/` | Cloud routine and scheduled task specs, with cron in both Pacific and UTC. |
 | `dashboard/` | The Orchestration and Loop Engineering panel source, plus the test harness. |
@@ -57,7 +57,12 @@ last tested on 2026-09-04 and is false now: a probe routine fired with nobody pr
 since run on it — the weekly backup, the live Pipeline Sync, the ISA escalation ladder and the feed
 freshness watchdog, whose `feedFreshness` document was written at 2026-09-23T00:50Z. Do not refuse a
 cloud write on the old rule's authority. What still pins work to the Mac is different and narrower:
-an agent-created routine carries **no connectors** (Zoho, Lofty, Gmail, Calendar, Strava, Notion run
-where the credentials live), and anything needing local files, the local model or the keychain.
+a routine that **actually has no connectors** — read `mcp_connections` on the routine itself, never assume it
+from who created it (on 2026-12-24 some agent-created routines carried the full connector set and others none) —
+and anything needing local files, the local model or the keychain.
 Write-up: `docs/CLOUD-WRITE-ARCHITECTURE.md`; the standing version of this rule lives in
 `wiki/dashboard-ops/index.md`.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the tree itself (`.claude/skills/`, `dashboard/tests/`), `docs/CLOUD-WRITE-ARCHITECTURE.md`, `wiki/dashboard-ops/index.md` and the live cloud scheduled-task list._

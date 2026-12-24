@@ -1,16 +1,14 @@
 # Routine catalog
 
-_As of 2026-09-27 (date of the last content change)._
-
 The cloud routines (claude.ai/code routines) — what they can and cannot write, and the specific belief about them that turned out to be wrong.
 
 ## What changed — read this before assuming a routine can't write
 
-The old rule was "a cloud routine cannot write to the artifact database unattended — it parks on a permission prompt." That was true when last tested in early September 2026 and is **disproved now**: a probe routine wrote this deck's own artifact database with nobody present, and several cloud writers (weekly backup, live pipeline sync, the ISA escalation ladder, the feed-freshness watchdog among them) run on that finding today. **Do not refuse a cloud write on the authority of the old rule.**
+The old rule was "a cloud routine cannot write to the artifact database unattended — it parks on a permission prompt." That was true when last tested in early September 2026 and is **disproved now**: a probe routine wrote this deck's own artifact database with nobody present, and several cloud writers (the weekly backup, the daily freshness sweep, Vanessa's daily cycle and morning brief, the Transaction & Showing desk among them) run on that finding today, writing the artifact database with no connectors attached. **Do not refuse a cloud write on the authority of the old rule.**
 
 ## What still pins a routine to the Mac
 
-Not the write capability — **connectors.** A routine created by an agent still lacks whatever connectors that creating session didn't have; anything needing Zoho, Lofty, Gmail, or GitHub credentials stays on the Mac task layer (`wiki/dashboard-ops/task-catalog.md`) until the routine itself is created from a session holding those connectors. **Check a routine's actual `mcp_connections`, never infer connector access from `created_via`** — routines created the same way have been observed with wildly different connector counts, because connectors are inherited from the session that created the routine, not from its type.
+Not the write capability — **connectors.** A routine created by an agent still lacks whatever connectors that creating session didn't have; anything needing Zoho, Lofty, Gmail, or GitHub credentials stays on the Mac task layer (`wiki/dashboard-ops/task-catalog.md`) until the routine itself is created from a session holding those connectors. **Check a routine's actual `mcp_connections`, never infer connector access from `created_via`** — routines created the same way have been observed with wildly different connector counts (re-checked 2026-12-24: the freshness sweep and the backup carry none, the Google-indexing and AI-visibility tasks carry three dozen), because connectors are inherited from the session that created the routine, not from its type.
 
 ## Categories seen in practice
 
@@ -32,3 +30,7 @@ Per-routine schedule, enabled/disabled state, and last-run status are read from 
 - `wiki/dashboard-ops/db-docs.md` — how to verify a routine's claimed write.
 
 Source: `projects/command-deck.md` ("Known open items") and `wiki/dashboard-ops/index.md` ("Standing facts"), describing the cloud-write-capability finding and the connector-inheritance rule.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routines list (`get_trigger` / `list_triggers`: the weekly backup, freshness sweep, morning brief, daily cycle and desk routines, each with its last run) and `context/decisions.md` (2026-11-22)._

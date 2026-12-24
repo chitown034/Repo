@@ -25,6 +25,24 @@ Work top to bottom. Item 1 has a deadline.
 | 10 | `revenueScan` has never been written | **Run now** once, then **paste** an amendment | This week |
 | 11 | `healthCoaching` has never been written | **Run now** once, then **paste** an amendment | This week |
 
+### Where each item stands now
+
+| # | Now |
+|---|---|
+| 1 | Moot for now: `strava-daily-sync` is **disabled** on the runner (last end 2026-10-23), and the cloud guard is disabled with it. Paste §1 before re-enabling the task |
+| 2 | **Fixed** — `runnerStatus.syncedAt` is now within 3 minutes of the server's write time; the 7-hour offset is gone |
+| 3 | Decided: `r8-apple-health-snapshot` is **disabled** (last end 2026-10-23); Apple Health moved to the Drive/phone route (`context/decisions.md` 2026-10-23, 2026-10-31) |
+| 4 | **Still open** — `r4-quantvue-sync` still `refused` (last end 2026-12-17) |
+| 5 | The strategy cycle `trig_011CXFHCT3hou6uaCfb5rWkC` is **disabled** (since 2026-10-05); the corrected prompt was not needed |
+| 6 | **Fixed** — the ladder's stored prompt was edited 2026-11-12; `isaLadder.updatedAt` now matches the server write to the second |
+| 7 | Ops Issue Review and Books Reconciliation disabled 2026-09-23; Project Risk Review, Elite Affluent Tracker and Real Estate Weekly Brief disabled 2026-10-05; Next Big Moves (`trig_01Lb3aYRQZSLsAkcnDpZ8zEL`) no longer exists; Vanessa ops review and Weekly Loop QA now SUCCEED (2026-12-19, 2026-12-20). Rent, Buy, or Wait carries the §7 durable-trace text, but its 2026-12-21 run is **waiting on a permission prompt** — Steven answers it in that run's session |
+| 8 | **Done** — the old Pipeline Sync is disabled (since 2026-10-05) |
+| 9 | Not installed — there is no `cli-anything-status` task in `runnerStatus` |
+| 10 | `revenueScan` now exists (written 2026-11-15); `revenue-scan-weekly` last status `refused` (2026-11-15) — Lofty/Zoho tool calls refused on the runner allow-list |
+| 11 | `healthCoaching` now exists (written 2026-11-15); `health-coaching-weekly` last ok 2026-11-15 |
+
+Note for every weekly row: the weekly Mac tasks' last completions all sit at 2026-11-13 → 2026-11-16, while the daily tasks ran through 2026-12-17 — the weekly slots have not completed since mid-November.
+
 ---
 
 ## 1. `strava-daily-sync` — corrupts its document every run · DEADLINE 2026-09-23 12:20 UTC
@@ -1023,3 +1041,7 @@ cannot produce real coaching until the ingest question is answered.
 - `docs/CLOUD-WRITE-ARCHITECTURE.md` — why a cloud routine may now write.
 - `routines/pipeline-sync-live.md` · `routines/isa-escalation-ladder.md` — the two corrected writers.
 - `docs/findings/findings-W2.json` — the findings behind this file.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `runnerStatus` (synced 2026-12-18T03:12:59Z, server write 03:15:34Z), the live cloud routines (get_trigger) and the named deck docs. The sections below are the 2026-09-22 write-up, kept as written._

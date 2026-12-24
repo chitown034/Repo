@@ -10,15 +10,18 @@ talks to the ISA — no other seat contacts her directly.
 ## Status (2026-09-22) — honest
 
 - The **cloud** hourly ISA comms bridge routine is **DISABLED**.
-- The Mac task **`isa-comms-bridge-local`** runs hourly at :37, **7:37 AM–9:37 PM PT**; last ok
-  **2026-09-21 20:38 PT**. It merges the shared message thread both ways. The window was narrowed
+- The Mac task **`isa-comms-bridge-local`** runs hourly at :37, **7:37 AM–9:37 PM PT**; still reporting
+  ok in the mid-December `runnerStatus`. It merges the shared message thread both ways. The window was narrowed
   from 24 h because overnight runs moved no messages.
-- **The ISA has posted nothing since 2026-09-16.** The bridge running is not the same as traffic
-  flowing; say both.
-- `r11-isa-kpi-compile` (Sun 04:40 PT) last ran 2026-10-04 and was refused. It must turn **Lofty**
+- **The ISA has never posted on the line** — `isaLadder` holds `lastIsaMessageAt: null`, 26 consecutive
+  business-day misses, rung `halted`. The bridge running is not the same as traffic flowing; say both.
+- `r11-isa-kpi-compile` (Sun 04:40 PT) was refused on 2026-10-04; its last recorded run, 2026-11-15, is **ok**. It must turn **Lofty**
   events into KPI actuals; **Lofty is live since 2026-10-07** (54 leads), but its lead list carries no
   lead id, so speed to lead is not measurable yet — see `integrations/mac-fix-isa-kpi-2026-10-08.md`.
-- The `isaKpi` doc holds **no measured actuals**: since 2026-10-08 every metric reads "not measured yet" with its real reason (the older 2026-09-13 actuals were overwritten by failure text on 2026-10-04). Speed to lead waits on the Mac probe in `integrations/mac-fix-isa-kpi-2026-10-08.md`.
+- The `isaKpi` doc (week ending 2026-11-15) holds **no measured speed to lead**: 0 leads created in Lofty that
+  week (its note says the newest Lofty lead is dated 2026-08-21 — worth a hand check that leads reach Lofty);
+  tasks, appointments and stage changes are "not available from Lofty bridge"; no ISA self-report, because
+  `isaScorecard` is still empty. See `integrations/mac-fix-isa-kpi-2026-10-08.md`.
 
 ## Where the live data lives
 
@@ -41,7 +44,7 @@ artifacts, that is the bug — do not "fix" one side by editing the other's coun
 - **Daily scorecard form added** to the Virtual EA / ISA Operations panel. It writes `isaScorecard`
   rows in the Command Deck's own shape, and "Send to Steven" posts the day's numbers on the ISA line.
 - **Sync is real now**: a cloud routine carries `reClients`, `pipeline`, `isaGradingScores`,
-  `isaKpiSopActuals` and `isaScorecard` both ways four times a day and verifies by reading back.
+  `isaKpiSopActuals` and `isaScorecard` both ways (now twice each weekday, 20:07 and 23:07 UTC) and verifies by reading back.
   The ISA line still crosses on the Mac bridge (hourly 7:37 AM–9:37 PM PT).
 - **The seat**: 9 messages on the line, all Steven → ISA; 0 ISA-authored, ever; scorecard never
   filled; last opened 2026-09-13. Decision packet: `docs/ISA-SEAT-DECISION.md`.
@@ -59,7 +62,7 @@ Published as **version 46** on 2026-10-22 (session note). What this version carr
 - **Two intake forms, being added 2026-10-22** — the refi list and the sphere list, written to `listOutbox`
   (`{refi: [...], sphere: [...]}`, rows `pending` → `moved`); the cycle appends them to the deck's
   `refiWatchList.v.clients` / `sphereList.v.people`. First names only; the note rate is the one figure.
-- **Rates and feeds re-mirrored** from the deck (the Mac rates task silent since 2026-10-13); the freshness sweep
+- **Rates and feeds re-mirrored** from the deck (the Mac rates task was silent from 2026-10-13; `mortgage-rates-daily` reports ok again in the mid-December `runnerStatus`); the freshness sweep
   keeps `ratesSnapshot` / `liveFeeds` here in step with the deck once a day.
 - `tcDeals` intake stays the ISA's one manual step for the Transaction & Showing desk: enter each new deal's dates
   from the RPA; a date the document does not state is a flag, not a guess.
@@ -67,3 +70,7 @@ Published as **version 46** on 2026-10-22 (session note). What this version carr
   the five Pipeline Sync docs (`wiki/dashboard-ops/db-docs.md`).
 - Steven's step: share the portal with the ISA/EA (`docs/STEVEN-STEPS.md` 7). The seat packet
   (`docs/ISA-SEAT-DECISION.md`) is still open.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the cloud ISA comms bridge routine's state, the 39-program / 61-lender counts, the Lofty lead count, what the portal's early-December republish (version id `1796586922-a325`) changed, and whether the portal has been shared with the ISA — needs an attended read of both artifacts, or Steven._

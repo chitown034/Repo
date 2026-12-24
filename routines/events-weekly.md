@@ -1,6 +1,6 @@
 # Routine spec — Weekly events scan → Travel tab (proposal; not installed anywhere)
 
-**Written 2026-10-11.** Nothing runs this yet. A Mac runner task is a live task, so installing it is Steven's yes (HALT).
+**Written 2026-10-11.** _Re-checked 2026-12-24 against `runnerStatus` (synced 2026-12-18: no events task), the Command Deck store (`eventsFeed` does not exist), `.github/workflows/events-scout.yml` (still Sundays 06:37 UTC) and `integrations/events/sources.json` (36 sources)._ Nothing runs this yet. A Mac runner task is a live task, so installing it is Steven's yes (HALT).
 
 ## What it does
 1. `python3 integrations/events/events_scout.py --days 14` on a Mac with internet (the cloud sandbox reached none of the 36 sources). The free GitHub `events-scout` workflow makes the same report as an artifact every Sunday 06:37 UTC.

@@ -16,3 +16,7 @@ Every seat reaches these through Vanessa's dispatch (`bin/brain route`), never b
 | Dispatch planner (`bin/brain route`) | Lead, joins, waves, gates, HALTs | all seats, through Vanessa |||||||||||
 
 "gate" = the seat reviews before anything is added or used; "review" = the seat checks the output; "–" = not in that seat's lane (ask Vanessa, who routes it). Steven's yes is required for any send, spend, signature, account change or live order.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the repo: each capability's skill or folder exists (`.claude/skills/` agent-browser, find-skills, tax-assessor-agent, loan-pricing-agent, reverse-engineering; `integrations/` scout, trading-desk, events, remote-control, anydesk) and `bin/brain route` runs. The ticks are lane rules, not install status — see `tool-integration-status.md`._

@@ -12,3 +12,7 @@ already reads both.
 
 **Plan:** Steven asks his Ticor rep (San Diego office) for Ticor Online Pro credentials; farm lists are exported as CSV
 into the sphere list; a property profile request is the ISA's click. No install on the Mac.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Ticor's tool names and export options, the ParcelQuest free-search limit, and whether the rep has issued Ticor Online Pro credentials — needs a live check and Steven. Repo check: the `tax-assessor-agent` skill does read the San Diego and Riverside public assessor sites._

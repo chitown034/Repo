@@ -9,11 +9,11 @@ It ends with a paid community link (skool.com "AI Horizon") — **not joined; sp
 
 | Blueprint layer | What it asks for | This brain, as of 2026-10-12 | Gap |
 |---|---|---|---|
-| 1. Files as source of truth | A readable folder tree per department; repeatable jobs as workflow files | `wiki/`, `projects/`, `context/`, `memory.md`; 29 skills in `.claude/skills/` plus 172 agent files in `integrations/agent-os/agents/`; CLAUDE.md routes to one leaf | Department folders are by *topic* (mortgage, real-estate, ai-team, dashboard-ops), not by seat; fine — the dispatch planner maps seat → folder |
+| 1. Files as source of truth | A readable folder tree per department; repeatable jobs as workflow files | `wiki/`, `projects/`, `context/`, `memory.md`; 60 skills in `.claude/skills/` plus 180 agent files in `integrations/agent-os/agents/` (`agents.json` lists 185); CLAUDE.md routes to one leaf | Department folders are by *topic* (mortgage, real-estate, ai-team, dashboard-ops), not by seat; fine — the dispatch planner maps seat → folder |
 | 2. Vector database | Chunk + embed documents; retrieve passages | `vector-index/README.md` is a **spec**: which corpora qualify (transcripts, disclosures, playbook bodies) and which never do (`wiki/clients/**`, decisions.md, anything with PII). Not built. Level 3 of recall, by design | **Open.** Build only for the four playbooks (~1,700 pages) first; never client pages |
-| 3. Entity graph | People, projects, tools, clients, decisions as typed relationships | Graphify in the Obsidian vault (750 nodes / 1,104 edges, built 2026-09-13); schema and entity stubs in `knowledge-graph/`; `bin/brain graph` draws the page-level graph the 6D view shows | Running on the Mac, stale (Sept 13); weekly Ruflo summary is the cheap read |
+| 3. Entity graph | People, projects, tools, clients, decisions as typed relationships | Graphify in the Obsidian vault (728 nodes / 1,074 edges, built 2026-11-15); schema in `knowledge-graph/` (`entities/` still empty); `bin/brain graph` draws the page-level graph the 6D view shows | Running on the Mac, last built 2026-11-15; weekly Ruflo summary is the cheap read |
 | 4. Context cache | Brand rules, current projects, offers, constraints, agent instructions kept warm | `recall-cache.md` (TTL 4 h / 24 h), `memory.md` (100-line cap), `INDEX.md` one line per page, Laya's zero-token routing | Matches; the cache is the brain's cheapest level and is enforced |
-| 5. Agent runtime | Specialised agents retrieve shared context, call tools, write outcomes back | Agent OS: `bin/brain ask` (retrieve, auto-escalate), `bin/brain route` (lead + joins + gates + HALT), `bin/brain os run` → Orca sessions, `bin/brain remember` (write back) | Matches. The blueprint's "124 workers, one brain" is this repo's "172 seats, one router" |
+| 5. Agent runtime | Specialised agents retrieve shared context, call tools, write outcomes back | Agent OS: `bin/brain ask` (retrieve, auto-escalate), `bin/brain route` (lead + joins + gates + HALT), `bin/brain os run` → Orca sessions, `bin/brain remember` (write back) | Matches. The blueprint's "124 workers, one brain" is this repo's "185 seats, one router" |
 
 ## The blueprint's agent loop, as it runs here
 
@@ -54,3 +54,7 @@ The blueprint says: prove it with one department and one agent before building t
   no gate; here Alexandra and Vanessa are gates by rule.
 
 Register line: `references/index.md`. Owner: Nadia (AI tooling) with Elon for anything built from it.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: build-challenge step 7 ("waiting on the Mac, paste A") — needs Steven or the Mac to say whether the one end-to-end Sofia task has run. Counts (skills, agent files, graph) were brought up to the repo, `agents.json` and the deck's `knowledgeGraph` doc; the mapping itself is the 2026-10-12 reading._

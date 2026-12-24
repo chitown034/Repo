@@ -38,3 +38,7 @@ Run every borrower through **DU + LPA (dual AUS)** first under the Conforming ca
 - `wiki/mortgage-programs/disclosure-timing.md` — the TRID/RESPA clock that starts once the program is picked.
 
 Source: Command Deck, "Loan Programs" card (the program-cards data and category filter) and the "ARIVE loan flow" SOP card (The Ultimate Mortgage Broker SOP).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the program guideline details (LPA release behaviour, bank-statement expense factor, DSCR targets, seasoning periods, Jumbo VA LTV/limit, DACA/FHA, reverse counseling) — needs Alexandra / Steven to re-check against the source (the current agency and lender guides)._

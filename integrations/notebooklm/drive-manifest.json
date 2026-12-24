@@ -1,154 +1,154 @@
 {
- "created": "2026-10-23",
- "drive_root": {
-  "name": "SECOND BRAIN",
-  "id": "16sh0SNlicvHOEpAtTUufI504agSlQRaX",
-  "url": "https://drive.google.com/drive/folders/16sh0SNlicvHOEpAtTUufI504agSlQRaX"
- },
- "folders": {
-  "root": "16sh0SNlicvHOEpAtTUufI504agSlQRaX",
-  "ai": "1X7hiNHerp1tRnEF5S221OiDdEeiOGybt",
-  "mortgage": "1J_HgowfDcL69TTFGSFmFqG2xPqLbqdfw",
-  "realestate": "1pL1mjhX7BYN5uolMje1jxR-j7tFihWF7",
-  "playbooks": "1WRG3B7AfJUdX4SAUwKtVTSGIrNIs1ojh",
-  "decisions": "1UEqyqLmdh6YsVJ_FiUslN_woFuIEX6_b",
-  "inbox": "1rJPUezt-8cUt2yVnpTQtaY9Au3AVGqQI",
-  "briefs": "1unM-NWLaWA50o5tyveqNwg-MiDdNsIX3",
-  "archive": "1YoEJx01v7dDv9noN9IAxraiRGKch_6th",
-  "reference": "1m-sieMPUewlHvlyJ4SzMC_s6LLL1e2d7",
-  "personal": "1aw-EUI9_Cu5l-SpEirWGlGdJ9VUUuLPL"
- },
- "docs": [
-  {
-   "file": "00-START-HERE.md",
-   "doc_id": "1q-W6ZDD1Hbu9d1V9HHHNAUtWfKW0MMT4gEga8ZMijI0",
-   "title": "SB 00-START-HERE",
-   "folder": "root",
-   "notebook": "all three",
-   "url": "https://docs.google.com/document/d/1q-W6ZDD1Hbu9d1V9HHHNAUtWfKW0MMT4gEga8ZMijI0/edit"
+  "created": "2026-10-23",
+  "drive_root": {
+    "name": "SECOND BRAIN",
+    "id": "16sh0SNlicvHOEpAtTUufI504agSlQRaX",
+    "url": "https://drive.google.com/drive/folders/16sh0SNlicvHOEpAtTUufI504agSlQRaX"
   },
-  {
-   "file": "01-router-and-index.md",
-   "doc_id": "1gQIjepa58_jWzu4FXhu0zNEQv2gdKumtvG-zNPSyJM4",
-   "title": "SB 01-router-and-index",
-   "folder": "ai",
-   "notebook": "AI Automation and VANESSA",
-   "url": "https://docs.google.com/document/d/1gQIjepa58_jWzu4FXhu0zNEQv2gdKumtvG-zNPSyJM4/edit"
+  "folders": {
+    "root": "16sh0SNlicvHOEpAtTUufI504agSlQRaX",
+    "ai": "1X7hiNHerp1tRnEF5S221OiDdEeiOGybt",
+    "mortgage": "1J_HgowfDcL69TTFGSFmFqG2xPqLbqdfw",
+    "realestate": "1pL1mjhX7BYN5uolMje1jxR-j7tFihWF7",
+    "playbooks": "1WRG3B7AfJUdX4SAUwKtVTSGIrNIs1ojh",
+    "decisions": "1UEqyqLmdh6YsVJ_FiUslN_woFuIEX6_b",
+    "inbox": "1rJPUezt-8cUt2yVnpTQtaY9Au3AVGqQI",
+    "briefs": "1unM-NWLaWA50o5tyveqNwg-MiDdNsIX3",
+    "archive": "1YoEJx01v7dDv9noN9IAxraiRGKch_6th",
+    "reference": "1m-sieMPUewlHvlyJ4SzMC_s6LLL1e2d7",
+    "personal": "1aw-EUI9_Cu5l-SpEirWGlGdJ9VUUuLPL"
   },
-  {
-   "file": "02-who-and-decisions.md",
-   "doc_id": "1aWskT_C-nrMj9f6mG8kQEHct2I2tIdSx0aUVNETb1bE",
-   "title": "SB 02-who-and-decisions",
-   "folder": "decisions",
-   "notebook": "all three",
-   "url": "https://docs.google.com/document/d/1aWskT_C-nrMj9f6mG8kQEHct2I2tIdSx0aUVNETb1bE/edit"
-  },
-  {
-   "file": "03-projects.md",
-   "doc_id": "14N84Xk3FRBSr-zXebmU_bTQvycbIKbAmpULIHc7kYds",
-   "title": "SB 03-projects",
-   "folder": "ai",
-   "notebook": "AI Automation and VANESSA",
-   "url": "https://docs.google.com/document/d/14N84Xk3FRBSr-zXebmU_bTQvycbIKbAmpULIHc7kYds/edit"
-  },
-  {
-   "file": "04-wiki-ai-team.md",
-   "doc_id": "14yOzvlLM76u052YagQXOErum3G-thxpmAtvqV7vrzis",
-   "title": "SB 04-wiki-ai-team",
-   "folder": "ai",
-   "notebook": "AI Automation and VANESSA",
-   "url": "https://docs.google.com/document/d/14yOzvlLM76u052YagQXOErum3G-thxpmAtvqV7vrzis/edit"
-  },
-  {
-   "file": "05-wiki-mortgage-programs.md",
-   "doc_id": "1ygotEmcg5bn9FObRDF1D1v85_eAusmk1HOkTltSeS3Y",
-   "title": "SB 05-wiki-mortgage-programs",
-   "folder": "mortgage",
-   "notebook": "Mortgage Reference Library",
-   "url": "https://docs.google.com/document/d/1ygotEmcg5bn9FObRDF1D1v85_eAusmk1HOkTltSeS3Y/edit"
-  },
-  {
-   "file": "06-wiki-real-estate-playbooks.md",
-   "doc_id": "17SpyeRuj6DR6OYa2Uf6-bErvxrFcl_1gQOWKAXS7jTw",
-   "title": "SB 06-wiki-real-estate-playbooks",
-   "folder": "playbooks",
-   "notebook": "Business Operating Playbooks",
-   "url": "https://docs.google.com/document/d/17SpyeRuj6DR6OYa2Uf6-bErvxrFcl_1gQOWKAXS7jTw/edit"
-  },
-  {
-   "file": "07-wiki-dashboard-ops.md",
-   "doc_id": "1hIqr_wNAGsq43Woiv5g0xjwnr_XEXTTe14fZ_o4_Imw",
-   "title": "SB 07-wiki-dashboard-ops",
-   "folder": "ai",
-   "notebook": "AI Automation and VANESSA",
-   "url": "https://docs.google.com/document/d/1hIqr_wNAGsq43Woiv5g0xjwnr_XEXTTe14fZ_o4_Imw/edit"
-  },
-  {
-   "file": "08-wiki-events-networking.md",
-   "doc_id": "1rR0kSR0OBqjUTXV08jHTpKGiRjyBJo0lJsiVLrVzz_c",
-   "title": "SB 08-wiki-events-networking",
-   "folder": "playbooks",
-   "notebook": "Business Operating Playbooks",
-   "url": "https://docs.google.com/document/d/1rR0kSR0OBqjUTXV08jHTpKGiRjyBJo0lJsiVLrVzz_c/edit"
-  },
-  {
-   "file": "09-references.md",
-   "doc_id": "1hSzyTD_6PCyJzarg5elhGsKhHu-TLRMgrqrRhNPqKLc",
-   "title": "SB 09-references",
-   "folder": "realestate",
-   "notebook": "Mortgage Reference Library + Business Operating Playbooks",
-   "url": "https://docs.google.com/document/d/1hSzyTD_6PCyJzarg5elhGsKhHu-TLRMgrqrRhNPqKLc/edit"
-  },
-  {
-   "file": "10-always-on-and-automation.md",
-   "doc_id": "1Q_3Ep2CE-7FGNqzjpnsGh63ZvXGc-kk0hHlqM7v3lOA",
-   "title": "SB 10-always-on-and-automation",
-   "folder": "ai",
-   "notebook": "AI Automation and VANESSA",
-   "url": "https://docs.google.com/document/d/1Q_3Ep2CE-7FGNqzjpnsGh63ZvXGc-kk0hHlqM7v3lOA/edit"
-  },
-  {
-   "file": "11-6d-brain-map.md",
-   "doc_id": "1Da2yQ3PSRtW6QSFj0C14B1sgYdGC3-IhSth7sNPJsQk",
-   "title": "SB 11-6d-brain-map",
-   "folder": "ai",
-   "notebook": "AI Automation and VANESSA",
-   "url": "https://docs.google.com/document/d/1Da2yQ3PSRtW6QSFj0C14B1sgYdGC3-IhSth7sNPJsQk/edit"
-  },
-  {
-   "file": "12-integrations.md",
-   "doc_id": "1G9_nGnMxACzIbG5rYfjmbDjd-mzWfU23axAY57AAuGc",
-   "title": "SB 12-integrations",
-   "folder": "ai",
-   "notebook": "AI Automation and VANESSA",
-   "url": "https://docs.google.com/document/d/1G9_nGnMxACzIbG5rYfjmbDjd-mzWfU23axAY57AAuGc/edit"
+  "docs": [
+    {
+      "file": "00-START-HERE.md",
+      "doc_id": "1q-W6ZDD1Hbu9d1V9HHHNAUtWfKW0MMT4gEga8ZMijI0",
+      "title": "SB 00-START-HERE",
+      "folder": "root",
+      "notebook": "all three",
+      "url": "https://docs.google.com/document/d/1q-W6ZDD1Hbu9d1V9HHHNAUtWfKW0MMT4gEga8ZMijI0/edit"
+    },
+    {
+      "file": "01-router-and-index.md",
+      "doc_id": "1gQIjepa58_jWzu4FXhu0zNEQv2gdKumtvG-zNPSyJM4",
+      "title": "SB 01-router-and-index",
+      "folder": "ai",
+      "notebook": "AI Automation and VANESSA",
+      "url": "https://docs.google.com/document/d/1gQIjepa58_jWzu4FXhu0zNEQv2gdKumtvG-zNPSyJM4/edit"
+    },
+    {
+      "file": "02-who-and-decisions.md",
+      "doc_id": "1aWskT_C-nrMj9f6mG8kQEHct2I2tIdSx0aUVNETb1bE",
+      "title": "SB 02-who-and-decisions",
+      "folder": "decisions",
+      "notebook": "all three",
+      "url": "https://docs.google.com/document/d/1aWskT_C-nrMj9f6mG8kQEHct2I2tIdSx0aUVNETb1bE/edit"
+    },
+    {
+      "file": "03-projects.md",
+      "doc_id": "14N84Xk3FRBSr-zXebmU_bTQvycbIKbAmpULIHc7kYds",
+      "title": "SB 03-projects",
+      "folder": "ai",
+      "notebook": "AI Automation and VANESSA",
+      "url": "https://docs.google.com/document/d/14N84Xk3FRBSr-zXebmU_bTQvycbIKbAmpULIHc7kYds/edit"
+    },
+    {
+      "file": "04-wiki-ai-team.md",
+      "doc_id": "14yOzvlLM76u052YagQXOErum3G-thxpmAtvqV7vrzis",
+      "title": "SB 04-wiki-ai-team",
+      "folder": "ai",
+      "notebook": "AI Automation and VANESSA",
+      "url": "https://docs.google.com/document/d/14yOzvlLM76u052YagQXOErum3G-thxpmAtvqV7vrzis/edit"
+    },
+    {
+      "file": "05-wiki-mortgage-programs.md",
+      "doc_id": "1ygotEmcg5bn9FObRDF1D1v85_eAusmk1HOkTltSeS3Y",
+      "title": "SB 05-wiki-mortgage-programs",
+      "folder": "mortgage",
+      "notebook": "Mortgage Reference Library",
+      "url": "https://docs.google.com/document/d/1ygotEmcg5bn9FObRDF1D1v85_eAusmk1HOkTltSeS3Y/edit"
+    },
+    {
+      "file": "06-wiki-real-estate-playbooks.md",
+      "doc_id": "17SpyeRuj6DR6OYa2Uf6-bErvxrFcl_1gQOWKAXS7jTw",
+      "title": "SB 06-wiki-real-estate-playbooks",
+      "folder": "playbooks",
+      "notebook": "Business Operating Playbooks",
+      "url": "https://docs.google.com/document/d/17SpyeRuj6DR6OYa2Uf6-bErvxrFcl_1gQOWKAXS7jTw/edit"
+    },
+    {
+      "file": "07-wiki-dashboard-ops.md",
+      "doc_id": "1hIqr_wNAGsq43Woiv5g0xjwnr_XEXTTe14fZ_o4_Imw",
+      "title": "SB 07-wiki-dashboard-ops",
+      "folder": "ai",
+      "notebook": "AI Automation and VANESSA",
+      "url": "https://docs.google.com/document/d/1hIqr_wNAGsq43Woiv5g0xjwnr_XEXTTe14fZ_o4_Imw/edit"
+    },
+    {
+      "file": "08-wiki-events-networking.md",
+      "doc_id": "1rR0kSR0OBqjUTXV08jHTpKGiRjyBJo0lJsiVLrVzz_c",
+      "title": "SB 08-wiki-events-networking",
+      "folder": "playbooks",
+      "notebook": "Business Operating Playbooks",
+      "url": "https://docs.google.com/document/d/1rR0kSR0OBqjUTXV08jHTpKGiRjyBJo0lJsiVLrVzz_c/edit"
+    },
+    {
+      "file": "09-references.md",
+      "doc_id": "1hSzyTD_6PCyJzarg5elhGsKhHu-TLRMgrqrRhNPqKLc",
+      "title": "SB 09-references",
+      "folder": "realestate",
+      "notebook": "Mortgage Reference Library + Business Operating Playbooks",
+      "url": "https://docs.google.com/document/d/1hSzyTD_6PCyJzarg5elhGsKhHu-TLRMgrqrRhNPqKLc/edit"
+    },
+    {
+      "file": "10-always-on-and-automation.md",
+      "doc_id": "1Q_3Ep2CE-7FGNqzjpnsGh63ZvXGc-kk0hHlqM7v3lOA",
+      "title": "SB 10-always-on-and-automation",
+      "folder": "ai",
+      "notebook": "AI Automation and VANESSA",
+      "url": "https://docs.google.com/document/d/1Q_3Ep2CE-7FGNqzjpnsGh63ZvXGc-kk0hHlqM7v3lOA/edit"
+    },
+    {
+      "file": "11-6d-brain-map.md",
+      "doc_id": "1Da2yQ3PSRtW6QSFj0C14B1sgYdGC3-IhSth7sNPJsQk",
+      "title": "SB 11-6d-brain-map",
+      "folder": "ai",
+      "notebook": "AI Automation and VANESSA",
+      "url": "https://docs.google.com/document/d/1Da2yQ3PSRtW6QSFj0C14B1sgYdGC3-IhSth7sNPJsQk/edit"
+    },
+    {
+      "file": "12-integrations.md",
+      "doc_id": "1G9_nGnMxACzIbG5rYfjmbDjd-mzWfU23axAY57AAuGc",
+      "title": "SB 12-integrations",
+      "folder": "ai",
+      "notebook": "AI Automation and VANESSA",
+      "url": "https://docs.google.com/document/d/1G9_nGnMxACzIbG5rYfjmbDjd-mzWfU23axAY57AAuGc/edit"
+    }
+  ],
+  "sync": "weekly (Sun 2:45 PM PT) scheduled task in the Claude Code session: bin/brain export notebooklm -> commit/push -> Composio workbench rewrites each doc (GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOWN by doc_id); NotebookLM auto-syncs Google Docs sources",
+  "account": "steven.shearrill@gmail.com (claude.ai Google Drive connector + Composio googledocs)",
+  "last_sync": {
+    "date": "2026-12-20",
+    "sha": {
+      "00-START-HERE.md": "423960945f774b8304f282d9d7c213da26d2811eedcff252f5aca2f4bdfd39f9",
+      "01-router-and-index.md": "8f301fb6bd0c9857abdbbd6869f5d83e3d3d7ae4bf601795fd072834f8f75398",
+      "02-who-and-decisions.md": "cdcbd357e59562339c82880c27df608494735a3779bd13f08671b74e766fdf85",
+      "03-projects.md": "1250ce1496337413de4d3006b99abe4694b61455c44f8f367d1fe7fea27dbb08",
+      "04-wiki-ai-team.md": "726e7c2ab906ecda397a538216487a903d30676e936738e13fe191d3e8487b0d",
+      "05-wiki-mortgage-programs.md": "78025a814705bd82d7719fcc3bfd58eff5b7c7e34153b16b3b4f3beab90e8420",
+      "06-wiki-real-estate-playbooks.md": "6d8b41e0b5f321c1a6f58f3d1a257a1e7517c8d54833ab092431fd870e60488b",
+      "07-wiki-dashboard-ops.md": "18045d8c96cff341e0902cd01c7f37d22f68995cbe5341b407b32550b111011d",
+      "08-wiki-events-networking.md": "7240d5fcf5b893299428b2ee69401ca670f42344fddef9d6d0e07086b3fc6b0e",
+      "09-references.md": "3dd96b48c7afa314aac64abe6997989039c989227e57b5909cd70d0e8bbcde20",
+      "10-always-on-and-automation.md": "d7bf09f47df7f88fc56167d1c97d3bf8623f4c941cade0c77ddfeb394369c338",
+      "11-6d-brain-map.md": "9944c54488ad333c67a82e603e673014d08cf8ea979c60803c54b65bddeeea9c",
+      "12-integrations.md": "0f9bc1c4fd264ea43246c69212d9408e40da0aa3ac60e6ea51efd0b2c3066ecb"
+    },
+    "updated": 12,
+    "failures": 1,
+    "note": "observed 2026-12-24 from Drive modifiedTime: 12 of 13 SB Docs rewritten 2026-12-20 16:38 UTC by the weekly run, which did not write this manifest; 02-who-and-decisions still 2026-11-23 (not rewritten). sha values are from the 2026-11-23 run and were not recomputed.",
+    "notion_directory": {
+      "date": "2026-11-23",
+      "page": "https://app.notion.com/p/402c1760a749811eaea5d07005df0179"
+    }
   }
- ],
- "sync": "weekly (Sun 2:45 PM PT) scheduled task in the Claude Code session: bin/brain export notebooklm -> commit/push -> Composio workbench rewrites each doc (GOOGLEDOCS_UPDATE_DOCUMENT_MARKDOWN by doc_id); NotebookLM auto-syncs Google Docs sources",
- "account": "steven.shearrill@gmail.com (claude.ai Google Drive connector + Composio googledocs)",
- "last_sync": {
-  "date": "2026-11-23",
-  "sha": {
-   "00-START-HERE.md": "423960945f774b8304f282d9d7c213da26d2811eedcff252f5aca2f4bdfd39f9",
-   "01-router-and-index.md": "8f301fb6bd0c9857abdbbd6869f5d83e3d3d7ae4bf601795fd072834f8f75398",
-   "02-who-and-decisions.md": "cdcbd357e59562339c82880c27df608494735a3779bd13f08671b74e766fdf85",
-   "03-projects.md": "1250ce1496337413de4d3006b99abe4694b61455c44f8f367d1fe7fea27dbb08",
-   "04-wiki-ai-team.md": "726e7c2ab906ecda397a538216487a903d30676e936738e13fe191d3e8487b0d",
-   "05-wiki-mortgage-programs.md": "78025a814705bd82d7719fcc3bfd58eff5b7c7e34153b16b3b4f3beab90e8420",
-   "06-wiki-real-estate-playbooks.md": "6d8b41e0b5f321c1a6f58f3d1a257a1e7517c8d54833ab092431fd870e60488b",
-   "07-wiki-dashboard-ops.md": "18045d8c96cff341e0902cd01c7f37d22f68995cbe5341b407b32550b111011d",
-   "08-wiki-events-networking.md": "7240d5fcf5b893299428b2ee69401ca670f42344fddef9d6d0e07086b3fc6b0e",
-   "09-references.md": "3dd96b48c7afa314aac64abe6997989039c989227e57b5909cd70d0e8bbcde20",
-   "10-always-on-and-automation.md": "d7bf09f47df7f88fc56167d1c97d3bf8623f4c941cade0c77ddfeb394369c338",
-   "11-6d-brain-map.md": "9944c54488ad333c67a82e603e673014d08cf8ea979c60803c54b65bddeeea9c",
-   "12-integrations.md": "0f9bc1c4fd264ea43246c69212d9408e40da0aa3ac60e6ea51efd0b2c3066ecb"
-  },
-  "updated": 13,
-  "failures": 0,
-  "note": "weekly run of 2026-11-22 finished 2026-11-23; 02-who-and-decisions written in 33 pieces (WAF fallback), all others whole",
-  "notion_directory": {
-   "date": "2026-11-23",
-   "page": "https://app.notion.com/p/402c1760a749811eaea5d07005df0179"
-  }
- }
 }

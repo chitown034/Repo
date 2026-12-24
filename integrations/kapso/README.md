@@ -1,5 +1,12 @@
 # Kapso — WhatsApp for Vanessa, on Orca and the Command Deck (installed 2026-10-13)
 
+> **Status (deck `whatsappKapso`, last synced 2026-10-31, and the runner's own `runnerStatus`):** number …5223
+> connected; Pabbly Kapso app built and tested, waiting on the webhook paste (STEVEN-STEPS step 5); the Mac's Kapso
+> sign-in and Keychain keys still pending. **Neither unattended task below is live:** `kapso-inbox-sync` is not
+> registered on the runner, and `vanessa-whatsapp-inbox` is registered but disabled, has never run, runs `*/10` (not
+> every 5 minutes) and its Mac description still names OpenWA, not Kapso. Until then WhatsApp is answered live in a
+> session ("read my WhatsApp").
+
 **What it is.** Kapso (kapso.ai) is a hosted WhatsApp Business Cloud API: the real Meta API, wrapped with a free
 sandbox number, a remote MCP server (`https://api.kapso.ai/mcp`) and a Claude Code plugin marketplace
 (`gokapso/agent-plugins`, MIT, commit `a6cbfe9` on 2026-10-12). It is the route the deck's own WhatsApp note called
@@ -57,3 +64,7 @@ either; neither value is ever in chat, this repo, the deck or a routine prompt.
 
 **Orca.** No pairing changes. Because the MCP is registered at user scope, `claude --agent <seat>` inside an Orca
 worktree sees the `kapso` tools; the skill `.claude/skills/whatsapp-kapso/SKILL.md` tells every seat the rules.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Kapso sign-in and Keychain keys on Mac 1 — needs the Mac (`install-mac.sh doctor`)._

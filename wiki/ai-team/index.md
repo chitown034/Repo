@@ -16,8 +16,8 @@ hold the actual detail once you know which seat or layer you need.
 | `tool-integration-status.md` | Connectors, MCP bridges, tasks/routines/skills status — plus honest Orca/Laya/77skills proposal status |
 | `capability-matrix.md` | Which seat can reach which tool (browser, skill finder, scout, loan agents, trading desk, Computer Hub) |
 | `computer-hub.md` | Mac 1, Mac 2, Alienware, tablet, phone: Claude Remote Control, Orca, AnyDesk, local AI |
-| `third-party-packs.md` | The 18 repos Steven asked for: installed, held or declined, and why |
-| `agent-os.md` | Every agent through Laya (lane), Jarvis (recall) and Orca (launch): `bin/brain os`, 172/172 reachable |
+| `third-party-packs.md` | The repos Steven asked for (18 on 2026-10-11, then later registers): installed, held or declined, and why |
+| `agent-os.md` | Every agent through Laya (lane), Jarvis (recall) and Orca (launch): `bin/brain os`, 185/185 reachable |
 | `agent-loop.md` | Agent Loop (2026-12-24): goal → sense → plan → act → check → learn in the Broker Command Center, Sellbird + Bland as outreach tools behind approval, guardrails, lessons; seat Loop Orchestrator |
 | `cross-functional.md` | Who leads, who joins, the parallel waves, the gates and the HALT words — the rules `bin/brain route` runs |
 | `bot-crew.md` | The Bot Crew: 355 chat agents mirroring this org chart — 13 executive/mentor cards, named and desk seats, 8 pods and 12 workflows runnable, org-chart panel, 20 connectors behind approval cards (2026-10-22) |
@@ -44,7 +44,7 @@ hold the actual detail once you know which seat or layer you need.
 | Family office, tax strategy, estate | **James** — Wealth Advisor | Opus 5.5 |
 | Personal development, the 11-Dimension check | **Kevin** — Personal Development Mentor | Opus 5.5 |
 | Execution, reports, benches | The named report seat | Opus 5.5 |
-| Refi watch list, sphere touches, voicemail/inbox triage, contract dates, open-house follow-up, travel, meeting recaps | **Refi Watch Analyst**, **Sphere Nurture Coordinator**, **Voicemail & Inbox Triage**, **Document Intake Clerk**, **Open House Captain**, **Travel Desk**, **Meeting Scribe** — drafts only (`desk-seats.md`) | Sonnet 5 |
+| Refi watch list, sphere touches, voicemail/inbox triage, contract dates, open-house follow-up, travel, meeting recaps | **Refi Watch Analyst**, **Sphere Nurture Coordinator**, **Voicemail & Inbox Triage**, **Document Intake Clerk**, **Open House Captain**, **Travel Desk**, **Meeting Scribe** — drafts only (`desk-seats.md`) | Opus 5.5 |
 | Research heavy lifting | **Claude web research** — WebSearch/WebFetch on Steven's Claude subscription (Perplexity removed 2026-10-05) | Opus 5.5 |
 
 **Kevin is the mentor seat's name everywhere** (Steven, 2026-10-07: "replace Cole with Kevin throughout"). The
@@ -75,3 +75,7 @@ Claude Desktop); it writes to the deck's `kevinChat` thread. The old `cole-mento
 
 Graduation L1 → L2 → L3 is earned, never assumed: a seat needs a run of consecutive correct runs
 under the loop-engineering gate. Nothing goes straight to L3.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `context/decisions.md` (2026-11-08 every seat on Opus 5.5; 2026-11-10 Vanessa on Fable 5.2), `integrations/agent-os/agents.json` (185 seats) and `bin/brain loop`._

@@ -13,9 +13,13 @@ host that runs it. No key or URL with a token ever goes here.
 | gondola | Mac 1, Mac 2 (connect-all 4b); claude.ai custom connector | travel: hotels, flights, points vs cash, trips | registered on the Macs; claude.ai connector is Steven's click | Vanessa |
 | notebooklm | Mac 1 (connect-all 6f, `nlm`) | NotebookLM notebooks and sources (community tool, opt-in) | connected — signed in 2026-10-23, 5 notebooks | Vanessa |
 | playwright | Mac 1 (`integrations/browser-agents/install.sh`, pinned @playwright/mcp@0.0.83) | browser automation for sites with no API | installed | Derek |
-| browser-use | Mac 1 (agent Chrome) | second browser agent path (DOMShell-backed) | installed | Derek |
-| api-anything | Mac 1 (`integrations/api-anything`) | turns any documented REST API into tools | installed | Derek |
-| openflowkit | Mac 1, Mac 2 (connect-all 6g; `npx -y openflowkit mcp`, local stdio, no key) | architecture, flow, sequence and ER diagrams the agent draws and saves as `.openflow.json` | pending — step added 2026-10-23, runs on the next paste | Derek |
-| github (cloud) | this claude.ai session | repository read/write, PRs, issues | connected | Derek |
-| Composio (cloud) | claude.ai connector | Zoho CRM, Google Docs, GitHub tool calls through Composio | connected — Zoho 403 until the API box is ticked | Marcus |
+| browser-use | Mac 1 (agent Chrome, `integrations/browser-use/install-mac.sh`) | second browser agent path (hidden, logged-out agent Chrome on 127.0.0.1:9333) | pending — no Mac install reported (`integrations/CONNECTIONS.md`: not yet on the Mac) | Derek |
+| api-anything | Mac 1 (`integrations/api-anything/install-mac.sh`) | learned website operations called over plain HTTP (read-only) | pending — no Mac install reported (`integrations/CONNECTIONS.md`: not yet on the Mac) | Derek |
+| openflowkit | Mac 1, Mac 2 (connect-all 6g; `npx -y openflowkit mcp`, local stdio, no key) | architecture, flow, sequence and ER diagrams the agent draws and saves as `.openflow.json` | registered on Mac 1 — connect report #3 (2026-10-23) ran the OpenFlowKit MCP step; Mac 2 not reported | Derek |
+| github (cloud) | claude.ai sessions | repository read/write, PRs, issues | retired — the built-in GitHub MCP server is retired for the organization; cloud sessions use `gh api` (REST) instead | Derek |
+| Composio (cloud) | claude.ai connector | Zoho CRM, Google Docs, GitHub tool calls through Composio | connected — Zoho 403 until the API box is ticked (Developer Permissions → API access) | Marcus |
 | Fieldy · Gmail · Google Calendar · Google Drive · Notion · Slack · Zoom · WhisperAI · Inkbox · Context7 · Strava (cloud) | claude.ai connectors | the connector set every cloud routine and the Command Deck page can call | connected (see `integrations/CONNECTIONS.md`) | Vanessa |
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: laya, kapso, gondola, notebooklm, browser-use and api-anything on the Macs — needs the Macs (connect-all REPORT). playwright is confirmed by the Mac's own toolkit snapshot._

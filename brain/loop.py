@@ -369,7 +369,7 @@ VOLATILE = re.compile(r"\b(status|live|count|currently|today|as of|running|conne
 STALE_SKIP = ("docs/reports/", "docs/findings/", "memory", "context/decisions.md", "INDEX.md", "brain/")
 # Dated records describe their own day (a handoff, a findings round, a dated plan or Needs-Steven packet): skipped
 # like the logs above (2026-12-24 -- they were a fifth of the "stale" list and no re-check can make them current).
-RECORD_RE = re.compile(r"(20\d\d-\d\d-\d\d|\.append\.md$|NEEDS-STEVEN|FINDINGS|-BRIEF\.md$|HANDOFF|STRESS-TEST-REPORT)")
+RECORD_RE = re.compile(r"(20\d\d-\d\d(-\d\d)?|\.append\.md$|NEEDS-STEVEN|FINDINGS|-BRIEF\.md$|HANDOFF|STRESS-TEST-REPORT|^docs/inventory/)")  # inventory = dated snapshots (2026-12-24)
 
 
 def stale(root: Path, days: int = 21, today: date | None = None, limit: int | None = 20) -> list[dict]:

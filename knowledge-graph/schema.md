@@ -64,3 +64,7 @@ edges: []                      # a Tool node's only outbound relation is REPLACE
 5. **Ids are stable.** Rename the `label`, never the `id` — an id change silently orphans edges.
 6. Contradicting edges are kept, both dated, and raised to the Sunday review. The graph records
    disagreement; it does not resolve it on its own.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `knowledge-graph/entities/` (still empty, so no node uses a type or relation outside this file) and `context/decisions.md` (the example's `2026-09-22 — Lofty` entry exists)._

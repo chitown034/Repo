@@ -1,9 +1,10 @@
 # Laya — the zero-token System-1 hop in front of Vanessa
 
-**Status 2026-09-28: package proven installable and its routing logic proven correct in this
-sandbox. The model itself has never run here — Hugging Face is blocked from this sandbox (see
-"Sandbox proof" below). Not installed on the Mac. Do not call this "installed", "connected" or
-"running" anywhere else in the repo until a Mac session proves the checkpoint download too.**
+**Status (latest Mac reports in `integrations/CONNECTIONS.md`): Mac 1 — installed into `~/Applications/laya-venv`,
+MCP registered with Claude Code and the real engine answering a routing test (2026-10-23 01:14 UTC and connect report
+#3). Mac 2 — engine unproven (REPORT not pasted). Alienware — not started. The Mac's toolkit snapshot names the package
+as 0.3.27, not the 0.3.21 this page pins, and its tool note still says "MCP server NOT registered" — an older note than
+the 2026-10-23 reports. The 2026-09-28 sandbox findings below still hold for the sandbox.**
 
 Superseded evaluation: `MAC-INSTALL-tooling.md` §17 evaluated `laya` 0.3.6 on 2026-09-22 as "not
 now — local PII-safe triage classifier only after fine-tuning." This package is 0.3.21. The
@@ -33,7 +34,7 @@ to mirror `CLAUDE.md`'s routing table and model-tiering table row for row:
 
 | Question | Answers |
 |---|---|
-| `brain_route` | Which of the 16 router-table classes this is, and therefore which leaf file |
+| `brain_route` | Which of the 16 router-table classes this is, and therefore which leaf file (CLAUDE.md's table has since grown to 24 rows; `router-questions.json` still has 16 — update it to match) |
 | `lane` | Which AI-team seat owns it, per `wiki/ai-team/index.md` |
 | `tier` | orchestrator / executive / worker / research — **tier only, never a model name** |
 | `pii_gate` | Does this contain client personal data? (`noul`, calibrated probability) |
@@ -192,3 +193,7 @@ the same 2-of-20 client-shaped rows above (id 8, id 19: both `tier=orchestrator`
 `route=local`) plus the full tier×pii_gate matrix, in `integrations/tests/test_laya_route.py`
 (`python3 integrations/tests/test_laya_route.py` — 19 assertions, no network, no model weights).
 Full design: `integrations/omniroute/README.md`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: that Laya still answers on Mac 1, and anything on Mac 2 or the Alienware — needs the Mac (`bash connect-all.sh` REPORT or `brain os check`)._

@@ -67,3 +67,7 @@ setup script (`integrations/alienware/`) prints these clicks but never sets the 
 `python3 anydesk-links.py json` prints a blob like
 `{"kind":"anydeskLinks","generatedAt":"...","devices":[{"label":"Mac 1","id":"000 000 000","link":"anydesk:000000000"}]}`.
 An AnyDesk ID is not a secret on its own, but anyone who knows it can *ask* to connect, so keep the real list private.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: AnyDesk's URI/command-line behaviour, iPad/Android control rules and licence terms (needs a live check of AnyDesk's docs), and the per-device state — installed on Mac 1 and Mac 2 with permissions + unattended password still Steven's; not started on the Alienware, tablet and phone (`integrations/CONNECTIONS.md` round 2) — needs Steven / the devices._

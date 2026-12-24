@@ -14,7 +14,7 @@ operations for Hacker News, Goodreads, Google Flights, YouTube, Amazon, Airbnb, 
 | Place | State |
 |---|---|
 | Cloud sandbox | Built and installed from source. A plain-HTTP (tier 1) call returned JSON in 345 ms (a GitHub search smoke test; the bundled sites' hosts are blocked by this sandbox's network). The MCP server listed its four tools, also when started with a bare PATH the way Claude Code starts it. Project tests: 316 pass, 11 fail — all eleven need Chrome's cookie store or a real browser, which the sandbox lacks. |
-| Steven's Mac | **Not installed yet — one command, below.** Nothing here has run on a Mac. |
+| Steven's Mac | **No Mac install reported** — one command, below (also `mac-bootstrap.sh` phase 5). |
 
 ## Steven: one command on the Mac
 
@@ -40,3 +40,7 @@ only to teach it new sites.
    decision; the CLI-Anything harnesses stay the sanctioned path until then.
 
 Owner: Derek (automation). Risk owner: Elena (CISO). Upstream: <https://github.com/goodnight000/api-anything>.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether it is installed on either Mac — needs the Mac. No connect-all REPORT and no Mac toolkit snapshot in the repo lists it; `integrations/CONNECTIONS.md` still says "not yet on the Mac"; `integrations/MCP-SERVERS.md` had called it installed without a Mac report._

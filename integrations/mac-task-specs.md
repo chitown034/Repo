@@ -437,7 +437,7 @@ made. Shape: `docs/data/cliAnythingStatus.doc.json` (template). The task that fi
 
 ---
 
-## 5. `vanessa-whatsapp-inbox` — NEW (spec 2026-09-22 · not installed · not live)
+## 5. `vanessa-whatsapp-inbox` — NEW (spec 2026-09-22 · registered on the runner but disabled · not live)
 
 | | |
 |---|---|
@@ -475,7 +475,7 @@ made. Shape: `docs/data/cliAnythingStatus.doc.json` (template). The task that fi
 **Prompt**
 > Run `python3 integrations/kapso/kapso-fetch.py --json` with Bash. If it exits non-zero or prints a status starting with `error`, still write the document (the card must show the error) and stop. Otherwise ArtifactData `get` `whatsappKapso` (collection `state`) for its version, then `set` it with the printed JSON, pinned. Never print, log or store a phone number, key or message text. One line summary: status, numbers, active/unread counts, version.
 
-## 5c. `vanessa-whatsapp-inbox` — KAPSO MODE (spec 2026-10-13 · not installed · replaces §5/§5a for the same task name)
+## 5c. `vanessa-whatsapp-inbox` — KAPSO MODE (spec 2026-10-13 · task registered but disabled, never run · replaces §5/§5a for the same task name)
 
 | | |
 |---|---|
@@ -1167,3 +1167,7 @@ cd ~/Applications/claude-runner/allow && cp brain-weekly-verify.txt brain-weekly
 ```
 
 Applied 2026-10-23 13:05 PT (grep showed `brain reindex)`, `brain bench --write)`, `@timeout 1200`; dry run `timeout=1200`). Then `runnerctl run brain-weekly-verify` and `runnerctl run toolkit-deck-sync`, and paste the last lines back.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the §6 and §8 prompt amendments are in the live Mac task prompts — needs the Mac (`runnerctl`). Registration read from the runner's newest task list (deck doc `runnerStatus`, now **61** tasks, not 59): §1 `lofty-crm-sync` **is registered and running** (`45 7,13 * * 1-6`, last run ok — not the slot proposed below); §5/§5c `vanessa-whatsapp-inbox` is registered but **disabled, never run**; `zoho-crm-sync`, `health-notion-sync`, `cli-anything-install`/`-validate`, `kapso-inbox-sync` and `cli-anything-feeds` are **still absent**; `voice-reply-render`, `vanessa-imessage-inbox` and `vanessa-morning-brief-text` run ok; `r8-apple-health-snapshot` and `strava-daily-sync` are disabled. The counts and stamps in the R3 notes below are history._

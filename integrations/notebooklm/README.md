@@ -1,6 +1,6 @@
 # NotebookLM — the Second Brain as a notebook (Drive mirror + source pack, 2026-10-23)
 
-**Status 2026-10-23 06:10 UTC — connected and syncing.** On Steven's instruction ("connect and sync notebook lm") the
+**Status 2026-10-23 06:10 UTC — connected and syncing** (see the line above: the weekly rewrite has not run since 2026-11-23). On Steven's instruction ("connect and sync notebook lm") the
 pack now lives in Google Drive as 13 Google Docs under `SECOND BRAIN/` (owner steven.shearrill@gmail.com; folder
 https://drive.google.com/drive/folders/16sh0SNlicvHOEpAtTUufI504agSlQRaX), laid out as his plan asked: `00 Inbox`,
 `01 Reference Sources/{Mortgage and Lending, Real Estate, AI and Automation, Personal Learning}`, `02 Approved
@@ -70,3 +70,7 @@ undocumented and may change without notice; personal/experimental use, at your o
 The two business service lines on the exporter allow-list (`brain/export_notebooklm.py` `ALLOW`): Vanessa's Kapso WhatsApp
 line and her Inkbox iMessage line, are shown in the Google Docs on purpose ("show the two numbers"). Every other phone
 number and e-mail stays masked. The weekly sync sends the export files as they are, with no extra masking.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the SB Docs are attached as sources in Steven's notebooks (the last record, 2026-10-23, says not yet) and whether `nlm login` is still signed in on the Mac — needs Steven / the Mac. Repo check: the last weekly rewrite recorded in `drive-manifest.json` is the 2026-11-22 run (finished 2026-11-23, 13/13 Docs, 0 failures); `docs/reports/LAYERS.md` marks the Drive and NotebookLM layers **stale** (no weekly rewrite since)._

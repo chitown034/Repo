@@ -12,3 +12,7 @@ path is confirmed on that first run; if TidyCal answers 404, say so and the step
 
 **What it feeds:** the morning brief and the Inbox & Meetings card (today's bookings), the Fieldy digest (a booking
 with a recording), and the sphere list (contacts). Nothing is written back.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: TidyCal's API details (paths, plans, rate limit, Composio having no toolkit) and whether the personal token is on the Mac (`~/.config/tidycal/.env`) — needs a live check and the Mac's connect-all REPORT. Separately, the claude.ai **TidyCal connector** is listed connected and answering in the newest `integrations/CONNECTIONS.md` weekly re-check, so cloud sessions can already read bookings through it (read-only use; writes stay HALT)._

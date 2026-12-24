@@ -120,7 +120,7 @@ kept verbatim, and neither is a router leaf — expect that check to list them.
 - **Keys:** none. **Check:** `skills-refresh` next Sunday lists the **nine skills FR5a vendored this
   engagement** (the six above plus find-skills, apple-design, karpathy-coding-principles) as
   installed-but-not-on-the-deck. Nine is that set, not the repo total: `.claude/skills/` holds **22**, and
-  both scripts now enumerate the directory rather than the nine (F-P6-03).
+  both scripts now enumerate the directory rather than the nine (F-P6-03). (60 skills in the repo by December 2026.)
 
 ## 7. Find Skills (vercel-labs) · 8. Apple Design (emilkowalski) — vendored, MIT
 - **7:** `.claude/skills/find-skills/SKILL.md` — how to search skills.sh / `npx skills find` before building.
@@ -217,6 +217,10 @@ software. Nothing to install. Registered in `references/index.md`; consult it wh
   Sandbox: registry metadata only; not run (it would connect to agent402.tools).
 
 ## 17. Laya — PyPI `laya` 0.3.6, Apache-2.0 (Convai Innovations) — **not now**
+
+**Superseded:** the verdict below was overturned on 2026-09-28 — `laya` 0.3.21 is the zero-token first hop
+in front of Vanessa (`integrations/laya/README.md`), reported installed and registered on Mac 1 with one real
+test (`integrations/CONNECTIONS.md`, Mac report #3, 2026-10-23). The text below is kept as the 2026-09-22 record.
 - **What:** a Python library, not an agent tool: small encoder checkpoints from Hugging Face (ModernBERT-large
   421M / mmBERT-base 322M) that answer typed questions — `choice`, `score`, `noul` (calibrated yes/no) — over an
   email, ticket or JSON in one forward pass (33 ms on a T4 GPU; 193–464 ms on CPU). Built-in question packs:
@@ -261,8 +265,12 @@ software. Nothing to install. Registered in `references/index.md`; consult it wh
   containing client PII to Kaggle or the Hub — that is PII leaving the local model (HALT).
 
 ## Order of operations on the Mac
-1. Pull the repo — all **22** vendored skills in `.claude/skills/` load with it (nine of them added by
+1. Pull the repo — all vendored skills in `.claude/skills/` (22 then, 60 now) load with it (nine of them added by
    FR5a this engagement); run `skills-refresh` once so the deck's toolkit table learns about them.
    `./mac-verify.sh` checks the frontmatter of every one of the 22, not a hard-coded nine (F-P6-03). 2. CodeBurn (baseline the spend). 3. Graphify + fix the README gaps in §2.
 4. Claude Code Setup, one read-only pass. 5. Headroom on one report seat, measured against step 2.
 6. Everything else only on a named need. Never Strix, Agent Reach or any plugin without the Needs-Steven packet.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: which of these tools are installed on either Mac today — needs the Mac (`./mac-verify.sh`). The sandbox results below are the 2026-09-22 record. Two things moved since: `.claude/skills/` holds 60 skills, and Laya is now the first hop (§17)._

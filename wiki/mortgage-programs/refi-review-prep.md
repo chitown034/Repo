@@ -51,8 +51,8 @@ rates stay on the list and in the session; `vanessaQueue` text carries first nam
 
 1. Read `ratesSnapshot` (written daily by the Mac task `mortgage-rates-daily`; Optimal Blue via FRED). Note the
    product rows and the doc's `syncedAt` / index date. **Older than 80 hours, or `status` not ok → say so and stop.**
-   A stale average is not a watch. (The Mac rates task has been silent since 2026-10-13 — the ISA Portal mirrors
-   the deck's last copy; check the stamp before trusting it.)
+   A stale average is not a watch. (The 2026-10-13 "silent" reading was the connect script's, not the runner's —
+   `mortgage-rates-daily` ran ok on 2026-10-23, `docs/inventory/routine-health.md`; still check the stamp before trusting it.)
 2. For each client: `spread = note rate − market average for the same program`. Show the arithmetic.
 3. Order by spread, group by program. Flag seasoning: funded < 210 days ago on VA, < 6 months on most programs →
    "seasoning — not yet".
@@ -77,13 +77,15 @@ funding fee is **0.50%**, may be financed, due to the VA within 15 calendar days
 (`wiki/mortgage-programs/va-eligibility.md`); the 210-day seasoning flag above; residual-income mechanics in
 `wiki/mortgage-programs/va-affordability.md`; and Loan United's no-FICO IRRRL / streamline note in
 `lender-directory-notes.md`. The skill points at `wiki/mortgage-programs/va-irrrl.md`, which **does not exist yet**
-(2026-10-22) — an open gap; until it is written, `va-eligibility.md` is the page. Whether a given client's IRRRL
+(still missing at the latest check) — an open gap; until it is written, `va-eligibility.md` is the page. Whether a given client's IRRRL
 works (net tangible benefit, recoupment, the 210-day / six-payment rule) is a Harrison scenario and then Steven's call.
 
 ## The Monday routine — `trig_014ipr6x9z35psmtHJCPVqj1`
 
 "Refi watch — weekly prep list (Mon 7:20 AM PT, drafts only)". Cron `CRON_TZ=America/Los_Angeles 20 7 * * 1`,
-created 2026-10-22, enabled, **first run 2026-10-26** — nothing has run yet. Reads `ratesSnapshot` and
+created 2026-10-22, enabled, first run 2026-10-26. It runs: the deck's `refiWatchDesk` was last written by it
+2026-12-21 15:20 UTC with `listSize 0` and no flags, because `refiWatchList` is not on the deck — the request to start
+the list waits on Steven in `vanessaQueue` (a funded-loan feed or a manual pull by the ISA). Reads `ratesSnapshot` and
 `refiWatchList`; writes `refiWatchDesk` and `vanessaQueue`. The 6:25 AM cycle that follows on Tuesday folds the flags
 into the ≤3 Needs-Steven items. Judge it by the `refiWatchDesk` stamp, not by "succeeded". The attended version is the
 skill: "who could refi" in any session runs the same comparison on the list Steven types.
@@ -108,3 +110,7 @@ himself. If he wants call scripts afterwards, that is a Harrison + Alexandra dra
 - `wiki/mortgage-programs/program-selection.md` — which `ratesSnapshot` row a loan type maps to.
 - `wiki/real-estate-playbooks/sphere-nurture.md` — the care touches; a different list that never carries a rate.
 - `wiki/ai-team/push-button-system.md` — the queue and the Monday slot in the daily schedule.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the seasoning periods (210 days VA, 6 months most programs), the IRRRL fee and remittance, whether Steven has set his own spread threshold, and why the Monday routine judged freshness on a 7-day window when the skill says 80 h — needs Alexandra / Steven to re-check the rules against the source, and Steven / Derek for the threshold and the routine's window._

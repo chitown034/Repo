@@ -46,7 +46,7 @@ produced becomes a "fact" in the repo without Steven's yes).
 - `bin/brain links` — every front door with its URL (deck, ISA Portal, 6D, Action Desk, Bot Crew, repo, Drive SECOND BRAIN,
   NotebookLM, Notion database + layer directory, the 13 SB Docs). The 6D Brain embeds the same list: "Open the brain"
   panel, an open link per layer, and clickable store nodes (Drive, NotebookLM, Notion, Command Deck).
-- Weekly sync task **NotebookLM mirror weekly sync** (Sun 2:45 PM PT, after the allowance reset): export → commit →
+- Weekly sync task **NotebookLM mirror weekly sync** (Sun 2:45 PM PT, after the allowance reset; renamed "Second Brain weekly — layers sync + improvement review" on 2026-11-22, `context/decisions.md`): export → commit →
   rewrite changed Docs → stamp `drive-manifest.json` → refresh the Notion directory page → `layers --write`.
 - CLAUDE.md recall level 4 and a routing row for the mirror; 6D store node `store:notebooklm`.
 - NotebookLM notebooks (Steven's three, from his plan): **Mortgage Reference Library**, **AI Automation and VANESSA**,
@@ -63,11 +63,15 @@ produced becomes a "fact" in the repo without Steven's yes).
 
 ## What "the most powerful second brain" means here, and what is next (2026-10-23)
 
-Live now: zero-token recall (`bin/brain recall`, 1,257 sections), the 6D Brain with a Layers readout, one Vanessa queue
-every dashboard writes, push-buttons, 46 skills, seven pods, two Macs on one schedule, Jarvis + Laya on-device, the brain
+Live now: zero-token recall (`bin/brain recall`, 1,257 sections then; 1,535 at the latest `bin/brain doctor`), the 6D Brain with a Layers readout, one Vanessa queue
+every dashboard writes, push-buttons, 46 skills (60 now, `bin/brain toolkit`), seven pods (eight standing pods now, `cross-functional.md`), two Macs on one schedule, Jarvis + Laya on-device, the brain
 mirrored to Drive and NotebookLM with a weekly sync, Notion holding the layer directory, a validator gate on every code
 change. Next, each one Steven's yes because it spends, signs in or installs: (1) Notion **Decisions** and **Actions**
 databases fed by `context/decisions.md` and the Vanessa queue (approval gate stays); (2) the first vector-index corpus
 (Fieldy transcripts, once recordings exist); (3) NotebookLM research briefs landing in `03 Research Briefs` and read by
 `bin/brain ask`; (4) the community NotebookLM MCP on one Mac, non-sensitive notebook only; (5) a Drive copy of the 6D
 page itself (redundancy of the map, not only the data). Each becomes a dated entry here when done.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Jarvis's sync (the `openjarvis` runner task and its status file live on the Mac, and `docs/reports/LAYERS.md` reads it as unverified) — needs the Mac (`bash integrations/jarvis/jarvis-setup.sh --verify`). The register's cadences and the weekly and daily task slots were re-read from `docs/reports/LAYERS.md`; that report currently reads Notion, Drive and NotebookLM as stale, so the brain is not even._

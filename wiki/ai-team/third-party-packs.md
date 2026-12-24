@@ -36,3 +36,9 @@ Anthropic's canvas-design, algorithmic-art, slack-gif-creator. **Malware, never 
 kalil0321/reverse-api-engineer, ViralWave. **Declined:** competing coding agents (Cline, Continue, Aider, OpenHands,
 Open Interpreter, DeepCode, claude-engineer), SuperClaude, claude-code-router, AI-Trader, blender-mcp, headcount and
 others. Libraries and reading: `references/motion-and-claude-repos.md`. The five agents: `wiki/ai-team/five-agents.md`.
+
+Later registers, same rules: `integrations/skill-packs/REGISTRY-2026-11-01.md` and `REGISTRY-2026-11-18.md` (the Agency squads, OpenWorker, image-blaster, the reading shelf — `context/decisions.md` 2026-11-18; Mac install `integrations/skill-packs/install-2026-11-18.sh`).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: which of the "installed" packs are actually on each Mac (every install here runs on the Mac by Steven's hand) — needs the Mac (a `skills-refresh` run or a `connect-all.sh` REPORT)._

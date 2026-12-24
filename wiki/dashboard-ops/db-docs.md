@@ -3,9 +3,8 @@
 What each `state` doc means and who writes it. **Not full context — a pointer plus highlights.**
 
 **Full inventory:** `docs/inventory/db-docs.md` — every doc name, byte size and stamp, **161 docs,
-exported 2026-09-22 ~08:10 UTC.** That snapshot is already known to be behind the live count:
-`wiki/dashboard-ops/index.md`'s own standing facts put it at **175** documents at the 2026-09-23
-03:10 UTC read (174 earlier the same day). Read the inventory file for the full list; this page
+exported 2026-09-22 ~08:10 UTC.** That snapshot is far behind the live count: the weekly backup's `backupStatus.liveDocCount`
+counts **217** Command Deck documents (and 17 on the ISA Portal) at its latest stamp. Read the inventory file for the full list; this page
 does not repeat it.
 
 **The one rule, restated:** every doc here is shaped `{v: <value>}`. A bare-body write
@@ -23,10 +22,10 @@ does not repeat it.
 
 | Doc | Means | Written by |
 |---|---|---|
-| `runnerStatus` | Per-task last-end/last-status for all 59 Mac tasks under `claude-runner` | The runner itself, on every task completion |
-| `knowledgeFabric` | Store counts: Second Brain rows, vault notes, Jarvis docs, graph nodes/edges, Ruflo entries, Drive files | `fabric-deck-sync`, every 2 h at :05, 7 AM–9 PM PT |
+| `runnerStatus` | Per-task last-end/last-status for all 61 Mac tasks under `claude-runner` (`v.tasks`) | The runner itself, on every task completion |
+| `knowledgeFabric` | Store counts: Second Brain rows, vault notes, Jarvis docs, graph nodes/edges, Ruflo entries, Drive files | `fabric-deck-sync` (the doc's own `source` now says hourly, via `run.sh fabric`) |
 | `secondBrain` | Every Second Brain row copied out of Notion | `brain-deck-sync`, hourly :20, 7 AM–10 PM PT |
-| `backupStatus` | Last backup date, verified flag, doc counts | The cloud weekly-backup writer, Sun 11:00 UTC (stages its export through files since 2026-10-05; `liveDocCount`, `consecutiveFailures`) |
+| `backupStatus` | Last backup date, verified flag, doc counts | The cloud weekly-backup writer `trig_01JcPh3AM2z21Bsv34SvSkqM`, Sun 21:07 UTC (stages its export through files since 2026-10-05; `liveDocCount`, `consecutiveFailures`) |
 | `marketSnapshot` | Index tiles (Dow, S&P 500, Nasdaq), fallback movers/sectors, `asOf` naming the session | The cloud market-close writer, weekdays 21:20 UTC (since 2026-10-05; the Mac's `feeds-market-close` before) |
 | `taskLease` | Which Mac holds the one-writer lease, and until when | Either Mac's `claude-auto`, on a lease check/take/release |
 | `cloudWriteProbe` | Proof that a cloud routine can write the DB unattended | A one-shot probe routine, fired 2026-09-22 |
@@ -39,7 +38,7 @@ does not repeat it.
 | `realEstateBrief` | Weekly Monday brief | The "Real Estate Weekly Brief" cloud routine — proving run has hung twice, see `always-on/README.md` |
 | `strategySnapshot` | QuantVue-style strategy state | Contested by two writers, `r4-quantvue-sync` (refused) and a cloud routine (writes nothing) — see `always-on/README.md` |
 
-Not a complete list — 14 of ~175. For anything else, read `docs/inventory/db-docs.md` for the name
+Not a complete list — 14 of ~217. For anything else, read `docs/inventory/db-docs.md` for the name
 and stamp, then the panel or task that names it.
 
 ## Push-button docs — the one queue, the desks and the ISA Portal lists (2026-10-22)
@@ -73,4 +72,8 @@ routine prompt" rather than guessing. Every doc is `{v: ...}`.
 | `listOutbox` | `{v: {refi: [{first, noteRate, loanType, closedMonth, note, ts, status}], sphere: [{first, relation, lastTouch, birthdayMonthDay, homeAnniversaryMonthDay, note, ts, status}]}}` — the two intake forms, being added 2026-10-22; the cycle appends pending rows to the deck's `refiWatchList.v.clients` / `sphereList.v.people` (de-duplicated by first name + month) and marks them `moved` | The ISA (portal forms); status by the cycle — one of the three ISA docs the cycle may write |
 
 These, with `isaKpi` and the five Pipeline Sync docs, are the only ISA Portal docs an automation writes.
-| `brain6dStatus` | `{v:{ranAt, nodes, links, encyclopedia, loop, published, by}}` — proof that the 6D Brain daily rebuild ran (3:30 AM PT, trig_01MQ7HRYTh27b8uUM4BtnFXE) | the rebuild routine, step 7 (2026-10-23) |
+| `brain6dStatus` | `{v:{ranAt, nodes, links, encyclopedia, loop, published, by}}` — proof that the 6D Brain daily rebuild ran (3:30 AM PT; the first trigger, trig_01MQ7HRYTh27b8uUM4BtnFXE, was retired 2026-10-25 because it fired into an old session — the successor's id is not recorded in the repo) | the rebuild routine, step 7 (2026-10-23) |
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the writers and slots of `feedFreshness`, `isaLadder`, `isaKpi`, `appleHealth`, `stravaSnapshot`, `realEstateBrief`, `strategySnapshot`, `marketSnapshot`, the Lofty/Zoho docs and `whatsappKapso` — needs a live routines read per writer and the Mac. Re-read live: the doc count, `runnerStatus`, `knowledgeFabric`, `backupStatus` and the push-button routines._

@@ -37,3 +37,7 @@ Entitlement restores when the prior VA loan is paid in full (sale, refinance, or
 - `wiki/real-estate-playbooks/military-relocation.md` — PCS-driven use of second-tier entitlement.
 
 Source: Command Deck, "VA loan specialty" and "VA scenario checklists" cards (VA Loan Mastery Playbook, pp. 271–280), scenarios 1, 3, 4 and 7.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the funding-fee tiers and exemptions, the IRRRL fee and 15-day remittance, second-tier entitlement math, restoration and the 1988 assumption rule — needs Alexandra / Steven to re-check against the source (the current VA Lender's Handbook and VA funding-fee table)._

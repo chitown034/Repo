@@ -1,5 +1,7 @@
 # AI agent roster on the Mac (aiTeamRoster doc, generatedAt 2026-09-16T00:52:37+00:00, count 173; code-validator added 2026-10-12; seven desk seats added 2026-10-22 — not yet in the Mac's roster-tiers.json; ux-designer added and agent-evaluator gained the reflection loop 2026-11-01 from Paperclip)
 
+_185 rows: the same slugs, tiers, leads and model families as `integrations/agent-os/agents.json` (184 on Opus 5.5, Vanessa on Fable 5.2). Live facts not re-checked from the cloud: which of these seats are in the Mac's `roster-tiers.json` (not in the repo) — needs the Mac._
+
 | slug | tier | lead | model | role |
 |---|---|---|---|---|
 | a11y-architect | 2 | ecc-accessibility-lead | opus | Accessibility Architect specializing in WCAG 2.2 compliance for Web and Native platforms. |

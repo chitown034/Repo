@@ -1,7 +1,5 @@
 # Buyer process
 
-_As of 2026-09-27 (date of the last content change)._
-
 The buyer-side path from lead intake through matching, showings, offer, earnest money, contingencies, and close — the sequence the ISA and Steven actually run, stage by stage.
 
 ## Lead intake and the First-10-Days Sprint
@@ -42,3 +40,7 @@ All wiring instructions are verified by an **outbound phone call to a known numb
 - `wiki/mortgage-programs/disclosure-timing.md` — the LE/CD clock running in parallel on the lending side.
 
 Source: Command Deck, "Real estate transaction — lead to close" card and the buyer-side stage playbook (RE_STAGE_PLAYBOOK), from The Ultimate Realtor Playbook (SPACE/LPT operating manual).
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `wiki/real-estate-playbooks/transaction-stages.md`, `showing-operations.md`, `wiki/mortgage-programs/disclosure-timing.md` (cross-references) and `wiki/ai-team/org-chart.md` (roles); the stage SOP itself is the playbook's and unchanged._

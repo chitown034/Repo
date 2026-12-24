@@ -1,12 +1,12 @@
 # Daily updates — what refreshes the three dashboards, and when (2026-10-23)
 
 Steven, 2026-10-23: "ensure command deck, isa portal and 6d brain are updated daily." Every row below is a cloud routine on
-his Claude subscription (ids in `cloud-routines-2026-10.md`) unless marked Mac. Times are Pacific. If a row's `last_run` is not
+his Claude subscription (ids in `cloud-routines-2026-10.md`) unless marked Mac. Times are Pacific; the three routines on a plain-UTC cron (morning feeds, freshness sweep, market close) run an hour earlier in Pacific standard time (Nov–Mar), shown as PDT / PST. If a row's `last_run` is not
 SUCCEEDED, the freshness sweep flags it and the Big-moves task raises a "Repair" move.
 
 | Dashboard | What | When | Writer |
 |---|---|---|---|
-| Command Deck | morning feeds (headlines, on-this-day, Bears, opportunity radar) | 6:05 | cloud `morning feeds` |
+| Command Deck | morning feeds (headlines, on-this-day, Bears, opportunity radar) | 6:05 PDT / 5:05 PST (`5 13 * * *` UTC) | cloud `morning feeds` |
 | Command Deck | Four courses of action (16 moves) + questions + top 10 → `bigMoves` (items, coas, questions), `vanessaRecommendations` (lane field), `aiTeamOrg` | 6:05 | cloud `Big moves` |
 | Command Deck | Chief-of-Staff cycle → `cosBrief`, `vanessaQueue` | 6:25 weekdays | cloud `daily cycle` |
 | Command Deck | `morningBrief` + push (+ e-mail until iMessage is linked) | 6:34 | cloud `morning brief` |
@@ -14,8 +14,8 @@ SUCCEEDED, the freshness sweep flags it and the Big-moves task raises a "Repair"
 | Command Deck | weather & news, city and housing lists | 6:35 / evening | cloud `weather & news` |
 | Command Deck | Apple Health tiles ← Health Auto Export files in Google Drive → `appleHealth`; Strava card ← Strava connector → `stravaSnapshot`; MyFitnessPal via Apple Health | 6:15 | cloud `Health daily sync` (`scripts/health-drive-sync.py`) |
 | Command Deck | Fieldy meetings → `fieldyDesk`, `memory/fieldy-meetings.md` | 6:50 | cloud `Fieldy → brain` |
-| Command Deck | freshness sweep (every stale key re-checked, per-key cadence) | 8:40 | cloud `freshness sweep` |
-| Command Deck | market close | 14:20 weekdays | cloud `market close` |
+| Command Deck | freshness sweep (every stale key re-checked, per-key cadence) | 8:40 PDT / 7:40 PST (`40 15 * * *` UTC) | cloud `freshness sweep` |
+| Command Deck | market close | 14:20 PDT / 13:20 PST weekdays (`20 21 * * 1-5` UTC) | cloud `market close` |
 | Command Deck | Lofty / Zoho pipeline, rates, calendar, Apple Health | 07:05 / 13:05 / 19:05 | Mac `fabric-deck-sync`, `lofty-crm-sync` |
 | ISA Portal | `isaToday`, hand-offs, scorecard | 6:25 (inside the cycle) | cloud `daily cycle` |
 | ISA Portal | housing-market lists, builder incentives, live feeds (mirror of the deck) | with each deck writer | the same cloud routines (MIRROR STEP) |
@@ -53,3 +53,6 @@ Process coverage card in Orchestration. The freshness sweep reads it (STEP 1b). 
 step should take its stale list from `bin/brain coverage --db <export> --json` (its `gaps`) instead of this table once
 that routine's session adopts the step — its prompt can only be edited from the conversation it posts into.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: each routine's last run and current cron (the October trigger-list reading below), and the Mac rows (the newest `integrations/CONNECTIONS.md` check lists `fabric-deck-sync` refused and `brain-deck-sync` in error on the Mac) — needs a live read of the cloud trigger list and the Mac's `runnerctl status`._

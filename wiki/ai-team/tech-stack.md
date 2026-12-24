@@ -53,3 +53,7 @@ Daily orchestrator job: tech-stack sweep (e-sign reminders, missing Drive folder
 content week). Four loops join the Engineering Core: inquiry response (≥ 80% within 1 h, Priya), signature turnaround
 (median ≤ 24 h, Carmen), virtual-tour coverage (100%, Tariq), content cadence (≥ 5 posts queued, Tariq). Two health
 checks: no envelope waiting more than 3 days; every active listing has a tour link.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Broker Command Center's Tech Stack 10 panel, the `tech_stack` tool, the daily tech-stack sweep job and the four loops' current numbers — needs a live read of the Broker Command Center (its data lives in that page)._

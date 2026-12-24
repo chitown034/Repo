@@ -13,7 +13,7 @@ for this path.
 | Place | State |
 |---|---|
 | Cloud sandbox | Installed and proven with headless Chromium: the command line opened a test page and read it back; the MCP server listed its two tools and ran one `browser_exec` call against a separate profile; telemetry off. When the agent Chrome is not running, browser-use stops with an error — it does not fall back to another browser. |
-| Steven's Mac | **Not installed yet — one command, below.** Nothing here has run on a Mac. |
+| Steven's Mac | **No Mac install reported** — one command, below (also `mac-bootstrap.sh` phase 5). |
 
 ## Steven: one command on the Mac
 
@@ -51,3 +51,7 @@ separate paid account (HALT: spends money). Either is your call, after Elena (CI
    off (the default; `browser-use recordings` shows `auto-recording: off`).
 
 Owner: Derek (automation). Risk owner: Elena (CISO). Upstream: <https://github.com/browser-use/browser-use>.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether it is installed on either Mac — needs the Mac. No connect-all REPORT and no Mac toolkit snapshot in the repo lists it; `integrations/CONNECTIONS.md` still says "not yet on the Mac"; `integrations/MCP-SERVERS.md` had called it installed without a Mac report._

@@ -20,7 +20,7 @@ copy · `bin/brain doctor`. Every failing row says the one thing to do.
 
 ## Laya
 
-Routing logic is proven (`python3 integrations/tests/test_laya_route.py` → 19 ok) on the stand-in engine.
+Routing logic is proven (`python3 integrations/tests/test_laya_route.py` → 28 ok, 0 failed) on the stand-in engine.
 The real model needs `bash integrations/laya/install.sh` on the Mac (one-time Hugging Face download).
 Until then `laya_route.py` falls back to the stub and says so. `BRAIN_ROUTER=laya` makes `bin/brain recall`
 ask Laya for a path hint; a failure or a wait over 2 s is ignored.
@@ -53,3 +53,7 @@ Tests: `bash scripts/tests/test_vanessa_persona.sh`. The voice itself is still `
 
 Edit a skill, an MCP server, a runner task or a live prompt; log in; read client documents; send anything.
 Those are Steven's approvals, one at a time. Offline tests: `bash integrations/jarvis/jarvis-tests.sh`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether Jarvis, Laya and the Vanessa persona are installed and passing on Mac 1 / Mac 2 — needs the Mac (`jarvis-setup.sh --verify`). Newest repo record: Mac 1 connect report #3 (2026-10-23) installed and tested the Jarvis engine (Ollama + llama3.1:8b, OpenJarvis index) and Laya; `vanessa-persona.sh` was scripted into the one paste after that and no run of it is recorded; Mac 2's engine is unproven (`integrations/CONNECTIONS.md`). `docs/reports/LAYERS.md` still shows the Jarvis layer **unverified**._

@@ -15,3 +15,7 @@ watch prices and draft itineraries only. Not verified from the cloud container (
 the first real call happens on the Mac or in claude.ai after Steven connects it.
 
 Source: Gondola's own MCP page and blog (gondola.ai/mcp, gondola.ai/blog/best-travel-mcp-server), read 2026-10-22.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the `gondola` MCP registration on Mac 1 (connect report #3) and Mac 2 (consolidated 2026-10-23) — needs the Macs. The claude.ai custom connector is still not added: Gondola is absent from every connector list in `integrations/CONNECTIONS.md`'s weekly re-checks._

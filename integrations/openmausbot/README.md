@@ -74,3 +74,7 @@ updates only what changed. Bots are matched by name; nothing is deleted unless a
 - Model list (`openmausbot models`, engine `claude`): `claude-fable-5-2` and `claude-opus-5-5` are both offered, so
   Vanessa on Fable 5.2 and everyone else on Opus 5.5 applies as written.
 - **Not verified (Mac only):** the desktop app, and the bots answering on your Claude Code sign-in.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `bin/brain mausbot` (185 seats → 91 bots + 94 on benches, 9 teams, 10 rooms, team file current), `integrations/agent-os/agents.json` (per-team counts match the table), `install.sh` (pin 0.1.160) and `context/decisions.md` (Vanessa on Fable 5.2 since 2026-11-10)._
