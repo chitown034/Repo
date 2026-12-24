@@ -273,7 +273,7 @@ def run_loop(root: Path, write: bool = True) -> tuple[bool, str]:
     bench = _bench_summary(root)
     gp = gaps(root)
     org = orgcheck(root)
-    st = stale(root)
+    st = stale(root, limit=None)  # count them all (the old default capped the count at 20, 2026-12-24)
     from . import route
     rt = route.selftest(root)
     unq = untested_pages(root)
@@ -367,16 +367,19 @@ def run_loop(root: Path, write: bool = True) -> tuple[bool, str]:
 DATE_RE = re.compile(r"\b(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
 VOLATILE = re.compile(r"\b(status|live|count|currently|today|as of|running|connected|installed)\b", re.I)
 STALE_SKIP = ("docs/reports/", "docs/findings/", "memory", "context/decisions.md", "INDEX.md", "brain/")
+# Dated records describe their own day (a handoff, a findings round, a dated plan or Needs-Steven packet): skipped
+# like the logs above (2026-12-24 -- they were a fifth of the "stale" list and no re-check can make them current).
+RECORD_RE = re.compile(r"(20\d\d-\d\d-\d\d|\.append\.md$|NEEDS-STEVEN|FINDINGS|-BRIEF\.md$|HANDOFF|STRESS-TEST-REPORT)")
 
 
-def stale(root: Path, days: int = 21, today: date | None = None, limit: int = 20) -> list[dict]:
+def stale(root: Path, days: int = 21, today: date | None = None, limit: int | None = 20) -> list[dict]:
     """Pages that state live-sounding facts but whose newest date stamp is older than `days`.
     Dated logs (memory, decisions, reports) are records of their day and are skipped."""
     today = today or date.today()
     out = []
     for f in indexer.load(root)["files"]:
         p = f["path"]
-        if p.startswith(STALE_SKIP) or not p.endswith(".md"):
+        if p.startswith(STALE_SKIP) or not p.endswith(".md") or RECORD_RE.search(p):
             continue
         try:
             text = (root / p).read_text(encoding="utf-8")
@@ -397,7 +400,7 @@ def stale(root: Path, days: int = 21, today: date | None = None, limit: int = 20
         if age > days:
             out.append({"file": p, "newest_stamp": newest.isoformat(), "age_days": age})
     out.sort(key=lambda x: -x["age_days"])
-    return out[:limit]
+    return out if limit is None else out[:limit]
 
 
 def related(root: Path, target: str, limit: int = 5) -> list[dict]:

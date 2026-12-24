@@ -129,6 +129,17 @@ class StaleAndRelated(BrainCase, unittest.TestCase):
         self.assertNotIn("wiki/fresh.md", rows)
         self.assertNotIn("wiki/history.md", rows)  # no live-sounding words
 
+    def test_stale_skips_dated_records_and_counts_past_the_cap(self):
+        from datetime import date
+        (self.root / "wiki/plan-2020-01-05.md").write_text("# Plan\n\nStatus: running, as of 2020-01-05.\n")
+        for i in range(25):
+            (self.root / f"wiki/old{i}.md").write_text("# Old\n\nStatus: running, as of 2020-01-05.\n")
+        indexer.write(self.root)
+        rows = loop.stale(self.root, days=21, today=date(2026, 10, 9), limit=None)
+        self.assertNotIn("wiki/plan-2020-01-05.md", {r["file"] for r in rows})  # a dated record is a record of its day
+        self.assertGreater(len(rows), 20)  # the loop's count is no longer capped at the listing default
+        self.assertEqual(len(loop.stale(self.root, days=21, today=date(2026, 10, 9))), 20)
+
     def test_related_by_path_excludes_itself(self):
         rows = loop.related(self.root, "wiki/old.md")
         self.assertNotIn("wiki/old.md", [r["file"] for r in rows])

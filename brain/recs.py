@@ -167,6 +167,23 @@ def _improve_candidates(root: Path, today: date) -> list[dict]:
             r["coa"] = "opportunity"; out.append(r)
     except Exception:  # noqa: BLE001 — unreadable, unparsable or oddly shaped: no scout move, nothing else lost
         pass
+    # Loop engineering always finds a way to improve (Steven, 2026-10-23): when nothing above is failing, the lane
+    # still carries the next rung of the autonomy ladder instead of going empty (2026-12-24, after bench 69/69).
+    if not [c for c in out if coa_of(c) == "improve"]:
+        if n("learned_promoted") == 0:
+            out.append(rec("brain", "loop:learn-promote", "Let the brain promote its first learned synonym",
+                           "the bench is green; self-improvement needs the brain to learn a word from its own recall misses (autonomy L5)",
+                           "Vanessa", "vanessa", impact=2, effort=2, confidence=0.7,
+                           plan=["bin/brain learn status → the candidates on trial", "bin/brain learn try; keep only what raises the bench on the holdout"], source="loop:history"))
+        try:
+            qs = json.loads((root / "brain/bench/questions.json").read_text(encoding="utf-8")).get("questions", [])
+        except (OSError, ValueError, AttributeError):
+            qs = []
+        hops = sum(1 for q in qs if isinstance(q, dict) and q.get("kind") in ("hop", "buried"))
+        out.append(rec("brain", "loop:harder-bench", f"Harden the bench: add multi-hop gold questions ({hops} today)",
+                       "a green bench of one-page lookups says little; questions that need a pointer hop or a buried fact keep recall honest",
+                       "Vanessa", "vanessa", impact=2, effort=2, confidence=0.75,
+                       plan=["add 5 hop / buried questions to brain/bench/questions.json", "bin/brain loop → fix what fails in the pages, not the questions"], source="loop:history"))
     return out
 
 

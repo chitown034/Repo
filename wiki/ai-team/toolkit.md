@@ -296,7 +296,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `Mac runner` — *attention*: back: last report 2026-12-18 03:12 UTC (~2 days); logged in. Last-run errors: brain-deck-sync, nightly-self-test (12/17); refused: brain-learn-daily, fabric-deck-sync, feeds-weekly, r4-quantvue-sync (
 - `AnyDesk (Mac 1)` — *attention*: installed; ID 1514099895; Screen Recording + Accessibility + unattended password are Steven's
 - `Pabbly ↔ Kapso webhooks, six workflows` — *attention*: Kapso login proven; webhook URLs and the six workflows are clicks at connect.pabbly.com
-- `Laya routes, Orca launches the AI team` — *attention*: installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the proof
+- `Laya routes, Orca launches the AI team` — *attention*: how to run any agent: see wiki/ai-team/agent-os.md · installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the p
 - `6D Brain shows all of it` — *attention*: the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it
 - `Command Deck chat box` — *attention*: works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13
 - `Cloud stand-in` — *attention*: Apple Health (Drive export, current to 2026-12-19), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud; the weather + calendar fallback task still waits on Stev
