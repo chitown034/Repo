@@ -368,7 +368,8 @@ class _ToolShelf extends StatelessWidget {
       ),
     ];
     return SizedBox(
-      height: 132,
+      // 132 at the default text size; taller with larger text so nothing overflows.
+      height: 76 + MediaQuery.textScalerOf(context).scale(56),
       child: ListView.separated(
         padding: kPage,
         scrollDirection: Axis.horizontal,
@@ -390,7 +391,12 @@ class _ToolShelf extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.titleSmall),
-                      Text(sub, style: context.t.bodySmall?.copyWith(color: context.c.secondaryLabel)),
+                      Text(
+                        sub,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.t.bodySmall?.copyWith(color: context.c.secondaryLabel),
+                      ),
                     ],
                   ),
                 ],

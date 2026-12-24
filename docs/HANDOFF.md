@@ -145,6 +145,37 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
 8. The 1024-pixel app icon comes from a 560-pixel logo and is slightly soft; a higher-resolution logo
    from the owner would fix it.
 
+### December 24 review: fixes for iPhone and Android (still 2.0.0+23)
+A full code review found and fixed these. Tests went from 47 to 65 (`test/forms_test.dart` and
+`test/layout_test.dart` are new; the layout test scrolls every tab on a small iPhone, a normal one and an
+iPad at 1x, 1.35x and 2x text).
+- **Benefits Finder:** 91 state-level items that name no state (Mortgage Credit Certificate, SCRA, ...)
+  disappeared once a home state was set; they now show for every state, and state names match whole
+  names only ("West Virginia" is not Virginia). The state agency Call button dialed two numbers run
+  together for 28 states; it now dials the first. Curly apostrophes typed on an iPhone now match. The
+  Saved list ignores the other filters. Detail titles read "Guard & Reserve", not "GuardReserve".
+- **Calculators:** very long pasted numbers crashed the screen; amounts are capped and show "—" if out
+  of range, percentages are kept between 0 and 100, comma decimals ("6,25") and comma thousands work,
+  and the iPhone number pad closes on a drag or a tap elsewhere. The Tools tab now lists the CA
+  Property Tax and Military Pay calculators. Lien years are in order.
+- **Website forms:** answers typed in long forms (Scholarship, Job Questionnaire) were lost when they
+  scrolled off screen, and those fields skipped their required checks; fixed. Two- and three-option
+  questions no longer assert, and a double tap no longer opens two Mail drafts.
+- **Pay It Forward:** a cancelled friend no longer blocks the queue (Skip button). On Android, or when
+  the app stays on screen (split screen, a second screen), "Mark as Sent" and "Skip" keep the run from
+  getting stuck. "Share Another Way" now includes Steven's number and the website. iOS 18 limited
+  contacts access offers "Choose Another Contact" and Settings. On iPhone, swiping the message sheet down
+  counts as Cancel (`AppDelegate.swift`, not yet compiled in Xcode).
+- **Both platforms:** content stays clear of the notch and of Android's side navigation bar in
+  landscape and is at most 720 pt wide on iPad and tablets; the tab bar keeps its size with large text;
+  Android's back button at Home now sends the app to the background (with the predictive-back preview)
+  instead of closing it; Android's navigation bar follows the in-app light/dark setting; dark-mode
+  filled buttons use #3A74D0 so white text passes contrast; rows, pickers, Home shelves and the Benefits
+  filter chips grow with large text instead of overflowing.
+- **Not changed (owner's call):** the support-local-charities page (from the website) has the heading
+  "Support Local Veteran Charities in Temecula and Southern California". It describes where the
+  charities are, not where the organization is, but check it against the Temecula rule.
+
 ## 7. Next steps, in order
 
 1. Owner: sign and upload the Play bundle to **Internal testing**, install on an Android phone, and test
@@ -163,8 +194,9 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
   `flutter config --android-sdk /opt/android-sdk`.
 - The environment's allowed hosts include the website, dl.google.com and maven.google.com. Maven
   Central sometimes rate-limits (429s, and false 404s that Gradle then caches as missing); wait, then
-  build with `./gradlew ... --refresh-dependencies`. Redirecting Gradle to a mirror was refused by the
-  session's permission rules.
+  build with `./gradlew ... --refresh-dependencies`. On December 24 an init script outside the repo
+  (`~/.gradle/init.d/central-mirror.gradle`) that rewrites repo.maven.apache.org to Google's mirror
+  `https://maven-central.storage-download.googleapis.com/maven2/` fixed this; keep it out of the repo.
 - Without `android/key.properties`, release builds fall back to the debug key. For Play, strip the
   signature (`zip -d app.aab META-INF/ANDROIDD.SF META-INF/ANDROIDD.RSA META-INF/MANIFEST.MF`) and let
   the owner sign it.

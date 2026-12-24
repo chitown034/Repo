@@ -39,6 +39,14 @@ class ToolsScreen extends StatelessWidget {
                 'Combined VA Rating',
                 'VA math for several ratings',
               ),
+              (
+                4,
+                CupertinoIcons.building_2_fill,
+                Hue.orange,
+                'CA Property Tax',
+                "Disabled veterans' exemption savings",
+              ),
+              (5, CupertinoIcons.briefcase_fill, Hue.teal, 'Military Pay', 'Base pay, BAS, and the 2027 raise'),
             ])
               FeatureTile(
                 icon: icon,

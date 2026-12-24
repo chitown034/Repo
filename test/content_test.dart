@@ -8,6 +8,7 @@ import 'package:active_duty/screens/more/board_screen.dart';
 import 'package:active_duty/logic/referral.dart';
 import 'package:active_duty/screens/more/testimonials_screen.dart';
 import 'package:flutter/foundation.dart';
+import 'package:active_duty/screens/benefits/state_guide_screen.dart' show firstPhoneDigits;
 import 'package:flutter_test/flutter_test.dart';
 
 /// Pages rendered by dedicated native screens instead of the generic renderer.
@@ -159,6 +160,36 @@ void main() {
       expect(db.filter(level: 'State', state: tx).any((b) => b.title.contains('Texas')), isTrue);
       expect(db.filter(query: 'gi bill').length, greaterThan(5));
       expect(db.filter(categories: {'Burial'}).every((b) => b.category == 'Burial'), isTrue);
+    });
+  });
+
+  group('benefits fixes', () {
+    test('state items that name no state show for every state; others only for theirs', () {
+      final tx = db.stateByCode('TX')!;
+      final ca = db.stateByCode('CA')!;
+      final general = db.items.where((b) => b.level == 'State' && b.statesNamed.isEmpty).toList();
+      expect(general, isNotEmpty);
+      expect(general.every((b) => b.appliesToState(tx) && b.appliesToState(ca)), isTrue);
+      final texasOnly = db.items.where((b) => b.statesNamed.length == 1 && b.statesNamed.contains('TX'));
+      expect(texasOnly, isNotEmpty);
+      expect(texasOnly.any((b) => b.appliesToState(ca)), isFalse);
+    });
+
+    test('state names match whole names only', () {
+      expect(BenefitsDb.statesNamedIn('West Virginia property tax', db.states), {'WV'});
+      expect(BenefitsDb.statesNamedIn('Arkansas veterans', db.states), {'AR'});
+      expect(BenefitsDb.statesNamedIn('Mortgage Credit Certificate', db.states), isEmpty);
+    });
+
+    test('curly apostrophes from iPhone keyboards still find results', () {
+      expect(db.filter(query: 'women’s').length, db.filter(query: "women's").length);
+      expect(db.filter(query: "women's"), isNotEmpty);
+    });
+
+    test('state agency button dials only the first number', () {
+      expect(firstPhoneDigits('844-838-7838 / 804-786-0286'), '8448387838');
+      expect(firstPhoneDigits('888-865-8387 (888-8NJ-VETS)'), '8888658387');
+      expect(firstPhoneDigits('(512) 463-5538'), '5124635538');
     });
   });
 

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'benefits.dart' show normalizeSearch;
+
 /// One renderable piece of a website page (converted from the live site).
 sealed class Block {
   const Block();
@@ -253,13 +255,13 @@ class SiteContent {
 
   /// Searches every resource card across the whole site.
   List<SearchHit> search(String query, {int limit = 80}) {
-    final terms = query.toLowerCase().split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
+    final terms = normalizeSearch(query).split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
     if (terms.isEmpty) return const [];
     final hits = <SearchHit>[];
     final seen = <String>{};
     for (final page in pages.values) {
       for (final card in page.cards) {
-        final hay = '${card.title} ${card.badge} ${card.desc} ${page.title}'.toLowerCase();
+        final hay = normalizeSearch('${card.title} ${card.badge} ${card.desc} ${page.title}');
         if (terms.every(hay.contains) && seen.add(card.url + card.title)) {
           hits.add(SearchHit(page, card));
           if (hits.length >= limit) return hits;

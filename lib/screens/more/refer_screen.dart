@@ -9,9 +9,14 @@ import '../../logic/referral.dart';
 import '../../services/message_composer.dart';
 import '../../ui/apple.dart';
 
+/// Whether the last [readPhoneContacts] got only the contacts the user chose
+/// to share (iOS 18 and later), rather than the whole directory.
+bool contactsAccessLimited = false;
+
 /// Reads the phone's contact directory (asking for access first). Null means access was refused.
 Future<List<Invitee>?> readPhoneContacts() async {
   final status = await FlutterContacts.permissions.request(PermissionType.read);
+  contactsAccessLimited = status == PermissionStatus.limited;
   if (status != PermissionStatus.granted && status != PermissionStatus.limited) return null;
   final list = await FlutterContacts.getAll(properties: {ContactProperty.name, ContactProperty.phone});
   final steven = phoneKey(Org.referralCcNumber);
@@ -30,6 +35,11 @@ Future<List<Invitee>?> readPhoneContacts() async {
   out.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
   return out;
 }
+
+/// What "Share Another Way" sends: the seminar invite plus how to reach Steven,
+/// so whoever gets it can act on it.
+String shareReferralText() =>
+    '${referralMessage('')}\n\nText or call Steven at ${Org.referralCcNumber} to get started, or visit ${Org.website}.';
 
 /// Opens one person's 3-way text (the friend and Steven) with the message filled in.
 typedef ComposeText = Future<ComposeResult> Function(Invitee person, String body);
@@ -58,6 +68,7 @@ class _ReferScreenState extends State<ReferScreen> {
   String _search = '';
   bool _loading = false;
   bool _denied = false;
+  bool _limited = false;
   ReferralTone _tone = referralTones.first;
 
   /// Wording edited by the user; null means the tone's own text.
@@ -89,11 +100,45 @@ class _ReferScreenState extends State<ReferScreen> {
     setState(() {
       _contacts = list;
       _denied = list == null;
+      _limited = list != null && widget.loadContacts == readPhoneContacts && contactsAccessLimited;
       _loading = false;
     });
   }
 
+  /// Opens the phone's own contact picker, which works without full access.
+  Future<void> _pickOne() async {
+    Contact? picked;
+    try {
+      picked = await FlutterContacts.native.showPicker(properties: {ContactProperty.name, ContactProperty.phone});
+    } catch (_) {
+      picked = null;
+    }
+    if (picked == null || !mounted) return;
+    if (picked.phones.isEmpty) {
+      showToast(context, 'That contact has no phone number');
+      return;
+    }
+    final phone = picked.phones
+        .firstWhere(
+          (p) => p.label.label == PhoneLabel.mobile || p.label.label == PhoneLabel.iPhone,
+          orElse: () => picked!.phones.first,
+        )
+        .number;
+    if (phoneKey(phone) == phoneKey(Org.referralCcNumber)) {
+      showToast(context, "That's Steven's number. He's in every text.");
+      return;
+    }
+    final first = (picked.name?.first ?? '').trim();
+    setState(
+      () => _manual.insert(
+        0,
+        Invitee(picked!.displayName ?? phone, phone, firstName: first.isEmpty ? null : first)..selected = true,
+      ),
+    );
+  }
+
   Future<void> _addManual() async {
+    // Not disposed here: the dialog still shows these fields while it animates closed.
     final name = TextEditingController();
     final phone = TextEditingController();
     final ok = await showCupertinoDialog<bool>(
@@ -160,16 +205,24 @@ class _ReferScreenState extends State<ReferScreen> {
     return s.isNotEmpty && s.first.firstName.isNotEmpty ? s.first.firstName : 'Alex';
   }
 
+  bool _starting = false;
+
   Future<void> _startSending() async {
+    if (_starting) return; // a double tap would open two runs
+    _starting = true;
     final people = _selected;
     for (final p in people) {
       p.sent = false;
     }
-    await pushScreen(
-      context,
-      SendRunScreen(people: people, template: _template, compose: widget.compose),
-      title: 'Back',
-    );
+    try {
+      await pushScreen(
+        context,
+        SendRunScreen(people: people, template: _template, compose: widget.compose),
+        title: 'Back',
+      );
+    } finally {
+      _starting = false;
+    }
     if (!mounted) return;
     setState(() {
       for (final p in people) {
@@ -196,7 +249,7 @@ class _ReferScreenState extends State<ReferScreen> {
           BarButton(
             icon: CupertinoIcons.share,
             tooltip: 'Share Another Way',
-            onPressed: () => SharePlus.instance.share(ShareParams(text: referralMessage(''))),
+            onPressed: () => SharePlus.instance.share(ShareParams(text: shareReferralText())),
           ),
         ],
       ),
@@ -285,6 +338,28 @@ class _ReferScreenState extends State<ReferScreen> {
                     onTap: _addManual,
                   ),
                 ],
+              ],
+            ),
+          ),
+        if (_limited && !_loading)
+          SliverToBoxAdapter(
+            child: InsetSection(
+              footer:
+                  'You shared only some of your contacts with this app. Add more one at a time, or allow all '
+                  'contacts in Settings.',
+              children: [
+                AppleRow(
+                  icon: CupertinoIcons.person_crop_circle_badge_plus,
+                  iconColor: Hue.blue,
+                  title: 'Choose Another Contact',
+                  onTap: _pickOne,
+                ),
+                AppleRow(
+                  icon: CupertinoIcons.settings,
+                  iconColor: Hue.gray,
+                  title: 'Open Settings',
+                  onTap: () => FlutterContacts.permissions.openSettings(),
+                ),
               ],
             ),
           ),
@@ -576,12 +651,15 @@ class _SendRunScreenState extends State<SendRunScreen> with WidgetsBindingObserv
     final awaiting = _run.awaiting;
     final cancelled = _run.cancelled;
     final sendError = _run.sendError;
+    final skipped = _run.skippedCount;
     final (IconData icon, Color color, String title, String body) = _run.done
         ? (
             CupertinoIcons.checkmark_seal_fill,
             c.green,
-            'All $total sent. Thank you.',
-            'Steven will reply in each thread and take it from there.',
+            skipped == 0 ? 'All $total sent. Thank you.' : '${_run.sentCount} of $total sent. Thank you.',
+            skipped == 0
+                ? 'Steven will reply in each thread and take it from there.'
+                : 'Steven will reply in each thread. To text someone you skipped, tap Send next to their name.',
           )
         : _run.failed
         ? (
@@ -611,7 +689,9 @@ class _SendRunScreenState extends State<SendRunScreen> with WidgetsBindingObserv
             CupertinoIcons.chat_bubble_2_fill,
             c.tint,
             'Text ready for ${_name(awaiting)}',
-            'Tap Send in the message. The next friend’s text opens right after.',
+            _run.waitingOnTextingApp
+                ? 'Send it in your texting app, then come back here. The next friend’s text opens right after.'
+                : 'Tap Send in the message. The next friend’s text opens right after.',
           )
         : _run.auto && _run.sentCount > 0
         ? (
@@ -669,19 +749,50 @@ class _SendRunScreenState extends State<SendRunScreen> with WidgetsBindingObserv
             child: _run.done
                 ? AppleButton(label: 'Done', onPressed: () => Navigator.pop(context))
                 : awaiting != null
-                ? AppleButton(
-                    kind: ButtonStyleKind.gray,
-                    label: 'Open the Text Again',
-                    onPressed: () => _run.send(awaiting),
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // The app can't see the texting app (Android, split screen, a second
+                      // screen), so let the user say how it went instead of getting stuck.
+                      if (_run.waitingOnTextingApp) ...[
+                        AppleButton(label: 'Mark as Sent', onPressed: _run.markSent),
+                        const SizedBox(height: 10),
+                      ],
+                      AppleButton(
+                        kind: ButtonStyleKind.gray,
+                        label: 'Open the Text Again',
+                        onPressed: () => _run.send(awaiting),
+                      ),
+                      const SizedBox(height: 10),
+                      AppleButton(
+                        kind: ButtonStyleKind.gray,
+                        label: 'Skip ${_name(awaiting)}',
+                        onPressed: () => _run.skip(awaiting),
+                      ),
+                    ],
                   )
                 : _run.auto && _run.sentCount > 0
                 ? AppleButton(kind: ButtonStyleKind.gray, label: 'Pause', onPressed: _run.pause)
-                : AppleButton(
-                    icon: CupertinoIcons.paperplane_fill,
-                    label: _run.sentCount == 0 && cancelled == null
-                        ? 'Send to All $total'
-                        : 'Continue with ${_name(next!)}',
-                    onPressed: _run.resume,
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppleButton(
+                        icon: CupertinoIcons.paperplane_fill,
+                        label: _run.sentCount == 0 && cancelled == null && skipped == 0
+                            ? 'Send to All $total'
+                            : 'Continue with ${_name(next!)}',
+                        onPressed: _run.resume,
+                      ),
+                      // After a Cancel the same friend is next; let the user move past them.
+                      if (cancelled != null || sendError != null) ...[
+                        const SizedBox(height: 10),
+                        AppleButton(
+                          kind: ButtonStyleKind.gray,
+                          label: 'Skip ${_name(next!)}',
+                          onPressed: () => _run.skip(next),
+                        ),
+                      ],
+                    ],
                   ),
           ),
         ),
@@ -693,12 +804,16 @@ class _SendRunScreenState extends State<SendRunScreen> with WidgetsBindingObserv
               for (final p in _run.people)
                 AppleRow(
                   leading: Icon(
-                    p.sent ? CupertinoIcons.checkmark_circle_fill : CupertinoIcons.circle,
+                    p.sent
+                        ? CupertinoIcons.checkmark_circle_fill
+                        : _run.isSkipped(p)
+                        ? CupertinoIcons.minus_circle
+                        : CupertinoIcons.circle,
                     color: p.sent ? c.green : c.tertiaryLabel,
                     size: 26,
                   ),
                   title: p.name.isEmpty ? p.phone : p.name,
-                  subtitle: p.phone,
+                  subtitle: _run.isSkipped(p) && !p.sent ? '${p.phone} · Skipped' : p.phone,
                   accessory: RowAccessory.none,
                   trailing: CupertinoButton(
                     padding: EdgeInsets.zero,

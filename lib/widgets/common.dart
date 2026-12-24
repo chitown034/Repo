@@ -118,7 +118,8 @@ class VideoShelf extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     return SizedBox(
-      height: 224,
+      // Thumbnail (146) plus two title lines and the source; the text part grows with the text size.
+      height: 146 + MediaQuery.textScalerOf(context).scale(80),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: kPage,

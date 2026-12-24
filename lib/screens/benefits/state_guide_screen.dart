@@ -91,7 +91,7 @@ class StateGuideScreen extends StatelessWidget {
                     iconColor: Hue.green,
                     title: state.agencyPhone!,
                     accessory: RowAccessory.none,
-                    onTap: () => openLink(context, 'tel:${state.agencyPhone!.replaceAll(RegExp(r'[^0-9]'), '')}'),
+                    onTap: () => openLink(context, 'tel:${firstPhoneDigits(state.agencyPhone!)}'),
                   ),
                 if (state.agencyUrl != null)
                   AppleRow(
@@ -107,4 +107,11 @@ class StateGuideScreen extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Digits of the first phone number in a field such as
+/// "844-838-7838 / 804-786-0286" or "888-865-8387 (888-8NJ-VETS)".
+String firstPhoneDigits(String field) {
+  final m = RegExp(r'(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}').firstMatch(field);
+  return (m?.group(0) ?? field).replaceAll(RegExp(r'[^0-9]'), '');
 }

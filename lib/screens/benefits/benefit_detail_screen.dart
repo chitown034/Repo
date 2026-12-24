@@ -6,7 +6,7 @@ import '../../data/benefits.dart';
 import '../../data/prefs.dart';
 import '../../services/links.dart';
 import '../../ui/apple.dart';
-import 'benefits_finder_screen.dart' show levelColor;
+import 'benefits_finder_screen.dart' show categoryLabel, levelColor;
 
 class BenefitDetailScreen extends StatelessWidget {
   const BenefitDetailScreen({super.key, required this.benefit});
@@ -24,7 +24,7 @@ class BenefitDetailScreen extends StatelessWidget {
           backgroundColor: c.bg,
           appBar: appleBar(
             context,
-            b.category,
+            categoryLabel(b.category),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
