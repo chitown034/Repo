@@ -479,6 +479,215 @@
    "expected_phrase": "When each beats VA",
    "alt_files": [],
    "router_leaf": "wiki/mortgage-programs/index.md"
+  },
+  {
+   "id": "q49",
+   "kind": "leaf",
+   "question": "Where does each drip campaign live?",
+   "expected_file": "wiki/real-estate-playbooks/drip-and-text-follow-up.md",
+   "expected_phrase": "Where each drip lives",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q50",
+   "kind": "leaf",
+   "question": "What are the firewall rules in the 2027 MLO business game plan?",
+   "expected_file": "wiki/real-estate-playbooks/mlo-game-plan-2027.md",
+   "expected_phrase": "Firewall rules",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q51",
+   "kind": "leaf",
+   "question": "What does the Open House Captain produce after an open house?",
+   "expected_file": "wiki/real-estate-playbooks/open-house.md",
+   "expected_phrase": "Open House Captain",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q52",
+   "kind": "leaf",
+   "question": "What are the review-request rules after closing?",
+   "expected_file": "wiki/real-estate-playbooks/post-close-care.md",
+   "expected_phrase": "no inducement",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q53",
+   "kind": "leaf",
+   "question": "ShowingTime vs Showami for showings?",
+   "expected_file": "wiki/real-estate-playbooks/showing-operations.md",
+   "expected_phrase": "ShowingTime vs. Showami",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q54",
+   "kind": "leaf",
+   "question": "What is the 11th-of-month sphere nurture routine?",
+   "expected_file": "wiki/real-estate-playbooks/sphere-nurture.md",
+   "expected_phrase": "11th-of-month routine",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q55",
+   "kind": "leaf",
+   "question": "What are the refi review spread thresholds?",
+   "expected_file": "wiki/mortgage-programs/refi-review-prep.md",
+   "expected_phrase": "0.75 and 0.50",
+   "alt_files": [],
+   "router_leaf": "wiki/mortgage-programs/index.md"
+  },
+  {
+   "id": "q56",
+   "kind": "leaf",
+   "question": "Who owns AEO, AIO, GEO and SEO optimization for AI-search visibility?",
+   "expected_file": "wiki/real-estate-playbooks/ai-search-visibility.md",
+   "expected_phrase": "Sofia (CMO)",
+   "alt_files": [],
+   "router_leaf": "wiki/real-estate-playbooks/index.md"
+  },
+  {
+   "id": "q57",
+   "kind": "leaf",
+   "question": "What changed in the Market & Policy Briefing since Nov 29?",
+   "expected_file": "wiki/dashboard-ops/briefing-2026-12-06.md",
+   "expected_phrase": "What changed since Nov 29",
+   "alt_files": [],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q58",
+   "kind": "leaf",
+   "question": "What changed in the Market & Policy Briefing since Dec 6?",
+   "expected_file": "wiki/dashboard-ops/briefing-2026-12-20.md",
+   "expected_phrase": "What changed since Dec 6",
+   "alt_files": [],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q59",
+   "kind": "leaf",
+   "question": "Is a connector, CRM or integration actually working?",
+   "expected_file": "wiki/dashboard-ops/connections.md",
+   "expected_phrase": "actually working",
+   "alt_files": [],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q60",
+   "kind": "leaf",
+   "question": "What is the liveFeeds state doc on the Command Deck?",
+   "expected_file": "wiki/dashboard-ops/db-docs.md",
+   "expected_phrase": "liveFeeds",
+   "alt_files": [],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q61",
+   "kind": "leaf",
+   "question": "What are the known failure modes of the Command Deck freshness routines?",
+   "expected_file": "wiki/dashboard-ops/freshness-routines.md",
+   "expected_phrase": "Known failure modes",
+   "alt_files": [],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q62",
+   "kind": "leaf",
+   "question": "What are the fifteen tabs on the Command Deck panel map?",
+   "expected_file": "wiki/dashboard-ops/panel-map.md",
+   "expected_phrase": "fifteen tabs",
+   "alt_files": [],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q63",
+   "kind": "leaf",
+   "question": "Process coverage: how do we ensure all Command Deck data is live and synced, with an AI agent covering every process?",
+   "expected_file": "wiki/dashboard-ops/process-coverage.md",
+   "expected_phrase": "complete coverage",
+   "alt_files": [
+    "context/decisions.md"
+   ],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q64",
+   "kind": "leaf",
+   "question": "What still pins a routine to the Mac?",
+   "expected_file": "wiki/dashboard-ops/routine-catalog.md",
+   "expected_phrase": "pins a routine to the Mac",
+   "alt_files": [],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q65",
+   "kind": "leaf",
+   "question": "Task catalog: the Mac's scheduled tasks under claude-runner and how to read whether one did its job",
+   "expected_file": "wiki/dashboard-ops/task-catalog.md",
+   "expected_phrase": "claude-runner",
+   "alt_files": [],
+   "router_leaf": "wiki/dashboard-ops/index.md"
+  },
+  {
+   "id": "q66",
+   "kind": "leaf",
+   "question": "What are the TRID tolerance buckets?",
+   "expected_file": "wiki/mortgage-programs/disclosure-timing.md",
+   "expected_phrase": "Tolerance buckets",
+   "alt_files": [],
+   "router_leaf": "wiki/mortgage-programs/index.md"
+  },
+  {
+   "id": "q67",
+   "kind": "leaf",
+   "question": "Who are the five agents, one boss and four specialists?",
+   "expected_file": "wiki/ai-team/five-agents.md",
+   "expected_phrase": "four specialists",
+   "alt_files": [],
+   "router_leaf": "wiki/ai-team/index.md"
+  },
+  {
+   "id": "q68",
+   "kind": "leaf",
+   "question": "Where do mentors sit relative to the executive dispatch?",
+   "expected_file": "wiki/ai-team/mentors-and-benches.md",
+   "expected_phrase": "Where mentors sit",
+   "alt_files": [],
+   "router_leaf": "wiki/ai-team/index.md"
+  },
+  {
+   "id": "q69",
+   "kind": "leaf",
+   "question": "What is the ECC engineering gate that reviews every change before it ships?",
+   "expected_file": "wiki/ai-team/model-tiering-dispatch.md",
+   "expected_phrase": "gate, not a store",
+   "alt_files": [],
+   "router_leaf": "wiki/ai-team/index.md"
+  },
+  {
+   "id": "q70",
+   "kind": "leaf",
+   "question": "What is vanessaQueue, the one queue?",
+   "expected_file": "wiki/ai-team/push-button-system.md",
+   "expected_phrase": "the one queue",
+   "alt_files": [],
+   "router_leaf": "wiki/ai-team/index.md"
+  },
+  {
+   "id": "q71",
+   "kind": "leaf",
+   "question": "What is the one job per layer of the second brain?",
+   "expected_file": "wiki/ai-team/second-brain-layers.md",
+   "expected_phrase": "One job per layer",
+   "alt_files": [],
+   "router_leaf": "wiki/ai-team/index.md"
   }
  ]
 }

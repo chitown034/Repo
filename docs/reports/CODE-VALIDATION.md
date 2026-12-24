@@ -1,21 +1,16 @@
 # Code validation — last run
 
-Deterministic checks by `scripts/validate-code.sh`; the agent review (VibeBreaker 20-pass, code-validator) for change-set `8b62c8ed0ae0a7fe`: **not yet**.
+Deterministic checks by `scripts/validate-code.sh`; the agent review (VibeBreaker 20-pass, code-validator) for change-set `bee0c3a0476f96f2`: **not yet**.
 
 ```
-code validation 2026-11-23T15:08:28Z - change-set 8b62c8ed0ae0a7fe
+code validation 2026-12-24T05:59:13Z - change-set bee0c3a0476f96f2
 files:
-  context/decisions.md
-  docs/reports/LAYERS.md
-  integrations/airllm/README.md
-  integrations/airllm/ask.py
-  integrations/airllm/install.sh
-  integrations/notebooklm/drive-manifest.json
-  integrations/omniroute/README.md
-  references/index.md
-PASS py_compile integrations/airllm/ask.py
-PASS bash -n integrations/airllm/install.sh
-PASS json integrations/notebooklm/drive-manifest.json
-PASS brain doctor
+  brain/bench/questions.json
+  brain/synonyms-learned.json
+  dashboard/brain-4d.html
+PASS json brain/bench/questions.json
+PASS json brain/synonyms-learned.json
+PASS quickcheck dashboard/brain-4d.html
+PASS 6D page tests (passages script-safe + private, merge-live)
 verdict: PASS (4 passed, 0 failed)
 ```
