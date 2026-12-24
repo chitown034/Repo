@@ -8,3 +8,4 @@ Live since deck version 1798140357-ff11. Meaning and terms: `wiki/ai-team/agenti
 - **Files:** `agentic-loop-panel.html` (the panel), `agentic-loop.html` (style and script), `splice-agentic-loop.py live.html out.html` (inserts or replaces both, safe to rerun on any newer copy of the deck).
 - **Remove:** delete the two marked blocks and the two `panel-agenticloop` registry lines.
 - Never commit the deck itself. It holds private data.
+- **AGI watch:** scores come from the `agiWatch` document, read by hand from metr.org and arcprize.org. Update it only from those pages.
