@@ -1,12 +1,12 @@
 {
- "ts": "2026-12-20T15:06:52Z",
- "date": "2026-12-20",
+ "ts": "2026-12-24T19:23:01Z",
+ "date": "2026-12-24",
  "lenses": [
   {
    "key": "harness",
    "label": "Harness engineering",
    "about": "the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors",
-   "score": 49,
+   "score": 59,
    "metrics": {
     "routines": 72,
     "routines_failing": 10,
@@ -14,7 +14,7 @@
     "mac_tasks_failing": 0,
     "connectors": 65,
     "connectors_reconnect": 1,
-    "connectors_attention": 46,
+    "connectors_attention": 47,
     "skills": 60,
     "skills_no_frontmatter": 0,
     "hooks_missing": 0,
@@ -22,24 +22,13 @@
     "doctor_ok": true,
     "kill_switch": "off",
     "breakers_open": 0,
-    "traced_runs_7d": 0,
+    "traced_runs_7d": 5,
     "traced_failures_7d": 0,
     "retry_policy": "2 retries \u2192 re-route \u2192 Needs-Steven",
     "budget": "\u22648 parallel \u00b7 cap 12 \u00b7 \u22644 web/wave",
-    "self_tests": "doctor PASS \u00b7 gold 41/43 \u00b7 routing 23/23"
+    "self_tests": "doctor PASS \u00b7 gold 72/72 \u00b7 routing 23/23"
    },
    "proposals": [
-    {
-     "kind": "tracing_silent",
-     "title": "Start tracing: no automation traced a run this week",
-     "why": "without traces the breaker and budget cannot see anything",
-     "plan": [
-      "every routine ends with bin/brain harness trace <name> ok|fail",
-      "commit brain/harness/trace.jsonl with the run"
-     ],
-     "impact": 3,
-     "effort": 1
-    },
     {
      "kind": "routines_failing",
      "title": "Repair 10 cloud routine(s) whose last run failed",
@@ -71,12 +60,12 @@
    "about": "the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages",
    "score": 91,
    "metrics": {
-    "nodes": 807,
-    "links": 1064,
-    "file_nodes": 171,
+    "nodes": 812,
+    "links": 1072,
+    "file_nodes": 176,
     "orphans": 0,
     "components": 1,
-    "largest_component": 171,
+    "largest_component": 176,
     "dead_links": 0,
     "undated_pages": 0,
     "idle_agents": 159,
@@ -160,15 +149,15 @@
    "key": "loop",
    "label": "Loop engineering",
    "about": "whether the system gets better: loop run history, trend, regressions, untested pages",
-   "score": 57,
+   "score": 78,
    "metrics": {
-    "runs_last_7_days": 11,
-    "bench": "41/43",
-    "bench_trend_7d": 3,
+    "runs_last_7_days": 22,
+    "bench": "72/72",
+    "bench_trend_7d": 31,
     "route": "23/23",
     "tune_proposals": 0,
-    "untested_wiki_pages": 21,
-    "stale_pages": 20,
+    "untested_wiki_pages": 0,
+    "stale_pages": 77,
     "gaps": 0,
     "decisions_learned_30d": 0,
     "rejections_30d": 0,
@@ -202,31 +191,9 @@
      ],
      "impact": 2,
      "effort": 2
-    },
-    {
-     "kind": "bench_misses",
-     "title": "Fix the 2 gold question(s) the brain misses",
-     "why": "bench 41/43, trend +3 this week",
-     "plan": [
-      "bin/brain loop \u2192 the failing questions",
-      "write the answer into the routed page; reindex; re-run"
-     ],
-     "impact": 3,
-     "effort": 2
-    },
-    {
-     "kind": "untested_pages",
-     "title": "Guard 21 wiki page(s) with gold questions",
-     "why": "untested: wiki/mortgage-programs/disclosure-timing.md, wiki/dashboard-ops/task-catalog.md, wiki/dashboard-ops/routine-catalog.md",
-     "plan": [
-      "one question per page in brain/bench/questions.json",
-      "bin/brain loop \u2192 count rises"
-     ],
-     "impact": 2,
-     "effort": 2
     }
    ]
   }
  ],
- "seconds": 0.9
+ "seconds": 1.1
 }

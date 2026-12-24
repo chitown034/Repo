@@ -34,10 +34,10 @@ _the moves that bring money, clients or connections in — approve and Vanessa r
 ### Self-improvement (loop engineering)
 _what the brain, the loops and the team change in themselves to get better_
 
-- **Harness engineering: Start tracing: no automation traced a run this week** (high value, score 2.4, vanessa) — without traces the breaker and budget cannot see anything (weekly review 2026-12-20, lens score 49/100). First step: every routine ends with bin/brain harness trace <name> ok|fail
-- **Harness engineering: Reconnect 1 connector(s)** (medium value, score 1.6, vanessa) — needs sign-in: EVRoutes · Turo connectors (weekly review 2026-12-20, lens score 49/100). First step: Steven: claude.ai Settings → Connectors → reconnect
-- **Graph engineering: Back up 1 single point(s) of failure in the map** (medium value, score 1.2, vanessa) — removing one cuts part of the map off: store:vanessa (cuts 8) (weekly review 2026-12-20, lens score 91/100). First step: give each a second path: a backup seat, a second connector, or a link from another hub
-- **Loop engineering: Fix the 2 gold question(s) the brain misses** (medium value, score 1.2, vanessa) — bench 41/43, trend +3 this week (weekly review 2026-12-20, lens score 57/100). First step: bin/brain loop → the failing questions
+- **Harness engineering: Reconnect 1 connector(s)** (medium value, score 1.6, vanessa) — needs sign-in: EVRoutes · Turo connectors (weekly review 2026-12-24, lens score 59/100). First step: Steven: claude.ai Settings → Connectors → reconnect
+- **Graph engineering: Back up 1 single point(s) of failure in the map** (medium value, score 1.2, vanessa) — removing one cuts part of the map off: store:vanessa (cuts 8) (weekly review 2026-12-24, lens score 91/100). First step: give each a second path: a backup seat, a second connector, or a link from another hub
+- **Graph engineering: Put 159 idle agent(s) to work or park them** (low value, score 0.8, vanessa) — no routine, Mac task, pod, skill or trace calls: a11y-architect, ad-compliance-reviewer, appraisal-manager, borrower-retention-agent, broker-coach-maxwell (weekly review 2026-12-24, lens score 91/100). First step: give each a pod or a routine step, or mark it parked in its manifest
+- **Loop engineering: Monitor 75 automation loop(s) with no known last run** (low value, score 0.8, vanessa) — a loop nobody can see is a loop that can fail silently (weekly review 2026-12-24, lens score 78/100). First step: add bin/brain harness trace <name> ok|fail as the loop's last step
 
 ### Risks and actions to take
 _what is stale, failing or silent, and the action that heads it off_
@@ -45,7 +45,7 @@ _what is stale, failing or silent, and the action that heads it off_
 - **Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)** (high value, score 2.7, vanessa) — both are daily docs and are 6 days old. First step: Wake the Mac runner
 - **Resync the Notion Second Brain DB layer** (high value, score 2.7, vanessa) — last stamp 2026-11-23, 31 days old, cadence 7 d. First step: Run the layer's own sync (brain-learn-daily rows; export mirrored to Drive; directory page refreshed by the weekly sync)
 - **Wake the Mac runner and paste connect-all** (high value, score 2.7, steven) — cosBrief needsSteven p1: runner silent since 2026-12-18. First step: Wake the Mac
-- **Harness engineering: Repair 10 cloud routine(s) whose last run failed** (medium value, score 1.2, vanessa) — failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck — Elite Affluent Tracker weekly refresh; Command Deck — Next Big Moves weekly review (weekly review 2026-12-20, lens score 49/100). First step: read each routine's last run (list_triggers)
+- **Harness engineering: Repair 10 cloud routine(s) whose last run failed** (medium value, score 1.2, vanessa) — failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck — Elite Affluent Tracker weekly refresh; Command Deck — Next Big Moves weekly review (weekly review 2026-12-24, lens score 59/100). First step: read each routine's last run (list_triggers)
 
 ### Opportunities to pursue
 _marketing, presence and new capabilities worth a move_
@@ -58,7 +58,7 @@ _marketing, presence and new capabilities worth a move_
 ## Questions you may have
 
 - **What should I do about: Lofty API key?** Lofty → Settings → Integrations → API → create; paste 1 asks for it (step 7b). → it is yours: do the step on the move, then say done
-- **What should I do about: Harness engineering: Start tracing: no automation traced a run this week?** without traces the breaker and budget cannot see anything (weekly review 2026-12-20, lens score 49/100). → every routine ends with bin/brain harness trace <name> ok|fail
+- **What should I do about: Harness engineering: Reconnect 1 connector(s)?** needs sign-in: EVRoutes · Turo connectors (weekly review 2026-12-24, lens score 59/100). → Steven: claude.ai Settings → Connectors → reconnect
 - **What should I do about: Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)?** both are daily docs and are 6 days old. → Wake the Mac runner
 - **What should I do about: Drips and texts?** Lofty 10DLC registration, then say "specs ready for review" (`wiki/real-estate-playbooks/drip-and-text-follow-up.md`). → it is yours: do the step on the move, then say done
 - **What are the phone and Mac steps only I can do?** … Paste 3 — Alienware (Windows 11), PowerShell (not as administrator), one line: (Claude Code, AnyDesk, the Doctor, then Orca / Laya / Bonsai / Ollama — it asks y before each.) Then claude once to sign in. Then four clicks, in this order (say "done A" … "done D"): … → Open docs/STEVEN-STEPS.md § Older round (2026-10-23, round 2 — simplified the same evening) — three pastes, then four clicks
@@ -69,4 +69,4 @@ _marketing, presence and new capabilities worth a move_
 - **Where is the morning brief and why did it not arrive?** Steven, 2026-10-23: "vanessa did not send morning brief today with voice imessage fix this." Found: on 2026-10-23 the cloud brief was written (morningBrief v1), the push went, this task ran at 06:53 PT and reported ok, voice-reply-render rendered — and nothing reached his phone, because Vanessa's shared iMessage line… → Open integrations/mac-task-specs.md § 8c. vanessa-morning-brief-text — AMENDMENT: when iMessage is not linked, the brief goes by e-mail with the voice note attached (2026-10-23)
 
 Category weights: brain 1.00, compliance 1.00, connect 1.00, marketing 1.00, money 1.00, opportunity 1.21, ops 1.00, revenue 1.00, steven 1.77, sync 1.00
-Generated 2026-12-24T14:07:27Z.
+Generated 2026-12-24T19:21:07Z.

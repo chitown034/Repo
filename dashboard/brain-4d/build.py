@@ -241,7 +241,12 @@ def agentic(root):
         halt = len([l for l in claude.split("## HALT", 1)[1].splitlines() if l.startswith("- ")]) if "## HALT" in claude else 0
     except OSError:
         halt = 0
-    return {"history": hist, "fixes": fixes, "loopRun": run.group(1) if run else None,
+    try:
+        weekly = json.loads((root / "brain/weekly.json").read_text(encoding="utf-8"))
+        lenses = [{"label": l["label"], "score": l["score"], "next": (l.get("proposals") or [{}])[0].get("title", "")} for l in weekly.get("lenses", [])]
+    except (OSError, ValueError, KeyError):
+        lenses = []
+    return {"history": hist, "fixes": fixes, "lenses": lenses, "loopRun": run.group(1) if run else None,
             "decisions": {"approved": sum(1 for d in ledger if d.get("decision") == "approved"),
                           "declined": sum(1 for d in ledger if d.get("decision") == "declined"),
                           "last": max((d.get("at") or "" for d in ledger), default="")},

@@ -19,6 +19,7 @@ hold the actual detail once you know which seat or layer you need.
 | `third-party-packs.md` | The repos Steven asked for (18 on 2026-10-11, then later registers): installed, held or declined, and why |
 | `agent-os.md` | Every agent through Laya (lane), Jarvis (recall) and Orca (launch): `bin/brain os`, 185/185 reachable |
 | `agent-loop.md` | Agent Loop (2026-12-24): goal → sense → plan → act → check → learn in the Broker Command Center, Sellbird + Bland as outreach tools behind approval, guardrails, lessons; seat Loop Orchestrator |
+| `agentic-loop-engineering.md` | Agentic loop engineering and the AGI track (2026-12-24): the five phases, L permission levels vs M maturity stages, patterns, failure modes, three lenses, where each dashboard shows it |
 | `top-producer.md` | Top Producer (2026-12-24): ten-page operating system in the Broker Command Center, ranked daily moves, scoreboard, prospecting, listing health, deal risk; seat Paige |
 | `cross-functional.md` | Who leads, who joins, the parallel waves, the gates and the HALT words — the rules `bin/brain route` runs |
 | `bot-crew.md` | The Bot Crew: 355 chat agents mirroring this org chart — 13 executive/mentor cards, named and desk seats, 8 pods and 12 workflows runnable, org-chart panel, 20 connectors behind approval cards (2026-10-22) |

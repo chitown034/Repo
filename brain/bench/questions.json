@@ -699,6 +699,24 @@
    "expected_phrase": "This is the default",
    "alt_files": [],
    "router_leaf": "wiki/ai-team/index.md"
+  },
+  {
+   "id": "q73",
+   "kind": "leaf",
+   "question": "What is the difference between L levels and M stages in loop engineering?",
+   "expected_file": "wiki/ai-team/agentic-loop-engineering.md",
+   "expected_phrase": "L levels are permission",
+   "alt_files": [],
+   "router_leaf": "wiki/ai-team/index.md"
+  },
+  {
+   "id": "q74",
+   "kind": "leaf",
+   "question": "Which seat runs the Top Producer section of the Broker Command Center?",
+   "expected_file": "wiki/ai-team/top-producer.md",
+   "expected_phrase": "Producer Performance Analyst",
+   "alt_files": [],
+   "router_leaf": "wiki/ai-team/index.md"
   }
  ]
 }

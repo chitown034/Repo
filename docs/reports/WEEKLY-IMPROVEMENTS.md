@@ -1,12 +1,12 @@
 # Weekly improvements — harness, graph and loop engineering
 
-Run: 2026-12-20T15:06:52Z · 0.9 s · `bin/brain weekly --write`. Plain code, no model calls. Each proposal is carried into the 6D Brain's Self-improvement lane by `bin/brain recs`; nothing here edits a live prompt or task.
+Run: 2026-12-24T19:23:01Z · 1.1 s · `bin/brain weekly --write`. Plain code, no model calls. Each proposal is carried into the 6D Brain's Self-improvement lane by `bin/brain recs`; nothing here edits a live prompt or task.
 
 | Lens | Score | Last week | What it measures |
 |---|---|---|---|
-| Harness engineering | 49/100 | 49 | the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors |
+| Harness engineering | 59/100 | 59 | the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors |
 | Graph engineering | 91/100 | 91 | the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages |
-| Loop engineering | 57/100 | 56 | whether the system gets better: loop run history, trend, regressions, untested pages |
+| Loop engineering | 78/100 | 77 | whether the system gets better: loop run history, trend, regressions, untested pages |
 
 ## Harness engineering
 
@@ -18,7 +18,7 @@ Run: 2026-12-20T15:06:52Z · 0.9 s · `bin/brain weekly --write`. Plain code, no
 | mac tasks failing | 0 |
 | connectors | 65 |
 | connectors reconnect | 1 |
-| connectors attention | 46 |
+| connectors attention | 47 |
 | skills | 60 |
 | skills no frontmatter | 0 |
 | hooks missing | 0 |
@@ -26,22 +26,19 @@ Run: 2026-12-20T15:06:52Z · 0.9 s · `bin/brain weekly --write`. Plain code, no
 | doctor ok | True |
 | kill switch | off |
 | breakers open | 0 |
-| traced runs 7d | 0 |
+| traced runs 7d | 5 |
 | traced failures 7d | 0 |
 | retry policy | 2 retries → re-route → Needs-Steven |
 | budget | ≤8 parallel · cap 12 · ≤4 web/wave |
-| self tests | doctor PASS · gold 41/43 · routing 23/23 |
+| self tests | doctor PASS · gold 72/72 · routing 23/23 |
 
 Proposals:
 
-1. **Start tracing: no automation traced a run this week** — without traces the breaker and budget cannot see anything
-   - every routine ends with bin/brain harness trace <name> ok|fail
-   - commit brain/harness/trace.jsonl with the run
-2. **Repair 10 cloud routine(s) whose last run failed** — failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck — Elite Affluent Tracker weekly refresh; Command Deck — Next Big Moves weekly review
+1. **Repair 10 cloud routine(s) whose last run failed** — failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck — Elite Affluent Tracker weekly refresh; Command Deck — Next Big Moves weekly review
    - read each routine's last run (list_triggers)
    - fix the prompt's broken step or retire the routine
    - record it in docs/inventory/cloud-routines.md
-3. **Reconnect 1 connector(s)** — needs sign-in: EVRoutes · Turo connectors
+2. **Reconnect 1 connector(s)** — needs sign-in: EVRoutes · Turo connectors
    - Steven: claude.ai Settings → Connectors → reconnect
    - next 6D rebuild re-checks
 
@@ -49,12 +46,12 @@ Proposals:
 
 | Metric | Value |
 |---|---|
-| nodes | 807 |
-| links | 1064 |
-| file nodes | 171 |
+| nodes | 812 |
+| links | 1072 |
+| file nodes | 176 |
 | orphans | 0 |
 | components | 1 |
-| largest component | 171 |
+| largest component | 176 |
 | dead links | 0 |
 | undated pages | 0 |
 | idle agents | 159 |
@@ -74,13 +71,13 @@ Proposals:
 
 | Metric | Value |
 |---|---|
-| runs last 7 days | 11 |
-| bench | 41/43 |
-| bench trend 7d | 3 |
+| runs last 7 days | 22 |
+| bench | 72/72 |
+| bench trend 7d | 31 |
 | route | 23/23 |
 | tune proposals | 0 |
-| untested wiki pages | 21 |
-| stale pages | 20 |
+| untested wiki pages | 0 |
+| stale pages | 77 |
 | gaps | 0 |
 | decisions learned 30d | 0 |
 | rejections 30d | 0 |
@@ -100,9 +97,3 @@ Proposals:
 2. **Teach the agents from Steven's edits** — rejections feed the recommendation weights, but edits to drafts are not captured yet
    - when Steven edits a draft, save the before/after as a lesson: bin/brain remember "edit lesson: …"
    - bin/brain weekly → edits captured rises
-3. **Fix the 2 gold question(s) the brain misses** — bench 41/43, trend +3 this week
-   - bin/brain loop → the failing questions
-   - write the answer into the routed page; reindex; re-run
-4. **Guard 21 wiki page(s) with gold questions** — untested: wiki/mortgage-programs/disclosure-timing.md, wiki/dashboard-ops/task-catalog.md, wiki/dashboard-ops/routine-catalog.md
-   - one question per page in brain/bench/questions.json
-   - bin/brain loop → count rises

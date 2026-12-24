@@ -137,6 +137,8 @@ button, input { font: inherit; color: inherit; }
 .agCaps li b { font: 500 12px var(--f-data); text-align: right; font-variant-numeric: tabular-nums; }
 .agCaps li small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; margin-top: -3px; }
 .agTrends { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.agTrend small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.35; margin-top: 2px; }
+.bmGroups h3 .stage { font: 10.5px var(--f-data); color: var(--cool); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; margin-left: 6px; letter-spacing: 0; text-transform: none; }
 .agTrend { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
 .agTrend i { font-style: normal; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; }
 .agTrend b { font: 500 14px var(--f-data); }
@@ -302,14 +304,22 @@ body.enc #enc { max-width: 720px; }
         <svg id="agRing" class="agRing" viewBox="0 0 168 168" role="img" aria-labelledby="agRingT"><title id="agRingT">The agentic loop</title></svg>
         <div>
           <p class="seatnote" id="agNote"></p>
-          <div class="agLadder" id="agLadder" role="list" aria-label="Autonomy ladder, L0 to L5"></div>
+          <div class="agLadder" id="agLadder" role="list" aria-label="Maturity ladder, M0 to M5"></div>
           <p class="seatnote" id="agLevel"></p>
         </div>
       </div>
       <h3 class="sr">Capability scorecard</h3>
       <ul class="agCaps" id="agCaps" aria-label="AGI-track capability scorecard"></ul>
       <div class="agTrends" id="agTrends" aria-label="Loop trends, last 30 runs"></div>
+      <div class="agTrends" id="agLens" aria-label="Harness, graph and loop engineering scores"></div>
       <details id="agFixWrap" open><summary>What the loop will fix next</summary><ol class="agFix" id="agFix"></ol></details>
+      <details><summary>Loop patterns this brain uses</summary><ul class="agFix">
+        <li><b>Router:</b> each question goes to the one right page.</li><li><b>Plan, then execute:</b> four courses of action, each with its steps.</li>
+        <li><b>Maker and checker:</b> one agent works, a different one tries to break it.</li><li><b>Orchestrator and workers:</b> one lead, at most 8 agents at once.</li>
+        <li><b>Human gate:</b> stops for anything licensed, paid, sent or irreversible.</li><li><b>Learning loop:</b> each approve or decline re-weights tomorrow's ranking.</li></ul></details>
+      <details><summary>How loops fail, and the fix</summary><ul class="agFix">
+        <li><b>Ran but produced nothing:</b> score the age of the output, not the run.</li><li><b>Same advice every week:</b> drop duplicates, escalate once, stop.</li>
+        <li><b>Grades its own homework:</b> use a separate checker and hold-out tests.</li><li><b>Retries forever:</b> two retries, another seat, then a person.</li><li><b>Chases the score:</b> tie the metric to a real outcome.</li></ul></details>
       <p class="seatnote">A scorecard of the loop's own measurements — sense, remember, plan, act, verify, learn — computed in this page from <code>bin/brain loop</code>, the decision ledger and the layers register. It tracks how close the system runs to general, self-improving autonomy; it is not a claim of AGI. Every licensed, paid, irreversible or client-facing step stays behind the HALT list and your approval.</p>
     </div>
   </details>
@@ -337,6 +347,7 @@ body.enc #enc { max-width: 720px; }
         <label class="toggle"><input type="checkbox" id="staleOnly"> Show only stale</label>
       </section>
       <details id="seatWrap" open><summary>Seat lens (dim 6)</summary><div id="seats" role="group" aria-label="Choose an org-chart seat"></div><p class="seatnote" id="seatNote"></p></details>
+      <details id="stageWrap" open><summary>Agentic loop lens</summary><div id="stages" role="group" aria-label="Choose a loop stage"></div><p class="seatnote" id="stageNote"></p></details>
       <details id="chipsWrap" open><summary>Regions</summary><div id="chips"></div></details>
     </div>
   </details>
@@ -485,9 +496,16 @@ function project(p) {
 function visible(n) { return n.born <= day && !hidden.has(n.g); }
 function matches(n) { return !query || (n.t + " " + n.id).toLowerCase().includes(query); }
 const col = n => (freshOn && n.fb) ? FRESH[n.fb].c : n.c;
+// which stage of the agentic loop a page serves (2026-12-24)
+const STAGES = { Sense: "reads the outside world", Remember: "keeps what we know", Plan: "decides what comes next", Act: "does the work", Verify: "checks the work", Learn: "keeps the lesson" };
+const STAGE_OF = { connector: "Sense", api: "Sense", mcp: "Sense", store: "Sense", sources: "Sense", integrations: "Sense", vector: "Remember", graph: "Remember", context: "Remember", mortgage: "Remember", realestate: "Remember",
+  router: "Plan", projects: "Plan", ops: "Verify", sentinel: "Plan", navwar: "Plan", vacc: "Plan", nqdesk: "Plan", gridiron: "Plan", pcs: "Plan", techdeck: "Plan", growth: "Plan", career: "Plan",
+  loop: "Verify", memory: "Learn" };
+const stageOf = n => STAGE_OF[n.g] || (n.g === "other" ? "Remember" : "Act");
+let loopStage = null;
 // true when a lens (search, stale-only, seat) says this page should recede
-function lensDim(n) { return (query && !matches(n)) || (staleOnly && n.fb !== "stale") || (seat && !seat.set.has(n)); }
-const anyLens = () => !!(query || staleOnly || seat);
+function lensDim(n) { return (query && !matches(n)) || (staleOnly && n.fb !== "stale") || (seat && !seat.set.has(n)) || (loopStage && stageOf(n) !== loopStage); }
+const anyLens = () => !!(query || staleOnly || seat || loopStage);
 function freshness(n) { const age = day - n.last; return age < 0 ? 0 : Math.max(0, 1 - age / 21); }
 
 // ---------- render
@@ -611,6 +629,7 @@ function choose(n) {
     ["Age", n.z ? `${Math.round((D1 - Date.parse(n.z)) / DAY)} days on ${G.generated}` : "—"],
     ["Freshness", n.fb === "undated" ? "undated (no date stamp)" : `${n.fb} (${n.age} days old on ${BUILD})`],
     ["Seat starts here", seatsFor(n).join(", ") || "none"]];
+  const sg = stageOf(n); meta.push(["Loop stage", `${sg}: ${STAGES[sg]}`]);
   $("iMeta").replaceChildren(...meta.flatMap(([k, v]) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; return [dt, dd]; }));
   const rel = $("rel"); rel.replaceChildren();
   adj.get(n).slice().sort((a, b) => b.deg - a.deg).slice(0, 8).forEach(m => {
@@ -830,7 +849,7 @@ function bmRender() {
   if (!total) { $("bmNote").textContent = "No courses of action computed yet — the 6:05 AM task writes them (bin/brain recs --write)."; bmQuestions(); return; }
   $("bmNote").textContent = "For " + RECS.date + " · " + total + " moves in " + groups.length + " lanes · approve, decline or ask below" + (bmDb ? "" : " (open this page in claude.ai to decide)");
   groups.forEach(g => {
-    const h = mk("h3", "", g.label || g.key); if (g.about) h.append(mk("small", "", g.about)); box.append(h);
+    const h = mk("h3", "", g.label || g.key); const sg = { "big-move": "Act", improve: "Learn", risk: "Verify", opportunity: "Plan" }[g.key]; if (sg) h.append(mk("span", "stage", "loop: " + sg)); if (g.about) h.append(mk("small", "", g.about)); box.append(h);
     const ol = mk("ol", "bm"); ol.setAttribute("aria-label", g.label || g.key); box.append(ol);
     if (!g.items || !g.items.length) { ol.append(mk("li", "empty", "nothing in this lane today")); return; }
     g.items.forEach(c => ol.append(bmItem(c)));
@@ -1079,17 +1098,17 @@ try { (function agenticPanel() {
   const cl = el("text", { x: 84, y: 102, class: "coreL" }); cl.textContent = "AGI-track index"; ring.append(cl);
   // autonomy ladder: each level needs the one below it plus its own evidence
   const lv = [
-    ["L0", "manual", true],
-    ["L1", "assisted recall", r(L.bench_correct, L.bench_total) >= 0.8],
-    ["L2", "plans its day", moves >= 8 && filled >= 3],
-    ["L3", "acts on approval", (A.decisions && A.decisions.approved > 0) && r(L.agents_reachable, L.agents_total) >= 0.9],
-    ["L4", "verifies itself", !!L.doctor && r(L.route_correct, L.route_total) >= 0.95 && (L.untested_wiki_pages || 0) <= 5],
-    ["L5", "improves itself", weightsMoved > 0 && (L.learned_promoted || 0) > 0 && (L.tune_proposals || 0) === 0],
+    ["M0", "manual", true],
+    ["M1", "assisted recall", r(L.bench_correct, L.bench_total) >= 0.8],
+    ["M2", "plans its day", moves >= 8 && filled >= 3],
+    ["M3", "acts on approval", (A.decisions && A.decisions.approved > 0) && r(L.agents_reachable, L.agents_total) >= 0.9],
+    ["M4", "verifies itself", !!L.doctor && r(L.route_correct, L.route_total) >= 0.95 && (L.untested_wiki_pages || 0) <= 5],
+    ["M5", "improves itself", weightsMoved > 0 && (L.learned_promoted || 0) > 0 && (L.tune_proposals || 0) === 0],
   ];
   let level = 0; for (let i = 1; i < lv.length && lv[i][2]; i++) level = i;
   $("agLadder").replaceChildren(...lv.map((x, i) => { const s = mk("span", i <= level ? "on" : i === level + 1 ? "next" : "", x[0]); s.setAttribute("role", "listitem"); s.title = x[0] + " · " + x[1]; s.setAttribute("aria-label", x[0] + " " + x[1] + (i <= level ? ", reached" : ", not yet")); return s; }));
   const blocker = level + 1 < lv.length ? { 2: `fill 3 of 4 lanes with 8+ moves`, 3: `record an approval and keep 90% of agents reachable`, 4: `doctor PASS, routing ≥95%, and ≤5 wiki pages without a gold question (now ${L.untested_wiki_pages || 0})`, 5: `promote a learned synonym and clear the self-tune queue (weights moved: ${weightsMoved}, promoted: ${L.learned_promoted || 0})` }[level + 1] : "";
-  $("agLevel").textContent = `Autonomy ${lv[level][0]} — ${lv[level][1]}.` + (blocker ? ` Next, ${lv[level + 1][0]} ${lv[level + 1][1]}: ${blocker}.` : " Top of the ladder.");
+  $("agLevel").textContent = `Maturity ${lv[level][0]} — ${lv[level][1]}. This is not permission to act: sends stay locked at every stage.` + (blocker ? ` Next, ${lv[level + 1][0]} ${lv[level + 1][1]}: ${blocker}.` : " Top of the ladder.");
   $("agNote").textContent = `Loop run ${String(A.loopRun || L.ts || "").slice(0, 16).replace("T", " ")} UTC · ${H.length} runs charted · the ring is the loop: sense → remember → plan → act → verify → learn.`;
   $("agCaps").replaceChildren(...caps.map(c => { const li = mk("li"); li.append(mk("span", "", c.n)); const bar = mk("span", "bar"); const i = mk("i"); i.style.width = Math.round(c.v * 100) + "%"; i.style.setProperty("--c", col(c.v)); bar.append(i); bar.setAttribute("role", "img"); bar.setAttribute("aria-label", Math.round(c.v * 100) + " percent"); li.append(bar, mk("b", "", Math.round(c.v * 100) + "%"), mk("small", "", c.d)); return li; }));
   // trends over the last runs
@@ -1102,6 +1121,8 @@ try { (function agenticPanel() {
     ["untested wiki pages", h => h.untested_wiki_pages === undefined ? null : h.untested_wiki_pages, v => String(Math.round(v)), "var(--warn)"],
   ];
   $("agTrends").replaceChildren(...series.map(([n, f, fmt, c]) => { const vals = H.map(h => { const x = f(h); return x === null || x === undefined ? null : x; }); const last = [...vals].reverse().find(x => x !== null); const d = mk("div", "agTrend"); d.append(mk("i", "", n), mk("b", "", last === undefined ? "—" : fmt(last)), spark(vals, c)); return d; }));
+  $("agLens").replaceChildren(...(A.lenses || []).map(l => { const d = mk("div", "agTrend"); d.append(mk("i", "", l.label), mk("b", "", l.score + "/100"), mk("small", "", l.next ? "Next: " + l.next : "")); return d; }));
+  const st = stat("loop index · " + lv[level][0] + " " + lv[level][1], String(Math.round(idx * 100)), "good"); st.title = "AGI-track index and maturity stage; not a claim of AGI"; $("stats").append(st);
   const fx = A.fixes || []; $("agFixWrap").hidden = !fx.length;
   $("agFix").replaceChildren(...fx.map(t => mk("li", "", t)));
   if (innerWidth <= 720) $("agFixWrap").open = false;
@@ -1133,6 +1154,20 @@ function setSeat(S) {
 }
 setSeat(null);
 
+// ---------- agentic loop lens: light up the pages that serve one stage of the loop
+$("stages").replaceChildren(...Object.keys(STAGES).map(k => {
+  const c = nodes.filter(n => stageOf(n) === k).length, b = document.createElement("button"); b.className = "chip"; b.dataset.stage = k; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", `${k}, ${c} pages`);
+  const sm = document.createElement("small"); sm.textContent = String(c); sm.setAttribute("aria-hidden", "true"); b.append(k + " ", sm);
+  b.addEventListener("click", () => setStage(loopStage === k ? null : k)); return b;
+}));
+function setStage(k) {
+  loopStage = k;
+  document.querySelectorAll("#stages .chip").forEach(b => { const on = b.dataset.stage === k; b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on); });
+  $("stageNote").textContent = k ? `${k} ${STAGES[k]}: ${nodes.filter(n => stageOf(n) === k).length} pages lit.` : "Pick a stage to see which pages, agents and tools serve it.";
+  say(k ? $("stageNote").textContent : "Loop lens off.");
+}
+setStage(null);
+
 // ---------- live region
 let liveT = null;
 function say(msg) { $("live").textContent = ""; setTimeout(() => { $("live").textContent = msg; }, 30); }
@@ -1157,7 +1192,7 @@ function renderEnc() {
     const p = document.createElement("p"); p.textContent = e.d || "No one-line description in the index yet."; art.append(p);
     const n = byId.get(e.id), m = document.createElement("p"); m.className = "meta";
     const fb = n && n.fb ? (n.fb === "undated" ? "undated" : `${n.fb}, ${n.age} days old`) : "";
-    m.innerHTML = "<span class='fb'></span><span class='hh'></span>"; m.children[0].textContent = e.id + (fb ? " · " + fb : "");
+    m.innerHTML = "<span class='fb'></span><span class='hh'></span>"; m.children[0].textContent = e.id + (fb ? " · " + fb : "") + (n ? " · loop stage: " + stageOf(n) : "");
     if (e.h.length) m.children[1].textContent = " · Sections: " + e.h.join(" · ");
     art.append(m);
     if (e.b.length) {

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T14:07:27Z",
+ "generated": "2026-12-24T19:21:07Z",
  "date": "2026-12-24",
  "items": [
   {
@@ -422,33 +422,11 @@
    "about": "what the brain, the loops and the team change in themselves to get better",
    "items": [
     {
-     "id": "bm_c0311e2e58",
-     "category": "brain",
-     "topic": "",
-     "title": "Harness engineering: Start tracing: no automation traced a run this week",
-     "why": "without traces the breaker and budget cannot see anything (weekly review 2026-12-20, lens score 49/100)",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.8,
-     "plan": [
-      "every routine ends with bin/brain harness trace <name> ok|fail",
-      "commit brain/harness/trace.jsonl with the run"
-     ],
-     "source": "weekly:harness",
-     "weight": 1.0,
-     "score": 2.4,
-     "value": "high",
-     "rank": 1,
-     "coa": "improve"
-    },
-    {
      "id": "bm_295bee4eb4",
      "category": "brain",
      "topic": "",
      "title": "Harness engineering: Reconnect 1 connector(s)",
-     "why": "needs sign-in: EVRoutes \u00b7 Turo connectors (weekly review 2026-12-20, lens score 49/100)",
+     "why": "needs sign-in: EVRoutes \u00b7 Turo connectors (weekly review 2026-12-24, lens score 59/100)",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 2,
@@ -462,7 +440,7 @@
      "weight": 1.0,
      "score": 1.6,
      "value": "medium",
-     "rank": 2,
+     "rank": 1,
      "coa": "improve"
     },
     {
@@ -470,7 +448,7 @@
      "category": "brain",
      "topic": "",
      "title": "Graph engineering: Back up 1 single point(s) of failure in the map",
-     "why": "removing one cuts part of the map off: store:vanessa (cuts 8) (weekly review 2026-12-20, lens score 91/100)",
+     "why": "removing one cuts part of the map off: store:vanessa (cuts 8) (weekly review 2026-12-24, lens score 91/100)",
      "owner": "Vanessa",
      "executor": "vanessa",
      "impact": 3,
@@ -484,28 +462,50 @@
      "weight": 1.0,
      "score": 1.2,
      "value": "medium",
+     "rank": 2,
+     "coa": "improve"
+    },
+    {
+     "id": "bm_f3e180a0bf",
+     "category": "brain",
+     "topic": "",
+     "title": "Graph engineering: Put 159 idle agent(s) to work or park them",
+     "why": "no routine, Mac task, pod, skill or trace calls: a11y-architect, ad-compliance-reviewer, appraisal-manager, borrower-retention-agent, broker-coach-maxwell (weekly review 2026-12-24, lens score 91/100)",
+     "owner": "Vanessa",
+     "executor": "vanessa",
+     "impact": 2,
+     "effort": 2,
+     "confidence": 0.8,
+     "plan": [
+      "give each a pod or a routine step, or mark it parked in its manifest",
+      "bin/brain weekly \u2192 idle falls"
+     ],
+     "source": "weekly:graph",
+     "weight": 1.0,
+     "score": 0.8,
+     "value": "low",
      "rank": 3,
      "coa": "improve"
     },
     {
-     "id": "bm_32c0db163a",
+     "id": "bm_446c2994ee",
      "category": "brain",
      "topic": "",
-     "title": "Loop engineering: Fix the 2 gold question(s) the brain misses",
-     "why": "bench 41/43, trend +3 this week (weekly review 2026-12-20, lens score 57/100)",
+     "title": "Loop engineering: Monitor 75 automation loop(s) with no known last run",
+     "why": "a loop nobody can see is a loop that can fail silently (weekly review 2026-12-24, lens score 78/100)",
      "owner": "Elon",
      "executor": "vanessa",
-     "impact": 3,
+     "impact": 2,
      "effort": 2,
      "confidence": 0.8,
      "plan": [
-      "bin/brain loop \u2192 the failing questions",
-      "write the answer into the routed page; reindex; re-run"
+      "add bin/brain harness trace <name> ok|fail as the loop's last step",
+      "or record its last run in docs/inventory"
      ],
      "source": "weekly:loop",
      "weight": 1.0,
-     "score": 1.2,
-     "value": "medium",
+     "score": 0.8,
+     "value": "low",
      "rank": 4,
      "coa": "improve"
     }
@@ -587,7 +587,7 @@
      "category": "brain",
      "topic": "",
      "title": "Harness engineering: Repair 10 cloud routine(s) whose last run failed",
-     "why": "failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck \u2014 Elite Affluent Tracker weekly refresh; Command Deck \u2014 Next Big Moves weekly review (weekly review 2026-12-20, lens score 49/100)",
+     "why": "failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck \u2014 Elite Affluent Tracker weekly refresh; Command Deck \u2014 Next Big Moves weekly review (weekly review 2026-12-24, lens score 59/100)",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -714,11 +714,11 @@
    "ref": "bm_08ef5bf8ac"
   },
   {
-   "q": "What should I do about: Harness engineering: Start tracing: no automation traced a run this week?",
-   "a": "without traces the breaker and budget cannot see anything (weekly review 2026-12-20, lens score 49/100).",
-   "action": "every routine ends with bin/brain harness trace <name> ok|fail",
+   "q": "What should I do about: Harness engineering: Reconnect 1 connector(s)?",
+   "a": "needs sign-in: EVRoutes \u00b7 Turo connectors (weekly review 2026-12-24, lens score 59/100).",
+   "action": "Steven: claude.ai Settings \u2192 Connectors \u2192 reconnect",
    "coa": "improve",
-   "ref": "bm_c0311e2e58"
+   "ref": "bm_295bee4eb4"
   },
   {
    "q": "What should I do about: Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)?",
