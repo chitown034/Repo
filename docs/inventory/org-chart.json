@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T11:36:03Z",
+ "generated": "2026-12-24T14:07:28Z",
  "seats": [
   {
    "name": "Steve",
@@ -53,7 +53,7 @@
   },
   {
    "name": "Agent OS",
-   "role": "`bin/brain os`: all 172 roster agents reachable via Laya lan",
+   "role": "`bin/brain os`: all 185 roster agents reachable via Laya lan",
    "kind": "tree"
   },
   {
@@ -163,7 +163,7 @@
   },
   {
    "name": "New seat: `ux-designer`",
-   "role": "under Derek, Sonnet 5",
+   "role": "under Derek; Sonnet 5 when added, Opus 5.5 since 2026-11-08",
    "kind": "named"
   },
   {
@@ -1171,13 +1171,13 @@
   "Apex": "Opus 5.5",
   "James": "Opus 5.5",
   "Kevin": "Opus 5.5",
-  "Refi Watch Analyst": "Sonnet 5",
-  "Sphere Nurture Coordinator": "Sonnet 5",
-  "Voicemail & Inbox Triage": "Sonnet 5",
-  "Document Intake Clerk": "Sonnet 5",
-  "Open House Captain": "Sonnet 5",
-  "Travel Desk": "Sonnet 5",
-  "Meeting Scribe": "Sonnet 5",
+  "Refi Watch Analyst": "Opus 5.5",
+  "Sphere Nurture Coordinator": "Opus 5.5",
+  "Voicemail & Inbox Triage": "Opus 5.5",
+  "Document Intake Clerk": "Opus 5.5",
+  "Open House Captain": "Opus 5.5",
+  "Travel Desk": "Opus 5.5",
+  "Meeting Scribe": "Opus 5.5",
   "Claude web research": "Opus 5.5"
  },
  "pods": [

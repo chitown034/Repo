@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-23T11:36:02Z",
- "date": "2026-12-23",
+ "generated": "2026-12-24T14:07:27Z",
+ "date": "2026-12-24",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -87,99 +87,54 @@
    "rank": 4
   },
   {
-   "id": "bm_198db6df26",
-   "category": "ops",
-   "topic": "",
-   "title": "Check the Mac runner: no report since 12/18 03:12 UTC (~2.5 days); run connect-all.sh",
-   "why": "The Mac came back on 12/17\u201312/18 (47 of 61 tasks ok) but has not reported since; cosBrief, ISA line and lead checks are frozen at 12/18; 10 Mac tasks show error/refused",
+   "id": "bm_f4dd4986b9",
+   "category": "steven",
+   "topic": "arive",
+   "title": "Arive",
+   "why": "Settings \u2192 Integrations \u2192 Generate (Client ID, Secret, API Key; Pro plan); paste 1 asks for them (step 7e). `integrations/arive/README.md`.",
    "owner": "Derek",
    "executor": "steven",
    "impact": 4,
-   "effort": 1,
-   "confidence": 0.95,
+   "effort": 2,
+   "confidence": 0.85,
    "plan": [
-    "Wake the Mac, open Terminal in the Repo folder",
-    "bash connect-all.sh",
-    "Paste the REPORT to Claude"
+    "Settings \u2192 Integrations \u2192 Generate (Client ID, Secret, API Key; Pro plan); paste 1 asks for them (step 7e). `integrations/arive/README.md`.",
+    "Say 'done g' and Vanessa closes it and runs what it unblocks"
    ],
-   "source": "cosBrief",
-   "coa": "risk",
-   "weight": 1.0,
-   "score": 3.8,
+   "source": "steven-steps",
+   "weight": 1.772,
+   "score": 3.012,
    "value": "high",
    "rank": 5
   },
   {
-   "id": "bm_c46fa76c49",
-   "category": "revenue",
+   "id": "bm_4c5284ac9c",
+   "category": "ops",
    "topic": "",
-   "title": "Decide on the clear-to-close file with no update for 76 days",
-   "why": "cosBrief p1: a loan has read Clear to Close since ~10/5 with no logged update; decision card overdue",
-   "owner": "Harrison",
-   "executor": "steven",
-   "impact": 4,
+   "title": "Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)",
+   "why": "both are daily docs and are 6 days old",
+   "owner": "Derek",
+   "executor": "vanessa",
+   "impact": 3,
    "effort": 1,
-   "confidence": 0.8,
+   "confidence": 0.9,
    "plan": [
-    "Open the file in the pipeline",
-    "Log the real status or close it out",
-    "No borrower contact sent for you"
+    "Wake the Mac runner",
+    "Confirm the next sync stamps both docs"
    ],
-   "source": "cosBrief",
+   "source": "deck stamps",
    "coa": "risk",
    "weight": 1.0,
-   "score": 3.2,
+   "score": 2.7,
    "value": "high",
    "rank": 6
-  },
-  {
-   "id": "bm_3174fa2e33",
-   "category": "sync",
-   "topic": "drive",
-   "title": "Resync the Google Drive SECOND BRAIN/ layer",
-   "why": "last stamp 2026-11-23, 30 days old, cadence 7 d",
-   "owner": "Derek",
-   "executor": "vanessa",
-   "impact": 3,
-   "effort": 1,
-   "confidence": 0.9,
-   "plan": [
-    "Run the layer's own sync (weekly Sunday 2:45 PM PT task rewrites changed Docs)",
-    "bin/brain layers --write; confirm 'even: yes'"
-   ],
-   "source": "layers",
-   "weight": 1.0,
-   "score": 2.7,
-   "value": "high",
-   "rank": 7
-  },
-  {
-   "id": "bm_20cb0bfee2",
-   "category": "sync",
-   "topic": "notebooklm",
-   "title": "Resync the NotebookLM notebooks layer",
-   "why": "last stamp 2026-11-23, 30 days old, cadence 7 d",
-   "owner": "Derek",
-   "executor": "vanessa",
-   "impact": 3,
-   "effort": 1,
-   "confidence": 0.9,
-   "plan": [
-    "Run the layer's own sync (Google auto-syncs Drive Docs after the weekly rewrite)",
-    "bin/brain layers --write; confirm 'even: yes'"
-   ],
-   "source": "layers",
-   "weight": 1.0,
-   "score": 2.7,
-   "value": "high",
-   "rank": 8
   },
   {
    "id": "bm_89dd8bb9b4",
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 30 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 31 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -193,7 +148,29 @@
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 9
+   "rank": 7
+  },
+  {
+   "id": "bm_be63408b71",
+   "category": "ops",
+   "topic": "",
+   "title": "Check the NMLS CE record and file the CA renewal by 12/31",
+   "why": "cosBrief needsSteven p1: vendor-reported last CE date 12/25 (unconfirmed); the renewal window closes 12/31",
+   "owner": "Alexandra",
+   "executor": "steven",
+   "impact": 3,
+   "effort": 1,
+   "confidence": 0.9,
+   "plan": [
+    "Open the NMLS education record",
+    "Finish CE if not posted",
+    "File the renewal"
+   ],
+   "source": "deck cosBrief",
+   "weight": 1.0,
+   "score": 2.7,
+   "value": "high",
+   "rank": 8
   },
   {
    "id": "bm_6b1e5bf84e",
@@ -209,6 +186,28 @@
    "plan": [
     "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
     "\u2014",
+    "Vanessa re-checks the status on the next connect report and closes the item"
+   ],
+   "source": "toolkit:connector",
+   "weight": 1.0,
+   "score": 2.4,
+   "value": "high",
+   "rank": 9
+  },
+  {
+   "id": "bm_da69253e89",
+   "category": "connect",
+   "topic": "",
+   "title": "Connect Command Deck chat box",
+   "why": "works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13",
+   "owner": "Derek",
+   "executor": "vanessa",
+   "impact": 3,
+   "effort": 1,
+   "confidence": 0.8,
+   "plan": [
+    "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
+    "nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread",
     "Vanessa re-checks the status on the next connect report and closes the item"
    ],
    "source": "toolkit:connector",
@@ -325,6 +324,51 @@
      "coa": "big-move"
     },
     {
+     "id": "bm_f4dd4986b9",
+     "category": "steven",
+     "topic": "arive",
+     "title": "Arive",
+     "why": "Settings \u2192 Integrations \u2192 Generate (Client ID, Secret, API Key; Pro plan); paste 1 asks for them (step 7e). `integrations/arive/README.md`.",
+     "owner": "Derek",
+     "executor": "steven",
+     "impact": 4,
+     "effort": 2,
+     "confidence": 0.85,
+     "plan": [
+      "Settings \u2192 Integrations \u2192 Generate (Client ID, Secret, API Key; Pro plan); paste 1 asks for them (step 7e). `integrations/arive/README.md`.",
+      "Say 'done g' and Vanessa closes it and runs what it unblocks"
+     ],
+     "source": "steven-steps",
+     "weight": 1.772,
+     "score": 3.012,
+     "value": "high",
+     "rank": 5,
+     "coa": "big-move"
+    },
+    {
+     "id": "bm_be63408b71",
+     "category": "ops",
+     "topic": "",
+     "title": "Check the NMLS CE record and file the CA renewal by 12/31",
+     "why": "cosBrief needsSteven p1: vendor-reported last CE date 12/25 (unconfirmed); the renewal window closes 12/31",
+     "owner": "Alexandra",
+     "executor": "steven",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.9,
+     "plan": [
+      "Open the NMLS education record",
+      "Finish CE if not posted",
+      "File the renewal"
+     ],
+     "source": "deck cosBrief",
+     "weight": 1.0,
+     "score": 2.7,
+     "value": "high",
+     "rank": 6,
+     "coa": "big-move"
+    },
+    {
      "id": "bm_6b1e5bf84e",
      "category": "connect",
      "topic": "jarvis",
@@ -344,7 +388,30 @@
      "weight": 1.0,
      "score": 2.4,
      "value": "high",
-     "rank": 5,
+     "rank": 7,
+     "coa": "big-move"
+    },
+    {
+     "id": "bm_da69253e89",
+     "category": "connect",
+     "topic": "",
+     "title": "Connect Command Deck chat box",
+     "why": "works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.8,
+     "plan": [
+      "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
+      "nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread",
+      "Vanessa re-checks the status on the next connect report and closes the item"
+     ],
+     "source": "toolkit:connector",
+     "weight": 1.0,
+     "score": 2.4,
+     "value": "high",
+     "rank": 8,
      "coa": "big-move"
     }
    ]
@@ -399,28 +466,6 @@
      "coa": "improve"
     },
     {
-     "id": "bm_d72970e1e7",
-     "category": "brain",
-     "topic": "",
-     "title": "Fix the 2 gold question(s) the brain gets wrong",
-     "why": "bench 44/46 on 2026-12-23",
-     "owner": "Vanessa",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 2,
-     "confidence": 0.9,
-     "plan": [
-      "bin/brain loop \u2192 the failing questions",
-      "write the answer into the routed page; reindex; re-run"
-     ],
-     "source": "loop:history",
-     "weight": 1.0,
-     "score": 1.35,
-     "value": "medium",
-     "rank": 3,
-     "coa": "improve"
-    },
-    {
      "id": "bm_e5b22cdc69",
      "category": "brain",
      "topic": "",
@@ -439,6 +484,28 @@
      "weight": 1.0,
      "score": 1.2,
      "value": "medium",
+     "rank": 3,
+     "coa": "improve"
+    },
+    {
+     "id": "bm_32c0db163a",
+     "category": "brain",
+     "topic": "",
+     "title": "Loop engineering: Fix the 2 gold question(s) the brain misses",
+     "why": "bench 41/43, trend +3 this week (weekly review 2026-12-20, lens score 57/100)",
+     "owner": "Elon",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 2,
+     "confidence": 0.8,
+     "plan": [
+      "bin/brain loop \u2192 the failing questions",
+      "write the answer into the routed page; reindex; re-run"
+     ],
+     "source": "weekly:loop",
+     "weight": 1.0,
+     "score": 1.2,
+     "value": "medium",
      "rank": 4,
      "coa": "improve"
     }
@@ -450,124 +517,33 @@
    "about": "what is stale, failing or silent, and the action that heads it off",
    "items": [
     {
-     "id": "bm_198db6df26",
+     "id": "bm_4c5284ac9c",
      "category": "ops",
      "topic": "",
-     "title": "Check the Mac runner: no report since 12/18 03:12 UTC (~2.5 days); run connect-all.sh",
-     "why": "The Mac came back on 12/17\u201312/18 (47 of 61 tasks ok) but has not reported since; cosBrief, ISA line and lead checks are frozen at 12/18; 10 Mac tasks show error/refused",
+     "title": "Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)",
+     "why": "both are daily docs and are 6 days old",
      "owner": "Derek",
-     "executor": "steven",
-     "impact": 4,
+     "executor": "vanessa",
+     "impact": 3,
      "effort": 1,
-     "confidence": 0.95,
+     "confidence": 0.9,
      "plan": [
-      "Wake the Mac, open Terminal in the Repo folder",
-      "bash connect-all.sh",
-      "Paste the REPORT to Claude"
+      "Wake the Mac runner",
+      "Confirm the next sync stamps both docs"
      ],
-     "source": "cosBrief",
+     "source": "deck stamps",
      "coa": "risk",
      "weight": 1.0,
-     "score": 3.8,
+     "score": 2.7,
      "value": "high",
      "rank": 1
-    },
-    {
-     "id": "bm_c46fa76c49",
-     "category": "revenue",
-     "topic": "",
-     "title": "Decide on the clear-to-close file with no update for 76 days",
-     "why": "cosBrief p1: a loan has read Clear to Close since ~10/5 with no logged update; decision card overdue",
-     "owner": "Harrison",
-     "executor": "steven",
-     "impact": 4,
-     "effort": 1,
-     "confidence": 0.8,
-     "plan": [
-      "Open the file in the pipeline",
-      "Log the real status or close it out",
-      "No borrower contact sent for you"
-     ],
-     "source": "cosBrief",
-     "coa": "risk",
-     "weight": 1.0,
-     "score": 3.2,
-     "value": "high",
-     "rank": 2
-    },
-    {
-     "id": "bm_6edc4df182",
-     "category": "compliance",
-     "topic": "",
-     "title": "Set the document-channel rule for the VA file (borrower documents in chat DMs)",
-     "why": "cosBrief p1, overdue since 11/09: borrower documents are moving through a workspace you do not administer",
-     "owner": "Alexandra",
-     "executor": "steven",
-     "impact": 4,
-     "effort": 1,
-     "confidence": 0.8,
-     "plan": [
-      "Read Alexandra's draft rule in cosBrief",
-      "Decide the secure channel",
-      "Send the rule yourself"
-     ],
-     "source": "cosBrief",
-     "coa": "risk",
-     "weight": 1.0,
-     "score": 3.2,
-     "value": "high",
-     "rank": 3
-    },
-    {
-     "id": "bm_3174fa2e33",
-     "category": "sync",
-     "topic": "drive",
-     "title": "Resync the Google Drive SECOND BRAIN/ layer",
-     "why": "last stamp 2026-11-23, 30 days old, cadence 7 d",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.9,
-     "plan": [
-      "Run the layer's own sync (weekly Sunday 2:45 PM PT task rewrites changed Docs)",
-      "bin/brain layers --write; confirm 'even: yes'"
-     ],
-     "source": "layers",
-     "weight": 1.0,
-     "score": 2.7,
-     "value": "high",
-     "rank": 4,
-     "coa": "risk"
-    },
-    {
-     "id": "bm_20cb0bfee2",
-     "category": "sync",
-     "topic": "notebooklm",
-     "title": "Resync the NotebookLM notebooks layer",
-     "why": "last stamp 2026-11-23, 30 days old, cadence 7 d",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.9,
-     "plan": [
-      "Run the layer's own sync (Google auto-syncs Drive Docs after the weekly rewrite)",
-      "bin/brain layers --write; confirm 'even: yes'"
-     ],
-     "source": "layers",
-     "weight": 1.0,
-     "score": 2.7,
-     "value": "high",
-     "rank": 5,
-     "coa": "risk"
     },
     {
      "id": "bm_89dd8bb9b4",
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 30 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 31 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -581,7 +557,52 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 6,
+     "rank": 2,
+     "coa": "risk"
+    },
+    {
+     "id": "bm_d3f5a66429",
+     "category": "ops",
+     "topic": "",
+     "title": "Wake the Mac runner and paste connect-all",
+     "why": "cosBrief needsSteven p1: runner silent since 2026-12-18",
+     "owner": "Derek",
+     "executor": "steven",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.9,
+     "plan": [
+      "Wake the Mac",
+      "Run connect-all and paste the REPORT"
+     ],
+     "source": "deck cosBrief",
+     "weight": 1.0,
+     "score": 2.7,
+     "value": "high",
+     "rank": 3,
+     "coa": "risk"
+    },
+    {
+     "id": "bm_5f86c473c1",
+     "category": "brain",
+     "topic": "",
+     "title": "Harness engineering: Repair 10 cloud routine(s) whose last run failed",
+     "why": "failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck \u2014 Elite Affluent Tracker weekly refresh; Command Deck \u2014 Next Big Moves weekly review (weekly review 2026-12-20, lens score 49/100)",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 2,
+     "confidence": 0.8,
+     "plan": [
+      "read each routine's last run (list_triggers)",
+      "fix the prompt's broken step or retire the routine",
+      "record it in docs/inventory/cloud-routines.md"
+     ],
+     "source": "weekly:harness",
+     "weight": 1.0,
+     "score": 1.2,
+     "value": "medium",
+     "rank": 4,
      "coa": "risk"
     }
    ]
@@ -660,22 +681,21 @@
      "rank": 3
     },
     {
-     "id": "bm_43bb204f56",
+     "id": "bm_1362027bc5",
      "category": "marketing",
      "topic": "presence",
      "title": "Claim the profiles Sofia listed",
-     "why": "presenceAudit score is 0 (below 0.2)",
+     "why": "presenceAudit score 0 (2026-12-01)",
      "owner": "Sofia",
      "executor": "steven",
      "impact": 4,
      "effort": 2,
      "confidence": 0.8,
      "plan": [
-      "Open the presence audit card",
-      "Claim each listed profile",
-      "Sofia fills the bios"
+      "Open the audit list",
+      "Claim each profile"
      ],
-     "source": "presenceAudit",
+     "source": "deck presenceAudit",
      "coa": "opportunity",
      "weight": 1.0,
      "score": 1.6,
@@ -701,11 +721,11 @@
    "ref": "bm_c0311e2e58"
   },
   {
-   "q": "What should I do about: Check the Mac runner: no report since 12/18 03:12 UTC (~2.5 days); run connect-all.sh?",
-   "a": "The Mac came back on 12/17\u201312/18 (47 of 61 tasks ok) but has not reported since; cosBrief, ISA line and lead checks are frozen at 12/18; 10 Mac tasks show error/refused.",
-   "action": "Wake the Mac, open Terminal in the Repo folder",
+   "q": "What should I do about: Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)?",
+   "a": "both are daily docs and are 6 days old.",
+   "action": "Wake the Mac runner",
    "coa": "risk",
-   "ref": "bm_198db6df26"
+   "ref": "bm_4c5284ac9c"
   },
   {
    "q": "What should I do about: Drips and texts?",
@@ -724,23 +744,23 @@
   },
   {
    "q": "What runs every morning, and when?",
-   "a": "Steven, 2026-10-23: \"ensure command deck, isa portal and 6d brain are updated daily.\" Every row below is a cloud routine on his Claude subscription (ids in cloud-routines-2026-10.md) unless marked Mac. Times are Pacific.",
+   "a": "Steven, 2026-10-23: \"ensure command deck, isa portal and 6d brain are updated daily.\" Every row below is a cloud routine on his Claude subscription (ids in cloud-routines-2026-10.md) unless marked Mac. Times are Pacific;",
    "action": "Open docs/inventory/daily-updates.md \u00a7 Daily updates \u2014 what refreshes the three dashboards, and when (2026-10-23)",
    "coa": "question",
    "ref": "docs/inventory/daily-updates.md",
-   "confidence": 0.71
+   "confidence": 0.7
   },
   {
    "q": "Which connections are not connected yet?",
-   "a": "Supersedes the sections above for the rows it names. Everything here is one paste on the Mac: cd ~/Repo && bash scripts/fix-mine.sh.",
+   "a": "Supersedes the sections above for the rows it names. Everything here is one paste on the Mac: cd ~/Repo && bash scripts/fix-mine.sh. 1. Laya (first hop, zero tokens). Confident \u2192 straight to the lane. Below its own threshold \u2192 ESCALATE to Vanessa. Laya never decides a licensed matter. Status:",
    "action": "Open integrations/CONNECTIONS.md \u00a7 Connection status \u2014 Vanessa everywhere, 2026-10-23 21:30 UTC (Steven: \"connect Jarvis with Vanessa replacing it with her voice and persona, and Laya, Orca and all my AI team to Orca, and connect these with my 6D 2nd brain\")",
    "coa": "question",
    "ref": "integrations/CONNECTIONS.md",
-   "confidence": 0.76
+   "confidence": 0.74
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-23: bench 44/46, routes 23/23, 20 stale pages, 23 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2026-12-24: bench 70/70, routes 23/23, 77 stale pages, 0 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
