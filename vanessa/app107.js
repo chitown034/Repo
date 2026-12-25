@@ -73,7 +73,7 @@ const LX_SRC={
  cltv2:["Maximum CLTV for a HELOC / fixed second","Lender guidelines — editable","p"],
  helocApr:["HELOC rate is variable (index + margin); open-end APR excludes most fees","Lender disclosure — compare rates and fees separately","p"]
 };
-function lxSources(keys,extra=""){const L=keys.map(k=>LX_SRC[k]).filter(Boolean);return`<details class="lx-src" open><summary>Sources &amp; rule check (${L.length})</summary><ul>${L.map(([t,c,s])=>`<li>${esc(t)} — <i>${esc(c)}</i><span class="lx-st ${s}">${s==="v"?"checked 2026-12-20":"⚑ placeholder — set from guide/AE"}</span></li>`).join("")}</ul><div class="sm mut">${extra?esc(extra)+" ":""}Verify against the current guide/AE before quoting. Rates are illustrative, not a quote. No compensation is shown or used to rank options.</div></details>`}
+function lxSources(keys,extra=""){const L=keys.map(k=>LX_SRC[k]).filter(Boolean);return`<details class="lx-src" open><summary>Sources &amp; rule check (${L.length})</summary><ul>${L.map(([t,c,s,dt])=>`<li>${esc(t)} — <i>${esc(c)}</i><span class="lx-st ${s}">${s==="v"?"checked "+(dt||"2026-12-20"):"⚑ placeholder — set from guide/AE"}</span></li>`).join("")}</ul><div class="sm mut">${extra?esc(extra)+" ":""}Verify against the current guide/AE before quoting. Rates are illustrative, not a quote. No compensation is shown or used to rank options.</div></details>`}
 /* flagged editable placeholder input */
 const lxPH=(k,label,v,o={})=>advF(k,"⚑ "+label,v,o).replace('<label class="adv-f"','<label class="adv-f lx-ph" title="Editable placeholder — not verified; set it from the current guide, rate sheet or AE"');
 /* groups */

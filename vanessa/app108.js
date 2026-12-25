@@ -19,7 +19,7 @@ Object.assign(LX_SRC,{
  schC:["Schedule C cash flow: add back depreciation, depletion, business use of home, amortization/casualty loss; deduct the meals exclusion","Fannie Mae Selling Guide B3-3.6-03; Form 1084","v"],
  k1:["1065/1120S cash flow: K-1 ordinary income + W-2 wages from the business + depreciation, depletion, amortization − notes payable < 1 yr − non-deductible expenses; business-income use needs distribution history or liquidity","Fannie Mae Form 1084 / B3-3.2-01 (as understood — confirm current Form 1084)","p"],
  trend:["Declining self-employed income: use the lower recent year (or decline) and document stability","Fannie Mae B3-3.2-01 (as understood)","p"],
- rent75:["Rental income from leases / Form 1007 / 1025: 75% of gross rent (25% vacancy and expense factor), less the full PITIA","Fannie Mae Selling Guide B3-3.1-08","v"],
+ rent75:["Rental income from leases / Form 1007 / 1025: 75% of gross rent (25% vacancy and expense factor), less the full PITIA","Fannie Mae Selling Guide B3-3.8-01 to -04 (09/02/2026)","v","2026-12-25"],
  schE:["Schedule E method: rents − total expenses + depreciation, mortgage interest, taxes, insurance, HOA, amortization/casualty; ÷ months in service; less PITIA","Fannie Mae B3-3.1-08 / Form 1038 (as understood)","p"],
  bankStmt:["Bank-statement programs (non-QM): expense factor, 12 vs 24 months, ownership and transfer exclusions","Lender non-QM matrix — editable","p"],
  dscrMin:["DSCR minimum, rent source (lease vs 1007), max LTV and reserves","Non-QM lender matrix — editable (DSCR is not an agency program)","p"],
