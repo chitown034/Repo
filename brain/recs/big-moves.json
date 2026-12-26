@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25T14:06:23Z",
- "date": "2026-12-25",
+ "generated": "2026-12-26T14:06:32Z",
+ "date": "2026-12-26",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -112,7 +112,7 @@
    "category": "ops",
    "topic": "",
    "title": "Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)",
-   "why": "both are daily docs and are 7 days old",
+   "why": "both are daily docs and are 8 days old",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -134,7 +134,7 @@
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 32 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 33 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -155,7 +155,7 @@
    "category": "ops",
    "topic": "",
    "title": "Check the NMLS CE record and file the CA renewal by 12/31",
-   "why": "cosBrief needsSteven p1: vendor-reported last CE date is today, 12/25 (unconfirmed); the renewal window closes 12/31",
+   "why": "cosBrief needsSteven p1: vendor-reported last CE date was 12/25 (unconfirmed); the renewal window closes 12/31",
    "owner": "Alexandra",
    "executor": "steven",
    "impact": 3,
@@ -350,7 +350,7 @@
      "category": "ops",
      "topic": "",
      "title": "Check the NMLS CE record and file the CA renewal by 12/31",
-     "why": "cosBrief needsSteven p1: vendor-reported last CE date is today, 12/25 (unconfirmed); the renewal window closes 12/31",
+     "why": "cosBrief needsSteven p1: vendor-reported last CE date was 12/25 (unconfirmed); the renewal window closes 12/31",
      "owner": "Alexandra",
      "executor": "steven",
      "impact": 3,
@@ -521,7 +521,7 @@
      "category": "ops",
      "topic": "",
      "title": "Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)",
-     "why": "both are daily docs and are 7 days old",
+     "why": "both are daily docs and are 8 days old",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -543,7 +543,7 @@
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 32 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 33 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -583,27 +583,26 @@
      "coa": "risk"
     },
     {
-     "id": "bm_5f86c473c1",
-     "category": "brain",
-     "topic": "",
-     "title": "Harness engineering: Repair 10 cloud routine(s) whose last run failed",
-     "why": "failing: Books Reconciliation Reminder; Command Deck & ISA Portal Weekly Loop Engineering QA; Command Deck \u2014 Elite Affluent Tracker weekly refresh; Command Deck \u2014 Next Big Moves weekly review (weekly review 2026-12-24, lens score 59/100)",
+     "id": "bm_c3eb896180",
+     "category": "ops",
+     "topic": "drive",
+     "title": "Repair the health sync",
+     "why": "healthDriveSync status no-new-export: no new phone export file has reached Drive since 2026-12-24",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
-     "effort": 2,
+     "effort": 1,
      "confidence": 0.8,
      "plan": [
-      "read each routine's last run (list_triggers)",
-      "fix the prompt's broken step or retire the routine",
-      "record it in docs/inventory/cloud-routines.md"
+      "Check Drive for a new export file at the next daily sync",
+      "If none, Steven opens Health Auto Export on the iPhone and runs the export once"
      ],
-     "source": "weekly:harness",
+     "source": "deck healthDriveSync",
+     "coa": "risk",
      "weight": 1.0,
-     "score": 1.2,
-     "value": "medium",
-     "rank": 4,
-     "coa": "risk"
+     "score": 2.4,
+     "value": "high",
+     "rank": 4
     }
    ]
   },
@@ -722,7 +721,7 @@
   },
   {
    "q": "What should I do about: Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)?",
-   "a": "both are daily docs and are 7 days old.",
+   "a": "both are daily docs and are 8 days old.",
    "action": "Wake the Mac runner",
    "coa": "risk",
    "ref": "bm_4c5284ac9c"
@@ -760,7 +759,7 @@
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-25: bench 72/72, routes 23/23, 77 stale pages, 0 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2026-12-26: bench 72/72, routes 23/23, 77 stale pages, 0 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
