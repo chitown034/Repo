@@ -54,6 +54,8 @@ page and all eleven venture pages gained an AI & agents panel. Also adds the Atl
 Today's Briefing, and refreshed rates, loan limits, home sales, VA pay, defense bill and tax status throughout.
 The live runner needs the page open on claude.ai; each step uses one Claude request.
 
+Round 18 (as of Dec 26, 2026): Library page with 102 searchable documents (62 written SOPs covering every SOP named in the venture plans, plus call scripts, job scorecards, agendas, checklists and prompts); an operating pack on every venture page (offers, objections, partners, milestones, mistakes) and a 12-month model on eight of them; 13-week cash forecast (Finance); on-device notice reader (GovCon Radar); idea stress test (New Ventures); loan offer comparison (Funding); grant budget and logic model builder (Grants); venture ranking (Ventures, Roadmap); measure library (Scorecard); 14 more calculators, 10 workflows, 12 message templates, 8 agent loops and 33 glossary terms; 2027 payroll numbers, January funding windows and event dates (Briefing). New tool state lives in `S.dx`. VA pay, METR and Freddie Mac figures were rechecked on the official pages; event and private grant dates come from third-party listings and are labeled that way.
+
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,
 incentive negotiation terms, workforce grants, tax credit stack, 12-month scale sequence), Programs Max
