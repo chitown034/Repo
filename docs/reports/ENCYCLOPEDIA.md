@@ -1,6 +1,6 @@
 # Encyclopedia of the second brain
 
-Generated 2026-12-25 by `bin/brain encyclopedia` from `brain/index.json` — 801 pages, 958 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
+Generated 2026-12-26 by `bin/brain encyclopedia` from `brain/index.json` — 801 pages, 959 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
 
 Jump: [#](#other) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
@@ -413,7 +413,7 @@ See also: `docs/ROUTINE-SCHEDULE-FIX.md`, `routines/cloud-routine-repairs.md`
 Owner: Sofia (CMO) · read by the hook-writer agent.  
 `context/banned-words.md` · Who & why · newest date stamp 2026-12-24  
 Sections: Sounds AI-written; Advertising red flags (never, any topic); Steven's own (add below); Freshness check  
-See also: `docs/NEEDS-STEVEN.md`, `memory/fieldy-meetings.md`, `wiki/ai-team/five-agents.md`
+See also: `docs/NEEDS-STEVEN.md`, `wiki/ai-team/five-agents.md`, `wiki/dashboard-ops/db-docs.md`
 
 ### Behavioral Nudge Engine
 Opus 5.5 · Innovation squad · Behavioral psychology specialist that adapts software interaction cadences and styles to maximize user motivation and success.  
@@ -624,9 +624,9 @@ Not ingested yet (2026-10-23). This file is written by bin/brain ingest claude-e
 `memory/claude-chats.md` · Memory · newest date stamp 2026-10-23  
 See also: `integrations/APIS.md`, `integrations/pivo/README.md`, `wiki/real-estate-playbooks/showing-operations.md`
 
-### Claude Code sessions — ledger (generated 2026-12-24; newest first)
+### Claude Code sessions — ledger (generated 2026-12-25; newest first)
 Every Claude Code session on Steven's account: title, when, status.  
-`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-12-24  
+`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-12-25  
 Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `memory.md`  
 See also: `docs/inventory/cloud-routines.md`
 
@@ -1503,11 +1503,10 @@ Derek · [ok] connected; no recordings since 2026-10-30
 See also: `integrations/CONNECTIONS.md`
 
 ### Fieldy meetings — digest (written daily by the "Fieldy → brain" task)
-Last checked: 2026-12-24  
-`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-12-24  
+Last checked: 2026-12-25  
+`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-12-25  
 Sections: 2026-10-31  
-Linked from: `context/banned-words.md`  
-See also: `integrations/APIS.md`, `routines/fub-removal-2026-09-24.md`
+See also: `integrations/APIS.md`, `routines/fub-removal-2026-09-24.md`, `wiki/mortgage-programs/loan-task-agents.md`
 
 ### Fieldy · Gmail · Google Calendar · Google Drive · Notion · Slack · Zoom · WhisperAI · Inkb
 Vanessa · [ok] the connector set every cloud routine and the Command Deck page can call · connected (see integrations/CONNECTIONS.md)  
@@ -2145,7 +2144,7 @@ See also: `integrations/ticor/README.md`
 Written 2026-10-11. Three agent skills that prepare loan and real-estate work for Steven.  
 `wiki/mortgage-programs/loan-task-agents.md` · Mortgage wiki · newest date stamp 2026-10-11  
 Sections: Tax assessor agent; Loan pricing prep agent; The rules; See also  
-Linked from: `integrations/skill-packs/README.md`, `wiki/ai-team/capability-matrix.md`, `wiki/mortgage-programs/refi-review-prep.md`, `wiki/real-estate-playbooks/benefits-how-to-apply.md`  
+Linked from: `integrations/skill-packs/README.md`, `memory/fieldy-meetings.md`, `wiki/ai-team/capability-matrix.md`, `wiki/mortgage-programs/refi-review-prep.md`, `wiki/real-estate-playbooks/benefits-how-to-apply.md`  
 See also: `integrations/loan-stack/README.md`, `wiki/mortgage-programs/va-eligibility.md`
 
 ### loan-pricing-agent
@@ -4313,7 +4312,7 @@ See also: `wiki/dashboard-ops/task-catalog.md`
 What each state doc means and who writes it.  
 `wiki/dashboard-ops/db-docs.md` · Dashboard ops · newest date stamp 2026-11-11  
 Sections: liveFeeds on both pages (2026-10-05); Docs this round's reading actually surfaced, with what each one is (2026-09-28); Push-button docs — the one queue, the desks and the ISA Portal lists (2026-10-22); Freshness check  
-Linked from: `projects/command-deck.md`, `wiki/ai-team/push-button-system.md`  
+Linked from: `context/banned-words.md`, `projects/command-deck.md`, `wiki/ai-team/push-button-system.md`  
 See also: `docs/AUTOMATION-MAP-2026-10-20.md`
 
 ### WhatsApp (Kapso)
