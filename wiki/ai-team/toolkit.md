@@ -6,7 +6,7 @@ claims it; the status words come from `integrations/CONNECTIONS.md` (connectors)
 
 ## Counts
 
-toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (4 ok, 50 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
+toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
 
 ## Vanessa — Chief of Staff / orchestrator
 
@@ -299,7 +299,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (4 ok, 50 need at
 - `Laya routes, Orca launches the AI team` — *attention*: how to run any agent: see wiki/ai-team/agent-os.md · installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the p
 - `6D Brain shows all of it` — *attention*: the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it
 - `Command Deck chat box` — *attention*: works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13
-- `Cloud stand-in` — *attention*: Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud
+- `Cloud stand-in` — *ok*: healthy: Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud
 - `Night-time answer latency` — *attention*: up to 60 minutes until the Mac window is widened, then 10 minutes
 - `AnyDesk` — *attention*: install scripted (connect-all 6d)
 - `MyFitnessPal · Strava · BodyPark` — *attention*: all three flow through Apple Health → Health Auto Export → the cloud Health daily sync (Strava also by connector)

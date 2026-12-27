@@ -15,7 +15,7 @@ an approved item whose executor is Vanessa is queued and run by the 6:25 AM dail
 | 7 | 2.7 | high | Derek | vanessa | Resync the Notion Second Brain DB layer | last stamp 2026-11-23, 34 days old, cadence 7 d | Run the layer's own sync (brain-learn-daily rows; export mirrored to Drive; directory page refreshed by the weekly sync) → bin/brain layers --write; confirm 'even: yes' |
 | 8 | 2.7 | high | Alexandra | steven | Check the NMLS CE record and file the CA renewal by 12/31 | cosBrief needsSteven p1: vendor-reported last CE date was 12/25 (unconfirmed); the renewal window closes 12/31 | Open the NMLS education record → Finish CE if not posted → File the renewal |
 | 9 | 2.4 | high | Derek | vanessa | Connect 6D Brain shows all of it | the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it | Owner Derek confirms the route in the register (integrations/CONNECTIONS.md) → — → Vanessa re-checks the status on the next connect report and closes the item |
-| 10 | 2.4 | high | Derek | vanessa | Connect Cloud stand-in | Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud | Owner Derek confirms the route in the register (integrations/CONNECTIONS.md) → none → Vanessa re-checks the status on the next connect report and closes the item |
+| 10 | 2.4 | high | Derek | vanessa | Connect Command Deck chat box | works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13 | Owner Derek confirms the route in the register (integrations/CONNECTIONS.md) → nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread → Vanessa re-checks the status on the next connect report and closes the item |
 
 ## Four courses of action (4 each)
 
@@ -29,7 +29,7 @@ _the moves that bring money, clients or connections in — approve and Vanessa r
 - **Arive** (high value, score 3.012, steven) — Settings → Integrations → Generate (Client ID, Secret, API Key; Pro plan); paste 1 asks for them (step 7e). `integrations/arive/README.md`.. First step: Settings → Integrations → Generate (Client ID, Secret, API Key; Pro plan); paste 1 asks for them (step 7e). `integrations/arive/README.md`.
 - **Check the NMLS CE record and file the CA renewal by 12/31** (high value, score 2.7, steven) — cosBrief needsSteven p1: vendor-reported last CE date was 12/25 (unconfirmed); the renewal window closes 12/31. First step: Open the NMLS education record
 - **Connect 6D Brain shows all of it** (high value, score 2.4, vanessa) — the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it. First step: Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)
-- **Connect Cloud stand-in** (high value, score 2.4, vanessa) — Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud. First step: Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)
+- **Connect Command Deck chat box** (high value, score 2.4, vanessa) — works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13. First step: Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)
 
 ### Self-improvement (loop engineering)
 _what the brain, the loops and the team change in themselves to get better_
@@ -69,4 +69,4 @@ _marketing, presence and new capabilities worth a move_
 - **Where is the morning brief and why did it not arrive?** Steven, 2026-10-23: "vanessa did not send morning brief today with voice imessage fix this." Found: on 2026-10-23 the cloud brief was written (morningBrief v1), the push went, this task ran at 06:53 PT and reported ok, voice-reply-render rendered — and nothing reached his phone, because Vanessa's shared iMessage line… → Open integrations/mac-task-specs.md § 8c. vanessa-morning-brief-text — AMENDMENT: when iMessage is not linked, the brief goes by e-mail with the voice note attached (2026-10-23)
 
 Category weights: brain 1.00, compliance 1.00, connect 1.00, marketing 1.00, money 1.00, opportunity 1.21, ops 1.00, revenue 1.00, steven 1.77, sync 1.00
-Generated 2026-12-27T14:06:18Z.
+Generated 2026-12-27T14:07:02Z.

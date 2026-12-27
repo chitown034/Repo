@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:06:18Z",
+ "generated": "2026-12-27T14:07:02Z",
  "date": "2026-12-27",
  "items": [
   {
@@ -195,11 +195,11 @@
    "rank": 9
   },
   {
-   "id": "bm_8c6261ccaf",
+   "id": "bm_da69253e89",
    "category": "connect",
-   "topic": "drive",
-   "title": "Connect Cloud stand-in",
-   "why": "Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud",
+   "topic": "",
+   "title": "Connect Command Deck chat box",
+   "why": "works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -207,7 +207,7 @@
    "confidence": 0.8,
    "plan": [
     "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
-    "none",
+    "nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread",
     "Vanessa re-checks the status on the next connect report and closes the item"
    ],
    "source": "toolkit:connector",
@@ -392,11 +392,11 @@
      "coa": "big-move"
     },
     {
-     "id": "bm_8c6261ccaf",
+     "id": "bm_da69253e89",
      "category": "connect",
-     "topic": "drive",
-     "title": "Connect Cloud stand-in",
-     "why": "Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud",
+     "topic": "",
+     "title": "Connect Command Deck chat box",
+     "why": "works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -404,7 +404,7 @@
      "confidence": 0.8,
      "plan": [
       "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
-      "none",
+      "nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread",
       "Vanessa re-checks the status on the next connect report and closes the item"
      ],
      "source": "toolkit:connector",
