@@ -6,7 +6,7 @@ claims it; the status words come from `integrations/CONNECTIONS.md` (connectors)
 
 ## Counts
 
-toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
+toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (4 ok, 50 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
 
 ## Vanessa — Chief of Staff / orchestrator
 
@@ -31,7 +31,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `Kapso WhatsApp` — *pending*: number connected; deck doc last synced 2026-10-31 23:55 UTC; Pabbly triggers wait on the Kapso webhook paste; Mac sign-in and Keychain keys pending
 - `Jarvis = Vanessa` — *attention*: scripted (engine, recorded voice, persona, brain in memory) in fix-mine 3b + connect-all 6a/6b
 - `Jarvis knows the Second Brain` — *attention*: ready — the same script indexes the brain's pages (no client pages, no meeting digests, no findings) into Jarvis memory; the 6D layers row shows "speaks as Vanessa" + the page count once run
-- `WhatsApp (Kapso)` — *pending*: unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending
+- `WhatsApp (Kapso)` — *pending*: deck document unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending
 - `Discord #vanessa` — *attention*: bot token prompt in the paste; bot not yet created
 - `Vanessa's voice note after each text` — *attention*: not yet delivering — voiceReplyQueue held only the Sep 12 test item until the cloud sweep queued the first real one (00:28 UTC); the Mac's voice-reply-render runs ok every 10 min but needs the Inkbox 
 - `SkySlope` — *attention*: four keys prompt in the paste + GET /api/users/me proof
@@ -135,7 +135,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `trader-tax`: >-
 
 **Connectors**
-- `claude.ai connectors` — *ok*: connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy (listed connected again 12/20 after refusing its sign-in 12/15–12/19), TidyCal, Strava, Co
+- `claude.ai connectors` — *reconnect*: listed connected: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Candid, Zoom, Pabbly, WhisperAI, You.com, Context7, Co
 
 **MCP servers**
 - `Composio (cloud)` — *attention*: Zoho CRM, Google Docs, GitHub tool calls through Composio · connected — Zoho 403 until the API box is ticked (Developer Permissions → API access)
@@ -190,7 +190,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `zoho-crm-sync`: Sync Zoho CRM — Steven's system of record for the mortgage pipeline — into the Command Deck through Composio: writes zohoSync (connection health), zohoLeads (14-stage kanban) and zohoDeals. Self-tests first and reports t
 
 **Connectors**
-- `Zoho CRM API` — *attention*: connector answers, but the Lofty session still waits on the Zoho API grant (Developer Permissions → API access)
+- `Zoho CRM API` — *attention*: connector listed connected; the Zoho API grant for the Lofty session (Developer Permissions → API access) was not re-tested today
 - `homes.com · ShowingTime · Showami` — *attention*: wrappers installed; sign-ins (MFA) in the agent Chrome are Steven's
 - `Lofty` — *attention*: two paths on Mac 1 (2026-10-23 13:05 PT): the old local bridge is the MCP named lofty (stdio, ~/Applications/lofty-bridge/mcp-server.js, connected — the runner tasks use its mcp__lofty__* tools; it re
 - `ShowingTime · Showami · homes.com` — *attention*: read-only CLI-Anything wrappers scripted (connect-all 7d)
@@ -293,18 +293,18 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `Ticor Title property search` — *attention*: no API (integrations/ticor/README.md); county records already feed the deck
 - `OpenFlowKit MCP + skill · pr-lens skill · archify skill (the four repos, 2026-10-23)` — *pending*: installed in the repo (skills) / pending on the Macs (MCP by connect-all 6g, archify by install-mac.sh); integrations/skill-packs/REGISTRY-2026-10-23.md
 - `AI-search presence (AEO/GEO/SEO)` — *attention*: planned — playbook written (wiki/real-estate-playbooks/ai-search-visibility.md); monthly presence audit task live (1st, 7:10 AM PT)
-- `Mac runner` — *attention*: back: last report 2026-12-18 03:12 UTC (~2 days); logged in. Last-run errors: brain-deck-sync, nightly-self-test (12/17); refused: brain-learn-daily, fabric-deck-sync, feeds-weekly, r4-quantvue-sync (
+- `Mac runner` — *silent*: silent ~9 days: last report 2026-12-18 03:12 UTC. The errors and refusals listed on 2026-12-20 are still the latest known
 - `AnyDesk (Mac 1)` — *attention*: installed; ID 1514099895; Screen Recording + Accessibility + unattended password are Steven's
 - `Pabbly ↔ Kapso webhooks, six workflows` — *attention*: Kapso login proven; webhook URLs and the six workflows are clicks at connect.pabbly.com
 - `Laya routes, Orca launches the AI team` — *attention*: how to run any agent: see wiki/ai-team/agent-os.md · installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the p
 - `6D Brain shows all of it` — *attention*: the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it
 - `Command Deck chat box` — *attention*: works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13
-- `Cloud stand-in` — *attention*: Apple Health (Drive export, current to 2026-12-19), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud; the weather + calendar fallback task still waits on Stev
+- `Cloud stand-in` — *attention*: Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud
 - `Night-time answer latency` — *attention*: up to 60 minutes until the Mac window is widened, then 10 minutes
 - `AnyDesk` — *attention*: install scripted (connect-all 6d)
 - `MyFitnessPal · Strava · BodyPark` — *attention*: all three flow through Apple Health → Health Auto Export → the cloud Health daily sync (Strava also by connector)
 - `Pabbly Connect` — *attention*: workflows written (integrations/pabbly/WORKFLOWS.md); built in Pabbly's editor, not by a script
-- `Strava` — *ok*: connected; newest activity 2026-09-12
+- `Strava` — *ok*: connected; newest activity 2026-09-12 (as of the 2026-12-26 sync)
 
 **MCP servers**
 - `playwright` — *ok*: browser automation for sites with no API · installed
