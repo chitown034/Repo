@@ -1,6 +1,6 @@
 # Integrations: connections register, Pabbly workflows, per-integration READMEs
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `12-integrations`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `12-integrations`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -594,7 +594,7 @@ Supersedes the sections above for the rows it names. Everything here is one past
 |---|---|---|---|
 | Jarvis speaks and thinks as Vanessa | ready — `integrations/jarvis/vanessa-persona.sh --apply` writes her SOUL/MEMORY/USER persona into OpenJarvis and sets `persona_name = "vanessa"`; her recorded voice via `jarvis-setup.sh --apply`; not yet run on Mac 1 | `bash scripts/fix-mine.sh` (step 3b) | Steven (paste) |
 | Jarvis knows the Second Brain | ready — the same script indexes the brain's pages (no client pages, no meeting digests, no findings) into Jarvis memory; the 6D layers row shows "speaks as Vanessa" + the page count once run | same paste | Steven (paste) |
-| Laya routes, Orca launches the AI team | installed on Mac 1 (connect report #3); `connect-orca-laya.sh --apply` + `agent-os/install-mac.sh --apply` re-run by the paste; `brain os check` is the proof | same paste; phone pairing in Orca is Steven's | Steven |
+| Laya routes, Orca launches the AI team | how to run any agent: see `wiki/ai-team/agent-os.md` · installed on Mac 1 (connect report #3); `connect-orca-laya.sh --apply` + `agent-os/install-mac.sh --apply` re-run by the paste; `brain os check` is the proof | same paste; phone pairing in Orca is Steven's | Steven |
 | 6D Brain shows all of it | the layers panel reads `brain/state/jarvis-status.json` (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it | — | Vanessa |
 
 ## Connection status — communication channels, 2026-10-23 23:50 UTC (Steven: "I texted Vanessa on iMessage and on Kapso WhatsApp with no response; fix all communication to include Discord and chat box")
@@ -747,6 +747,19 @@ Read from ListConnectors and the Command Deck documents (runnerStatus, whatsappK
 | WhatsApp (Kapso) | unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
 | Strava | connected; newest activity 2026-09-12 | phone toggle: Apple Health / Fitbod → Strava | Steven |
 
+## Connection status — checked live, 2026-12-27 11:33 UTC (weekly re-check by the 6D daily rebuild)
+
+Read from ListConnectors and the Command Deck documents (runnerStatus, whatsappKapso). No keys, no numbers. **Changes since 2026-12-20: Candid is connected again; the Mac runner has gone silent** (no report since 2026-12-18 03:12 UTC).
+
+| Connection | Status today | Fix | Who |
+|---|---|---|---|
+| Mac runner | silent ~9 days: last report 2026-12-18 03:12 UTC. The errors and refusals listed on 2026-12-20 are still the latest known | wake the Mac, run connect-all and paste the REPORT; then fix the failing specs in integrations/mac-task-specs.md | Steven / Derek |
+| Cloud stand-in | healthy: Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud | none | — |
+| claude.ai connectors | listed connected: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Candid, Zoom, Pabbly, WhisperAI, You.com, Context7, Colaboratory, AccuWeather, Spiral, Hooked Avatar, Eromify, Vanguard Advisor Tools and the authless travel/shopping tools. Needs reconnect: Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb, Distribb. Not connected: Higgsfield | claude.ai Settings → Connectors → Turo → Reconnect; Lofty → finish Connect (sign-in) | Steven |
+| Zoho CRM API | connector listed connected; the Zoho API grant for the Lofty session (Developer Permissions → API access) was not re-tested today | grant in Zoho Setup if still open | Steven |
+| WhatsApp (Kapso) | deck document unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
+| Strava | connected; newest activity 2026-09-12 (as of the 2026-12-26 sync) | phone toggle: Apple Health / Fitbod → Strava | Steven |
+
 
 ---
 
@@ -780,7 +793,7 @@ running on Opus 5.5. The full list, squad by squad, is `wiki/ai-team/agency-team
 | Innovation | Elon | 5 | 0 | 44 |
 | **Total** | | **122** | **39** | **122** |
 
-- **Active (122)**: installed on the Mac as `agency-<slug>` subagents. Vanessa (or any session) calls them by name.
+- **Active (122)**: installed on the Mac by `install.sh` as `agency-<slug>` subagents (no Mac run is recorded yet). Vanessa (or any session) calls them by name.
 - **Already covered (39)**: a seat already does this job (for example The Agency's Chief Financial Officer is Marcus,
   its Code Reviewer is `code-reviewer`, its Real Estate Buyer & Seller is `buyers-agent-elite`, its Legal Document
   Review is Alexandra). Not installed, so
@@ -817,6 +830,10 @@ roughly 6k tokens per session. `--all` roughly doubles that. `uninstall` takes t
 - `bin/brain agency`: roster and page current; 8 unit tests in `brain/tests/test_agency.py`.
 - **Not verified (Mac only):** Claude Code on the Mac loading the files and Vanessa dispatching one of them.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `bin/brain agency` (283 → 122 active, 39 covered, 122 parked; roster + page current) and `roster.json` (every squad count in the table matches)._
+
 
 ---
 
@@ -825,10 +842,11 @@ roughly 6k tokens per session. `--all` roughly doubles that. `uninstall` takes t
 
 # Agent OS — turn it on for Mac 1, Mac 2 and the Alienware
 
-Every roster agent (172) reachable through **Laya** (lane), **Jarvis** (recall) and **Orca** (launch), run as one
-operating system the way the org chart describes. Design and commands: `wiki/ai-team/agent-os.md`.
-Built 2026-10-12 in the cloud sandbox. **Not yet run on any of your computers** — these installers are read-only by
-default and were tested here only against a throwaway home folder.
+Every roster agent (185 in `integrations/agent-os/agents.json`) reachable through **Laya** (lane), **Jarvis** (recall)
+and **Orca** (launch), run as one operating system the way the org chart describes. Design and commands:
+`wiki/ai-team/agent-os.md`. Built 2026-10-12 in the cloud sandbox. **Run on Mac 1 and Mac 2** (Agent OS done on both,
+`integrations/CONNECTIONS.md` 2026-10-23); **not yet on the Alienware** (`alienware-setup.ps1` never run). The
+installers are read-only by default.
 
 ## On each Mac (do this on Mac 1, then on Mac 2)
 
@@ -865,6 +883,10 @@ two pairing commands. Pairing itself is yours: the link is a secret you paste on
 Install, log in, pair or spend; send anything to a client; decide a licensed matter; edit a live prompt or task.
 The Windows script was only syntax-checked here, never executed on Windows.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: that `brain os check` still passes on Mac 1 and Mac 2 — needs the Macs._
+
 
 ---
 
@@ -873,7 +895,7 @@ The Windows script was only syntax-checked here, never executed on Windows.
 
 # AI Engineering from Scratch — learning curriculum
 
-Installed 2026-11-09 at Steven's request ("install https://github.com/rohitg00/ai-engineering-from-scratch.git").
+Added 2026-11-09 at Steven's request ("install https://github.com/rohitg00/ai-engineering-from-scratch.git").
 It's an open curriculum (MIT) by rohitg00: 542 lessons in 20 phases. It runs from setup and math foundations through
 transformers, RAG and retrieval, agents and MCP servers, evaluation, and Claude certification tracks. Each lesson has an
 explainer, code with tests, a quiz, and a reusable output (skill, prompt, agent or MCP server). It's also on the web at
@@ -893,6 +915,10 @@ That pulls PyTorch, Transformers and friends, several GB, and is only needed to 
 - A lesson's `outputs/` skill or agent is **not** installed automatically. Adopting one is a proposal that goes through
   the code-validation gate like any other code.
 - The Claude certification track (`certifications/claude/`) is the useful starting point for Steven.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the upstream repo (HEAD `354f8e7`, 2026-12-23: still 20 phases, 542 lessons, MIT, `certifications/claude/` present), `install.sh` and `references/index.md`. Whether `install.sh` has run on the Mac is not recorded._
 
 
 ---
@@ -942,6 +968,10 @@ package no longer exports). The Mac run is still to be proven.
 ## On the Command Deck (2026-11-24)
 
 The **Local models — Bonsai and AirLLM** card (Orchestration, above the engineering card) shows both engines: cloud vs Mac install status, the proof facts, the Mac install paste and the PII rule. It reads the deck doc `state/localModels`; update that doc (not the page) when the Mac install lands or the fail-closed test passes (`piiRoute`).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Mac install and the PII fail-closed proof — needs the Mac. Newest record, the deck doc `state/localModels`: AirLLM Mac status **pending**, `piiRoute` false; the cloud install lived in a scratch space that is reclaimed with the machine._
 
 
 ---
@@ -1162,6 +1192,10 @@ setup script (`integrations/alienware/`) prints these clicks but never sets the 
 `{"kind":"anydeskLinks","generatedAt":"...","devices":[{"label":"Mac 1","id":"000 000 000","link":"anydesk:000000000"}]}`.
 An AnyDesk ID is not a secret on its own, but anyone who knows it can *ask* to connect, so keep the real list private.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: AnyDesk's URI/command-line behaviour, iPad/Android control rules and licence terms (needs a live check of AnyDesk's docs), and the per-device state — installed on Mac 1 and Mac 2 with permissions + unattended password still Steven's; not started on the Alienware, tablet and phone (`integrations/CONNECTIONS.md` round 2) — needs Steven / the devices._
+
 
 ---
 
@@ -1184,7 +1218,7 @@ operations for Hacker News, Goodreads, Google Flights, YouTube, Amazon, Airbnb, 
 | Place | State |
 |---|---|
 | Cloud sandbox | Built and installed from source. A plain-HTTP (tier 1) call returned JSON in 345 ms (a GitHub search smoke test; the bundled sites' hosts are blocked by this sandbox's network). The MCP server listed its four tools, also when started with a bare PATH the way Claude Code starts it. Project tests: 316 pass, 11 fail — all eleven need Chrome's cookie store or a real browser, which the sandbox lacks. |
-| Steven's Mac | **Not installed yet — one command, below.** Nothing here has run on a Mac. |
+| Steven's Mac | **No Mac install reported** — one command, below (also `mac-bootstrap.sh` phase 5). |
 
 ## Steven: one command on the Mac
 
@@ -1211,6 +1245,10 @@ only to teach it new sites.
 
 Owner: Derek (automation). Risk owner: Elena (CISO). Upstream: <https://github.com/goodnight000/api-anything>.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether it is installed on either Mac — needs the Mac. No connect-all REPORT and no Mac toolkit snapshot in the repo lists it; `integrations/CONNECTIONS.md` still says "not yet on the Mac"; `integrations/MCP-SERVERS.md` had called it installed without a Mac report._
+
 
 ---
 
@@ -1235,6 +1273,10 @@ the developer docs. Keep the three values in `~/.config/arive/.env` on the Mac (
 **Plan:** Arive status → Zapier (or a Pabbly custom app built with the Integration Builder once docs are in hand) →
 Zoho stage change → the Zoho workflow sends the approved template (`wiki/real-estate-playbooks/drip-and-text-follow-up.md`).
 A connect-all step is added the day the credentials and the token endpoint are confirmed.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Arive's API/Zapier details (v4.6 gateway, plan gating, developer portal) and whether the three credentials are in `~/.config/arive/.env` — needs a live check against Arive's docs and the Mac. Newest repo record (`integrations/CONNECTIONS.md`, one-paste section): credentials prompt in `setup.sh`, no call made yet._
 
 
 ---
@@ -1309,6 +1351,10 @@ It ends with a self-test (opens a local page, types an address, clicks Search, r
 - `install.sh --dry-run`: every step asks, nothing changes.
 - **Not verified (Mac only):** the real installs, Claude Desktop picking up the config, sign-ins in the agent profile.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `install.sh` (agent-browser 0.43.0, Playwright MCP 0.0.83, skills CLI 1.7.2) and `.claude/skills/` (`agent-browser`, `find-skills`, `web-design-guidelines`, `writing-guidelines` present). The Mac installs stay unverified, as the last section says._
+
 
 ---
 
@@ -1330,7 +1376,7 @@ for this path.
 | Place | State |
 |---|---|
 | Cloud sandbox | Installed and proven with headless Chromium: the command line opened a test page and read it back; the MCP server listed its two tools and ran one `browser_exec` call against a separate profile; telemetry off. When the agent Chrome is not running, browser-use stops with an error — it does not fall back to another browser. |
-| Steven's Mac | **Not installed yet — one command, below.** Nothing here has run on a Mac. |
+| Steven's Mac | **No Mac install reported** — one command, below (also `mac-bootstrap.sh` phase 5). |
 
 ## Steven: one command on the Mac
 
@@ -1369,6 +1415,10 @@ separate paid account (HALT: spends money). Either is your call, after Elena (CI
 
 Owner: Derek (automation). Risk owner: Elena (CISO). Upstream: <https://github.com/browser-use/browser-use>.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether it is installed on either Mac — needs the Mac. No connect-all REPORT and no Mac toolkit snapshot in the repo lists it; `integrations/CONNECTIONS.md` still says "not yet on the Mac"; `integrations/MCP-SERVERS.md` had called it installed without a Mac report._
+
 
 ---
 
@@ -1392,6 +1442,10 @@ watch prices and draft itineraries only. Not verified from the cloud container (
 the first real call happens on the Mac or in claude.ai after Steven connects it.
 
 Source: Gondola's own MCP page and blog (gondola.ai/mcp, gondola.ai/blog/best-travel-mcp-server), read 2026-10-22.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the `gondola` MCP registration on Mac 1 (connect report #3) and Mac 2 (consolidated 2026-10-23) — needs the Macs. The claude.ai custom connector is still not added: Gondola is absent from every connector list in `integrations/CONNECTIONS.md`'s weekly re-checks._
 
 
 ---
@@ -1421,7 +1475,7 @@ copy · `bin/brain doctor`. Every failing row says the one thing to do.
 
 ## Laya
 
-Routing logic is proven (`python3 integrations/tests/test_laya_route.py` → 19 ok) on the stand-in engine.
+Routing logic is proven (`python3 integrations/tests/test_laya_route.py` → 28 ok, 0 failed) on the stand-in engine.
 The real model needs `bash integrations/laya/install.sh` on the Mac (one-time Hugging Face download).
 Until then `laya_route.py` falls back to the stub and says so. `BRAIN_ROUTER=laya` makes `bin/brain recall`
 ask Laya for a path hint; a failure or a wait over 2 s is ignored.
@@ -1455,6 +1509,10 @@ Tests: `bash scripts/tests/test_vanessa_persona.sh`. The voice itself is still `
 Edit a skill, an MCP server, a runner task or a live prompt; log in; read client documents; send anything.
 Those are Steven's approvals, one at a time. Offline tests: `bash integrations/jarvis/jarvis-tests.sh`.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether Jarvis, Laya and the Vanessa persona are installed and passing on Mac 1 / Mac 2 — needs the Mac (`jarvis-setup.sh --verify`). Newest repo record: Mac 1 connect report #3 (2026-10-23) installed and tested the Jarvis engine (Ollama + llama3.1:8b, OpenJarvis index) and Laya; `vanessa-persona.sh` was scripted into the one paste after that and no run of it is recorded; Mac 2's engine is unproven (`integrations/CONNECTIONS.md`). `docs/reports/LAYERS.md` still shows the Jarvis layer **unverified**._
+
 
 ---
 
@@ -1462,6 +1520,13 @@ Those are Steven's approvals, one at a time. Offline tests: `bash integrations/j
 # FILE: integrations/kapso/README.md
 
 # Kapso — WhatsApp for Vanessa, on Orca and the Command Deck (installed 2026-10-13)
+
+> **Status (deck `whatsappKapso`, last synced 2026-10-31, and the runner's own `runnerStatus`):** number …5223
+> connected; Pabbly Kapso app built and tested, waiting on the webhook paste (STEVEN-STEPS step 5); the Mac's Kapso
+> sign-in and Keychain keys still pending. **Neither unattended task below is live:** `kapso-inbox-sync` is not
+> registered on the runner, and `vanessa-whatsapp-inbox` is registered but disabled, has never run, runs `*/10` (not
+> every 5 minutes) and its Mac description still names OpenWA, not Kapso. Until then WhatsApp is answered live in a
+> session ("read my WhatsApp").
 
 **What it is.** Kapso (kapso.ai) is a hosted WhatsApp Business Cloud API: the real Meta API, wrapped with a free
 sandbox number, a remote MCP server (`https://api.kapso.ai/mcp`) and a Claude Code plugin marketplace
@@ -1521,6 +1586,10 @@ either; neither value is ever in chat, this repo, the deck or a routine prompt.
 **Orca.** No pairing changes. Because the MCP is registered at user scope, `claude --agent <seat>` inside an Orca
 worktree sees the `kapso` tools; the skill `.claude/skills/whatsapp-kapso/SKILL.md` tells every seat the rules.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Kapso sign-in and Keychain keys on Mac 1 — needs the Mac (`install-mac.sh doctor`)._
+
 
 ---
 
@@ -1529,10 +1598,11 @@ worktree sees the `kapso` tools; the skill `.claude/skills/whatsapp-kapso/SKILL.
 
 # Laya — the zero-token System-1 hop in front of Vanessa
 
-**Status 2026-09-28: package proven installable and its routing logic proven correct in this
-sandbox. The model itself has never run here — Hugging Face is blocked from this sandbox (see
-"Sandbox proof" below). Not installed on the Mac. Do not call this "installed", "connected" or
-"running" anywhere else in the repo until a Mac session proves the checkpoint download too.**
+**Status (latest Mac reports in `integrations/CONNECTIONS.md`): Mac 1 — installed into `~/Applications/laya-venv`,
+MCP registered with Claude Code and the real engine answering a routing test (2026-10-23 01:14 UTC and connect report
+#3). Mac 2 — engine unproven (REPORT not pasted). Alienware — not started. The Mac's toolkit snapshot names the package
+as 0.3.27, not the 0.3.21 this page pins, and its tool note still says "MCP server NOT registered" — an older note than
+the 2026-10-23 reports. The 2026-09-28 sandbox findings below still hold for the sandbox.**
 
 Superseded evaluation: `MAC-INSTALL-tooling.md` §17 evaluated `laya` 0.3.6 on 2026-09-22 as "not
 now — local PII-safe triage classifier only after fine-tuning." This package is 0.3.21. The
@@ -1562,7 +1632,7 @@ to mirror `CLAUDE.md`'s routing table and model-tiering table row for row:
 
 | Question | Answers |
 |---|---|
-| `brain_route` | Which of the 16 router-table classes this is, and therefore which leaf file |
+| `brain_route` | Which of the 16 router-table classes this is, and therefore which leaf file (CLAUDE.md's table has since grown to 24 rows; `router-questions.json` still has 16 — update it to match) |
 | `lane` | Which AI-team seat owns it, per `wiki/ai-team/index.md` |
 | `tier` | orchestrator / executive / worker / research — **tier only, never a model name** |
 | `pii_gate` | Does this contain client personal data? (`noul`, calibrated probability) |
@@ -1722,6 +1792,10 @@ the same 2-of-20 client-shaped rows above (id 8, id 19: both `tier=orchestrator`
 (`python3 integrations/tests/test_laya_route.py` — 19 assertions, no network, no model weights).
 Full design: `integrations/omniroute/README.md`.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: that Laya still answers on Mac 1, and anything on Mac 2 or the Alienware — needs the Mac (`bash connect-all.sh` REPORT or `brain os check`)._
+
 
 ---
 
@@ -1761,6 +1835,10 @@ Gates run in the order Alexandra, ECC review of any change, Vanessa last (`wiki/
 Prep only; licensed acts stay Steven's. Public records only for county data. Rate and points come from the lender sheet.
 CLAUDE.md HALT list applies unchanged. Brain page: `wiki/mortgage-programs/loan-task-agents.md`.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `.claude/skills/` (all three skills present), `wiki/ai-team/org-chart.md` (seats and gate order) and `wiki/mortgage-programs/loan-task-agents.md`._
+
 
 ---
 
@@ -1768,6 +1846,12 @@ CLAUDE.md HALT list applies unchanged. Brain page: `wiki/mortgage-programs/loan-
 # FILE: integrations/mac-sync/README.md
 
 # mac-sync — the "same information" half of two equal Macs
+
+> **Since this was written:** the runner's task files are now located and packed — `scripts/runner-export.sh` (Mac 1)
+> zips `~/Applications/claude-runner` (supervisor, `schedule.json`, task files; never tokens or logs) for an AirDrop to
+> Mac 2, and `scripts/runner-import.sh` unpacks it there (`docs/STEVEN-STEPS.md` 1e). The 30-minute repo catch-up is now
+> `scripts/repo-sync.sh` (connect-all step 1), which replaced `pull --rebase --autostash` because that left half-finished
+> rebases on the Mac. Treat the "manual, and why" section below as history for prompts.
 
 **Written 2026-09-24 (R6).** Steven, verbatim: *"Ensure both of my MacBooks can access the same information
 and equally have control of this dashboard setup infrastructure."* The **lease**
@@ -1822,7 +1906,7 @@ counts (this Mac)
 its exact role-file validation, so the two never disagree). `.env` lines are NAMES only — grep your own
 output for a value and it will not be there; that is the point, not an accident.
 
-**`skills` counts `~/.claude/skills`, the globally-installed set — not the 22 vendored in `.claude/skills/`
+**`skills` counts `~/.claude/skills`, the globally-installed set — not the 60 vendored in `.claude/skills/`
 inside this repo.** The repo-vendored ones travel with git and are identical the instant both Macs are on
 the same commit; they are not a sync problem. The globally-installed ones are exactly what can drift.
 
@@ -1898,7 +1982,7 @@ based on a guess. So: **no scripted export/import of prompts. The exact manual s
    lacks — that is as far as automation safely goes.
 2. For each missing task, check whether its prompt is already **version-controlled and paste-ready** in this
    repo: `integrations/mac-task-specs.md` and `routines/mac-task-repairs.md` carry exact, paste-ready prompt
-   text for most of the 59 tasks, precisely because that text is operational (cron, tool calls, document
+   text for most of the runner's tasks (61 in the deck's `runnerStatus`), precisely because that text is operational (cron, tool calls, document
    shapes) and holds no client data — it was written to be copied, and copying it is not a guess.
 3. For anything **not** covered by a repo spec (a task built ad hoc, directly in the runner UI or CLI, that
    never had its prompt written down anywhere else): open it on the Mac that has it (the desktop app's
@@ -1984,6 +2068,10 @@ lost either way).
   already asks for.
 - **Vault detection never reads a note.** Paths and config presence only, always.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether `mac-sync.sh` and its two LaunchAgents are installed and loaded on either Mac — needs the Mac (`launchctl list | grep mac-sync`). No `mac-config/<machineId>/` export exists in the repo, so no scheduled `export --push` has reached GitHub yet._
+
 
 ---
 
@@ -2008,6 +2096,10 @@ and report links. The team never creates a client-facing send; a Home Report enr
 **Steven, once:** sign in, confirm the plan, e-mail the rep (draft in the Vanessa queue when he says "draft the MBS
 Highway rep email"), and export the past-client CSV from Lofty/Zoho for the bulk enrolment.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: MBS Highway pricing, plan limits and integrations, and whether the rep has answered about a webhook/CSV path — needs a live check and Steven. The RESPA co-branding note is regulatory: needs Alexandra / Steven to re-check against the source. Repo record unchanged: not connected, no public API (`integrations/CONNECTIONS.md`)._
+
 
 ---
 
@@ -2015,6 +2107,11 @@ Highway rep email"), and export the past-client CSV from Lofty/Zoho for the bulk
 # FILE: integrations/n8n/README.md
 
 # n8n — Steven's Mac, loopback only
+
+> **Correction:** n8n **is installed on the Mac** — the Mac's own toolkit snapshot (deck `toolkitSnapshot`) lists a
+> source build, v2.39.0, in `~/Applications/repos/n8n`, with a loopback launcher in `~/Applications/n8n-local`
+> (127.0.0.1:5678, Node 24, telemetry off). Workflow 1 (OpenWA self-chat) is obsolete: WhatsApp moved to Kapso on
+> 2026-10-13 and the OpenWA bridge was retired (`context/decisions.md`).
 
 **What this is not:** a connector for Zoho, Lofty, Showami, ShowingTime, homes.com, CRMLS,
 zipForms, SkySlope or dotloop. The R9 routing table (`$S/r9/C2-routing.md`, merged into
@@ -2077,8 +2174,12 @@ file's sticky note). Read `.env.example` before `install.sh`.
 Run `./install.sh` (npm-global, default) or `./install.sh --docker`, then follow the "NEXT"
 block it prints: create the owner account yourself in the first-run wizard, import every file in
 `workflows/` from the UI, create the credentials each workflow's sticky note names, and
-coordinate the OpenWA webhook URL/secret with the OpenWA install. Nothing here is connected,
-installed or running until Steven does that on his own Mac.
+coordinate the OpenWA webhook URL/secret with the OpenWA install. n8n itself is on the Mac (see the correction
+above); no workflow here is connected or running until Steven does the steps above.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the two workflows are imported, credentialed or active, and whether n8n is running — needs the Mac._
 
 
 ---
@@ -2088,7 +2189,7 @@ installed or running until Steven does that on his own Mac.
 
 # NotebookLM — the Second Brain as a notebook (Drive mirror + source pack, 2026-10-23)
 
-**Status 2026-10-23 06:10 UTC — connected and syncing.** On Steven's instruction ("connect and sync notebook lm") the
+**Status 2026-10-23 06:10 UTC — connected and syncing** (see the line above: the weekly rewrite has not run since 2026-11-23). On Steven's instruction ("connect and sync notebook lm") the
 pack now lives in Google Drive as 13 Google Docs under `SECOND BRAIN/` (owner [e-mail masked]; folder
 https://drive.google.com/drive/folders/16sh0SNlicvHOEpAtTUufI504agSlQRaX), laid out as his plan asked: `00 Inbox`,
 `01 Reference Sources/{Mortgage and Lending, Real Estate, AI and Automation, Personal Learning}`, `02 Approved
@@ -2159,6 +2260,10 @@ The two business service lines on the exporter allow-list (`brain/export_noteboo
 line and her Inkbox iMessage line, are shown in the Google Docs on purpose ("show the two numbers"). Every other phone
 number and e-mail stays masked. The weekly sync sends the export files as they are, with no extra masking.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the SB Docs are attached as sources in Steven's notebooks (the last record, 2026-10-23, says not yet) and whether `nlm login` is still signed in on the Mac — needs Steven / the Mac. Repo check: the last weekly rewrite recorded in `drive-manifest.json` is the 2026-11-22 run (finished 2026-11-23, 13/13 Docs, 0 failures); `docs/reports/LAYERS.md` marks the Drive and NotebookLM layers **stale** (no weekly rewrite since)._
+
 
 ---
 
@@ -2167,7 +2272,7 @@ number and e-mail stays masked. The weekly sync sends the export files as they a
 
 # OmniRoute failover — subscription first, free providers only while limited, never with client data
 
-**Written 2026-09-22 · design + scripts · not yet installed on the Mac.** Owner: Integration Engineer
+**Written 2026-09-22 · design + scripts · no Mac install reported.** Owner: Integration Engineer
 (under CTO Innovator). Security lens: Elena / ecc-security-steward. Replaces the older `claude-auto`
 already on the Mac (`docs/inventory/mac-task-descriptions.md`: "Claude subscription first; when its limit
 is hit, Claude Code runs on FREE providers via OmniRoute (loopback :20128, combo free-only) with a
@@ -2744,6 +2849,10 @@ may reach `:20128`**; 9 and 10 must reach it (the legitimate path); 11 is the ho
 - Known residual (F-H3b-02, **not** fixed): `LIMIT_RE` is matched against the error envelope, and in `--output-format json` that envelope includes the CLI's `result` field, which on a failed run is the model's own text. A task that both **fails** and produces text such as "the escrow usage limit reached its cap" still flips the route to `free-fallback`. It cannot leak anything — the gate is closed on the new route and client tasks defer — and the 15-minute probe restores the subscription, so it costs one deferred cycle. Narrowing it further means guessing at the real limit wording, which this file has said twice is unconfirmed; tighten it from `limit-samples.log`'s `branch=` field once a real hit is recorded on the Mac, not before.
 - Not verified: the exact wording of today's usage-limit message as `claude -p` prints it on the Mac — `LIMIT_RE` is built from the strings in the 2.1.278 binary, and `limit-samples.log` records which branch fired on each real hit, so it can be tightened from the log; whether a free combo answers Claude Code's tool-use format well enough for the runner's prompts (expect degraded, not equal, output); OmniRoute's local-Ollama provider id for Jarvis (set `OMNIROUTE_LOCAL_MODEL` only after `omniroute providers list` shows it).
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether this launcher (`~/.local/bin/claude-auto` + `probe.sh`) is installed on either Mac — needs the Mac (`claude-auto --doctor`). The Mac's toolkit snapshot still lists the older `claude-auto` in `~/Applications/claude-fallback` and OmniRoute on :20128; the runner now has 61 tasks, not the 59 counted below._
+
 
 ---
 
@@ -2968,6 +3077,10 @@ both cases.
 
 The **Local models — Bonsai and AirLLM** card (Orchestration, above the engineering card) shows both engines: cloud vs Mac install status, the proof facts, the Mac install paste and the PII rule. It reads the deck doc `state/localModels`; update that doc (not the page) when the Mac install lands or the fail-closed test passes (`piiRoute`).
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: OmniRoute, the `local` combo and Bonsai on the Mac — needs the Mac (`setup-local-llm.sh`, then the fail-closed test). Newest record, the deck doc `state/localModels`: Bonsai 2 27B Mac status **pending**, `piiRoute` false, so the local tier is still off, as CLAUDE.md says._
+
 
 ---
 
@@ -2987,7 +3100,7 @@ local daemon plus a web app on your own Mac (127.0.0.1 only). Version **0.23.1**
 | Place | State |
 |---|---|
 | Cloud sandbox | Installed with Node 24.21 and pnpm 10.33.2 and started: daemon `/api/health` answered `ok`, the web app returned 200, and Claude Code showed as an available engine. pnpm skipped native build scripts that upstream does not allow-list (node-pty and others); the daemon and web app ran without them. |
-| Steven's Mac | **Not installed yet — one command, below.** Nothing here has run on a Mac. |
+| Steven's Mac | **No Mac install reported** — one command, below (also `mac-bootstrap.sh` phase 5). |
 
 ## Steven: one command on the Mac
 
@@ -3012,6 +3125,10 @@ Undo: `rm -rf ~/Applications/open-design`.
 4. **Nothing published from it** to a client-facing place without Steven's approval.
 
 Owner: Derek (automation). Upstream: <https://github.com/nexu-io/open-design>.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether it is installed on either Mac — needs the Mac. No connect-all REPORT and no Mac toolkit snapshot in the repo lists it; `integrations/CONNECTIONS.md` still says "not yet on the Mac"._
 
 
 ---
@@ -3096,6 +3213,10 @@ updates only what changed. Bots are matched by name; nothing is deleted unless a
   Vanessa on Fable 5.2 and everyone else on Opus 5.5 applies as written.
 - **Not verified (Mac only):** the desktop app, and the bots answering on your Claude Code sign-in.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `bin/brain mausbot` (185 seats → 91 bots + 94 on benches, 9 teams, 10 rooms, team file current), `integrations/agent-os/agents.json` (per-team counts match the table), `install.sh` (pin 0.1.160) and `context/decisions.md` (Vanessa on Fable 5.2 since 2026-11-10)._
+
 
 ---
 
@@ -3139,6 +3260,10 @@ panel. It replaces nothing already installed; Canva stays for stills.
 **AGPL note.** Running it for your own videos is fine. Do not host a modified copy for other people without
 publishing the source.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: which commit is on the Mac and whether `doctor` passes — needs the Mac. The Mac's toolkit snapshot lists OpenMontage at `~/Applications/repos/OpenMontage` with 11 pipelines, not at `~/Applications/OpenMontage` (this script's path) with 13 — so it may have been installed outside `openmontage.sh` and the skill's path may not match._
+
 
 ---
 
@@ -3147,10 +3272,15 @@ publishing the source.
 
 # WhatsApp for Vanessa — OpenWA setup walkthrough
 
+> **Retired 2026-10-13 — WhatsApp for Vanessa is Kapso now (`integrations/kapso/README.md`).** The self-chat bridge
+> below never went live. On the Mac, OpenWA 0.24.0 is installed natively (no Docker, 127.0.0.1:2785, per the Mac's
+> toolkit snapshot) and the runner's `vanessa-whatsapp-inbox` task is registered but **disabled and has never run**.
+> Keep this page as history; do not follow it unless Steven reopens OpenWA.
+
 This is the step-by-step for Steven's Mac. It was written 2026-09-28 from OpenWA's own source (commit
 `2552557`) and from this package. The package was **tested in a cloud sandbox**: install, health,
 admin-key bootstrap, chat-scoped key and scope enforcement (`SECURITY-REVIEW.md`, last section). It
-**has not run on a Mac yet**, and nothing here is installed until you run it.
+**never went live on a Mac** (OpenWA itself was later installed natively — see the banner above).
 
 ## What you get, and the two things to know first
 
@@ -3366,6 +3496,10 @@ there is no webhook, no n8n and no extra port.
 4. `security delete-generic-password -s openwa-admin-key` and
    `security delete-generic-password -s openwa-vanessa-operator-key`.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `context/decisions.md` (2026-10-13 Kapso entry) and the deck's `toolkitSnapshot` and `runnerStatus` documents._
+
 
 ---
 
@@ -3374,7 +3508,7 @@ there is no webhook, no n8n and no extra port.
 
 # Perplexica (Vane) — private AI search on the Mac
 
-Installed 2026-11-09 at Steven's request ("install https://github.com/BunsDev/perplexica-search-engine-ai.git").
+Added 2026-11-09 at Steven's request ("install https://github.com/BunsDev/perplexica-search-engine-ai.git").
 It's BunsDev's copy of **Vane** (formerly Perplexica, MIT licence), version 1.12.2. It's a self-hosted answer engine:
 SearxNG searches the web without tracking, and an LLM you choose writes a cited answer. It has speed, balanced and quality
 modes, academic and discussion sources, file upload, image/video search and a local search history.
@@ -3401,6 +3535,10 @@ detail or any other PII into a search: queries go out to public search engines t
 package.json scripts: no install-time hooks, no remote script downloads, and SearxNG runs inside the container. The image
 is built from the reviewed source rather than pulled from Docker Hub. Bump `PIN` in install.sh only after a re-review.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `install.sh` (pin `348feca`, port 3010 on 127.0.0.1) and the upstream repo (its HEAD is still `348feca`, so the security review still covers the newest code). Whether it is running on the Mac is not recorded._
+
 
 ---
 
@@ -3422,6 +3560,10 @@ to install on the Mac.
 
 **Steven, once:** Pod + tripod paired by Bluetooth in the Pivo app, a Pivo account, the Tour licence if 360° tours are
 wanted (spends money — his call).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Pivo Tour pricing/limits and the lack of an API or Matterport link, and whether the Pod is paired — needs a live check and Steven. Repo record unchanged: no API, tour link / video file only (`integrations/CONNECTIONS.md`)._
 
 
 ---
@@ -3571,6 +3713,10 @@ settings Claude chooses. Alexandra drafts the compliance read; Steven decides.
 ## Finish setup with Claude on the Mac
 Open Claude Code (or the Claude desktop app) in the Repo folder on the Mac and say **"finish setting up Sellbird"**. The `sellbird-setup` skill (`.claude/skills/sellbird-setup/`) checks what is done, runs the installer if needed, asks only for what you must supply (sending mailbox, postal address, Gmail sign-in, a verifier key), runs the checks and opens Sellbird's dashboard.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `install.sh` (pin `25ec839`, v0.4.0), `.claude/skills/sellbird-setup/` and `wiki/ai-team/desk-seats.md` (Hollis, Growth → Sellbird Outreach). Nothing records a Mac install or any send._
+
 
 ---
 
@@ -3661,6 +3807,10 @@ already reads both.
 **Plan:** Steven asks his Ticor rep (San Diego office) for Ticor Online Pro credentials; farm lists are exported as CSV
 into the sphere list; a property profile request is the ISA's click. No install on the Mac.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: Ticor's tool names and export options, the ParcelQuest free-search limit, and whether the rep has issued Ticor Online Pro credentials — needs a live check and Steven. Repo check: the `tax-assessor-agent` skill does read the San Diego and Riverside public assessor sites._
+
 
 ---
 
@@ -3681,6 +3831,10 @@ path is confirmed on that first run; if TidyCal answers 404, say so and the step
 
 **What it feeds:** the morning brief and the Inbox & Meetings card (today's bookings), the Fieldy digest (a booking
 with a recording), and the sphere list (contacts). Nothing is written back.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: TidyCal's API details (paths, plans, rate limit, Composio having no toolkit) and whether the personal token is on the Mac (`~/.config/tidycal/.env`) — needs a live check and the Mac's connect-all REPORT. Separately, the claude.ai **TidyCal connector** is listed connected and answering in the newest `integrations/CONNECTIONS.md` weekly re-check, so cloud sessions can already read bookings through it (read-only use; writes stay HALT)._
 
 
 ---
@@ -3721,97 +3875,6 @@ standing-rules block saying so, and no scheduled task calls it. Nothing here is 
 skills write their working files to a `trader/` folder in the project where they run. `trader-pelosi` needs
 `pdftotext` (Homebrew `poppler`).
 
+## Freshness check
 
----
-
-<!-- source file: integrations/trading-desk/README.md -->
-# FILE: integrations/trading-desk/README.md
-
-# Self-Improving Trading Research Desk (PAPER MODE ONLY)
-
-A small, dependency-free Python package plus seven agent prompts for researching trading
-ideas the disciplined way: one testable idea at a time, fixed pass/fail gates, every result
-(including failures) remembered forever. **It is research, not financial advice. It never
-places an order, never calls a broker, never touches a network.** Python 3.9+ standard library only.
-
-## The team
-
-| Seat | File | Job |
-|---|---|---|
-| Idea Agent | `agents/IDEA.md` | One simple, testable strategy at a time, with what would prove it wrong |
-| Builder Agent | `agents/BUILDER.md` | Turns the approved idea into leak-free backtest code |
-| Backtester | `agents/BACKTESTER.md` | Reports the metrics, out-of-sample result and PASS/FAIL |
-| Risk Manager (extra) | `agents/RISK_MANAGER.md` | Vetoes on drawdown, exposure, correlation, tail and cost sensitivity |
-| Regime Analyst (extra) | `agents/REGIME_ANALYST.md` | Tags trend / range / high-vol and says which strategy types fit |
-| Paper Trader | `agents/PAPER_TRADER.md` | Simulates only PASS strategies, 1% risk, no leverage, logs everything |
-| Memory Agent | `agents/MEMORY.md` | Stores every strategy including failures; flags duplicates and repeats |
-
-All seats are proposal-only. The code in `desk/` is what enforces the rules; a prompt is not a control.
-
-## Fixed rules
-
-1. Paper mode only.
-2. No strategy moves forward without out-of-sample testing.
-3. Fees and slippage are always included.
-4. Tiny samples are rejected (30 in-sample and 10 OOS trades minimum).
-5. Max drawdown is tracked, not just profit (25% limit).
-6. Failed strategies are never deleted (append-only memory; sqlite triggers abort DELETE and UPDATE).
-7. No agent may rewrite the rules after seeing test results. `desk/gates.py` holds them as a frozen
-   `Rules` object. It is created before the backtest, its hash is recorded in the result, and
-   `evaluate()` fails any result whose hash does not match.
-
-Gate thresholds: profitable after fees+slippage in-sample AND OOS; OOS profit factor >= 1.2;
-max drawdown <= 25%; OOS Sharpe >= 0.5. Flags that fail a result: "tiny sample",
-"suspiciously perfect" (win rate > 0.9, profit factor > 5, or Sharpe > 4), and "overfit"
-(OOS per-bar return < 30% of in-sample). "Fragile params" (edge gone at +-20%) is reported as a warning.
-
-## Common mistakes this desk is built to resist
-
-- Optimising until the backtest looks perfect.
-- Using the same data to invent and to validate an idea.
-- Ignoring costs.
-- Too few trades.
-- Letting an AI invent market data.
-- Saving only the winners.
-
-## Run it
-
-You supply the data: a CSV with columns `date,open,high,low,close,volume` (sorted ascending, no
-duplicates, no NaN; the loader rejects anything else). No market data is bundled.
-
-```bash
-cd integrations/trading-desk
-python3 -m desk selftest                      # whole pipeline on SYNTHETIC data
-python3 -m desk run --data bars.csv --strategy samples/sma_cross_10_30.json --memory ./memory.sqlite3
-python3 -m desk report --memory ./memory.sqlite3
-# tests, from the repo root:
-python3 -m unittest discover -s integrations/trading-desk/tests
-```
-
-`run` does: duplicate check -> backtest (in-sample) -> out-of-sample -> walk-forward, Monte Carlo
-drawdown, parameter sensitivity -> gates -> memory record -> (only if PASS) paper-trade the last 20% of
-bars. It prints a JSON summary and writes `desk-report.json` (tested, rejected_before_paper, oos_perf,
-max_dd, after_costs, duplicates_prevented, backtest_vs_paper_gap) for the dashboard, plus
-`paper-trades.csv` when a paper run happens. `--trades-csv PATH` exports every backtest trade.
-An identical normalised spec already in memory is blocked, even if renamed. Memory defaults to
-`~/.config/trading-desk/memory.sqlite3`, outside the repo.
-
-A strategy spec is JSON (see `samples/`): `entry_rules.type` is one of `sma_cross`, `breakout`,
-`rsi_reversion`, `zscore_reversion`, `always_long` (benchmark); numbers go in `params`. There is no
-`eval`; unknown types are rejected. A signal read at bar t's close fills at bar t+1's open.
-
-## Honest limits
-
-- No data ships here, and the synthetic generator is for plumbing tests only. A synthetic pass proves the code
-  runs, never an edge. Do not trust any result until it is on real data you supplied and checked.
-- The paper trader replays bars; on data the strategy has already seen it is a plumbing check, not
-  a forward test. `backtest_vs_paper_gap` is only informative on bars that arrived after the backtest.
-- Sharpe is computed from per-bar mark-to-market equity returns, risk-free rate 0, annualised with
-  sqrt(bars per year) (daily = 252; the strategy timeframe picks the factor, unknown = 252).
-- Fills are idealised: next-bar open plus a flat slippage in bps, no partial fills, no borrow cost,
-  no overnight financing, no dividends or splits (supply adjusted data), stops fill at the stop
-  price unless the bar gaps through it. Fractional quantities are allowed.
-- The gate thresholds are sensible defaults, not statistical proof. Passing 30/10 trades is a low bar;
-  expect false positives when many ideas are tested on one data set (multiple-comparison risk).
-- Parameter sensitivity runs on in-sample bars only, one parameter at a time.
-- Nothing here is financial advice. No live trading, no broker API, ever.
+_Re-checked 2026-12-24 against `.claude/skills/trader-*` (11 skills), `LICENSE`, the Mac runner's task list (`runnerStatus`), `docs/inventory/cloud-routines.json` and `always-on/README.md` (no scheduled task calls any trader skill)._

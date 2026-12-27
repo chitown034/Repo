@@ -1,4 +1,4 @@
-# Second Brain → NotebookLM — start here (as of 2026-12-20)
+# Second Brain → NotebookLM — start here (as of 2026-12-27)
 
 This folder is the Second Brain of Steven Shearrill (Broker Associate, LPT Realty · MLO, Patriot Pacific Financial, NMLS 1921615)
 exported as NotebookLM sources. Upload every `.md` file in this folder to ONE notebook. Ask the notebook as you would ask Vanessa.
@@ -13,20 +13,21 @@ exported as NotebookLM sources. Upload every `.md` file in this folder to ONE no
 
 | File | Size |
 |---|---|
-| 01-router-and-index.md | 69 k chars |
-| 02-who-and-decisions.md | 128 k chars |
-| 03-projects.md | 18 k chars |
-| 04-wiki-ai-team.md | 209 k chars |
-| 05-wiki-mortgage-programs.md | 36 k chars |
-| 06-wiki-real-estate-playbooks.md | 62 k chars |
-| 07-wiki-dashboard-ops.md | 73 k chars |
-| 08-wiki-events-networking.md | 8 k chars |
-| 09-references.md | 100 k chars |
-| 10-always-on-and-automation.md | 303 k chars |
-| 11-6d-brain-map.md | 212 k chars |
-| 12-integrations.md | 338 k chars |
+| 01-router-and-index.md | 74 k chars |
+| 02-who-and-decisions.md | 129 k chars |
+| 03-projects.md | 20 k chars |
+| 04-wiki-ai-team.md | 229 k chars |
+| 05-wiki-mortgage-programs.md | 39 k chars |
+| 06-wiki-real-estate-playbooks.md | 71 k chars |
+| 07-wiki-dashboard-ops.md | 100 k chars |
+| 08-wiki-events-networking.md | 9 k chars |
+| 09-references.md | 102 k chars |
+| 10-always-on-and-automation.md | 314 k chars |
+| 11-6d-brain-map.md | 215 k chars |
+| 12-integrations-part1.md | 347 k chars |
+| 12-integrations-part2.md | 5 k chars |
 
-Pages included: 141 · left out on purpose: 40 · phone/e-mail masks applied: 22.
+Pages included: 146 · left out on purpose: 40 · phone/e-mail masks applied: 24.
 
 ## Left out (by rule)
 

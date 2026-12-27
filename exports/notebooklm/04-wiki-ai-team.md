@@ -1,6 +1,6 @@
 # AI team: org chart, seats, pods, toolkit, push-button system
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `04-wiki-ai-team`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `04-wiki-ai-team`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -108,18 +108,112 @@ See also: `wiki/ai-team/org-chart.md` (the 185 seats), `integrations/agency-agen
 
 ---
 
+<!-- source file: wiki/ai-team/agent-loop.md -->
+# FILE: wiki/ai-team/agent-loop.md
+
+# Agent Loop: a goal-driven agentic loop with Sellbird and Bland AI (added 2026-12-24)
+
+This is **not AGI**. It is an agentic loop. Claude plans and grades the work. The page acts only inside the tools and
+the autonomy level Steven picks, and nothing outbound happens until Steven approves it.
+
+It lives in the **Broker Command Center, under Overview → Agent Loop** (`#agentloop`). The seat that runs it is the
+**Loop Orchestrator**. It reports to Vanessa, and its backup is the Loop Engineer. It appears on the Command Deck org
+chart and on the LO dashboard AI seats.
+
+## The loop
+Each run takes up to 5 iterations (3 by default). Each iteration has five phases:
+1. **Sense.** Reads contacts, tasks, the call log and consent. It also reads the AI Call Center's *ready* queue:
+   contacts with written AI-call consent who are not on DNC and are inside the call hours and frequency limits.
+2. **Plan.** Claude proposes up to 4 steps toward the goal, using only that goal's tools. It sees the 8 newest
+   lessons. If Claude isn't available, a template plan is used instead.
+3. **Act.** Every step is checked against the guardrails. A blocked step is shown with the rule it broke. Internal
+   steps (tasks, research notes, booking-link reminders) run on their own only at L3. Outbound steps always go to
+   **Approvals**.
+4. **Check.** Claude grades the iteration from 0 to 100 and lists the problems it found.
+5. **Learn.** The grader's lesson is saved. When Steven rejects a step, the reason he gives becomes a lesson too.
+   Steven can add or forget lessons by hand.
+
+**Stop conditions:**
+- the goal is met
+- the planner has nothing more to do
+- every step in an iteration was blocked
+- no new steps came up (duplicates are skipped)
+- the iteration limit is reached
+
+## Missions
+| Mission | KPI and target | Tools |
+|---|---|---|
+| Partner meetings (Pillar 5) | 10 meetings a week | Sellbird, task, booking link, research |
+| Speed-to-lead | Consented leads touched within 5 minutes, 100% | Bland call, task, booking link |
+| No-show recovery | 3 rebooked | Bland call, email draft, booking link |
+| Annual Mortgage Review (Pillar 6) | 8 reviews booked | Bland call, email draft, booking link, research |
+| Homeowners Club sponsors (Pillar 2) | 3 sponsor meetings, recognition only | Sellbird, research, task |
+| Custom goal | Steven's own wording | All tools |
+
+## Autonomy levels
+| Level | What it does |
+|---|---|
+| L0 | Shows the plan only |
+| L1 | Suggests steps and explains them |
+| **L2** | Drafts and queues everything for approval. This is the default. |
+| L3 | Also runs internal steps on its own. Outbound steps still wait. |
+| L4 | Auto-send. **Locked.** |
+
+An optional daily plan runs after 7 AM through Owen's orchestrator (`ORCH_JOBS` id `agentloop`). It is off by
+default and creates drafts only.
+
+## Sellbird and Bland
+- **Sellbird (Hollis).** Prospects businesses only. A consumer audience is blocked, and so are LPT Realty
+  addresses. When Steven approves a Sellbird step, the page copies the audience, the first email (with the DRE and
+  NMLS signature) and the Mac commands: `install.sh status` (must read *sending PAUSED · approval on*), then
+  `sellbird discover`, then `sellbird dashboard`. Steven approves each email in Sellbird's Outbox.
+  `sellbird sending resume` runs only after he approves. **Autopilot stays off.** See
+  `integrations/sellbird/README.md`.
+- **Bland AI (Jessica's AI Call Center).** The loop proposes calls only for contacts on the ready queue. When Steven
+  approves a call, the existing dialer (`ACT.blDialOne`) runs its own gates again and places the call:
+  - written AI-call consent
+  - not on DNC
+  - 8 AM to 9 PM in the recipient's time zone
+  - at most 1 call a day and 3 a week
+
+  Every call opens by saying it is an AI assistant and may be recorded. The loop never reads or stores the Bland key,
+  which stays in browser local storage or the Mac Keychain relay. Results land on the contact as usual.
+
+## Guardrails checked on every step
+- **TCPA:** written consent for AI or automated calls.
+- **DNC** and call hours.
+- **Disclosure:** the AI-bot and recording disclosure.
+- **Sellbird:** business-to-business only.
+- **RESPA §8:** no referral fees for mortgage referrals.
+- **No promises:** no rate, APR, payment or approval promises (rate-like percentages are blocked).
+- **Fair housing:** describe the property and the area, never people.
+- **Signature:** the DRE and NMLS signature on drafts.
+
+This is operating policy, not legal advice.
+
+## Where it is wired in
+- **State:** `S.agentLoop` holds level, mission, runs, queue, lessons, progress and the auto setting.
+- **Vanessa tool:** `agent_loop`.
+- **Health check:** "Agent Loop approvals" flags steps that have waited more than 2 days.
+- **Section help:** `SECTION_HELP.agentloop`.
+- **Seat:** `SEAT_FOR.agentloop` is Vanessa.
+- **Code:** the module sits before `/* ===== init ===== */` in the Broker Command Center page.
+
+
+---
+
 <!-- source file: wiki/ai-team/agent-os.md -->
 # FILE: wiki/ai-team/agent-os.md
 
-# Agent OS — every agent through Laya, Jarvis and Orca
+# Agent OS — run any AI agent through Laya, Jarvis and Orca
 
 How the org chart works as an operating system: **Laya** picks the lane, **Jarvis** recalls first, **Orca** runs the
-agents side by side, and the dispatch planner (`bin/brain route`) holds the rules. To run any agent: `bin/brain os run "<request>"`, then start each agent in its own Orca worktree with `claude --agent <slug>`. Written 2026-10-12.
+agents side by side, and the dispatch planner (`bin/brain route`) holds the rules. To run any AI agent: `bin/brain os run "<request>"`, then start each agent in its own Orca worktree with `claude --agent <slug>`. Written 2026-10-12.
 
 ## The four steps for any request
 
 1. **Laya (first hop, zero tokens).** Confident → straight to the lane. Below its own threshold → ESCALATE to Vanessa.
-   Laya never decides a licensed matter. Status: installed on the Mac per the 2026-10-05 toolkit snapshot, MCP server not registered, unverified from the cloud.
+   Laya never decides a licensed matter. Status: installed on Mac 1 with its MCP server registered, and it routed a real test question (`integrations/CONNECTIONS.md`, 2026-10-23 sections); Mac 2 unproven.
 2. **Jarvis (recall first).** `bin/brain recall "<question>"` first; any client question stays on the local model (Jarvis/Bonsai), never the web.
 3. **Orca (run the agents).** One Orca worktree per agent, at most 8 live at once, each started with `claude --agent <slug>`. Orca's phone app watches and steers the same sessions; pairing links never leave the device.
 4. **Gates.** Alexandra reviews anything client-facing, ECC reviews any change, Vanessa consolidates last. HALT words stop the marked step for Steven.
@@ -145,7 +239,7 @@ agents side by side, and the dispatch planner (`bin/brain route`) holds the rule
 - `bin/brain os run --json` is the data form both use.
 - Pairing Orca is the one step that cannot be scripted: the pairing link is generated on the Mac and is a secret.
 
-## Agent files — the org chart as 172 launchable seats (added 2026-10-12)
+## Agent files — the org chart as launchable seats (added 2026-10-12; 172 then, 185 roster seats now)
 
 `bin/brain os agents --write` generates `integrations/agent-os/agents/<slug>.md` for every roster seat: Claude Code's
 frontmatter (name = slug, model opus/sonnet by tier) and a system prompt that states the seat's lane, tier, lead, starting brain
@@ -155,7 +249,7 @@ lists it as a running session; `orca-launch.sh` opens the seats a request needs.
 
 ## Coverage and limits
 
-- **172 of 172** roster agents resolve to a lane, a recall line and a launch command (`bin/brain loop` checks this weekly).
+- **185 of 185** roster agents (`integrations/agent-os/agents.json`: 184 on Opus 5.5, Vanessa on Fable 5.2) resolve to a lane, a recall line and a launch command (`bin/brain loop` checks this weekly).
 - Named seats stored only as persona skills (Kevin, James, Apex, Harrison) launch as `/kevin-mentor`, `/james-wealth`, `/apex-trader`, `/vanessa-broker`.
 - **Proposal-only** seats (Nadia, Elon, Disruption Scout, the council, the twin) return proposals, never changes.
 - Nothing here starts Orca, Laya or Jarvis or sends anything. The commands are printed for the Mac, where those tools live.
@@ -168,7 +262,69 @@ See also `computer-hub.md` (the machines), `cross-functional.md` (the rules the 
 
 `code-validator` (2026-10-12) exists in `docs/inventory/agent-roster.md`, the Agent OS manifest, the agent files and the deck's live `aiTeamRoster` document (v15). The Mac's `roster-tiers.json` and `agent-lint/roster_snapshot.py` do not know it yet: add the seat there (tier 2, lead cto-derek, model opus) before the next snapshot runs, or that run will drop it from the deck's count.
 
-The seven desk seats of 2026-10-22 (`refi-watch-analyst`, `sphere-nurture-coordinator`, `voicemail-inbox-triage`, `document-intake-clerk`, `open-house-captain`, `travel-desk`, `meeting-scribe`; tier 2, model sonnet, leads per `desk-seats.md`) are in the roster, the manifest and the agent files the same way, and are likewise missing from the Mac's `roster-tiers.json` until added there.
+The seven desk seats of 2026-10-22 (`refi-watch-analyst`, `sphere-nurture-coordinator`, `voicemail-inbox-triage`, `document-intake-clerk`, `open-house-captain`, `travel-desk`, `meeting-scribe`; tier 2, model opus since 2026-11-08, leads per `desk-seats.md`) are in the roster, the manifest and the agent files the same way, and are likewise missing from the Mac's `roster-tiers.json` until added there.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the Mac's `roster-tiers.json` and `agent-lint/roster_snapshot.py` now know `code-validator` and the seven desk seats, and Laya/Orca on Mac 2 — needs the Mac. Agent counts re-read from `integrations/agent-os/agents.json` and `bin/brain loop`._
+
+
+---
+
+<!-- source file: wiki/ai-team/agentic-loop-engineering.md -->
+# FILE: wiki/ai-team/agentic-loop-engineering.md
+
+# Agentic loop engineering and the AGI track (added 2026-12-24)
+
+How the second brain and the dashboards improve themselves, in plain words. An **agentic loop** reads the situation,
+plans, acts inside set limits, checks its own work and keeps the lesson. **AGI** (artificial general intelligence)
+usually means a system that can learn and do most intellectual work as well as a person. There is no agreed test for
+it. **This system is an agentic loop, not AGI.** The "AGI track" is a scorecard of the loop, not a claim.
+
+## The five phases
+| Phase | What happens | How it is measured here |
+|---|---|---|
+| Sense | Read the feeds and stores, note the age of each | Feeds on time (`feedFreshness`), layers inside their cadence |
+| Plan | Rank the next moves | Four courses of action, `bin/brain recs --coas` |
+| Act | Do the work at the allowed level | Trust levels (`trustLevels`), agents reachable |
+| Check | Test before trusting | Gold questions, routing self-tests, doctor, a second-agent review |
+| Learn | Keep the lesson | Approvals and declines re-weight tomorrow's ranking |
+
+The 6D Brain draws the same loop with six stages, because it counts Remember (the pages) as its own stage.
+
+## L levels and M stages: the difference
+- **L levels are permission.** L0 plan only, L1 reports, L2 drafts for approval, L3 internal steps alone, L4 auto-send,
+  which is **locked**. Only Steven raises a level, after a full week of correct runs.
+- **M stages are maturity.** M0 manual, M1 assisted recall, M2 plans its day, M3 acts on approval, M4 verifies itself,
+  M5 improves itself. A high M stage never grants a higher L level.
+
+## Patterns
+- **Think, act, observe:** one step, look at the result, choose the next.
+- **Plan, then execute:** agree the steps before starting.
+- **Maker and checker:** one agent works, a different one tries to break it.
+- **Router:** send the question to the one right leaf.
+- **Orchestrator and workers:** one lead, at most 8 agents in parallel.
+- **Human gate:** stop for anything licensed, paid, sent or irreversible.
+- **Learning loop:** feed every decision back into the ranking.
+
+## How agentic loops fail, and the fix
+- Ran but produced nothing: score the age of the output, not the run.
+- Same recommendation every week: drop duplicates, escalate once, stop.
+- Grades its own homework: use a separate checker and hold-out tests.
+- Retries forever: 2 retries, another seat, then a Needs-Steven packet.
+- Chases the score: tie the metric to a real outcome.
+
+## Three engineering lenses
+**Harness** is the scaffolding agents run inside. **Graph** is how the knowledge connects. **Loop** is whether the system
+gets better. `bin/brain weekly --write` scores all three into `docs/reports/WEEKLY-IMPROVEMENTS.md`.
+
+## Where it lives
+- **Command Deck:** a loop strip on every page, and the Agentic Loop & AGI Track panel on Orchestration & Loop, with a
+  loop designer. Source: `dashboard/command-deck/agentic-loop.html`.
+- **6D Brain:** the Agentic loop & AGI track panel, a loop-stage lens, and the stage of each page you open.
+- **Broker Command Center:** the outreach Agent Loop, `wiki/ai-team/agent-loop.md`.
+- **Scorecard:** `dashboard/brain-4d/agi_track.py` writes the deck's `agiTrack` document from the latest `bin/brain loop`.
+- **Off switch:** `bin/brain harness kill --all --reason "why"`, and `--release` to resume.
 
 
 ---
@@ -245,6 +401,10 @@ link never see them.
 Built from session scratch files (`assemble.py` + `wave4.js` / `wave5.js` / `wave6.js`), not from this repo. A change to a
 seat here should be mirrored on the crew page in its next wave.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the 355-card count, the 23 workflows, the 20 connectors the page reads and the MausBots groups — needs a read of the Bot Crew page itself (not done here; the repo holds its build, not its live state). Note: the page's sharing currently reads public (anyone with the link); whether that is intended is Steven's call._
+
 
 ---
 
@@ -270,6 +430,10 @@ Every seat reaches these through Vanessa's dispatch (`bin/brain route`), never b
 
 "gate" = the seat reviews before anything is added or used; "review" = the seat checks the output; "–" = not in that seat's lane (ask Vanessa, who routes it). Steven's yes is required for any send, spend, signature, account change or live order.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against the repo: each capability's skill or folder exists (`.claude/skills/` agent-browser, find-skills, tax-assessor-agent, loan-pricing-agent, reverse-engineering; `integrations/` scout, trading-desk, events, remote-control, anydesk) and `bin/brain route` runs. The ticks are lane rules, not install status — see `tool-integration-status.md`._
+
 
 ---
 
@@ -279,6 +443,7 @@ Every seat reaches these through Vanessa's dispatch (`bin/brain route`), never b
 # Computer Hub — reaching every computer
 
 Written 2026-10-11. Steven's computers: **Mac 1**, **Mac 2**, the **Alienware PC**, plus a tablet and phone. Each gets the same three doors.
+To reach all of the computers remotely, the Alienware included, use these doors:
 
 | Door | What it gives | How | Where it lives |
 |---|---|---|---|
@@ -307,6 +472,10 @@ Bonsai 2 needs PrismML's llama.cpp fork; stock Ollama may not run it. The local 
 ## Remote access from anywhere — AnyDesk (added 2026-10-12)
 
 Panel 40 opens with a "Remote access — every computer" card: one Connect button per computer, driven by the AnyDesk IDs saved in each device card. IDs are stored in the deck's shared store (`anydeskIds`) so the phone, tablet and both Macs see the same list; an ID is an address, never a secret. The password stays inside AnyDesk on the computer being reached (Settings → Security → unattended access, set on that machine). Source: `dashboard/wave2/splice-anydesk.py`; local tool `integrations/anydesk/anydesk-links.py`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Orca phone pairing, AnyDesk permissions and IDs, Remote Control on each Mac, and the Alienware run — needs Steven and each device. Newer record (`integrations/CONNECTIONS.md`, 2026-10-23 sections): Orca and AnyDesk installed on both Macs, pairing and permissions still Steven's; Alienware not started._
 
 
 ---
@@ -418,11 +587,11 @@ duplicated. Vanessa's daily cycle forms its squads from these pods.
 
 **Every seat is cross-functional (Steven, 2026-10-23: "enable all agents to be cross functionable").** A pod is the
 default crew, never a wall: the planner also brings in any seat whose lane words appear in the request (the Lane
-keywords table) and any Join below, and Vanessa may pull any of the 198 roster agents into any pod through the Agent OS
+keywords table) and any Join below, and Vanessa may pull any of the 185 roster agents into any pod through the Agent OS
 (`bin/brain route "<request>"` prints the crew; `integrations/agent-os/`). The lead stays the lane owner; the gates
 still run after the wave. The org chart every dashboard shows is one JSON — `bin/brain org` — written daily to the
 Command Deck doc `aiTeamOrg` by the Big-moves task, embedded in the 6D Brain's seat lens, and mirrored by the Mac's
-`aiTeamRoster` snapshot (198 agents).
+`aiTeamRoster` snapshot (326 rows: the 185 roster seats plus the Agency squad agents of `agency-teams.md`).
 
 ## Joins — a seat that must come along
 
@@ -479,6 +648,10 @@ run while the licensed or irreversible step waits for Steven.
 - `wiki/ai-team/model-tiering-dispatch.md` — the ≤8 / ≤4 dispatch limits and model per seat.
 
 Written 2026-10-09; desk seats (`desk-seats.md`), Client Care Pod and the fraud join added 2026-10-22. Routing self-test: `brain/bench/routes.json`, checked by `bin/brain loop`.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `integrations/agent-os/agents.json` (185 seats), the Command Deck's `aiTeamOrg` (rewritten daily) and `aiTeamRoster` documents, and a `bin/brain route` run._
 
 
 ---
@@ -568,7 +741,7 @@ and pod membership live in `cross-functional.md`; the launchable agent file is `
 - **Starts from:** this page, then `always-on/README.md` for the recap schedule; skill `.claude/skills/meeting-recap-to-crm`.
 
 Source: Steven's seat list, 2026-10-22. Mac snapshot (`roster-tiers.json`) does not know these seven yet — add them there
-(tier 2, model sonnet, leads as above) before the next snapshot, as `agent-os.md` § Seats added after the Mac snapshot says.
+(tier 2, model opus since 2026-11-08, leads as above) before the next snapshot, as `agent-os.md` § Seats added after the Mac snapshot says.
 
 ## Booking Concierge
 
@@ -894,6 +1067,10 @@ summary (greeting, the next four things that need Steven, overdue/due-today/new-
 (Broker section) records business trips at the IRS standard rate, 72.5¢/mi for 2026 (Notice 2026-10), with CSV export
 and the Vanessa tool `mileage_log`.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Broker Command Center panels, tools and jobs each later seat describes (Live Role Play, the call desk, Sellbird, the Engineering Core loops), and whether the Mac's `roster-tiers.json` knows these seats — needs a live read of the Broker Command Center and the Mac. Models re-read from the agent files (`model: opus`) and `context/decisions.md` (2026-11-08)._
+
 
 ---
 
@@ -966,10 +1143,10 @@ From Steven's "5 Claude Agents to Build First" image. Each is one text file in `
 | Agent | What it does | Reports to | Model | Never |
 |---|---|---|---|---|
 | `chief-of-staff` | The only agent Steven talks to. Splits a request, runs the specialists in parallel, returns one brief | Vanessa | Opus | sends, posts, quotes, spends |
-| `inbox-triage` | Unread Gmail → URGENT / REPLY / READ LATER / IGNORE; reply drafts in his voice from his last 20 sent emails; fraud flags first | Voicemail & Inbox Triage (Victor) | Sonnet | sends, deletes, labels |
-| `calendar-prep` | PREP page per meeting: WHO, HISTORY, OPEN PROMISES, GOAL (Calendar + Gmail + Fieldy) | Meeting Scribe (Vanessa) | Sonnet | touches the calendar or emails attendees |
-| `competitor-watch` | Weekly public-page check of `context/competitors.md`; dated snapshot in `docs/competitor-watch/`; reports only changes | Competitive Intelligence Analyst (Victor) | Sonnet | logs in, uses paid data, invents rivals |
-| `hook-writer` | 3 hooks, 3 titles, 1 caption per post; `context/banned-words.md`; Reg Z / Fair Housing rules; NMLS line | Content Writer (Sofia) | Sonnet | posts; uses numbers without disclosure |
+| `inbox-triage` | Unread Gmail → URGENT / REPLY / READ LATER / IGNORE; reply drafts in his voice from his last 20 sent emails; fraud flags first | Voicemail & Inbox Triage (Victor) | Opus | sends, deletes, labels |
+| `calendar-prep` | PREP page per meeting: WHO, HISTORY, OPEN PROMISES, GOAL (Calendar + Gmail + Fieldy) | Meeting Scribe (Vanessa) | Opus | touches the calendar or emails attendees |
+| `competitor-watch` | Weekly public-page check of `context/competitors.md`; dated snapshot in `docs/competitor-watch/`; reports only changes | Competitive Intelligence Analyst (Victor) | Opus | logs in, uses paid data, invents rivals |
+| `hook-writer` | 3 hooks, 3 titles, 1 caption per post; `context/banned-words.md`; Reg Z / Fair Housing rules; NMLS line | Content Writer (Sofia) | Opus | posts; uses numbers without disclosure |
 
 **Use it:** in Terminal, `claude --agent chief-of-staff "prep my Monday"`. Or ask any agent directly, e.g.
 `claude --agent hook-writer "VA loan with zero down for a first-time buyer"`.
@@ -981,6 +1158,10 @@ in `context/competitors.md`, or let the first run propose them; (3) add his own 
 
 The old generated `chief-of-staff` seat (a generic message-triage seat) is replaced by this boss agent; message
 triage is now `inbox-triage`. Hand-written files in `.claude/agents/` always win over generated seat files.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether `install-mac.sh --apply` has linked these into `~/.claude/agents` on each Mac, and whether Steven said yes to the calendar-prep / competitor-watch cloud tasks — needs the Mac and Steven. Models re-read from the agent files (all `model: opus`, per the every-seat-on-Opus-5.5 decision of 2026-11-08)._
 
 
 ---
@@ -1006,8 +1187,11 @@ hold the actual detail once you know which seat or layer you need.
 | `tool-integration-status.md` | Connectors, MCP bridges, tasks/routines/skills status — plus honest Orca/Laya/77skills proposal status |
 | `capability-matrix.md` | Which seat can reach which tool (browser, skill finder, scout, loan agents, trading desk, Computer Hub) |
 | `computer-hub.md` | Mac 1, Mac 2, Alienware, tablet, phone: Claude Remote Control, Orca, AnyDesk, local AI |
-| `third-party-packs.md` | The 18 repos Steven asked for: installed, held or declined, and why |
-| `agent-os.md` | Every agent through Laya (lane), Jarvis (recall) and Orca (launch): `bin/brain os`, 172/172 reachable |
+| `third-party-packs.md` | The repos Steven asked for (18 on 2026-10-11, then later registers): installed, held or declined, and why |
+| `agent-os.md` | Every agent through Laya (lane), Jarvis (recall) and Orca (launch): `bin/brain os`, 185/185 reachable |
+| `agent-loop.md` | Agent Loop (2026-12-24): goal → sense → plan → act → check → learn in the Broker Command Center, Sellbird + Bland as outreach tools behind approval, guardrails, lessons; seat Loop Orchestrator |
+| `agentic-loop-engineering.md` | Agentic loop engineering and the AGI track (2026-12-24): the five phases, L permission levels vs M maturity stages, patterns, failure modes, three lenses, where each dashboard shows it |
+| `top-producer.md` | Top Producer (2026-12-24): ten-page operating system in the Broker Command Center, ranked daily moves, scoreboard, prospecting, listing health, deal risk; seat Paige |
 | `cross-functional.md` | Who leads, who joins, the parallel waves, the gates and the HALT words — the rules `bin/brain route` runs |
 | `bot-crew.md` | The Bot Crew: 355 chat agents mirroring this org chart — 13 executive/mentor cards, named and desk seats, 8 pods and 12 workflows runnable, org-chart panel, 20 connectors behind approval cards (2026-10-22) |
 | `desk-seats.md` | The seven desk seats (Opus 5.5 since 2026-11-08) added 2026-10-22 (refi watch, sphere nurture, voicemail/inbox triage, document intake, open house, travel desk, meeting scribe): role, owns, HALT, starting page |
@@ -1033,7 +1217,7 @@ hold the actual detail once you know which seat or layer you need.
 | Family office, tax strategy, estate | **James** — Wealth Advisor | Opus 5.5 |
 | Personal development, the 11-Dimension check | **Kevin** — Personal Development Mentor | Opus 5.5 |
 | Execution, reports, benches | The named report seat | Opus 5.5 |
-| Refi watch list, sphere touches, voicemail/inbox triage, contract dates, open-house follow-up, travel, meeting recaps | **Refi Watch Analyst**, **Sphere Nurture Coordinator**, **Voicemail & Inbox Triage**, **Document Intake Clerk**, **Open House Captain**, **Travel Desk**, **Meeting Scribe** — drafts only (`desk-seats.md`) | Sonnet 5 |
+| Refi watch list, sphere touches, voicemail/inbox triage, contract dates, open-house follow-up, travel, meeting recaps | **Refi Watch Analyst**, **Sphere Nurture Coordinator**, **Voicemail & Inbox Triage**, **Document Intake Clerk**, **Open House Captain**, **Travel Desk**, **Meeting Scribe** — drafts only (`desk-seats.md`) | Opus 5.5 |
 | Research heavy lifting | **Claude web research** — WebSearch/WebFetch on Steven's Claude subscription (Perplexity removed 2026-10-05) | Opus 5.5 |
 
 **Kevin is the mentor seat's name everywhere** (Steven, 2026-10-07: "replace Cole with Kevin throughout"). The
@@ -1064,6 +1248,10 @@ Claude Desktop); it writes to the deck's `kevinChat` thread. The old `cole-mento
 
 Graduation L1 → L2 → L3 is earned, never assumed: a seat needs a run of consecutive correct runs
 under the loop-engineering gate. Nothing goes straight to L3.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `context/decisions.md` (2026-11-08 every seat on Opus 5.5; 2026-11-10 Vanessa on Fable 5.2), `integrations/agent-os/agents.json` (185 seats) and `bin/brain loop`._
 
 
 ---
@@ -1099,6 +1287,10 @@ Mentors are **on call through Vanessa**, not part of the ≤8-parallel executive
 
 Source: Command Deck, `ORG_CHART.mentors` and `AI_TEAM_ORG` "Mentors" group (AI Team panel).
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether the old `cole-mentor` Desktop skill is retired (a `cole-mentor` skill is still listed among Steven's claude.ai skills when read from a cloud session) and whether Maxwell's Monday recommendations task runs — needs Steven (upload `integrations/claude-desktop/kevin-mentor.zip`, remove `cole-mentor`) and the Mac. The `kevin-mentor` skill is in `.claude/skills/`._
+
 
 ---
 
@@ -1118,13 +1310,13 @@ Which model each seat runs on, and the rules that bound how many run at once —
 | Reports, benches, execution and report-only seats | Claude Opus 5.5 (Steven, 2026-11-08: every seat on Opus 5.5) |
 | Research heavy lifting | Claude web research — Opus 5.5 with WebSearch/WebFetch on Steven's subscription (Perplexity removed 2026-10-05) |
 
-The deck's own toolkit snapshot (2026-09-16) shows this roughly reflected in the live agent roster: 1 agent on Fable 5.1 (Vanessa), 93 on Opus 5 (the executives have since moved to Opus 5.5), 78 on Sonnet 5. Model tiering is **decided and recorded** but, as of the same snapshot, **not yet enforced by tooling** — a seat's actual runtime model can drift from this table until that enforcement is built. Check the live roster before assuming a seat is on the model this table says it should be.
+The Agent OS manifest (`integrations/agent-os/agents.json`) now carries 185 seats: 184 on Opus 5.5 and Vanessa on Fable 5.2, and the generated agent files set `model: opus` (Vanessa's `claude-fable-5-2`) (the 2026-09-16 deck snapshot read 1 Fable 5.1, 93 Opus 5, 78 Sonnet 5). Model tiering is **decided and recorded** in the agent files, but nothing in the repo proves each Mac runs a seat on that model — a seat's actual runtime model can drift from this table until that enforcement is built. Check the live roster before assuming a seat is on the model this table says it should be.
 
 ## Dispatch rules
 
 - Vanessa dispatches **one sub-agent per agent**. **≤8 in parallel. ≤4 web-research sub-agents per wave.**
 - A sub-agent that stalls gets **2 retries**, then a **re-route** to another seat, then a **Needs-Steven packet**. Never a third retry.
-- Every sub-agent gets the router (`CLAUDE.md`) and its **one** leaf file — never the whole wiki tree, and never the 172-agent roster dump.
+- Every sub-agent gets the router (`CLAUDE.md`) and its **one** leaf file — never the whole wiki tree, and never the 185-agent roster dump.
 - Vanessa routes; the seat answers; Vanessa consolidates into **one** answer back to Steven.
 
 ## Proposal-only seats
@@ -1152,6 +1344,10 @@ Graduation L1 → L2 → L3 is earned through a run of consecutive correct runs 
 - `CLAUDE.md` — the HALT list (irreversible actions, money, credentials, licensed decisions) that bounds every seat regardless of trust level.
 
 Source: Command Deck, model-tiering table and dispatch rules (AI Team panel); `context/decisions.md`, 2026-09-22 entry.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `context/decisions.md` (2026-11-08, 2026-11-10) and `integrations/agent-os/agents.json`._
 
 
 ---
@@ -1185,7 +1381,7 @@ Steven (Principal)
 │   ├─ Browser hands + skill finder — `agent-browser`, Playwright MCP, `find-skills` (any seat asks Vanessa; Integration Engineer owns, Elena gates; stop before submit/send/pay) — `integrations/browser-agents/`
 │   ├─ Computer Hub — Claude Remote Control + Orca + AnyDesk on Mac 1, Mac 2, the Alienware PC, tablet and phone (`wiki/ai-team/computer-hub.md`)
 │   ├─ Weekly scout — `integrations/scout/scout.py` → `docs/reports/SCOUT.md`: new repos, skills, MCP servers, upgrades, CLIs, free tools (Disruption Scout → Nadia grades → Elon gates → Steven approves)
-│   ├─ Agent OS — `bin/brain os`: all 172 roster agents reachable via Laya lane, Jarvis recall and an Orca launch command (`wiki/ai-team/agent-os.md`)
+│   ├─ Agent OS — `bin/brain os`: all 185 roster agents reachable via Laya lane, Jarvis recall and an Orca launch command (`wiki/ai-team/agent-os.md`)
 │   ├─ Dispatch planner — `bin/brain route`: lead seat, cross-functional joins, ≤8-wide parallel waves, gates, HALTs (rules: `wiki/ai-team/cross-functional.md`)
 │   ├─ Broker Command Center — realtor/broker OS (https://claude.ai/artifact/XFx2H7cf8mnS8e8hjFzxNg), connected 2026-10-22
 │   ├─ The Bot Crew — 355 chat agents mirroring this chart: 13 executive/mentor cards, 21 named + desk seats, 8 pods and
@@ -1287,7 +1483,7 @@ copied for them:
 | Wiki Maintainer | Lenora + `bin/brain reindex` / `loop` |
 
 Two changes, the only gaps:
-- **New seat: `ux-designer`** (under Derek, Sonnet 5). Owns how Steven's own screens work: the Command Deck, the 6D
+- **New seat: `ux-designer`** (under Derek; Sonnet 5 when added, Opus 5.5 since 2026-11-08). Owns how Steven's own screens work: the Command Deck, the 6D
   Brain, the ISA Portal, Broker Command Center and his site. Brand look stays with Sofia's mktg-creative-designer.
 - **Updated seat: `agent-evaluator`** (under Nadia) gains Paperclip's reflection loop: it reads one seat's recent work,
   finds repeated misses and proposes the smallest fix. It is proposal-only, never reflects on itself, and applies nothing
@@ -1329,7 +1525,7 @@ are unchanged. Seats with a hand-written `.claude/agents/` file keep their own p
 - **Rosa** (Military & Corporate Relocation) — see `wiki/real-estate-playbooks/military-relocation.md`.
 - **Disruption Scout** (under Nadia) — runs the weekly internet scout (`integrations/scout/scout.py`): GitHub, the official MCP registry, npm, Hacker News and releases of tools already in the stack. Its shortlist feeds Nadia's weekly brief; Elon gates every ADOPT/PILOT; nothing installs without Steven. See `wiki/ai-team/tool-integration-status.md`.
 - **Wren** / **Garrett** — referral reciprocity and LPT recruiting; see `wiki/real-estate-playbooks/referral-reciprocity.md`.
-- **Desk seats (2026-10-22)** — Refi Watch Analyst, Sphere Nurture Coordinator, Voicemail & Inbox Triage, Document Intake Clerk, Open House Captain, Travel Desk, Meeting Scribe: Sonnet 5 report seats, drafts only; see `wiki/ai-team/desk-seats.md`.
+- **Desk seats (2026-10-22)** — Refi Watch Analyst, Sphere Nurture Coordinator, Voicemail & Inbox Triage, Document Intake Clerk, Open House Captain, Travel Desk, Meeting Scribe: report seats (Opus 5.5 since 2026-11-08), drafts only; see `wiki/ai-team/desk-seats.md`.
 - **Five agents (2026-10-31)** — `chief-of-staff` (the boss: one front door that runs the specialists in parallel) with `inbox-triage`, `calendar-prep`, `competitor-watch` and `hook-writer`: hand-written in `.claude/agents/`, drafts only; see `wiki/ai-team/five-agents.md`.
 
 ## What "bench" means
@@ -1397,6 +1593,10 @@ shows the same.
 
 Source: Command Deck, `ORG_CHART` / `AI_TEAM_ORG` data (AI Team panel), toolkit snapshot referenced 2026-09-16. Tree last updated 2026-10-09 (Laya, Brain loop, Google Drive mirror, Jarvis verify script; dispatch planner, keep-going failover and weekly scout added the same day; browser control + skill finder 2026-10-10; trading desk, loan-task agents, events scout, Computer Hub, third-party packs 2026-10-11; Broker Command Center seats, the ISA's "Today from Vanessa" list and the Transaction & Showing desk node 2026-10-22; seven desk seats and the Client Care Pod 2026-10-22; The Bot Crew surface under Vanessa 2026-10-22). `bin/brain orgcheck` proves every seat above resolves to a brain page.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Bot Crew page's card and connector counts, OpenMausBot and the Agency squads as installed on the Mac, and the third-party packs Steven installed — needs the Mac and a live read of the Bot Crew artifact. Seat counts and models were re-read from `integrations/agent-os/agents.json` and `context/decisions.md` (2026-11-08)._
+
 
 ---
 
@@ -1438,17 +1638,17 @@ marks each item done or needs-Steven with where the draft is, and folds the rest
 
 | When | What | Routine / task |
 |---|---|---|
-| 3:30 AM daily | 6D Brain rebuild + republish | `trig_01MQ7HRYTh27b8uUM4BtnFXE` |
+| 3:30 AM daily | 6D Brain rebuild + republish | first trigger `trig_01MQ7HRYTh27b8uUM4BtnFXE` retired 2026-10-25 (bound to an old session); the successor's id is not in the repo |
 | 6:05 AM weekdays | Transaction & Showing desk → `tcDesk` (timelines from `tcDeals`, due-in-7, overdue, drafts) | `trig_011iofWVNizNQ1SNujNcp5tL` |
 | 6:25 AM weekdays | Vanessa's Chief-of-Staff cycle: `vanessaQueue` first, ≤8 pod squads in parallel → `cosBrief`, `twinQueue`, ISA `isaToday` | `trig_019whypw6EeNu2G8xxY5xE5N` |
 | 6:34 AM daily | Morning brief across the three dashboards → push + `morningBrief {text, voiceScript}`, `morningBriefStatus` | `trig_01Q9VPMwrKwNUW3kZL54rKgy` |
 | 6:40 AM daily (Mac) | iMessage text of that brief, then Vanessa's voice note on the same thread | Mac task `vanessa-morning-brief-text` + §8/§8b |
 | 7:20 AM Mon | Refi watch prep list (`refi-review-prep.md`) | `trig_014ipr6x9z35psmtHJCPVqj1` |
 | 7:40 AM, 11th monthly | Sphere & past-client touches (`sphere-nurture.md`) | `trig_01Pn8xLNKTVVFYjYTj8d8JTd` |
-| 8:40 AM daily (15:40 UTC) | Freshness sweep, per-key cadence 8 d / 4 d / 80 h / 26 h | `trig_01Y1zZ3bmawgi4Mw2jNw9ZFM` |
-| Sun 2:07 PM (21:07 UTC) | Weekly backup after the allowance reset; watchdog 4:41 PM | `trig_01JcPh3AM2z21Bsv34SvSkqM` |
+| 8:40 AM daily (`CRON_TZ=America/Los_Angeles`) | Freshness sweep, per-key cadence 8 d / 4 d / 80 h / 26 h | `trig_01Y1zZ3bmawgi4Mw2jNw9ZFM` |
+| Sun 21:07 UTC (1:07 PM PST, 2:07 PM PDT; the cron is UTC) | Weekly backup after the allowance reset; watchdog 4:41 PM | `trig_01JcPh3AM2z21Bsv34SvSkqM` |
 
-Cloud routines carry no connectors on this account, so the text and the voice stay Mac-side. Budget after the
+These routines carry no connectors (their `mcp_connections` is empty; some later scheduled tasks do carry them), so the text and the voice stay Mac-side. Budget after the
 2026-10-22 cuts: about 133 runs a week (−34%); all 14 October failures were `USAGE_LIMIT_REACHED`
 (`docs/ROUTINE-BUDGET-2026-10-22.md`). The Mac runner was frozen from 2026-10-13 until the paste below.
 
@@ -1524,6 +1724,10 @@ cycle allows at most three a day.
 `docs/AUTOMATION-MAP-2026-10-20.md` · `docs/ROUTINE-BUDGET-2026-10-22.md` · `integrations/pabbly/WORKFLOWS.md` ·
 `integrations/mods/RECOMMENDATIONS.md` · `wiki/dashboard-ops/db-docs.md` (the docs named above).
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the 6:40 AM Mac text + voice note, the backup watchdog slot, which Pabbly workflows Steven has switched on, the deck and ISA Portal versions, and the Mac paste's results — needs the Mac, Steven and a live deck read. The cloud routine rows were re-read live (`get_trigger`)._
+
 
 ---
 
@@ -1578,7 +1782,7 @@ produced becomes a "fact" in the repo without Steven's yes).
 - `bin/brain links` — every front door with its URL (deck, ISA Portal, 6D, Action Desk, Bot Crew, repo, Drive SECOND BRAIN,
   NotebookLM, Notion database + layer directory, the 13 SB Docs). The 6D Brain embeds the same list: "Open the brain"
   panel, an open link per layer, and clickable store nodes (Drive, NotebookLM, Notion, Command Deck).
-- Weekly sync task **NotebookLM mirror weekly sync** (Sun 2:45 PM PT, after the allowance reset): export → commit →
+- Weekly sync task **NotebookLM mirror weekly sync** (Sun 2:45 PM PT, after the allowance reset; renamed "Second Brain weekly — layers sync + improvement review" on 2026-11-22, `context/decisions.md`): export → commit →
   rewrite changed Docs → stamp `drive-manifest.json` → refresh the Notion directory page → `layers --write`.
 - CLAUDE.md recall level 4 and a routing row for the mirror; 6D store node `store:notebooklm`.
 - NotebookLM notebooks (Steven's three, from his plan): **Mortgage Reference Library**, **AI Automation and VANESSA**,
@@ -1595,14 +1799,18 @@ produced becomes a "fact" in the repo without Steven's yes).
 
 ## What "the most powerful second brain" means here, and what is next (2026-10-23)
 
-Live now: zero-token recall (`bin/brain recall`, 1,257 sections), the 6D Brain with a Layers readout, one Vanessa queue
-every dashboard writes, push-buttons, 46 skills, seven pods, two Macs on one schedule, Jarvis + Laya on-device, the brain
+Live now: zero-token recall (`bin/brain recall`, 1,257 sections then; 1,535 at the latest `bin/brain doctor`), the 6D Brain with a Layers readout, one Vanessa queue
+every dashboard writes, push-buttons, 46 skills (60 now, `bin/brain toolkit`), seven pods (eight standing pods now, `cross-functional.md`), two Macs on one schedule, Jarvis + Laya on-device, the brain
 mirrored to Drive and NotebookLM with a weekly sync, Notion holding the layer directory, a validator gate on every code
 change. Next, each one Steven's yes because it spends, signs in or installs: (1) Notion **Decisions** and **Actions**
 databases fed by `context/decisions.md` and the Vanessa queue (approval gate stays); (2) the first vector-index corpus
 (Fieldy transcripts, once recordings exist); (3) NotebookLM research briefs landing in `03 Research Briefs` and read by
 `bin/brain ask`; (4) the community NotebookLM MCP on one Mac, non-sensitive notebook only; (5) a Drive copy of the 6D
 page itself (redundancy of the map, not only the data). Each becomes a dated entry here when done.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Jarvis's sync (the `openjarvis` runner task and its status file live on the Mac, and `docs/reports/LAYERS.md` reads it as unverified) — needs the Mac (`bash integrations/jarvis/jarvis-setup.sh --verify`). The register's cadences and the weekly and daily task slots were re-read from `docs/reports/LAYERS.md`; that report currently reads Notion, Drive and NotebookLM as stale, so the brain is not even._
 
 
 ---
@@ -1666,6 +1874,10 @@ content week). Four loops join the Engineering Core: inquiry response (≥ 80% w
 (median ≤ 24 h, Carmen), virtual-tour coverage (100%, Tariq), content cadence (≥ 5 posts queued, Tariq). Two health
 checks: no envelope waiting more than 3 days; every active listing has a tour link.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Broker Command Center's Tech Stack 10 panel, the `tech_stack` tool, the daily tech-stack sweep job and the four loops' current numbers — needs a live read of the Broker Command Center (its data lives in that page)._
+
 
 ---
 
@@ -1711,6 +1923,12 @@ kalil0321/reverse-api-engineer, ViralWave. **Declined:** competing coding agents
 Open Interpreter, DeepCode, claude-engineer), SuperClaude, claude-code-router, AI-Trader, blender-mcp, headcount and
 others. Libraries and reading: `references/motion-and-claude-repos.md`. The five agents: `wiki/ai-team/five-agents.md`.
 
+Later registers, same rules: `integrations/skill-packs/REGISTRY-2026-11-01.md` and `REGISTRY-2026-11-18.md` (the Agency squads, OpenWorker, image-blaster, the reading shelf — `context/decisions.md` 2026-11-18; Mac install `integrations/skill-packs/install-2026-11-18.sh`).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: which of the "installed" packs are actually on each Mac (every install here runs on the Mac by Steven's hand) — needs the Mac (a `skills-refresh` run or a `connect-all.sh` REPORT)._
+
 
 ---
 
@@ -1723,11 +1941,11 @@ What is actually connected, installed, or merely proposed — read this before a
 
 ## Connectors (claude.ai)
 
-**Connected + enabled:** Gmail (read + drafts) · Google Calendar (read) · Notion · Slack (Patriot Pacific workspace, read-only) · Strava · Context7 · Inkbox (iMessage, email, Discord relay) · Google Docs/Sheets/Tasks · GitHub · YouTube · Discord · Magica (media).
-**API-blocked, connection active:** Composio → Zoho CRM — every call returns 403 `NO_PERMISSION` until Steven enables "Zoho CRM API Access" on the connected profile.
+**Connected and answering** (newest section of `integrations/CONNECTIONS.md`): Gmail · Google Calendar · Drive · Docs · Sheets · Slides · Notion · Slack · Zoho CRM · Fieldy · TidyCal · Strava · Composio · Inkbox · Canva · Zoom · Pabbly · WhisperAI · Context7 · AccuWeather · Spiral · Hooked Avatar · Eromify, plus the authless travel/shopping tools. **Needs reconnect:** Candid, Turo.
+**API-blocked, connection active:** Zoho CRM — the connector answers, but the API path still waits on the Zoho API grant (Developer Permissions → API access, "Zoho CRM API Access") that only Steven can give.
 **Mac only, live:** Lofty — `lofty-bridge` MCP + `lofty-cli`, no Composio toolkit; key in place and syncing since 2026-10-07 (54 leads). Speed to lead is not measurable yet: the bridge's lead list carries no lead id (`integrations/mac-fix-isa-kpi-2026-10-08.md`).
-**Retired:** You.com (replaced by the Claude subscription's own search). **Never completed:** GoHighLevel.
-**Not connected:** Canva (needs reconnect) · BlackRock Advisor Center · Health Data Avatar · Microsoft 365 · PlayMCP.
+**Retired as a research path:** You.com (replaced by the Claude subscription's own search; its connector is still listed as connected, but no surface may call it). **Never completed:** GoHighLevel.
+**Connect incomplete:** Lofty (claude.ai connector) · Microsoft 365 · BlackRock Advisor Center · Health Data Avatar · Plaid · PlayMCP · Similarweb · Distribb. **Not connected:** Higgsfield.
 
 ## Local MCP / bridges (Mac)
 
@@ -1737,11 +1955,15 @@ TradingView · Apple Health (+ apple-health-xml, health-export — the ingest da
 
 Both run under their own status doctrine — see `wiki/dashboard-ops/task-catalog.md` and `routine-catalog.md` for the current per-task/per-routine state. In short: the daily research cadence (weather/news, calendar, rates) is the layer that reliably holds; the weekly review/self-improvement layer is the one that has repeatedly failed and needs fixing first.
 
-## Orca — proposed, not integrated
+## Orca — installed on both Macs; the older proposal below is history
+
+Newer record (`integrations/CONNECTIONS.md`, 2026-10-23 sections): Orca is installed on Mac 1 and Mac 2 by `connect-all.sh` step 6c and opened on the Repo folder, and the Agent OS wires the roster into it (`wiki/ai-team/agent-os.md`); phone pairing is still Steven's scan, and the Alienware has not been set up. What follows was the 2026-10-08 reading.
 
 **Orca Computer Use v1.4.220 (Stably AI; Mac toolkit snapshot 2026-10-05, v1.4.203 on 09-16) is reported installed on the Mac as a standalone computer-use app — unverified from the cloud — NOT integrated with Claude Code.** The separate `stablyai/orca` parallel-worktree IDE is **not installed**. This is a **proposal only**: an "Anything/Orca computer-use executor" seat under Elon, for sites without an API, vetted by the CTO Innovator (and Elena, for security) before it becomes real. Do not report Orca as a working executor seat, and do not confuse the installed standalone app with the unbuilt IDE integration.
 
-## Laya — proposed, not installed
+## Laya — installed on Mac 1; the older proposal below is history
+
+Newer record (`integrations/CONNECTIONS.md`, 2026-10-23 sections): Laya is installed on Mac 1 with its MCP server registered and routed a real test question after the `score_label` fix; on Mac 2 its install stalled (Intel, no wheel) and is unproven; the Alienware has not been set up. What follows was the 2026-10-08 reading.
 
 **Laya** (`github.com/NandhaKishorM/laya`, Apache-2.0) is a local, non-autoregressive "System 1" decision model: typed choice/score/yes-no answers in a single forward pass, roughly 33 ms on GPU, with an MCP server available via `pip install "laya[mcp]"`. It is **proposed** as the brain's zero-token router/ingest classifier under Derek — a fast local pre-filter ahead of a full LLM call — and is **not yet installed on the Mac**. Treat any mention of Laya doing live routing today as wrong until this status changes.
 
@@ -1751,7 +1973,7 @@ Both run under their own status doctrine — see `wiki/dashboard-ops/task-catalo
 
 ## Skills actually in the repo today
 
-Three skills Steven asked for exist as `SKILL.md` files in this repo's `.claude/skills/`: **interview-me**, **prompt-master**, **skills-refresh**. Installing them onto each Mac is the job of `scripts/brain-sync.sh` (being written by another agent, not yet confirmed run) — a skill existing in this repo is not the same as it being live on Steven's Mac until that script has actually run there.
+The three skills Steven asked for — **interview-me**, **prompt-master**, **skills-refresh** — are among the 60 `SKILL.md` skills now in this repo's `.claude/skills/` (`bin/brain toolkit`). Installing them onto each Mac is the job of `scripts/brain-sync.sh` (now in the repo; its run on each Mac is not confirmed from the cloud) — a skill existing in this repo is not the same as it being live on Steven's Mac until that script has actually run there.
 
 ## See also
 
@@ -1790,12 +2012,16 @@ Steven asked for remote control of his two Macs ("this computer" and the other) 
 |---|---|---|
 | OpenStock market viewer (AGPL) | installer + Panel 41 card published (deck v190); loopback only; needs Steven's free Finnhub key | `integrations/openstock/` |
 | n8n workflow library (2,061, MIT) | read-only catalog + gated inactive staging; 1,013 with no unsafe flag; nothing activated | `integrations/n8n/WORKFLOW-LIBRARY.md` |
-| Agent files for Orca / Claude Code | 172 generated, linked by `install-mac.sh` (never overwrites); `claude --agent <seat>` on any machine | `integrations/agent-os/agents/` |
+| Agent files for Orca / Claude Code | 172 generated then (179 agent files in `integrations/agent-os/agents/` now, for the 185-seat roster), linked by `install-mac.sh` (never overwrites); `claude --agent <seat>` on any machine | `integrations/agent-os/agents/` |
 | setup-health CI | green since run #19 (shellcheck + buffered-output fixes) | `.github/workflows/setup-health.yml` |
 
 ## WhatsApp — Kapso (2026-10-13)
 
 Installed by `go.sh` step 11 (`integrations/kapso/install-mac.sh`): Kapso plugin + user-scope MCP `kapso` for every Claude Code session, Orca included. Status: **installed on the next go.sh run, sign-in needed** (Steven: `claude` → `/mcp` → kapso). Phase 1 = sandbox number + Steven's phone; Phase 2 (business number, clients) = Needs-Steven packet. Deck card "WhatsApp — Kapso" reads `whatsappKapso`, written by the `kapso-inbox-sync` task (spec §5b); replies live in any session or unattended by `vanessa-whatsapp-inbox` (§5c, Kapso mode: reads only Steven's number, sends only to it). Rules: `.claude/skills/whatsapp-kapso`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Mac's local MCP bridges, Lofty's `lofty-bridge` lead sync, Laya and Orca on Mac 2 and the Alienware, and the Mac installs of browser-use, OpenDesign, OpenStock, the browser agents and Kapso — needs the Mac (a fresh `connect-all.sh` REPORT). The claude.ai connector lines were re-read from the newest dated section of `integrations/CONNECTIONS.md`._
 
 
 ---
@@ -1836,7 +2062,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `Kapso WhatsApp` — *pending*: number connected; deck doc last synced 2026-10-31 23:55 UTC; Pabbly triggers wait on the Kapso webhook paste; Mac sign-in and Keychain keys pending
 - `Jarvis = Vanessa` — *attention*: scripted (engine, recorded voice, persona, brain in memory) in fix-mine 3b + connect-all 6a/6b
 - `Jarvis knows the Second Brain` — *attention*: ready — the same script indexes the brain's pages (no client pages, no meeting digests, no findings) into Jarvis memory; the 6D layers row shows "speaks as Vanessa" + the page count once run
-- `WhatsApp (Kapso)` — *pending*: unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending
+- `WhatsApp (Kapso)` — *pending*: deck document unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending
 - `Discord #vanessa` — *attention*: bot token prompt in the paste; bot not yet created
 - `Vanessa's voice note after each text` — *attention*: not yet delivering — voiceReplyQueue held only the Sep 12 test item until the cloud sweep queued the first real one (00:28 UTC); the Mac's voice-reply-render runs ok every 10 min but needs the Inkbox 
 - `SkySlope` — *attention*: four keys prompt in the paste + GET /api/users/me proof
@@ -1850,11 +2076,11 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `Fieldy · Gmail · Google Calendar · Google Drive · Notion · Slack · Zoom · WhisperAI · Inkb` — *ok*: the connector set every cloud routine and the Command Deck page can call · connected (see integrations/CONNECTIONS.md)
 
 **APIs**
-- `TidyCal (tidycal.com/api)` — *pending*: read bookings, booking types, contacts; writes are HALT · ready — token not created yet
+- `TidyCal (tidycal.com/api)` — *pending*: read bookings, booking types, contacts; writes are HALT · ready — token not created yet; the claude.ai TidyCal connector is connected (integrations/
 - `Inkbox (iMessage, e-mail, voice)` — *ok*: send Vanessa's texts and voice notes to Steven only · connected
 - `Google Drive (SECOND BRAIN/)` — *ok*: rewrite the 13 SB Docs weekly · connected
 - `Notion (Second Brain DB)` — *ok*: rows + the layer directory page · connected
-- `Fieldy` — *ok*: read recordings, summaries · connected — no recordings yet
+- `Fieldy` — *ok*: read recordings, summaries · connected — newest recording 2026-10-30 (memory/fieldy-meetings.md)
 - `Claude (sample capability)` — *ok*: the Ask Vanessa chat on the 6D Brain · connected (v41+)
 
 **Cloud routines**
@@ -1940,10 +2166,10 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `trader-tax`: >-
 
 **Connectors**
-- `claude.ai connectors` — *ok*: connected and answering: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy (listed connected again 12/20 after refusing its sign-in 12/15–12/19), TidyCal, Strava, Co
+- `claude.ai connectors` — *reconnect*: listed connected: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Candid, Zoom, Pabbly, WhisperAI, You.com, Context7, Co
 
 **MCP servers**
-- `Composio (cloud)` — *attention*: Zoho CRM, Google Docs, GitHub tool calls through Composio · connected — Zoho 403 until the API box is ticked
+- `Composio (cloud)` — *attention*: Zoho CRM, Google Docs, GitHub tool calls through Composio · connected — Zoho 403 until the API box is ticked (Developer Permissions → API access)
 
 **APIs**
 - `Zoho CRM (Composio)` — *pending*: read pipeline, write notes (drafts only) · pending — 403 until "Zoho CRM API Access" is ticked
@@ -1995,7 +2221,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `zoho-crm-sync`: Sync Zoho CRM — Steven's system of record for the mortgage pipeline — into the Command Deck through Composio: writes zohoSync (connection health), zohoLeads (14-stage kanban) and zohoDeals. Self-tests first and reports t
 
 **Connectors**
-- `Zoho CRM API` — *attention*: connector answers, but the Lofty session still waits on the Zoho API grant (Developer Permissions → API access)
+- `Zoho CRM API` — *attention*: connector listed connected; the Zoho API grant for the Lofty session (Developer Permissions → API access) was not re-tested today
 - `homes.com · ShowingTime · Showami` — *attention*: wrappers installed; sign-ins (MFA) in the agent Chrome are Steven's
 - `Lofty` — *attention*: two paths on Mac 1 (2026-10-23 13:05 PT): the old local bridge is the MCP named lofty (stdio, ~/Applications/lofty-bridge/mcp-server.js, connected — the runner tasks use its mcp__lofty__* tools; it re
 - `ShowingTime · Showami · homes.com` — *attention*: read-only CLI-Anything wrappers scripted (connect-all 7d)
@@ -2098,25 +2324,25 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `Ticor Title property search` — *attention*: no API (integrations/ticor/README.md); county records already feed the deck
 - `OpenFlowKit MCP + skill · pr-lens skill · archify skill (the four repos, 2026-10-23)` — *pending*: installed in the repo (skills) / pending on the Macs (MCP by connect-all 6g, archify by install-mac.sh); integrations/skill-packs/REGISTRY-2026-10-23.md
 - `AI-search presence (AEO/GEO/SEO)` — *attention*: planned — playbook written (wiki/real-estate-playbooks/ai-search-visibility.md); monthly presence audit task live (1st, 7:10 AM PT)
-- `Mac runner` — *attention*: back: last report 2026-12-18 03:12 UTC (~2 days); logged in. Last-run errors: brain-deck-sync, nightly-self-test (12/17); refused: brain-learn-daily, fabric-deck-sync, feeds-weekly, r4-quantvue-sync (
+- `Mac runner` — *silent*: silent ~9 days: last report 2026-12-18 03:12 UTC. The errors and refusals listed on 2026-12-20 are still the latest known
 - `AnyDesk (Mac 1)` — *attention*: installed; ID [phone masked]; Screen Recording + Accessibility + unattended password are Steven's
 - `Pabbly ↔ Kapso webhooks, six workflows` — *attention*: Kapso login proven; webhook URLs and the six workflows are clicks at connect.pabbly.com
-- `Laya routes, Orca launches the AI team` — *attention*: installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the proof
+- `Laya routes, Orca launches the AI team` — *attention*: how to run any agent: see wiki/ai-team/agent-os.md · installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the p
 - `6D Brain shows all of it` — *attention*: the layers panel reads brain/state/jarvis-status.json (persona, indexed pages) and the toolkit register reads this table; the daily 3:30 AM rebuild carries it
 - `Command Deck chat box` — *attention*: works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13
-- `Cloud stand-in` — *attention*: Apple Health (Drive export, current to 2026-12-19), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud; the weather + calendar fallback task still waits on Stev
+- `Cloud stand-in` — *ok*: healthy: Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud
 - `Night-time answer latency` — *attention*: up to 60 minutes until the Mac window is widened, then 10 minutes
 - `AnyDesk` — *attention*: install scripted (connect-all 6d)
 - `MyFitnessPal · Strava · BodyPark` — *attention*: all three flow through Apple Health → Health Auto Export → the cloud Health daily sync (Strava also by connector)
 - `Pabbly Connect` — *attention*: workflows written (integrations/pabbly/WORKFLOWS.md); built in Pabbly's editor, not by a script
-- `Strava` — *ok*: connected; newest activity 2026-09-12
+- `Strava` — *ok*: connected; newest activity 2026-09-12 (as of the 2026-12-26 sync)
 
 **MCP servers**
 - `playwright` — *ok*: browser automation for sites with no API · installed
-- `browser-use` — *ok*: second browser agent path (DOMShell-backed) · installed
-- `api-anything` — *ok*: turns any documented REST API into tools · installed
-- `openflowkit` — *pending*: architecture, flow, sequence and ER diagrams the agent draws and saves as `.openflow.json` · pending — step added 2026-10-23, runs on the next paste
-- `github (cloud)` — *ok*: repository read/write, PRs, issues · connected
+- `browser-use` — *pending*: second browser agent path (hidden, logged-out agent Chrome on 127.0.0.1:9333) · pending — no Mac install reported (integrations/CONNECTIONS.md: not yet on the Mac)
+- `api-anything` — *pending*: learned website operations called over plain HTTP (read-only) · pending — no Mac install reported (integrations/CONNECTIONS.md: not yet on the Mac)
+- `openflowkit` — *ok*: architecture, flow, sequence and ER diagrams the agent draws and saves as `.openflow.json` · registered on Mac 1 — connect report #3 (2026-10-23) ran the OpenFlowKit MCP step; Mac 2 n
+- `github (cloud)` — *attention*: repository read/write, PRs, issues · retired — the built-in GitHub MCP server is retired for the organization; cloud sessions u
 
 **APIs**
 - `SkySlope (api.skyslope.com, BETA)` — *pending*: read users/me, files (sales + listings), a file, its documents, checklist types; writes are HALT · ready — client built 2026-10-24; keys land with the paste (Steven has the access pair; Cli
@@ -2210,3 +2436,47 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 ## Seats with no tool of their own
 
 none
+
+
+---
+
+<!-- source file: wiki/ai-team/top-producer.md -->
+# FILE: wiki/ai-team/top-producer.md
+
+# Top Producer: the operating system behind a top 1% year (added 2026-12-24)
+
+A section of the **Broker Command Center** with ten pages (`#producer`). It answers one question each morning: which
+five things protect or create the most commission today? The seat is **Paige**, Producer Performance Analyst. Paige
+works with Victor and reports to Vanessa on the Command Deck. Backup: Loop Orchestrator.
+
+## The ten pages
+| Page | What it does | Seat |
+|---|---|---|
+| Producer Cockpit | Ranks moves by commission at stake times a stage or risk percentage. A morning job adds the top 5 to Tasks (after 7 AM). | Paige |
+| Scoreboard | Logs conversations, appointments, agreements, contracts, closings and hours. Targets come from the GCI goal. Names the weakest ratio over 90 days once a step has 10 events. Holds a 12-week sprint. | Paige |
+| Prospecting Desk | Nine owner types: expired, withdrawn, FSBO, probate, pre-foreclosure, divorce, absentee, circle, PCS owner. Each has a source, rules, script, objections, mail piece and cadence. | Marguerite, Paula |
+| Listing Health | Scores each listing out of 100 from days on market, showings, views and feedback. Shows the next search bracket. Writes the weekly seller report. | Marguerite |
+| Deal Risk Radar | Contingency dates plus eight deal killers, commission at risk, save-plan tasks. | Carmen |
+| Buyer Agreements & Match | Dated agreements (three-month limit), who pays the fee, homes matched to buyers, consult script. | Gwen |
+| Equity Miner | Past-client equity, anniversaries, reasons to call, equity review letter. | Vera |
+| Top 50 & Reviews | 33-touch plan, touch log, six follow-ups after each closing. | Delia |
+| Time & Leverage | Value of an hour, what to hand off, hiring order, money buckets, runway. | Marcus |
+| Win / Loss | Reasons, lost commission, lessons that feed the Agent Loop. | Victor |
+
+## Rules built in
+- Cold leads: check Do Not Call within 31 days and dial by hand. The AI voice never calls them.
+- Expired and withdrawn leads stay blocked until "no active agreement" is confirmed.
+- Matching uses price and place names only. No gift or fee is tied to loan, title or escrow referrals (RESPA §8).
+- Expected values, risk points and default benchmarks are judgement weights. They are not statistics or forecasts.
+- Everything is a draft or a task. Steven sends, calls and signs.
+
+## Fixed in the same update
+- claude.ai's page frame ignores `confirm()`, `prompt()` and `window.open()`, so buttons that used them did nothing.
+  The Broker Command Center, Command Deck and LO dashboard now show an in-page dialog and then finish the click.
+- The frame also blocks the page from reaching Bland, Pabbly or the Mac relay. **A Bland call cannot be placed from the
+  page on claude.ai.** Approving a call now gives a Terminal command for the Mac relay. It holds the contact's phone
+  number and script but no key or token. The call log says "command ready, not placed yet".
+
+## Agent Loop
+Two new missions: set 3 listing appointments; get every working buyer on a current agreement. Vanessa can answer from
+the `top_producer` tool.

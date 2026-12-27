@@ -1,6 +1,6 @@
 # Source documents and external systems
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `09-references`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `09-references`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -71,11 +71,11 @@ It ends with a paid community link (skool.com "AI Horizon") — **not joined; sp
 
 | Blueprint layer | What it asks for | This brain, as of 2026-10-12 | Gap |
 |---|---|---|---|
-| 1. Files as source of truth | A readable folder tree per department; repeatable jobs as workflow files | `wiki/`, `projects/`, `context/`, `memory.md`; 29 skills in `.claude/skills/` plus 172 agent files in `integrations/agent-os/agents/`; CLAUDE.md routes to one leaf | Department folders are by *topic* (mortgage, real-estate, ai-team, dashboard-ops), not by seat; fine — the dispatch planner maps seat → folder |
+| 1. Files as source of truth | A readable folder tree per department; repeatable jobs as workflow files | `wiki/`, `projects/`, `context/`, `memory.md`; 60 skills in `.claude/skills/` plus 180 agent files in `integrations/agent-os/agents/` (`agents.json` lists 185); CLAUDE.md routes to one leaf | Department folders are by *topic* (mortgage, real-estate, ai-team, dashboard-ops), not by seat; fine — the dispatch planner maps seat → folder |
 | 2. Vector database | Chunk + embed documents; retrieve passages | `vector-index/README.md` is a **spec**: which corpora qualify (transcripts, disclosures, playbook bodies) and which never do (`wiki/clients/**`, decisions.md, anything with PII). Not built. Level 3 of recall, by design | **Open.** Build only for the four playbooks (~1,700 pages) first; never client pages |
-| 3. Entity graph | People, projects, tools, clients, decisions as typed relationships | Graphify in the Obsidian vault (750 nodes / 1,104 edges, built 2026-09-13); schema and entity stubs in `knowledge-graph/`; `bin/brain graph` draws the page-level graph the 6D view shows | Running on the Mac, stale (Sept 13); weekly Ruflo summary is the cheap read |
+| 3. Entity graph | People, projects, tools, clients, decisions as typed relationships | Graphify in the Obsidian vault (728 nodes / 1,074 edges, built 2026-11-15); schema in `knowledge-graph/` (`entities/` still empty); `bin/brain graph` draws the page-level graph the 6D view shows | Running on the Mac, last built 2026-11-15; weekly Ruflo summary is the cheap read |
 | 4. Context cache | Brand rules, current projects, offers, constraints, agent instructions kept warm | `recall-cache.md` (TTL 4 h / 24 h), `memory.md` (100-line cap), `INDEX.md` one line per page, Laya's zero-token routing | Matches; the cache is the brain's cheapest level and is enforced |
-| 5. Agent runtime | Specialised agents retrieve shared context, call tools, write outcomes back | Agent OS: `bin/brain ask` (retrieve, auto-escalate), `bin/brain route` (lead + joins + gates + HALT), `bin/brain os run` → Orca sessions, `bin/brain remember` (write back) | Matches. The blueprint's "124 workers, one brain" is this repo's "172 seats, one router" |
+| 5. Agent runtime | Specialised agents retrieve shared context, call tools, write outcomes back | Agent OS: `bin/brain ask` (retrieve, auto-escalate), `bin/brain route` (lead + joins + gates + HALT), `bin/brain os run` → Orca sessions, `bin/brain remember` (write back) | Matches. The blueprint's "124 workers, one brain" is this repo's "185 seats, one router" |
 
 ## The blueprint's agent loop, as it runs here
 
@@ -116,6 +116,10 @@ The blueprint says: prove it with one department and one agent before building t
   no gate; here Alexandra and Vanessa are gates by rule.
 
 Register line: `references/index.md`. Owner: Nadia (AI tooling) with Elon for anything built from it.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: build-challenge step 7 ("waiting on the Mac, paste A") — needs Steven or the Mac to say whether the one end-to-end Sofia task has run. Counts (skills, agent files, graph) were brought up to the repo, `agents.json` and the deck's `knowledgeGraph` doc; the mapping itself is the 2026-10-12 reading._
 
 
 ---
@@ -511,9 +515,13 @@ Full spec and rules: `integrations/google-drive-brain.md`.
 
 | Folder | File | What it is | Size | Last synced | Link |
 |---|---|---|---|---|---|
-| Second Brain | `_Second Brain index.md` | Export of the Notion Second Brain database, 69 rows (ideas, references, decisions) | 78 KB | 2026-09-22 (stale: 17 days on 2026-10-09) | https://drive.google.com/file/d/1asxPtsI6KEemVXGDPvR-wtOJlx_P6oBA/view |
+| Second Brain | `_Second Brain index.md` | Export of the Notion Second Brain database, 69 rows (ideas, references, decisions) | 78 KB | 2026-09-22 (unchanged on 2026-12-24 — no newer export has landed) | https://drive.google.com/file/d/1asxPtsI6KEemVXGDPvR-wtOJlx_P6oBA/view |
 
-The Second Brain folder: https://drive.google.com/drive/folders/1oi_c-wJ59J6KEcNnMOxzE3okYecsVkr3
+The Second Brain folder: https://drive.google.com/drive/folders/1oi_c-wJ59J6KEcNnMOxzE3okYecsVkr3 (still this one file)
+
+A second folder, **SECOND BRAIN** (created 2026-10-23), holds the brain itself as 13 `SB` Google Docs for NotebookLM,
+rewritten weekly from `bin/brain export notebooklm` (`integrations/notebooklm/README.md`): 12 of them last rewritten
+2026-12-20, `SB 02-who-and-decisions` last on 2026-11-23. https://drive.google.com/drive/folders/16sh0SNlicvHOEpAtTUufI504agSlQRaX
 
 ## How a question uses Drive
 
@@ -530,6 +538,10 @@ The Second Brain folder: https://drive.google.com/drive/folders/1oi_c-wJ59J6KEcN
 
 Read-only — nothing writes to Drive. No client personal data into the brain, the vector index or the
 knowledge graph. Scope stays this one folder. Anything learned from it goes through the Sunday review gate.
+
+## Freshness check
+
+_Re-checked 2026-12-24 live through the Google Drive connector (folder listings), against `integrations/notebooklm/README.md`._
 
 
 ---
@@ -565,9 +577,9 @@ rather than the full document.
 | Obsidian vault | Visual layer + Jarvis's index source (`50-AI-Team`, `60-Knowledge`, `70-Briefs`) | `OPTIMIZATION.md` |
 | Notion Second Brain DB | **The record.** Synced by `brain-deck-sync` | `always-on/README.md` |
 | Company Brain Blueprint (AI Horizon flyer, Drive) | Files → vector → entity graph → cache → agents; mapped layer by layer to this brain, with the one-department build challenge answered | `references/company-brain-blueprint.md` |
-| Google Drive "Second Brain" folder | Read-only mirror of the Notion DB (1 file, synced 2026-09-22), reached through the claude.ai connector | `references/google-drive.md` |
+| Google Drive "Second Brain" folder | Read-only mirror of the Notion DB (1 file, synced 2026-09-22), reached through the claude.ai connector; the brain's own 13 `SB` Docs live in the separate SECOND BRAIN folder | `references/google-drive.md` |
 | Jarvis (OpenJarvis `memory.db`) | Local index + on-device voice; verify with `integrations/jarvis/jarvis-setup.sh` | `integrations/jarvis/README.md` |
-| Graphify | The knowledge graph in `vault/60-Knowledge` | `knowledge-graph/README.md` |
+| Graphify | The knowledge graph in `vault/60-Knowledge` (728 nodes, built 2026-11-15) | `knowledge-graph/README.md` |
 | Ruflo | Research-and-memory bench; weekly graph summaries | `OPTIMIZATION.md` |
 
 ## External directories (pointers only)
@@ -582,8 +594,8 @@ Same four facts as any other row here — **no content copied, pointers only.**
 
 | Source | What it is | How current | Why you would open it |
 |---|---|---|---|
-| **Laya** | `integrations/laya/` in this repo (the built package); upstream `github.com/NandhaKishorM/laya` (Apache-2.0, Convai Innovations), docs at `nandhakishorm.github.io/laya`, model `convaiinnovations/laya` on Hugging Face | 0.3.21, cloned `$S/r11/laya` 2026-09-28; **installed and proven in the R11 sandbox only — not on the Mac.** Hugging Face is blocked from this sandbox; see `integrations/laya/README.md` | Before changing `router-questions.json` or `laya_route.py`, or before running `integrations/laya/install.sh` on the Mac |
-| **Orca** | `github.com/stablyai/orca` (MIT) — "the AI Orchestrator": runs Claude Code and Codex side by side in worktrees, with an iOS/Android **mobile companion** to monitor and steer agents | Mac reports **v1.4.220 — unverified from the cloud** (its own 2026-10-05 snapshot; v1.4.203 on 2026-09-16) (F-V2-23; confirm with Section 3 of `integrations/mac-fix-all-2026-10-05.md` — `./mac-verify.sh` has no Orca check) | Before wiring the mobile companion as the phone view for parallel sub-agents — see `OPTIMIZATION.md`'s dispatch layer and `REMOTE-ACCESS.md` |
+| **Laya** | `integrations/laya/` in this repo (the built package); upstream `github.com/NandhaKishorM/laya` (Apache-2.0, Convai Innovations), docs at `nandhakishorm.github.io/laya`, model `convaiinnovations/laya` on Hugging Face | 0.3.21, cloned `$S/r11/laya` 2026-09-28; proven in the R11 sandbox; **reported installed and registered on Mac 1 with one real test** (Mac report #3, `integrations/CONNECTIONS.md` 2026-10-23). Hugging Face is blocked from the cloud sandbox; see `integrations/laya/README.md` | Before changing `router-questions.json` or `laya_route.py`, or before running `integrations/laya/install.sh` on the Mac |
+| **Orca** | `github.com/stablyai/orca` (MIT) — "the AI Orchestrator": runs Claude Code and Codex side by side in worktrees, with an iOS/Android **mobile companion** to monitor and steer agents | Installed on Mac 1 and opened on the Repo folder, phone pairing Steven's (Mac report #3, `integrations/CONNECTIONS.md` 2026-10-23); last version the Mac reported **v1.4.220 — unverified from the cloud** (2026-10-05 snapshot; v1.4.203 on 2026-09-16) (F-V2-23; confirm with Section 3 of `integrations/mac-fix-all-2026-10-05.md` — `./mac-verify.sh` has no Orca check) | Before wiring the mobile companion as the phone view for parallel sub-agents — see `OPTIMIZATION.md`'s dispatch layer and `REMOTE-ACCESS.md` |
 | **77 Skills** (77skills.ai) | 77 business-principle skills as Markdown, packaged for Claude Code; **one-time purchase, no subscription** | **Candidate only, 2026-09-28.** `77skills.ai` is egress-blocked from this sandbox — not read, contents unverified | Only after Steven decides to buy it (**HALT: spends money**); then `skills-refresh` plus an ECC security review, before anything from it is enabled |
 | **Perplexica (Vane)** | `integrations/perplexica/` (Mac installer, Docker, http://localhost:3010); source `github.com/BunsDev/perplexica-search-engine-ai` pinned `348feca` (MIT, Vane 1.12.2) — self-hosted SearxNG + LLM answer engine | Installed 2026-11-09 (Steven) | Private cited web answers on the Mac; manual tool, not a recall level; never a client detail in a query |
 | **AI Engineering from Scratch** | `integrations/ai-engineering-from-scratch/` (Mac installer → `~/Learning/`); `github.com/rohitg00/ai-engineering-from-scratch` (MIT), web `aiengineeringfromscratch.com` — 542 lessons, 20 phases, Claude certification tracks | Installed 2026-11-09 (Steven) | How to build an agent, RAG pipeline or eval from first principles; Derek/Nadia cite a lesson in proposals; never indexed into the brain |
@@ -623,6 +635,10 @@ cannot write the last one in a clause, it does not need registering.
 | Trader skill pack | `integrations/trader-skill/README.md` | 11 paper-only investing skills (13F copycat, Congress trades, news, sizing, risk, tickets, tax, alerts, rebalance), installed 2026-11-23 |
 | NotebookLM source pack | `integrations/notebooklm/README.md` | the brain as 13 uploadable sources; `bin/brain export notebooklm` |
 - `vlm-architectures.md` — Awesome VLM Architectures (CC0): 155+ vision-language model architectures with primary sources; Nadia's shelf for document/photo/screen model choices (recorded 2026-10-23)
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `integrations/CONNECTIONS.md` (newest 2026-12-20), the Command Deck docs `knowledgeGraph` and `localModels`, and the Google Drive connector._
 
 
 ---
@@ -823,7 +839,7 @@ guides are reading. Full review and decisions: `integrations/skill-packs/REGISTR
 | Light motion for text/SVG | `animejs` | MIT |
 | Springy site motion | `motion` | MIT |
 | After Effects files on the web | `lottie-web` | MIT |
-| Timed animation | `gsap` (skills installed for Claude) | GSAP "standard no-charge" licence, commercial use OK |
+| Timed animation | `gsap` (the official `greensock/gsap-skills` for Claude are offered by `integrations/skill-packs/install-mac.sh`, y/N; not vendored in `.claude/skills/`) | GSAP "standard no-charge" licence, commercial use OK |
 | UI kits | shadcn/ui, `@magicui/*`, react-bits, motion-primitives | MIT; react-bits adds Commons Clause (no reselling the components) |
 | Sound and waveforms | `tone`, `wavesurfer.js` | MIT / BSD |
 
@@ -840,6 +856,10 @@ individuals and companies of up to 3 employees; a bigger company needs its paid 
 - agentic-ai-apis, API-mega-list, lovable-for-beginners — link lists and a beginner guide.
 - real-estate-data-apis — 1,000+ paid Apify scrapers of Zillow, Redfin, Realtor.com and Crexi. No MLS or free source.
   Scraping portals breaks their terms: Alexandra reviews before any use; an Apify account or spend is Steven's yes.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `integrations/skill-packs/REGISTRY-2026-10-31.md`, `.claude/skills/` and `integrations/openmontage/README.md`._
 
 
 ---

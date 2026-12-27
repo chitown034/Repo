@@ -1,6 +1,6 @@
 # Router (CLAUDE.md) and the index of every page
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `01-router-and-index`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `01-router-and-index`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -189,8 +189,9 @@ them into **one recall path in** and **one dispatch path out**.
   question ──► Vanessa ─┤ 1 recall_brain + live deck snapshot       │──► answer
                         │ 2 memory.md + wiki index line             │    + storesHit
                         │ 3 recall_research / request_research      │    + sourceStamp
-                        │ 4 jarvis_obsidian (single store)          │
-                        │ 5 five-store recall (last resort)         │
+                        │ 4 NotebookLM mirror (repo/Mac unreachable)│
+                        │ 5 jarvis_obsidian (single store)          │
+                        │ 6 five-store recall (last resort)         │
                         └───────────────────────────────────────────┘
                                         ▲ cache (4 h / 24 h)
 
@@ -243,26 +244,28 @@ model:
 
 | Component | Its one job | Do not use it for |
 |---|---|---|
-| **Obsidian vault** (832 notes, knowledgeFabric 2026-09-23) | The **visual layer** and Jarvis's index source. Where a human reads and writes | Querying. It is not a database |
-| **Jarvis** (OpenJarvis `memory.db`, 1,761 docs at knowledgeFabric 2026-09-23; unverified from the cloud — `integrations/jarvis/README.md`) | Local index + on-device voice. **The only path for sensitive client data** | Anything that needs the web |
-| **Graphify** (750 nodes / 1,104 edges, built 2026-09-13) | "How do these connect" — relationships, blast radius | "What is true about X". That is the wiki |
-| **Ruflo** (238 entries) | Research-and-memory bench; weekly graph summaries so the graph can be recalled without traversal | Primary storage |
+| **Obsidian vault** (867 notes, knowledgeFabric 2026-12-18) | The **visual layer** and Jarvis's index source. Where a human reads and writes | Querying. It is not a database |
+| **Jarvis** (OpenJarvis `memory.db`, 4,066 docs at knowledgeFabric 2026-12-18; unverified from the cloud — `integrations/jarvis/README.md`) | Local index + on-device voice. **The only path for sensitive client data** | Anything that needs the web |
+| **Graphify** (728 nodes / 1,074 edges, built 2026-11-15) | "How do these connect" — relationships, blast radius | "What is true about X". That is the wiki |
+| **Ruflo** (239 entries) | Research-and-memory bench; weekly graph summaries so the graph can be recalled without traversal | Primary storage |
 | **RAG** (`vector-index/`) | Finding a passage in a high-volume corpus | Anything that must be read whole |
 | **ECC** (under Derek) | A **gate** on every change: standards, test, observability, accessibility, security, dependency, agent-safety | Recall. It stores nothing |
-| **Orca Computer Use** (v1.4.220 per the Mac's 2026-10-05 snapshot, Stably AI) | Computer-use / browser execution where there is no API | Recall, and anything unattended and irreversible |
-| **Notion** (Second Brain DB, 71 rows at knowledgeFabric 2026-09-23) | **The record.** What survives a session, synced by `brain-deck-sync`; also hosts the Health Log | Asking it a question directly. It is the destination, not the index |
-| **Google Drive** ("Second Brain" folder) | **Update 2026-10-09:** reached read-only through the claude.ai Google Drive connector — the Second Brain folder holds 1 file, a 69-row Notion export synced 2026-09-22; catalogue in `references/google-drive.md`, Steven approved indexing 2026-10-09: 53 screened rows in `references/drive-second-brain-notes.md`. Was: not wired. Intended as a read-only *source* that feeds Jarvis and the vault | Everything, today. See below |
+| **Orca** (Stably AI; installed on Mac 1 and opened on the Repo folder per Mac report #3, `integrations/CONNECTIONS.md` 2026-10-23; last version reported v1.4.220, 2026-10-05) | Computer-use / browser execution where there is no API | Recall, and anything unattended and irreversible |
+| **Notion** (Second Brain DB, 90 rows at knowledgeFabric 2026-12-18) | **The record.** What survives a session, synced by `brain-deck-sync`; also hosts the Health Log | Asking it a question directly. It is the destination, not the index |
+| **Google Drive** ("Second Brain" + "SECOND BRAIN" folders) | Reached through the claude.ai Google Drive connector. The old "Second Brain" folder still holds 1 file, the 69-row Notion export of 2026-09-22 (53 screened rows in `references/drive-second-brain-notes.md`). The newer "SECOND BRAIN" folder holds the 13 `SB` Google Docs the weekly export rewrites for NotebookLM (`integrations/notebooklm/README.md`). Catalogue: `references/google-drive.md` | Everything, today. See below |
 | **Laya** (`integrations/laya/`, added 2026-09-28) | The **zero-token first hop**, in front of Vanessa and every other row in this table — see above | Anything past routing: a licensed decision, research, writing to anything, or trusting its own guess below its confidence threshold |
 
 Steven asked for this to be "Notion **+ Drive**/Graphify/Obsidian/RAG/ECC as one self-improving
 Vanessa". The two rows above were missing from this table until 2026-09-22. Notion was in fact wired
 all along (it is the record). **Drive** was unwired until the claude.ai Google Drive connector reached
 it (read-only, 2026-10-09): the Second Brain folder holds one file, a 69-row Notion export synced
-2026-09-22. The fabric tile's 0 is the Mac's count. Steven approved indexing the export on 2026-10-09;
+2026-09-22; the brain's own Docs now go to the separate SECOND BRAIN folder. The fabric tile's 0 is the
+Mac's count. Steven approved indexing the export on 2026-10-09;
 details and the screened rows: `references/google-drive.md`.
 
-**Orca's honest status:** the standalone computer-use app is **reported installed** on the Mac —
-that claim has never been verified from anywhere but the Mac itself, so confirm it with
+**Orca's honest status:** the Orca app is **reported installed** on Mac 1 and opened on the Repo folder
+(Mac report #3, 2026-10-23); phone pairing is still Steven's scan. That claim has never been verified
+from anywhere but the Mac itself, so confirm it with
 Section 3 of `integrations/mac-fix-all-2026-10-05.md` before any surface calls it live (F-V2-23;
 `./mac-verify.sh` has no Orca check — corrected 2026-10-05). It is **not** integrated with Claude
 Code, and the parallel-worktree IDE integration is **not** done. As an executor it is a proposal,
@@ -301,7 +304,7 @@ Three consequences worth stating plainly:
 
 ## Loop-engineering hooks — what the weekly loop measures for the brain
 
-`loop-engineering-weekly` (Saturday 4:30 AM PT — **never run under the runner**) should measure four
+`loop-engineering-weekly` (Saturday 7:30 AM PT — last ended `ok` 2026-11-14, `runnerStatus` 2026-12-18) should measure four
 numbers and nothing else, because four numbers get read and twenty do not:
 
 | Metric | Definition | Target direction | What a bad reading means |
@@ -309,21 +312,23 @@ numbers and nothing else, because four numbers get read and twenty do not:
 | **Recall hit rate** | Answers resolved at level 1–2 ÷ all answers | Up | The wiki index lines are not carrying enough; fix the lines, not the stores |
 | **Cache hit %** | Cache-served ÷ all recalls | Up | TTLs too short, or invalidation firing on writes that changed nothing |
 | **Tokens per answer** | Mean context tokens per answered question | Down | Something is loading the tree instead of one leaf — usually a sub-agent without a leaf assignment |
-| **Stale-store alerts** | Stores whose `syncedAt`/`builtAt` is older than their own cadence | Zero | A task is failing silently. As of 2026-09-22 this is non-zero — see below |
+| **Stale-store alerts** | Stores whose `syncedAt`/`builtAt` is older than their own cadence | Zero | A task is failing silently. As of `runnerStatus` 2026-12-18 this is non-zero — see below |
 
 Each measurement carries an **untouched holdout set** of questions so a change that improves the
 metric by narrowing the question mix is visible as what it is.
 
-**Standing alerts as of 2026-09-22** (from `runnerStatus`, stamp 2026-09-22 04:05 UTC):
-`fabric-deck-sync` last ended in **error**; `brain-learn-daily` has **no completion recorded since
-2026-09-15** on a daily cron; `ops-knowledge-graph`, `loop-engineering-weekly` and
-`skills-refresh-weekly` have **never run**; `nightly-self-test` **times out (exit 124)**; the Drive
-folder store reads **0 files**; the Graphify graph was built **2026-09-13**.
+**Standing alerts** (from `runnerStatus`, stamp 2026-12-18 03:12 UTC — the Mac runner was silent
+2026-11-18 → 2026-12-18): `fabric-deck-sync` last ended **refused** (12/17) though its
+`knowledgeFabric` doc still moved on 12/18; `brain-learn-daily` **refused** (12/17); `brain-deck-sync`
+and `nightly-self-test` **error** (12/17); `brain-weekly-verify` **refused**, last 2026-11-15;
+`ops-knowledge-graph`, `loop-engineering-weekly` and `skills-refresh-weekly` did run (`ok`, 11/14–11/15)
+but have not completed since; the Drive folder store reads **0 files**; the Graphify graph was built
+**2026-11-15**.
 
-So: the loop that is supposed to measure the brain is itself the thing that has never run. Fix the
-runner's vault write allow-list (`MAC-INSTALL.md` step 5), then prove these tasks one at a time by
-hand. Until then, every number on this page is a design target, not a result — and it should be
-reported that way.
+So: the loop that is supposed to measure the brain has run, but not since mid-November. The vault
+write that used to be refused now works (`steve-twin-sweep` ok 12/17). Read each failing task's log in
+the next connect-all REPORT and fix its spec. Until the weekly loop reports again, every number on this
+page is a design target, not a result — and it should be reported that way.
 
 ## Five-level map — every component, one level, 2026-09-28
 
@@ -337,20 +342,20 @@ rule in `knowledge-graph/README.md`. Neither = it holds no corpus at all.
 
 | Component | Level | Holds | Queried when | Honest status, its own stamp |
 |---|---|---|---|---|
-| **Laya** (`integrations/laya/`) | **L1** — router | Neither (a classifier, no corpus) | Every request, first | Package installed and proven in this sandbox 2026-09-28; Hugging Face blocked here; not on the Mac. `integrations/laya/README.md` |
-| **`memory.md`** | **L2** — wikis/auto-memory | Context | After L1, before opening a wiki page | 47 dated entries, 94 of 100 lines, 2026-10-09 — weekly prune due |
-| **`context/decisions.md`** | **L2** — wikis/auto-memory | Context | A "why is it this way" question, one dated entry only | 432 lines (2026-10-09); one entry needs Steven's call on an in-place edit (`docs/NEEDS-STEVEN.md` #19) |
-| **Obsidian vault** | **L2** — wikis/auto-memory | Context | A human reads/writes it directly; source for L3/L4 builds | 832 notes, `knowledgeFabric` stamp 2026-09-23 |
-| **Notion (Second Brain DB)** | **L2** — wikis/auto-memory | Context | `brain-deck-sync` hourly :20, 7 AM–10 PM PT | Working, 71 rows (knowledgeFabric 2026-09-23) |
-| **Google Drive** | **L2** — wikis/auto-memory (spec) | Context, once wired | Through the claude.ai connector, read-only, a pointer (2026-10-09) | **1 file (Notion export, 2026-09-22). Catalogue only.** `integrations/google-drive-brain.md` |
+| **Laya** (`integrations/laya/`) | **L1** — router | Neither (a classifier, no corpus) | Every request, first | Proven in the sandbox 2026-09-28; reported installed and registered on Mac 1 with one real test (Mac report #3, `integrations/CONNECTIONS.md` 2026-10-23). `integrations/laya/README.md` |
+| **`memory.md`** | **L2** — wikis/auto-memory | Context | After L1, before opening a wiki page | 72 dated entries, 122 lines — past its 100-line cap, newest entry 2026-10-31; prune due |
+| **`context/decisions.md`** | **L2** — wikis/auto-memory | Context | A "why is it this way" question, one dated entry only | 990 lines; one entry needs Steven's call on an in-place edit (`docs/NEEDS-STEVEN.md` #19) |
+| **Obsidian vault** | **L2** — wikis/auto-memory | Context | A human reads/writes it directly; source for L3/L4 builds | 867 notes, `knowledgeFabric` stamp 2026-12-18 |
+| **Notion (Second Brain DB)** | **L2** — wikis/auto-memory | Context | `brain-deck-sync` hourly :20, 7 AM–10 PM PT | 90 rows (knowledgeFabric 2026-12-18); `brain-deck-sync` last ended `error` 12/17 |
+| **Google Drive** | **L2** — wikis/auto-memory (spec) | Context, once wired | Through the claude.ai connector, read-only, a pointer (2026-10-09) | **Second Brain folder: 1 file (Notion export, 2026-09-22). SECOND BRAIN folder: the 13 `SB` Docs for NotebookLM.** `references/google-drive.md` |
 | **RAG / vector index** | **L3** — semantic search | Context (chunked) | A high-volume corpus, only after the L2 index line fails | Spec + rules only; **no separate production service** — served by Jarvis/Graphify/Ruflo below. `vector-index/README.md` |
-| **Jarvis** (OpenJarvis `memory.db`) | **L3** — semantic search, and the separate **local** client lane | Context | An L3 lookup, or any client question (local only, never leaves the Mac) | 1,761 documents (knowledgeFabric 2026-09-23 02:10 UTC); Jarvis itself unverified from the cloud until `jarvis-setup.sh --verify` passes on the Mac |
-| **Graphify** | **L4** — knowledge graph (embeddings also serve L3) | Connections (+ Context in its L3 embeddings) | A "how do these connect" question | 750 nodes / 1,104 edges, built 2026-09-13; `ops-knowledge-graph` has **never run** |
-| **Ruflo** | **L4** — knowledge graph (weekly summary; also an L3 server) | Context (a summary *of* Connections) | Before traversing Graphify directly — try the summary first | 238 entries |
+| **Jarvis** (OpenJarvis `memory.db`) | **L3** — semantic search, and the separate **local** client lane | Context | An L3 lookup, or any client question (local only, never leaves the Mac) | 4,066 documents (knowledgeFabric 2026-12-18 03:12 UTC); Jarvis itself unverified from the cloud until `jarvis-setup.sh --verify` passes on the Mac |
+| **Graphify** | **L4** — knowledge graph (embeddings also serve L3) | Connections (+ Context in its L3 embeddings) | A "how do these connect" question | 728 nodes / 1,074 edges, built 2026-11-15 by `ops-knowledge-graph` (`knowledgeGraph` doc) |
+| **Ruflo** | **L4** — knowledge graph (weekly summary; also an L3 server) | Context (a summary *of* Connections) | Before traversing Graphify directly — try the summary first | 239 entries |
 | **ECC** | Not a recall level — a **gate** on the dispatch path | Neither | Every change, not a question | Reviews standards/test/observability/accessibility/security/dependency/agent-safety; under Derek |
-| **Orca** | Not a recall level — a **dispatch-path surface** (parallel agents, phone view) | Neither | Never for recall; only to watch/steer sub-agents | Reported v1.4.220 (Mac snapshot 2026-10-05), unverified from here; proposal only, vetted by the CTO Innovator |
+| **Orca** | Not a recall level — a **dispatch-path surface** (parallel agents, phone view) | Neither | Never for recall; only to watch/steer sub-agents | Reported installed on Mac 1 (2026-10-23; last version reported v1.4.220), unverified from here; phone pairing Steven's; proposal only, vetted by the CTO Innovator |
 | **OmniRoute** | Not a recall level — the **local dispatch gateway** for the local tier (the research tier left it 2026-10-05: Perplexity removed, research runs on the subscription, direct) | Neither | Never for recall; routes a PII-fired request to its `local` combo (`integrations/omniroute/README.md`) | Scripts built 2026-09-28, proved against stand-ins only; not configured on the Mac |
-| **Bonsai 27B** | Not a recall level — the **local tier's model**, behind OmniRoute's `local` combo | Context (a client-data request's local-only answer) | A PII-fired request only — never anything else, never a cloud fallback | Apache-2.0 (PrismML); not installed; the local route stays off until the Mac proof passes (NEEDS-STEVEN 75) |
+| **Bonsai 27B** | Not a recall level — the **local tier's model**, behind OmniRoute's `local` combo | Context (a client-data request's local-only answer) | A PII-fired request only — never anything else, never a cloud fallback | Apache-2.0 (PrismML); Bonsai 2 27B proven in a cloud sandbox 2026-11-24 (text + tool call), Mac install pending, `piiRoute` false (deck doc `localModels`); the local route stays off until the Mac proof passes (NEEDS-STEVEN 75) |
 
 ## Token rules — the zero-token hop first
 
@@ -366,6 +371,10 @@ rule in `knowledge-graph/README.md`. Neither = it holds no corpus at all.
    resolves to a model, and it is not committed reasoning for this file to repeat.
 5. **Escalating a level still costs roughly 5–10x the one before it** (unchanged from above) —
    Laya sits in front of that ladder, it does not change its rungs.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: Orca's installed version and phone pairing, whether Jarvis answers on the Mac, and OmniRoute's state on the Mac — needs the Mac (the next connect-all REPORT). Store counts below are the Mac's own `knowledgeFabric` / `knowledgeGraph` / `runnerStatus` readings._
 
 
 ---
@@ -400,7 +409,7 @@ Code session in this directory and routes the agent to exactly one leaf file per
 | `REMOTE-ACCESS.md` | Every live path to this system from a phone or another machine. |
 | `OPTIMIZATION.md` | How Orca, Jarvis, Ruflo, Graphify, Obsidian, RAG and ECC resolve into one recall path and one dispatch path under Vanessa. |
 | `MAC-INSTALL.md` | Laying this tree onto the Mac, enabling auto-memory, opening the vault in Obsidian. |
-| `.claude/skills/` | The installable skills: orchestration, backup, improvement, scale, loop engineering, stress testing, and the four integration syncs. |
+| `.claude/skills/` | The installable skills (60 today): orchestration, backup, improvement, scale, loop engineering, stress testing, the integration syncs, and the trading, listing and content packs. |
 | `integrations/` | Connection status per outside system, the Apple Health recipe, and the exact Mac task definitions. |
 | `routines/` | Cloud routine and scheduled task specs, with cron in both Pacific and UTC. |
 | `dashboard/` | The Orchestration and Loop Engineering panel source, plus the test harness. |
@@ -432,10 +441,15 @@ last tested on 2026-09-04 and is false now: a probe routine fired with nobody pr
 since run on it — the weekly backup, the live Pipeline Sync, the ISA escalation ladder and the feed
 freshness watchdog, whose `feedFreshness` document was written at 2026-09-23T00:50Z. Do not refuse a
 cloud write on the old rule's authority. What still pins work to the Mac is different and narrower:
-an agent-created routine carries **no connectors** (Zoho, Lofty, Gmail, Calendar, Strava, Notion run
-where the credentials live), and anything needing local files, the local model or the keychain.
+a routine that **actually has no connectors** — read `mcp_connections` on the routine itself, never assume it
+from who created it (on 2026-12-24 some agent-created routines carried the full connector set and others none) —
+and anything needing local files, the local model or the keychain.
 Write-up: `docs/CLOUD-WRITE-ARCHITECTURE.md`; the standing version of this rule lives in
 `wiki/dashboard-ops/index.md`.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the tree itself (`.claude/skills/`, `dashboard/tests/`), `docs/CLOUD-WRITE-ARCHITECTURE.md`, `wiki/dashboard-ops/index.md` and the live cloud scheduled-task list._
 
 
 ---
@@ -454,11 +468,11 @@ row says what it can actually do: "connected" and "can write" are not the same t
 |---|---|---|
 | **Vanessa Live** | A Claude Code session on a Mac with **Remote Control**, driven from claude.ai or the phone app. Full tool access, as that Mac | **Yes** — full, as Steven's machine |
 | **Command Deck** | The published artifact, on any device with his login | Yes, interactively (a human is present to approve) |
-| **iMessage** | `[phone masked]`, via Inkbox. `vanessa-imessage-inbox` polls every 10 min; `voice-reply-render` renders replies in-persona | Reads and replies; queues work |
-| **Discord `#vanessa`** | Via the local bot + Inkbox. `vanessa-discord-inbox` every 5 min | Reads and replies |
-| **WhatsApp** | **(202) 474-5223** — Vanessa's Kapso number (WhatsApp Business Cloud API, sandbox, assigned 2026-10-14). Phase 1: she reads and answers **only Steven's own number** (Keychain item `kapso-allow`); live in any Claude Code/Orca session with the `kapso` MCP, unattended by `vanessa-whatsapp-inbox` (§5c) once registered. Rules: `.claude/skills/whatsapp-kapso`, `integrations/kapso/README.md` | Reads and replies (Steven only) |
-| **Cloud routines** | `claude.ai/code/routines` — **57 total, 53 enabled** (counted 2026-09-23) | **Yes, unattended — proven 2026-09-22** (below). No MCP connectors when an agent creates the routine |
-| **Orca mobile companion** (added 2026-09-28, **unverified — not installed**) | `stablyai/orca`'s iOS/Android app: watches and steers the Claude Code / Codex sub-agents Orca runs side by side in worktrees on a Mac | Steers/interrupts the agents Orca is running, on that Mac's authority — **not proven from here; see below for what Steven does** |
+| **iMessage** | `[phone masked]`, via Inkbox — linked and live since 2026-10-23. `vanessa-imessage-inbox` polls every 10 min; `voice-reply-render` renders replies in-persona; the hourly cloud sweep (:17, around the clock) answers whatever the Mac misses | Reads and replies; queues work |
+| **Discord `#vanessa`** | Via the local bot + Inkbox. `vanessa-discord-inbox` every 5 min (reads `no-work`, 12/17) — the bot itself is not created yet (`integrations/CONNECTIONS.md` 2026-10-27) | Reads and replies, once the bot exists |
+| **WhatsApp** | **(202) 474-5223** — Vanessa's Kapso number (WhatsApp Business Cloud API, sandbox, assigned 2026-10-14). Phase 1: she reads and answers **only Steven's own number** (Keychain item `kapso-allow`); live in any Claude Code/Orca session with the `kapso` MCP, unattended by `vanessa-whatsapp-inbox` (§5c) once enabled — it is registered but **disabled and has never run** (`runnerStatus` 2026-12-18); the webhook paste and the Mac sign-in are still pending (`integrations/CONNECTIONS.md` 2026-12-20). Rules: `.claude/skills/whatsapp-kapso`, `integrations/kapso/README.md` | Reads and replies (Steven only) |
+| **Cloud routines** | `claude.ai/code/routines` — **57 total, 53 enabled** when last counted (2026-09-23); more have been added since (`docs/inventory/cloud-routines-2026-10.md`) | **Yes, unattended — proven 2026-09-22** (below). Connectors vary per routine — read its `mcp_connections` |
+| **Orca mobile companion** (added 2026-09-28; Orca itself reported installed on Mac 1 2026-10-23; **phone not paired**) | `stablyai/orca`'s iOS/Android app: watches and steers the Claude Code / Codex sub-agents Orca runs side by side in worktrees on a Mac | Steers/interrupts the agents Orca is running, on that Mac's authority — **not proven from here; see below for what Steven does** |
 | **Local Bridge queue** | `localBridgeQueue` doc → `local-bridge-queue` task (hourly :25, 6 AM–9 PM PT) → `~/Applications/local-bridge/run.sh` | **Read-only verbs**, enforced by an allow-list |
 | **Research queue** | `vanessaResearch` doc → `vanessa-research-queue` (hourly :30, 7:30 AM–9:30 PM PT) | Writes answers back to the doc |
 | **Push / text** | `vanessa-significant-alerts` (11 AM, 3 PM, 7 PM PT) and the morning text | Outbound only |
@@ -475,8 +489,8 @@ row says what it can actually do: "connected" and "can write" are not the same t
 
 ## Orca mobile companion — unverified until Steven installs it
 
-`integrations/CONNECTIONS.md` already carries Orca as **reported installed on the Mac, unverified
-from the cloud** (F-V2-23). What is new here is the **mobile companion**: `stablyai/orca` (MIT)
+`integrations/CONNECTIONS.md` carries Orca as **installed on Mac 1 and opened on the Repo folder, with phone
+pairing left to Steven** (Mac report #3, 2026-10-23) — still unverified from the cloud (F-V2-23). What is new here is the **mobile companion**: `stablyai/orca` (MIT)
 describes itself as "the AI Orchestrator" — it runs Claude Code and Codex side by side in worktrees,
 with an iOS and Android app to monitor and steer those agents. That would make it the natural phone
 surface for the `≤8` parallel sub-agents Vanessa dispatches (`OPTIMIZATION.md`'s dispatch layer) —
@@ -529,7 +543,7 @@ This file used to say, under "Honest limits": *"Cloud routines cannot write to t
 unattended. Anything that must persist runs on the Mac."* **That line was wrong**, and it is why
 ~50 feeds were pinned to one laptop. It was true when written (last tested 2026-09-04) and was never re-tested after Claude Code 2.1.277 (2026-09-18) changed the behaviour. A one-shot probe routine fired at **09:05 UTC on 2026-09-22** with nobody present and left the `cloudWriteProbe` document in the Command Deck store — version 1, `updatedAt 2026-09-22T09:05:56Z`, `result: "write succeeded unattended"`. It did not exist before that firing; re-read from the store 2026-09-22. Write-up: `docs/CLOUD-WRITE-ARCHITECTURE.md`.
 
-**What did not change: the credential path.** A routine an agent creates stores **no MCP connectors**. Zoho, Lofty, Gmail, Calendar, Strava, Notion and Inkbox still run where those credentials live — on a Mac, or in a routine Steven creates in the web interface himself.
+**What did not change: the credential path.** A routine runs with exactly the connectors stored on it (`mcp_connections`), and that is not decided by who created it: in the live routine list some agent-created routines carry the full claude.ai connector set and others carry none. A routine with none still needs Zoho, Lofty, Gmail, Calendar, Strava, Notion and Inkbox to run where those credentials live — on a Mac, or in a routine that carries them.
 
 ## Both Macs — what the second machine needs
 
@@ -539,7 +553,7 @@ Both are private claude.ai artifacts, so any device on Steven's login opens them
 |---|---|---|
 | **(i) Read the dashboards** | The claude.ai login. Nothing else | The sync badge reads **"Synced across devices"**, and the **Devices** card in Toolkit & Remote Access (panel 38) lists both Macs |
 | **(ii) Drive Vanessa** | Claude Code installed and `/login`-ed · a clone of this repo · the MCP servers the work needs (15 configured on Mac #1) · the `~/.config/**/.env` files, by variable name only | `claude mcp list` shows them connected; one routing-table question opens exactly one leaf file |
-| **(iii) Run the scheduled tasks — on BOTH Macs** | Everything in (ii), plus `claude-runner` with the 59 tasks, the `claude-auto` launcher, and **one line in `~/.config/claude-runner/role`: `peer`** on both machines — see the lease below | `runnerctl status` lists the tasks on both; whichever Mac does **not** currently hold the lease exits **75** on a manual run with `standby: lease held by <other Mac>` and writes nothing; `claude-auto --take-lease` / `--release-lease` move the lease between them on demand, no waiting |
+| **(iii) Run the scheduled tasks — on BOTH Macs** | Everything in (ii), plus `claude-runner` with its tasks (61 in `runnerStatus` 2026-12-18), the `claude-auto` launcher, and **one line in `~/.config/claude-runner/role`: `peer`** on both machines — see the lease below | `runnerctl status` lists the tasks on both; whichever Mac does **not** currently hold the lease exits **75** on a manual run with `standby: lease held by <other Mac>` and writes nothing; `claude-auto --take-lease` / `--release-lease` move the lease between them on demand, no waiting |
 
 *Corrected 2026-09-24 (R6):* level (iii) used to mean "install the tasks and leave them lease-blocked
 forever on one Mac." **Goal now: two equal Macs — both run the schedule, both can take over.** Level (iii) is
@@ -566,7 +580,7 @@ Mac, which was not holding it, still defers on a blip of its own. `primary` and 
 as documented below, as **legacy values** nothing that reads them today has to change for — the installer
 just no longer writes either one.
 
-Two Macs running the same 59 tasks would double-write the same documents: duplicate `ciLog` rows, `isaLine`
+Two Macs running the same 61 tasks would double-write the same documents: duplicate `ciLog` rows, `isaLine`
 messages sent twice, churn on `sectionEdits` (already at version 3104). Make it a lease, not a convention.
 
 Lease document: `taskLease` in the Command Deck store (`1624daae-d683-405a-971d-c5828dce0f8d`), `{v:{holder, hostname, acquiredAt, expiresAt}}` — **unchanged shape**, peer included. `holder` is a short stable id per machine; `hostname` is `scutil --get ComputerName`, for humans. TTL **90 minutes**. The first real run on a Mac creates it; never seed it from the cloud.
@@ -646,16 +660,16 @@ Skip it and both legacy Macs still converge, but for up to 30 minutes the old pr
 
 ## What should move to the cloud now, and what cannot
 
-**Move — web plus the artifact DB, no credential, no local file.** The feeds that died when one laptop slept: `openrouter-feeds-refresh` (error since 2026-09-17), `feeds-weekly` and `feeds-market-close` (stale since 2026-09-17/15), `weather-news-refresh`, `r5-rates-market-refresh` and `r9-feed-freshness-sweep` (**never run**), `r1-morning-brief`, `r3-eod-rollup`, `r10-automation-health`, the ISA comms bridge, and the weekly backup — which **already moved** and took the 2026-09-22 backup with no laptop involved.
+**Move — web plus the artifact DB, no credential, no local file.** *(The 2026-09-22 reading. By `runnerStatus` 2026-12-18 `openrouter-feeds-refresh`, `feeds-market-close` and `weather-news-refresh` end `ok`, `feeds-weekly` ends `refused`, and `r9-feed-freshness-sweep` is disabled.)* The feeds that died when one laptop slept: `openrouter-feeds-refresh` (error since 2026-09-17), `feeds-weekly` and `feeds-market-close` (stale since 2026-09-17/15), `weather-news-refresh`, `r5-rates-market-refresh` and `r9-feed-freshness-sweep` (**never run**), `r1-morning-brief`, `r3-eod-rollup`, `r10-automation-health`, the ISA comms bridge, and the weekly backup — which **already moved** and took the 2026-09-22 backup with no laptop involved.
 
 **Cannot move, by reason.** *Local files or a local daemon:* Apple Health ingest (Health Auto Export on `:8765` + DuckDB), `r7-plaid-balances`, `openterminal-remote-queue`, `toolkit-deck-sync` and `nightly-self-test` (they measure the machine they run on). *Vault files and the local model:* `local-bridge-queue`, `brain-learn-daily`, `brain-weekly-verify`, `ops-knowledge-graph`, `fabric-deck-sync`, `steve-twin-sweep`. *A connector or a Keychain/.env credential:* `r4-quantvue-sync` (Google Sheet), `lofty-crm-sync` (`lofty-bridge` MCP + `LOFTY_API_KEY` in `~/.config/lofty/.env`), Zoho, `calendar-daily-sync`, `r12-inbox-triage`, `strava-daily-sync`, and the iMessage / Discord / WhatsApp inboxes — WhatsApp also needs a logged-in desktop app. `health-full-analysis` is blocked behind the ingest, not by the cloud: it can move once `appleHealth` is fresh again.
 
 ## Honest limits
 
 - **A routine is proven by the document it leaves, never by its run status.** The old web "Pipeline Sync" routine reports SUCCEEDED four times a day and has never moved a document.
-- **The Local Bridge is read-only on purpose.** A verb outside the allow-list is refused, not escalated. `steve-twin-sweep` was refused on exactly this: a Bash write to `~/Shearrill-Vault`.
+- **The Local Bridge is read-only on purpose.** A verb outside the allow-list is refused, not escalated. `steve-twin-sweep` was once refused on exactly this — a Bash write to `~/Shearrill-Vault` — and now ends `ok` (12/17).
 - **Everything still on a Mac is bounded by that Mac being awake.** See `always-on/README.md`.
-- **The human ISA** works Mon–Fri 12–4 PM PT, reached only through Vanessa on the ISA line. The Mac `isa-comms-bridge-local` runs hourly :37, 7:37 AM–9:37 PM PT (last ok 2026-09-21 20:38 PT); the cloud escalation ladder runs weekdays 14:30 UTC and does write.
+- **The human ISA** works Mon–Fri 12–4 PM PT, reached only through Vanessa on the ISA line. The Mac `isa-comms-bridge-local` runs hourly :37, 7:37 AM–9:37 PM PT (last ok 2026-12-17, `runnerStatus` 2026-12-18); the cloud escalation ladder runs weekdays 14:30 UTC and does write.
 - **No remote path may carry a credential or client PII in its prompt.** Sensitive answers come from the local model (Jarvis) on the Mac, and stay there.
 
 ## Sending work in from the phone
@@ -663,6 +677,10 @@ Skip it and both legacy Macs still converge, but for up to 30 minutes the old pr
 1. Text Vanessa what you want. She queues it — she does not act on a licensed decision.
 2. Anything on the HALT list comes back as a **Needs-Steven packet**, not as an attempt.
 3. If it needs a credential or a permission (the Zoho API grant, the Lofty key), it stops and says so. Two retries maximum, then it stops.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the MCP servers configured on each Mac, whether Mac #2 runs the schedule as `peer` and holds the lease, Orca's mobile pairing, and the total count of cloud routines — needs the Mac (`integrations/mac-sync/mac-sync.sh status`, `runnerctl status`) and a full read of the cloud routine list. Task schedules and states below are from `runnerStatus` (2026-12-18 03:12 UTC) and `integrations/CONNECTIONS.md` (newest section 2026-12-20)._
 
 
 ---
@@ -679,13 +697,15 @@ lookup question to the graph is the most common way to waste a level-4 call.
 ## What it holds
 
 Entities and **typed** relationships across: clients, lenders, partners, agents, tools. Vocabulary
-and node shape are in `schema.md`. Entity files live in `entities/`.
+and node shape are in `schema.md`. Entity files live in `entities/` (empty today — no entity file has been written yet).
 
 ## Where it actually runs
 
-The graph is **Graphify**, in the Obsidian vault under `60-Knowledge`. As of the `knowledgeFabric`
-doc (stamp 2026-09-22 04:05 UTC): **750 nodes, 1,104 edges, built 2026-09-13**. A weekly summary is
-written into **Ruflo** memory (238 entries) so the graph's shape can be recalled without traversing it.
+The graph is **Graphify**, in the Obsidian vault under `60-Knowledge`. As of the `knowledgeGraph`
+doc (stamp 2026-11-15 22:04 UTC): **728 nodes, 1,074 edges, 72 communities, built 2026-11-15** — the
+rebuild pruned the corpus, so the counts went down from the 750 / 1,104 of the 2026-09-13 build. A weekly
+summary is written into **Ruflo** memory (239 entries, `knowledgeFabric` 2026-12-18 03:12 UTC) so the
+graph's shape can be recalled without traversing it.
 
 `entities/` in this repo is the **source definition** — the entity files a build reads. The graph
 itself is not committed here.
@@ -699,9 +719,11 @@ itself is not committed here.
 | Contracts | Parties, dates, obligations — relations only, never the clause text |
 | `ops-knowledge-graph` (Mac task) | Graphs the dashboard export, playbooks, decisions and the agent roster so the team can query how things connect |
 
-Honest status: `ops-knowledge-graph` is scheduled **Sundays 05:45 PT** and **has never run under the
-runner**. `interview-me` is **not installed** on the Mac. Today's 750 nodes came from the 2026-09-13
-build, not from a running pipeline.
+Honest status: `ops-knowledge-graph` is scheduled **Sundays 05:45 PT** and **has run under the runner**
+— last end 2026-11-15, `ok`, which is the build above (`runnerStatus`, 2026-12-18). It has not completed
+since: the Mac runner was silent 2026-11-18 → 2026-12-18, so the Sundays in between never fired.
+`interview-me` is a skill in `.claude/skills/` but has **no Mac task** (none of the 61 runner tasks is
+it), so the main deliberate feed still runs only when someone asks for it.
 
 ## The never-graph-a-secret rule
 
@@ -723,7 +745,13 @@ The graph may know "a VA purchase file is blocked on an appraisal"; it may not k
 ## Review gate
 
 Anything the graph learns that is flagged sensitive waits for **`brain-weekly-verify`** — the Sunday
-review list where Steven approves or rejects. Never straight to Notion, never straight to a node.
+4:00 PM review list where Steven approves or rejects (schedule: `always-on/README.md`). Never straight to Notion, never straight to a node.
+`brain-weekly-verify` last ended `refused` on 2026-11-15 (`runnerStatus`, 2026-12-18), so the gate is
+not running — which means nothing sensitive may promote at all until it does.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the Command Deck docs `knowledgeGraph` (2026-11-15), `knowledgeFabric` and `runnerStatus` (both 2026-12-18), and `.claude/skills/`._
 
 
 ---
@@ -798,6 +826,10 @@ edges: []                      # a Tool node's only outbound relation is REPLACE
 6. Contradicting edges are kept, both dated, and raised to the Sunday review. The graph records
    disagreement; it does not resolve it on its own.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `knowledge-graph/entities/` (still empty, so no node uses a type or relation outside this file) and `context/decisions.md` (the example's `2026-09-22 — Lofty` entry exists)._
+
 
 ---
 
@@ -826,7 +858,7 @@ instead of a store sweep, and most questions in a working day are repeats.
 | Store class | TTL | Why |
 |---|---|---|
 | Volatile — deck `state` docs, rates, calendar, weather, leads, runner status | **4 h** | A sync runs at least twice a day; four hours is the longest a number can be wrong without anyone noticing |
-| Stable — Obsidian vault, Graphify graph, Ruflo summaries | **24 h** | Rebuilt daily at most; the graph's last build was 2026-09-13 |
+| Stable — Obsidian vault, Graphify graph, Ruflo summaries | **24 h** | Rebuilt daily at most; the graph's last build was 2026-11-15 |
 | Repo files — wiki, context, projects, references | Until the file changes | They change by commit, not by clock |
 | Research answers (level 3, Claude web research) | **24 h**, and always cited | A cited answer can be re-checked; an uncited one cannot |
 | Client / full-context pages | **Not cached** | They are read whole, on the Mac, each time |
@@ -849,13 +881,17 @@ instead of a store sweep, and most questions in a working day are repeats.
 | Signal | Threshold |
 |---|---|
 | A deck doc older than twice its task's cadence | Alert |
-| A task with **no completion recorded** for longer than its cadence | Alert — e.g. `brain-weekly-verify`, last end 2026-09-14 on a Sunday cron, so the 09-20 gate never ran (`runnerStatus`, 2026-09-23 02:10 UTC) |
+| A task with **no completion recorded** for longer than its cadence | Alert — e.g. `brain-weekly-verify`, last end 2026-11-15 (`refused`) on a Sunday cron, so no Sunday gate has completed since (`runnerStatus`, 2026-12-18 03:12 UTC) |
 | A task that reports **ok** while the document it owns has not moved | Alert — the silent no-write success, and the one this table used to miss. `openrouter-feeds-refresh` read `ok` on 2026-09-22 while `openrouterFeeds` had been frozen since 2026-09-13 (`feedFreshness`, 2026-09-23 00:50 UTC). Judge the doc stamp, never the task status |
 | A vector index whose `builtAt` predates its source's stamp | Alert — the confident-and-wrong failure mode |
-| A store the fabric count says is at **0** | Alert — e.g. the Drive folder, 0 files |
+| A store the fabric count says is at **0** | Alert — e.g. the Drive folder, still 0 files in `knowledgeFabric` 2026-12-18 (the Mac's count; the connector sees the files — `references/google-drive.md`) |
 
 `brain-weekly-verify` raises these on Sunday. The weekly loop measures **cache hit %** and
 **tokens per answer** against them — see `OPTIMIZATION.md`.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the Command Deck docs `knowledgeGraph` (2026-11-15), `knowledgeFabric` and `runnerStatus` (both 2026-12-18), and `CLAUDE.md`'s recall order._
 
 
 ---
@@ -865,7 +901,7 @@ instead of a store sweep, and most questions in a working day are repeats.
 
 # L3 — Semantic search
 
-**Semantic search is for high-volume corpora only.** It is level 3 of the recall order, not level 1.
+**Semantic search is for high-volume corpora only.** It is L3 of the brain's five levels — in `CLAUDE.md`'s recall order it is reached only through Jarvis (level 5) or the five-store sweep (level 6), never level 1.
 If the wiki index line answers the question, this layer costs tokens and adds risk for nothing.
 
 ## What gets chunked
@@ -915,13 +951,13 @@ if the marker is missing and the file is in `wiki/clients/`, the path rule wins.
 
 ## Who serves it today — honest
 
-| Component | Role | Status 2026-09-23 |
+| Component | Role | Status (Mac-reported, `knowledgeFabric` 2026-12-18 03:12 UTC) |
 |---|---|---|
-| Jarvis (OpenJarvis `memory.db`) | Local index and on-device voice | **1,761 documents** (knowledgeFabric 2026-09-23 02:10 UTC; unverified from the cloud) |
-| Graphify embeddings | Embeddings alongside the graph in `vault/60-Knowledge` | Graph built 2026-09-13 |
-| Ruflo | Research-and-memory bench; weekly graph summaries | **238 entries** |
+| Jarvis (OpenJarvis `memory.db`) | Local index and on-device voice | **4,066 documents** (unverified from the cloud) |
+| Graphify embeddings | Embeddings alongside the graph in `vault/60-Knowledge` | Graph built 2026-11-15 (728 nodes, `knowledgeGraph` doc) |
+| Ruflo | Research-and-memory bench; weekly graph summaries | **239 entries** |
 
-Counts are from the `knowledgeFabric` doc, stamp 2026-09-23 02:10 UTC. **There is no separate
+Counts are from the `knowledgeFabric` doc, stamp 2026-12-18 03:12 UTC; the graph build date from `knowledgeGraph`, 2026-11-15. **There is no separate
 production vector service in this repo** — this directory is the specification and the rules; the
 serving is done by the three components above, on the Mac. Do not describe it as more than that.
 
@@ -931,3 +967,7 @@ Re-embed on change, not on a schedule. A corpus whose source changed and whose i
 one failure mode that produces a confident, cited, wrong answer. The index manifest records
 `{corpus, docs, chunks, model, dim, builtAt}`; `brain-weekly-verify` checks `builtAt` against the
 source's own stamp and raises a stale-store alert. See `always-on/README.md`.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether Jarvis and the Graphify embeddings actually serve a query on the Mac (the counts below are what the Mac reported to the deck) — needs the Mac (`integrations/jarvis/jarvis-setup.sh --verify`)._

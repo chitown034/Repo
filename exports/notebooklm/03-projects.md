@@ -1,6 +1,6 @@
 # Projects and their status
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `03-projects`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `03-projects`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -12,9 +12,10 @@ Client pages are never exported; phone numbers and e-mails are masked. Facts car
 
 # Project — AI Team
 
-**What.** The org of AI seats that runs behind Vanessa: on the Mac, **172 agents** (tier 1: 17,
-tier 2: 96, tier 3: 59), **15 MCP servers** (`toolkitSnapshot`, synced 2026-09-16 00:52 UTC);
-**59 scheduled tasks** (`runnerStatus` 2026-09-23 02:10 UTC). Full seat-by-seat detail is in `wiki/ai-team/index.md` — do not read the
+**What.** The org of AI seats that runs behind Vanessa: **185 agents** (tier 1: 17, tier 2: 106, tier 3: 62;
+184 on Opus 5.5 + Vanessa on Fable 5.2 — `integrations/agent-os/agents.json`, 2026-11-15; `context/decisions.md`
+2026-11-10), **11 MCP servers** (`bin/brain toolkit`); **61 scheduled Mac tasks**, 57 enabled (the mid-December
+`runnerStatus`). Full seat-by-seat detail is in `wiki/ai-team/index.md` — do not read the
 roster dump to answer a "who owns X" question.
 
 ## The shape
@@ -28,8 +29,8 @@ roster dump to answer a "who owns X" question.
   **Kevin** (personal development — one name everywhere since 2026-10-07; skill `kevin-mentor`).
 - **Human:** ISA / EA, Mon–Fri 12–4 PM PT.
 
-Lead agents by fan-out: cro-victor 27 · vanessa-orchestrator 22 · cmo-sofia 15 · cco-alexandra 12 ·
-cto-derek 10 · cfo-marcus 8 · caio-nadia 6 · portfolio-manager 6 · ciso-elena 4.
+Lead agents by fan-out (`agents.json`): cto-derek 57 · cro-victor 29 · vanessa-orchestrator 25 · cmo-sofia 18 ·
+cco-alexandra 13 · caio-nadia 10 · cfo-marcus 8 · ciso-elena 6 · portfolio-manager 6 · cto-innovator 4.
 
 ## The engineering loop (under Elon, vetted before anything ships)
 
@@ -41,7 +42,9 @@ report to Steven cc Vanessa.
 
 ## Status (2026-09-22) — honest
 
-- Model tiering is decided and recorded (`context/decisions.md`), not yet enforced by tooling.
+- Model tiering is decided and recorded (`context/decisions.md`); since 2026-11-08/11-10 it is written into the
+  generated agent files (`brain/agentfiles.py`) — every seat on Opus 5.5, Vanessa on Fable 5.2, the Sonnet tier retired.
+  The Mac takes it at its next repo-sync paste.
 - **Skills present on the Mac:** continuous-process-improvement, automation-audit, automation-audit-ops,
   ai-ecosystem-backup, deck-backup, `fub-followups` (legacy template library — needs porting to
   Lofty; the folder name on the Mac is left as-is until Steven renames the skill there).
@@ -49,9 +52,14 @@ report to Steven cc Vanessa.
   and the CI log records a Mac skill on 2026-09-08, but it is not in the snapshot's 1,400 names),
   loop-engineering, scale-growth-engine. `skills-refresh` exists as a **Sunday task that has never run**,
   not as a skill.
-- `weekly-self-update` (Fri 23:10 PT) has **never run**; `improvementProposals` is empty.
-- `steve-twin-sweep` (weekdays 12:55 PM PT) last **refused**: a Bash write to `~/Shearrill-Vault` is
-  not on the runner's allow-list. The cloud Steve-twin routine is disabled.
+- `weekly-self-update` (Fri 23:10 PT) has run since, but its last recorded run (2026-11-13) ended in **error**;
+  `improvementProposals` was empty when this was written.
+- `steve-twin-sweep` (weekdays 12:55 PM PT) now reports **ok** in the mid-December `runnerStatus` (it was refused
+  in September on a `~/Shearrill-Vault` write). The cloud Steve-twin routine was disabled when this was written.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: which skills are present on the Mac, the `improvementProposals` doc, and the cloud Steve-twin routine's state — needs the Mac (`toolkitSnapshot`) or an attended deck read._
 
 
 ---
@@ -69,9 +77,9 @@ entry 2026-09-20. This cycle is Loop Cycle 6.
 
 ## Where the live data lives
 
-Not in this repo. The deck reads an **artifact database, collection `state`** — **175 documents** at
-a read on 2026-09-23 03:10 UTC (the 2026-09-22 08:10 UTC export that most of this cycle's audit was
-written against held 161; anything quoting 161 is an artefact of that export, not a current count).
+Not in this repo. The deck reads an **artifact database, collection `state`** — **217 documents** by the
+latest weekly backup's live count (`backupStatus.liveDocCount`; it was 175 at a read on 2026-09-23 and 161 in the
+2026-09-22 export — anything quoting those is an old count).
 Ask the doc, never the page source, for a current number.
 
 | Question | Doc |
@@ -103,19 +111,17 @@ doc whose top level is not a single `v` key is a **writer bug to fix**, not a sh
 
 ## Known open items (listed 2026-09-22 · re-verified 2026-09-23 03:10 UTC)
 
-- `stravaSnapshot`: the document was repaired to `{v:…}` on 2026-09-22 and **is still wrapped** at
-  version 9 (`syncedAt 2026-09-22T13:05:00Z`). The Mac task `strava-daily-sync` (`20 5 * * *` PT)
-  still writes it bare and its prompt is on the Mac, so only Steven can fix the cause. A cloud
-  routine, *Command Deck — Strava wrapper guard* (`47 12 * * *`, enabled, created 2026-09-22
-  23:27 UTC), now stands behind it and repairs a bare write 27 minutes after the task fires; it has
-  **never run** — its first firing is 2026-09-23 12:47 UTC.
-- `openrouterFeeds` is frozen at 2026-09-13 while its writer `openrouter-feeds-refresh` reports
-  `ok` — a silent no-write success, found by the first `feedFreshness` sweep (2026-09-23 00:50 UTC).
-  Four documents are stale by that sweep: `appleHealth`, `strategySnapshot`, `openrouterFeeds`,
-  `knowledgeGraph`.
-- Still broken on the runner at the 2026-09-23 02:10 UTC `runnerStatus`: `nightly-self-test`
-  (error), and `r4-quantvue-sync`, `lead-triage-daily`, `feeds-weekly` (refused). 18 weekly/monthly
-  slots have still never run.
+- `stravaSnapshot`: repaired to `{v:…}` on 2026-09-22 and still wrapped at the guard's last check
+  (2026-10-22: `foundBare false`, 0 activities). The Mac task `strava-daily-sync` is now **disabled**
+  (last end 2026-10-23) and the cloud *Strava wrapper guard* was disabled on 2026-10-22 — re-enable them
+  together, after the `routines/mac-task-repairs.md` §1 paste.
+- `openrouterFeeds` was frozen at 2026-09-13 while its writer `openrouter-feeds-refresh` reported
+  `ok`; the cloud checks now treat the doc as retired (no page reads it), and the Mac task still runs and
+  reports `ok`.
+- Still broken on the runner in the mid-December `runnerStatus`: `nightly-self-test` and `brain-deck-sync`
+  (error); `r4-quantvue-sync`, `feeds-weekly`, `fabric-deck-sync`, `brain-learn-daily`, `revenue-scan-weekly`
+  (refused). `lead-triage-daily` is fixed (ok). Every weekly task has run at least once, but none has completed
+  since mid-November.
 - The Orca card says "Not installed yet". The stack reports "Orca Computer Use" v1.4.220 (Mac snapshot 2026-10-05; v1.4.203 on 09-16) (Stably AI)
   installed on the Mac as a standalone computer-use app, with the IDE/worktree integration **not**
   done — but that install has never been verified from anywhere but the Mac (`./mac-verify.sh`).
@@ -144,13 +150,17 @@ version carries, all drafts-only (`wiki/ai-team/push-button-system.md`, `context
 - **Morning brief** read from `morningBrief` (6:34 AM PT, three dashboards) — the same text the Mac sends by
   iMessage and voice at 6:40.
 - **Refi list and sphere list forms** writing `refiWatchList` and `sphereList`; cards for `refiWatchDesk` and
-  `sphereTouches` (both routines live, first runs 2026-10-26 and 2026-11-11 — nothing has run yet).
+  `sphereTouches` (both routines live and running on schedule — refi watch Mondays, sphere touches on the 11th).
 - **WhatsApp — Kapso** card (`whatsappKapso`), Zoom beside Fieldy in the meeting recap, Gondola travel desk through
   connect-all 4b.
 - Freshness sweep once a day (15:40 UTC) with per-key cadence; routine usage cut about 34%; backup moved to Sunday
   21:07 UTC after the allowance reset.
-- Still open from the earlier lists: the Mac runner silent 2026-10-13 → the 2026-10-22 paste restarts it; Zoho waits
-  on the API tick; Strava guard disabled until the Mac task runs again.
+- Still open from the earlier lists: the Mac runner was silent from 2026-10-13 (it reports again — see the
+  mid-December `runnerStatus`); Zoho waits on the API tick; Strava guard disabled until the Mac task runs again.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the footer build stamp and page size, the dashboards-menu count, the list of daily writers, `appleHealth`'s last real ingest, `zohoSync`'s body, and the Orca install — needs an attended read of the page, or the Mac (`./mac-verify.sh`). The live published version is now `[phone masked]-4ad9` (late December); what changed since version 271 is not recorded here._
 
 
 ---
@@ -170,15 +180,18 @@ talks to the ISA — no other seat contacts her directly.
 ## Status (2026-09-22) — honest
 
 - The **cloud** hourly ISA comms bridge routine is **DISABLED**.
-- The Mac task **`isa-comms-bridge-local`** runs hourly at :37, **7:37 AM–9:37 PM PT**; last ok
-  **2026-09-21 20:38 PT**. It merges the shared message thread both ways. The window was narrowed
+- The Mac task **`isa-comms-bridge-local`** runs hourly at :37, **7:37 AM–9:37 PM PT**; still reporting
+  ok in the mid-December `runnerStatus`. It merges the shared message thread both ways. The window was narrowed
   from 24 h because overnight runs moved no messages.
-- **The ISA has posted nothing since 2026-09-16.** The bridge running is not the same as traffic
-  flowing; say both.
-- `r11-isa-kpi-compile` (Sun 04:40 PT) last ran 2026-10-04 and was refused. It must turn **Lofty**
+- **The ISA has never posted on the line** — `isaLadder` holds `lastIsaMessageAt: null`, 26 consecutive
+  business-day misses, rung `halted`. The bridge running is not the same as traffic flowing; say both.
+- `r11-isa-kpi-compile` (Sun 04:40 PT) was refused on 2026-10-04; its last recorded run, 2026-11-15, is **ok**. It must turn **Lofty**
   events into KPI actuals; **Lofty is live since 2026-10-07** (54 leads), but its lead list carries no
   lead id, so speed to lead is not measurable yet — see `integrations/mac-fix-isa-kpi-2026-10-08.md`.
-- The `isaKpi` doc holds **no measured actuals**: since 2026-10-08 every metric reads "not measured yet" with its real reason (the older 2026-09-13 actuals were overwritten by failure text on 2026-10-04). Speed to lead waits on the Mac probe in `integrations/mac-fix-isa-kpi-2026-10-08.md`.
+- The `isaKpi` doc (week ending 2026-11-15) holds **no measured speed to lead**: 0 leads created in Lofty that
+  week (its note says the newest Lofty lead is dated 2026-08-21 — worth a hand check that leads reach Lofty);
+  tasks, appointments and stage changes are "not available from Lofty bridge"; no ISA self-report, because
+  `isaScorecard` is still empty. See `integrations/mac-fix-isa-kpi-2026-10-08.md`.
 
 ## Where the live data lives
 
@@ -201,7 +214,7 @@ artifacts, that is the bug — do not "fix" one side by editing the other's coun
 - **Daily scorecard form added** to the Virtual EA / ISA Operations panel. It writes `isaScorecard`
   rows in the Command Deck's own shape, and "Send to Steven" posts the day's numbers on the ISA line.
 - **Sync is real now**: a cloud routine carries `reClients`, `pipeline`, `isaGradingScores`,
-  `isaKpiSopActuals` and `isaScorecard` both ways four times a day and verifies by reading back.
+  `isaKpiSopActuals` and `isaScorecard` both ways (now twice each weekday, 20:07 and 23:07 UTC) and verifies by reading back.
   The ISA line still crosses on the Mac bridge (hourly 7:37 AM–9:37 PM PT).
 - **The seat**: 9 messages on the line, all Steven → ISA; 0 ISA-authored, ever; scorecard never
   filled; last opened 2026-09-13. Decision packet: `docs/ISA-SEAT-DECISION.md`.
@@ -219,7 +232,7 @@ Published as **version 46** on 2026-10-22 (session note). What this version carr
 - **Two intake forms, being added 2026-10-22** — the refi list and the sphere list, written to `listOutbox`
   (`{refi: [...], sphere: [...]}`, rows `pending` → `moved`); the cycle appends them to the deck's
   `refiWatchList.v.clients` / `sphereList.v.people`. First names only; the note rate is the one figure.
-- **Rates and feeds re-mirrored** from the deck (the Mac rates task silent since 2026-10-13); the freshness sweep
+- **Rates and feeds re-mirrored** from the deck (the Mac rates task was silent from 2026-10-13; `mortgage-rates-daily` reports ok again in the mid-December `runnerStatus`); the freshness sweep
   keeps `ratesSnapshot` / `liveFeeds` here in step with the deck once a day.
 - `tcDeals` intake stays the ISA's one manual step for the Transaction & Showing desk: enter each new deal's dates
   from the RPA; a date the document does not state is a flag, not a guess.
@@ -227,6 +240,10 @@ Published as **version 46** on 2026-10-22 (session note). What this version carr
   the five Pipeline Sync docs (`wiki/dashboard-ops/db-docs.md`).
 - Steven's step: share the portal with the ISA/EA (`docs/STEVEN-STEPS.md` 7). The seat packet
   (`docs/ISA-SEAT-DECISION.md`) is still open.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the cloud ISA comms bridge routine's state, the 39-program / 61-lender counts, the Lofty lead count, what the portal's early-December republish (version id `[phone masked]-a325`) changed, and whether the portal has been shared with the ISA — needs an attended read of both artifacts, or Steven._
 
 
 ---
@@ -239,7 +256,7 @@ Published as **version 46** on 2026-10-22 (session note). What this version carr
 **What.** Steven's 501(c)(3). Mission: getting active-duty, veteran and hometown-hero families into
 homes. Tracked on the Command Deck's Nonprofit & Future Ventures panel (Panel 31).
 
-## Status (2026-09-22) — honest, from the deck's own counters
+## Status — honest, from the deck's own counters (docs last written 2026-10-27, values unchanged since 2026-09-22)
 
 | Metric | Value |
 |---|---|
@@ -265,7 +282,7 @@ No amounts and no deadlines are recorded yet on any of the three.
 
 **Paloma** — grant writer (501(c)(3)), under Marcus. **Corinne** — nonprofit & grants lead.
 **Hazel** — incentives & programs scout, feeds the `incentives-daily-scan` task (daily 7:50 AM PT,
-last ok 2026-09-21).
+still enabled and reporting ok in the mid-December `runnerStatus`).
 
 ## Open work
 
@@ -277,6 +294,10 @@ last ok 2026-09-21).
 
 `grantPipeline`, `npFamilies`, `npGrantFunding`, `npHours` in the deck's `state` collection.
 Never hand-type these numbers into a document — read the doc.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the two "Open work" items (website redesign artifact, the Ad Grant kanban card and its priority) — needs Steven or an attended session reading `kanbanCards`._
 
 
 ---
@@ -306,8 +327,8 @@ recorded on the deck: 2026-08-28).
 | **Week 4 — Assignment & Participation** | **2026-09-27** |
 | **Week 8 — Final Assessment** | **2026-10-19** |
 
-As of 2026-09-22, Weeks 1–3 have passed; the next two deadlines are **tomorrow (Sep 23)** and
-**Sep 27**. Rows dated before today must render as passed, not upcoming.
+Every row above is now past — the last, the Week 8 Final Assessment, was due 2026-10-19 — so the course's
+eight weeks are over. Rows dated before today must render as passed, not upcoming.
 
 ## Why it is in the brain
 
@@ -320,3 +341,7 @@ As of 2026-09-22, Weeks 1–3 have passed; the next two deadlines are **tomorrow
 
 `uscDeadlines` and `uscSchedule` in the deck's `state` collection, plus `calendarSnapshot` for the
 week's actual calendar. Read the doc; do not re-type the table.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether PJMT 530 is still the current course, the next term's course, its deadlines and live-class time, and the August 2027 graduation date — needs Steven or a fresh Canvas sync. The deck's `uscDeadlines` and `uscSchedule` docs still hold only PJMT 530 (last written 2026-10-27, no new rows)._

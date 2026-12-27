@@ -1,6 +1,6 @@
 # Who Steven is, standing decisions, remembered facts
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `02-who-and-decisions`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `02-who-and-decisions`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -30,7 +30,7 @@ no balances, no membership numbers, no client names. Those live in the deck, beh
 | Real estate | CA Real Estate **Broker**, DRE **#01988316** (personal licence, given by Steven 2026-10-09), acting as **Broker Associate with LPT Realty** (Space RE team) |
 | Mortgage | **MLO**, personally licensed in **CA, NV, AZ, FL, IL** |
 | Mortgage entity | **Patriot Pacific Financial Corp**, NMLS **#1921615**, licensed in 43 states |
-| Public brand | thevaloanmastermind.com |
+| Public brand | thevaloanmastermind.com · listing site temeculahomefinder.com (`docs/reports/PRESENCE.md`) |
 
 Renewal dates for every licence and credential live in the deck's licence tracker, not here — one
 source, so they cannot drift. Ask the deck.
@@ -66,6 +66,10 @@ Credentials, API keys, account or membership numbers, balances, client names, cl
 loan numbers, or anything that identifies a borrower. If a fact needs one of those to be useful, it
 belongs in the deck or a `wiki/clients/` full-context page — and that page never leaves the Mac.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: every licence and credential line (DRE broker status, the MLO states, the company's 43 states and its NMLS id), the current USC course and the Booth start date — needs Steven and a licence lookup (CA DRE public licence lookup; NMLS Consumer Access). Open question for that lookup: Steven's **personal** NMLS id is not on this page; `integrations/sellbird/` (2026-11-15) and the playbook title page (`references/drive-second-brain-notes.md`) give him NMLS 2449246, while 1921615 here is the company's — Steven confirms which goes on ads._
+
 
 ---
 
@@ -73,8 +77,6 @@ belongs in the deck or a `wiki/clients/` full-context page — and that page nev
 # FILE: context/banned-words.md
 
 # Banned words — hook-writer never uses these (add your own at the bottom)
-
-_As of 2026-10-31 (date of the last content change)._
 
 Owner: Sofia (CMO) · read by the `hook-writer` agent. Words and phrases that make copy sound AI-written or break
 mortgage/real-estate advertising rules. One per line; case does not matter.
@@ -111,13 +113,17 @@ perfect neighborhood for
 
 ## Steven's own (add below)
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `.claude/agents/hook-writer.md` (it still reads this file) — list content unchanged since 2026-10-31; Steven's own section is still empty._
+
 
 ---
 
 <!-- source file: context/competitors.md -->
 # FILE: context/competitors.md
 
-# Competitors — the list competitor-watch checks every Monday
+# Competitors — the list competitor-watch checks every Monday (once scheduled)
 
 Owner: Victor (CRO) · `competitive-intelligence-analyst` · read by the `competitor-watch` agent.
 Created 2026-10-31 empty on purpose: rivals are Steven's call, never filled from memory. On its first run the agent
@@ -128,6 +134,10 @@ proposes up to 6 candidates (marked PROPOSED) for Steven to confirm here; only C
 | _none yet_ | | | |
 
 Snapshots: `docs/competitor-watch/<date>.md`. Public pages only; no logins, no paid data tools.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `.claude/agents/competitor-watch.md`, `context/decisions.md` (2026-10-31) and `docs/competitor-watch/` (no snapshot yet). The Monday run is not scheduled: putting it on a schedule is Steven's yes (decisions 2026-10-31, `wiki/ai-team/five-agents.md`), and no schedule for it is recorded in the repo._
 
 
 ---

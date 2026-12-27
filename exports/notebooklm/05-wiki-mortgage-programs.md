@@ -1,6 +1,6 @@
 # Mortgage programs and guidelines (prep only, never a quote)
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `05-wiki-mortgage-programs`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `05-wiki-mortgage-programs`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -54,6 +54,10 @@ Once a purchase contract is accepted, the California-side clock runs independent
 - `wiki/real-estate-playbooks/transaction-stages.md` — the CA-side disclosure and closing deadlines this clock runs alongside.
 
 Source: Command Deck, "Compliance quick-reference" card (The Ultimate Mortgage Broker SOP) and the VA scenario checklists (VA Loan Mastery Playbook, pp. 271–280).
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: every TRID / Reg Z / RESPA / ECOA timing, tolerance and LO-comp rule, the CA 7-day disclosure clock and the VA Tidewater window — needs Alexandra / Steven to re-check against the source (the regulation and the current VA Lender's Handbook)._
 
 
 ---
@@ -121,6 +125,7 @@ borrower.
 | `fha-usda.md` | FHA (500-FICO floor, 6% concession cap) and USDA (map-first, guarantee fee) — where each beats VA |
 | `disclosure-timing.md` | TRID/RESPA/Reg Z clocks, tolerance buckets, anti-steering, CA disclosure clock, VA Tidewater — Alexandra's lane |
 | `lender-directory-notes.md` | Lender directory grouped by what each lender is actually good for, plus live verification flags |
+| `loan-task-agents.md` | The tax assessor and loan pricing prep agents — they prepare, Steven decides (2026-10-11) |
 | `refi-review-prep.md` | Who could refi, as a prep list: `refiWatchList` fields, the 0.75 / 0.50 spread thresholds, the Monday routine, the VA IRRRL pointer, and Steven's licensed step — market average, not a quote (2026-10-22) |
 
 ## What belongs here
@@ -142,6 +147,10 @@ borrower.
 Anything in this topic that reads as a rule set or a disclosure library is **safe to vectorize** —
 it is high-volume, and a retrieved clause is still a clause. See `vector-index/README.md`.
 Anything that reads as a decision about a person is not.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `context/about-me.md`, `projects/isa-portal.md`, `wiki/dashboard-ops/panel-map.md`, `INDEX.md` and the files in this folder._
 
 
 ---
@@ -192,6 +201,10 @@ Every lender applies its own overlay on top of the agency or VA/FHA/USDA base gu
 - `wiki/mortgage-programs/program-selection.md` — which category sends you to this directory.
 
 Source: Command Deck, "Lender Directory" card, verified-status notes dated 2026-09.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: each lender's programs, rankings, state count and status, and the four verification flags (Change Wholesale, Kings Mortgage Services, Oval Mortgage, Liberty Reverse) — needs a live check with the lender / NMLS Consumer Access, then Steven._
 
 
 ---
@@ -275,6 +288,10 @@ Run every borrower through **DU + LPA (dual AUS)** first under the Conforming ca
 
 Source: Command Deck, "Loan Programs" card (the program-cards data and category filter) and the "ARIVE loan flow" SOP card (The Ultimate Mortgage Broker SOP).
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the program guideline details (LPA release behaviour, bank-statement expense factor, DSCR targets, seasoning periods, Jumbo VA LTV/limit, DACA/FHA, reverse counseling) — needs Alexandra / Steven to re-check against the source (the current agency and lender guides)._
+
 
 ---
 
@@ -334,8 +351,8 @@ rates stay on the list and in the session; `vanessaQueue` text carries first nam
 
 1. Read `ratesSnapshot` (written daily by the Mac task `mortgage-rates-daily`; Optimal Blue via FRED). Note the
    product rows and the doc's `syncedAt` / index date. **Older than 80 hours, or `status` not ok → say so and stop.**
-   A stale average is not a watch. (The Mac rates task has been silent since 2026-10-13 — the ISA Portal mirrors
-   the deck's last copy; check the stamp before trusting it.)
+   A stale average is not a watch. (The 2026-10-13 "silent" reading was the connect script's, not the runner's —
+   `mortgage-rates-daily` ran ok on 2026-10-23, `docs/inventory/routine-health.md`; still check the stamp before trusting it.)
 2. For each client: `spread = note rate − market average for the same program`. Show the arithmetic.
 3. Order by spread, group by program. Flag seasoning: funded < 210 days ago on VA, < 6 months on most programs →
    "seasoning — not yet".
@@ -360,13 +377,15 @@ funding fee is **0.50%**, may be financed, due to the VA within 15 calendar days
 (`wiki/mortgage-programs/va-eligibility.md`); the 210-day seasoning flag above; residual-income mechanics in
 `wiki/mortgage-programs/va-affordability.md`; and Loan United's no-FICO IRRRL / streamline note in
 `lender-directory-notes.md`. The skill points at `wiki/mortgage-programs/va-irrrl.md`, which **does not exist yet**
-(2026-10-22) — an open gap; until it is written, `va-eligibility.md` is the page. Whether a given client's IRRRL
+(still missing at the latest check) — an open gap; until it is written, `va-eligibility.md` is the page. Whether a given client's IRRRL
 works (net tangible benefit, recoupment, the 210-day / six-payment rule) is a Harrison scenario and then Steven's call.
 
 ## The Monday routine — `trig_014ipr6x9z35psmtHJCPVqj1`
 
 "Refi watch — weekly prep list (Mon 7:20 AM PT, drafts only)". Cron `CRON_TZ=America/Los_Angeles 20 7 * * 1`,
-created 2026-10-22, enabled, **first run 2026-10-26** — nothing has run yet. Reads `ratesSnapshot` and
+created 2026-10-22, enabled, first run 2026-10-26. It runs: the deck's `refiWatchDesk` was last written by it
+2026-12-21 15:20 UTC with `listSize 0` and no flags, because `refiWatchList` is not on the deck — the request to start
+the list waits on Steven in `vanessaQueue` (a funded-loan feed or a manual pull by the ISA). Reads `ratesSnapshot` and
 `refiWatchList`; writes `refiWatchDesk` and `vanessaQueue`. The 6:25 AM cycle that follows on Tuesday folds the flags
 into the ≤3 Needs-Steven items. Judge it by the `refiWatchDesk` stamp, not by "succeeded". The attended version is the
 skill: "who could refi" in any session runs the same comparison on the list Steven types.
@@ -391,6 +410,10 @@ himself. If he wants call scripts afterwards, that is a Harrison + Alexandra dra
 - `wiki/mortgage-programs/program-selection.md` — which `ratesSnapshot` row a loan type maps to.
 - `wiki/real-estate-playbooks/sphere-nurture.md` — the care touches; a different list that never carries a rate.
 - `wiki/ai-team/push-button-system.md` — the queue and the Monday slot in the daily schedule.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the seasoning periods (210 days VA, 6 months most programs), the IRRRL fee and remittance, whether Steven has set his own spread threshold, and why the Monday routine judged freshness on a 7-day window when the skill says 80 h — needs Alexandra / Steven to re-check the rules against the source, and Steven / Derek for the threshold and the routine's window._
 
 
 ---
@@ -437,6 +460,10 @@ BAH and BAS are entered separately from base pay on the 1003 (never blended), th
 
 Source: Command Deck, "VA loan specialty — the Six-Step Pre-Approval Analysis" card and VA scenario checklist 1 (VA Loan Mastery Playbook, pp. 271–280).
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the 125% gross-up, the 41% DTI guideline, the 5% active-duty residual reduction, family-size rule and the 4% concession cap — needs Alexandra / Steven to re-check against the source (the current VA Lender's Handbook)._
+
 
 ---
 
@@ -482,3 +509,7 @@ Entitlement restores when the prior VA loan is paid in full (sale, refinance, or
 - `wiki/real-estate-playbooks/military-relocation.md` — PCS-driven use of second-tier entitlement.
 
 Source: Command Deck, "VA loan specialty" and "VA scenario checklists" cards (VA Loan Mastery Playbook, pp. 271–280), scenarios 1, 3, 4 and 7.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the funding-fee tiers and exemptions, the IRRRL fee and 15-day remittance, second-tier entitlement math, restoration and the 1988 assumption rule — needs Alexandra / Steven to re-check against the source (the current VA Lender's Handbook and VA funding-fee table)._

@@ -1,6 +1,6 @@
 # What runs when: schedule, automation map, routine budget, Steven's steps
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `10-always-on-and-automation`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `10-always-on-and-automation`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -13,12 +13,22 @@ Client pages are never exported; phone numbers and e-mails are masked. Facts car
 # L5 — Always-on
 
 What keeps the brain current while nobody is watching. Everything here runs under **`claude-runner`**
-on the Mac (headless, pre-approved tools, **59** tasks — counted from the live runnerStatus doc 2026-09-23).
+on the Mac (headless, pre-approved tools, **61** tasks, 57 enabled — counted from the live runnerStatus doc, synced 2026-12-18).
+
+**Current state, in one place:**
+- **The Mac runner is alive but its last report is 2026-12-18** (`runnerStatus.syncedAt 2026-12-18T03:12:59Z`). The 7-hour stamp offset described below is **fixed** — the writer stamp is now within 3 minutes of the server write.
+- **Weekly Mac tasks have not completed since mid-November**: every weekly task's last end is 2026-11-13 → 2026-11-16, while daily tasks ran through 2026-12-17.
+- **Brain tasks:** `brain-deck-sync` **error** (last end 2026-12-17); `brain-learn-daily` **refused** (2026-12-17); `fabric-deck-sync` **refused** (2026-12-17); `brain-weekly-verify` **refused** (2026-11-15); `ops-knowledge-graph` ok (2026-11-15); `brain-maintenance` is **not a runner task** (absent from `runnerStatus`).
+- **Self-improvement:** `loop-engineering-weekly` cron is `30 7 * * 6` (Sat 7:30 AM PT), last ok 2026-11-14; `nightly-self-test` still **error** (2026-12-17).
+- **Depended-on tasks:** `vanessa-research-queue`, `local-bridge-queue`, `toolkit-deck-sync`, `steve-twin-sweep` ok (2026-12-17); `skills-refresh-weekly` and `r6-weekly-backup` ok (2026-11-15).
+- **Disabled on the Mac:** `strava-daily-sync`, `r8-apple-health-snapshot` (both last end 2026-10-23), `r9-feed-freshness-sweep`, `vanessa-whatsapp-inbox`. Still refused: `r4-quantvue-sync`, `feeds-weekly`, `revenue-scan-weekly`.
+- **Cloud writers:** weekly backup (`trig_01JcPh3AM2z21Bsv34SvSkqM`, Sun 21:07 UTC) SUCCEEDED 2026-12-20 — `backupStatus` GREEN, `lastBackup 2026-12-20`, 217 + 17 docs, 8 weeks kept; backup watchdog (Sun 4:41 PM PT) SUCCEEDED 2026-12-21; Pipeline Sync (live) now `7 20,23 * * 1-5` UTC, SUCCEEDED 2026-12-23; ISA ladder Tue–Sat 7:30 AM PT, SUCCEEDED 2026-12-23 (halted, 26 misses, stamp bug fixed); daily freshness sweep (`trig_01Y1zZ3bmawgi4Mw2jNw9ZFM`, 8:40 AM PT) SUCCEEDED 2026-12-23; 6D Brain rebuild proved by `brain6dStatus` (ran 2026-12-23 11:35 UTC, loop PASS — the doc also carries stray top-level keys beside `v`, a writer bug).
+- **Disabled in the cloud:** the feed-freshness watchdog and the Strava wrapper guard (both 2026-10-22, the watchdog replaced by the daily sweep), Real Estate Weekly Brief and the old web-created Pipeline Sync (both 2026-10-05), the strategy cycle (2026-10-05).
 
 > **Everything on this page that is broken has a written repair in
 > [`routines/mac-task-repairs.md`](../routines/mac-task-repairs.md)** — one section each, with the
 > corrected prompt or command already written and the check that proves it worked. This page says
-> *what is wrong*; that one says *what to paste*. **Item 1 has a deadline: 2026-09-23 12:20 UTC.**
+> *what is wrong*; that one says *what to paste*. (Item 1's 2026-09-23 deadline is moot: `strava-daily-sync` is now disabled.)
 >
 > **The cloud routines are a separate file, and they are already repaired:**
 > [`routines/cloud-routine-repairs.md`](../routines/cloud-routine-repairs.md). A cloud routine
@@ -53,13 +63,13 @@ on the Mac (headless, pre-approved tools, **59** tasks — counted from the live
 | `brain-weekly-verify` | `0 16 * * 0` — **Sunday 4:00 PM** | The **review gate**: what the brain learned this week (Notion Inbox rows) plus the sensitive items held back; re-indexes the vault | 2026-09-14 02:34 | **ok** |
 | `fabric-deck-sync` | `5 7-21/2 * * *` — every 2 h at :05, 7 AM–9 PM | Counts every store (Second Brain rows, vault notes, Jarvis docs, graph nodes, Ruflo entries) into the deck's knowledge-fabric tiles | 2026-09-21 19:58 | **working, logged `error`** — `knowledgeFabric.syncedAt 2026-09-22T04:05:04Z` matches the 21:05 PT slot exactly. It wrote, then the runner recorded an error |
 | `ops-knowledge-graph` | `45 5 * * 0` — Sunday 5:45 AM | Graphs the dashboard export, playbooks, decisions and agent roster into the vault | — | **never run** — confirmed by output: `knowledgeGraph.syncedAt` is still 2026-09-13, through two Sundays |
-| `brain-maintenance` | daily `0 6 * * *`; weekly check `30 15 * * 0` — Sun 3:30 PM, **before** `brain-weekly-verify`'s 4:00 PM gate | **Daily:** `scripts/brain-sync.sh --quiet` — pulls the repo, `bin/brain reindex`/`doctor`, keeps `bin/brain` on PATH and this Mac's skills linked. **Weekly (Sun 3:30 PM):** `bin/brain doctor` + `bin/brain bench --write` (writes/refreshes `docs/reports/BRAIN-BENCH.md`), and flags any regression (tokens-per-answer up, correctness down, "not in brain" rate up) for the 4:00 PM gate to carry. **Also weekly:** scans `memory.md` for lines older than 90 days and **flags** them as stale/duplicate candidates in a proposal list — it never deletes or edits `memory.md` itself | — | **new — never run**. `bin/brain` is in this checkout since 2026-10-08 (merged from the side branch it was built on; doctor PASS, bench 16/18 in the cloud). Install on the Mac with `integrations/mac-brain-2026-10-08.md` |
+| `brain-maintenance` (not in `runnerStatus` as of 2026-12-18) | daily `0 6 * * *`; weekly check `30 15 * * 0` — Sun 3:30 PM, **before** `brain-weekly-verify`'s 4:00 PM gate | **Daily:** `scripts/brain-sync.sh --quiet` — pulls the repo, `bin/brain reindex`/`doctor`, keeps `bin/brain` on PATH and this Mac's skills linked. **Weekly (Sun 3:30 PM):** `bin/brain doctor` + `bin/brain bench --write` (writes/refreshes `docs/reports/BRAIN-BENCH.md`), and flags any regression (tokens-per-answer up, correctness down, "not in brain" rate up) for the 4:00 PM gate to carry. **Also weekly:** scans `memory.md` for lines older than 90 days and **flags** them as stale/duplicate candidates in a proposal list — it never deletes or edits `memory.md` itself | — | **new — never run**. `bin/brain` is in this checkout since 2026-10-08 (merged from the side branch it was built on; doctor PASS, bench 16/18 in the cloud). Install on the Mac with `integrations/mac-brain-2026-10-08.md` |
 
 ## The self-improvement pair
 
 | Task | Cron (PT) | Does | Last end | Status |
 |---|---|---|---|---|
-| `loop-engineering-weekly` | `30 4 * * 6` — Saturday 4:30 AM | The full cycle: nine parallel audit passes, Nadia's disruption brief, the CTO Innovator's feasibility gate, the CPI and Scale logs | — | **never run under the runner** |
+| `loop-engineering-weekly` | `30 7 * * 6` — Saturday 7:30 AM (was `30 4`) | The full cycle: nine parallel audit passes, Nadia's disruption brief, the CTO Innovator's feasibility gate, the CPI and Scale logs | — | **never run under the runner** |
 | `nightly-self-test` | `0 23 * * *` — 11:00 PM daily | Functional + integration check across every skill, task, agent and connector; self-heals routine breakage | 2026-09-15 23:32 | **error — timeout, exit 124**; no `selfTest` doc exists in `state`, so it has left no output to check against |
 
 ## Proposed additions to the loop — NOT scheduled, 2026-09-28
@@ -131,14 +141,13 @@ leave, never by their run status — **six writers and one read-only watchdog**:
 | Command Deck ↔ ISA Portal — Pipeline Sync (live, writes) | 04/10/16/22 daily | `reClients`, `pipeline`, `isaGradingScores`, `isaKpiSopActuals`, `isaScorecard` on both stores; `ciLog` | **working** — ran 10:09Z; `reClients` and `pipeline` carry 2 rows each and three `pipeline-sync — ok` rows are in `ciLog`. Note `isaScorecard` is `[]` on both sides — equal, so the sync is honest, but there is nothing in it yet |
 | ISA line — reply check & escalation ladder | weekdays 14:30 | `isaLadder`, at most one `isaLine` message and one `twinQueue` item per streak, `ciLog` | **working, bad stamp** — ran 12:59Z; `isaLadder.rung: "halted"`, packet `tw_isa_seat_20260922`, two `isa-ladder — halted` rows in `ciLog`. But `isaLadder.updatedAt` reads `2026-09-22T14:35:00Z` — **an hour in the future** at audit time. The proof-of-life field is wrong; fix it to the real write time |
 | Backup verification watchdog | Sun 17:30 | nothing — read-only by design | **not yet due** — created 2026-09-22, no run recorded, first firing Sun 2026-09-27 17:35Z. Unproven, not failing. Its spec's "expected first result" (`lastBackup 2026-09-14`, "if it returns CURRENT the watchdog is wrong") is now stale — the Sep 22 backup is real, so CURRENT will be the correct verdict |
-| Feed freshness watchdog | daily 16:12 | `feedFreshness`, one `ciLog` row | **working — proven twice, re-verified 2026-09-23 03:00 UTC.** The earlier reading on this page — no run recorded and no `feedFreshness` document — was true when written and is now false. A run fired 2026-09-23T00:18:51Z and SUCCEEDED in **7 m 04 s**, writing `feedFreshness` v1 and a correctly-shaped `ciLog` row. A second, manual proving run at 02:53:41Z rewrote it (now **v3**, `checkedAt 2026-09-23T02:59:00Z`, `{v:{…}}`), and its `note` correctly diffs against the previous run rather than repeating it. Current verdict: 26 feeds — 19 fresh, 1 late, 4 stale, 2 unknown, 0 missing, no future-dated stamps; **worst is `openrouterFeeds`**, frozen since 2026-09-13 while its own task keeps reporting `ok`. Its 2026-09-22 FAILED run was a dropped run, not a prompt fault — the prompt has never been edited (`created_at` == `updated_at`). See `routines/cloud-routine-repairs.md` §1 |
-| Strava wrapper guard | daily 12:47 | `stravaWrapGuard`, and `ciLog` only if it repaired something | **not yet due** — created 2026-09-22T23:27Z, cron `47 12 * * *`, first firing **2026-09-23T12:47Z**. No run recorded and no `stravaWrapGuard` document, which is the correct state for a routine whose first slot has not arrived (checked 02:47 UTC, ~10 h early). It re-wraps `stravaSnapshot` if `strava-daily-sync` writes it bare again at 12:20Z. Check after 12:47Z — if Steven pasted the §1 prompt in time, expect `foundBare:false` / `action:"none-needed"` and no `ciLog` row |
+| Feed freshness watchdog (**disabled 2026-10-22** — replaced by the daily freshness sweep) | daily 16:12 | `feedFreshness`, one `ciLog` row | **working — proven twice, re-verified 2026-09-23 03:00 UTC.** The earlier reading on this page — no run recorded and no `feedFreshness` document — was true when written and is now false. A run fired 2026-09-23T00:18:51Z and SUCCEEDED in **7 m 04 s**, writing `feedFreshness` v1 and a correctly-shaped `ciLog` row. A second, manual proving run at 02:53:41Z rewrote it (now **v3**, `checkedAt 2026-09-23T02:59:00Z`, `{v:{…}}`), and its `note` correctly diffs against the previous run rather than repeating it. Current verdict: 26 feeds — 19 fresh, 1 late, 4 stale, 2 unknown, 0 missing, no future-dated stamps; **worst is `openrouterFeeds`**, frozen since 2026-09-13 while its own task keeps reporting `ok`. Its 2026-09-22 FAILED run was a dropped run, not a prompt fault — the prompt has never been edited (`created_at` == `updated_at`). See `routines/cloud-routine-repairs.md` §1 |
+| Strava wrapper guard (**disabled 2026-10-22**) | daily 12:47 | `stravaWrapGuard`, and `ciLog` only if it repaired something | **not yet due** — created 2026-09-22T23:27Z, cron `47 12 * * *`, first firing **2026-09-23T12:47Z**. No run recorded and no `stravaWrapGuard` document, which is the correct state for a routine whose first slot has not arrived (checked 02:47 UTC, ~10 h early). It re-wraps `stravaSnapshot` if `strava-daily-sync` writes it bare again at 12:20Z. Check after 12:47Z — if Steven pasted the §1 prompt in time, expect `foundBare:false` / `action:"none-needed"` and no `ciLog` row |
 
-| Real Estate Weekly Brief | Mon 16:30 | `realEstateBrief`, two `ciLog` rows | **rewritten 2026-09-23 and again 2026-09-24 (the retired CRM's name removed; its Composio connection deleted the same day), NOT yet proven.** It used to query **Follow Up Boss**, retired as the CRM on 2026-09-22 — those calls are gone; it now uses only the Google Calendar and Gmail connectors it actually carries, reports the CRM as "not connected", and writes a `realEstateBrief` document plus a started/finish `ciLog` pair. **But its proving run hung** (fired 02:53:50Z, still `PENDING` with no `finished_at` 14 min later, nothing written — not even the "started" row). It hung the same way on 2026-09-21 under the old prompt. With `Rent, Buy, or Wait` these are the **only two routines on the account that have ever produced a run with no `finished_at`**; every other 11-connector routine finishes in 19–58 s. Left enabled: it has never been seen on a true natural slot. **Check 2026-09-28T16:37Z** — nothing in `ciLog` means a third hang, and then it should be disabled. `routines/cloud-routine-repairs.md` §4 |
+| Real Estate Weekly Brief (**disabled 2026-10-05**) | Mon 16:30 | `realEstateBrief`, two `ciLog` rows | **rewritten 2026-09-23 and again 2026-09-24 (the retired CRM's name removed; its Composio connection deleted the same day), NOT yet proven.** It used to query **Follow Up Boss**, retired as the CRM on 2026-09-22 — those calls are gone; it now uses only the Google Calendar and Gmail connectors it actually carries, reports the CRM as "not connected", and writes a `realEstateBrief` document plus a started/finish `ciLog` pair. **But its proving run hung** (fired 02:53:50Z, still `PENDING` with no `finished_at` 14 min later, nothing written — not even the "started" row). It hung the same way on 2026-09-21 under the old prompt. With `Rent, Buy, or Wait` these are the **only two routines on the account that have ever produced a run with no `finished_at`**; every other 11-connector routine finishes in 19–58 s. Left enabled: it has never been seen on a true natural slot. **Check 2026-09-28T16:37Z** — nothing in `ciLog` means a third hang, and then it should be disabled. `routines/cloud-routine-repairs.md` §4 |
 
-The old web-created "Pipeline Sync" routine (`trig_018BSAYiYzvtyaUkpAY4SnqE`) reports success and
-writes nothing; an agent cannot disable it. It fired again at 13:08Z today and reported SUCCEEDED.
-**Steven turns it off** at https://claude.ai/code/routines/trig_018BSAYiYzvtyaUkpAY4SnqE.
+The old web-created "Pipeline Sync" routine (`trig_018BSAYiYzvtyaUkpAY4SnqE`) reported success and
+wrote nothing. **It is now disabled** (`enabled: false`, last fired 2026-10-05).
 
 ## Runs, reports success, writes nothing — say it here, not in green
 
@@ -221,6 +230,10 @@ routine.**
 | Sun 2:07 PM (21:07 UTC) | Weekly backup, verified; watchdog 4:41 PM | backups/, backupStatus | both stores |
 | On a button | Run the cycle now · Triage my inbox · Recap my meetings · Draft follow-ups · Text me the brief (Command Deck; Gmail/Fieldy/Zoom/Inkbox as the viewer) | inboxDesk, twinQueue, vanessaQueue | — |
 | Pabbly (no Claude usage) | Kapso inbound → Notion; workflows 1–11 in `integrations/pabbly/WORKFLOWS.md` | Notion, Gmail drafts, Calendar tasks | Lofty, Zoho, Gmail, Kapso |
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `runnerStatus` (synced 2026-12-18T03:12:59Z), the live cloud routines (get_trigger, 2026-12-24), and the deck docs `backupStatus`, `isaLadder`, `stravaWrapGuard`, `brain6dStatus`. The dated sections further down are kept as written; where they disagree with this block, this block wins._
 
 
 ---
@@ -1042,6 +1055,10 @@ the point), `ahLogFilledFor`, `hlAutoTried`, `openTerminalSnapshot` (a live loca
 back to the shared store) and `voicePlayed` (per viewer). Everything else syncs — including
 `hlPrefs`, the health-lab metric/range/auto choices, which moved to the synced path on 2026-09-22.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the first Mac's MCP server list (§ 8, a September `toolkitSnapshot` reading), and how far each Mac has got through these steps (`wiki/ai-team/toolkit.md` lists Mac 2's Laya + Jarvis engine as unproven) — needs the Mac (`claude mcp list`, `runnerctl status`, `mac-sync.sh status`)._
+
 
 ---
 
@@ -1093,11 +1110,13 @@ changed or asked: `bash setup.sh --check`. Run it again any time; it only does w
 7. AnyDesk: System Settings → Privacy & Security → Screen Recording + Accessibility ON; unattended password; type each
    computer's AnyDesk **ID** (never the password) into the Command Deck's Computer Hub card.
 8. Orca phone pairing: `bash integrations/remote-control/orca-remote.sh serve --phone`, scan the QR in the Orca app.
-9. Pabbly Connect: build the workflows in `integrations/pabbly/WORKFLOWS.md` in Pabbly's editor (click-together); say
-   "yes build the kapso connection" to Claude for the custom WhatsApp app.
+9. Pabbly Connect: build the workflows in `integrations/pabbly/WORKFLOWS.md` in Pabbly's editor (click-together). The
+   custom Kapso WhatsApp app is already built and tested (2026-10-31, `integrations/CONNECTIONS.md`); what is left is the
+   webhook paste in step 5 of the older round below, and your test number for the send step (5b).
 10. Ticor Title: ask your San Diego rep for Ticor Online Pro (no API exists; the deck's property search already uses the
     free county records).
-11. claude.ai → Settings → Connectors: Reconnect or remove EVRoutes and Turo; add "Gondola" https://mcp.gondola.ai/mcp.
+11. claude.ai → Settings → Connectors: Reconnect or remove EVRoutes and Turo, and reconnect Candid ("needs reconnect" in the
+    newest `integrations/CONNECTIONS.md` check); add "Gondola" https://mcp.gondola.ai/mcp.
 
 Not possible from any script, so not promised: a Hume AI voice for Vanessa (her voice is the recorded set; a Hume key
 is stored for a later proposal only), BodyPark (no API; it reaches the deck through Apple Health), Ticor (no API).
@@ -1435,6 +1454,10 @@ Reply "done N" (or "skip N") after each step and Claude keeps the dashboards in 
 
 The daily "Fieldy → brain" task writes a digest of each recorded meeting (first names, Fieldy's summary, action items) to `memory/fieldy-meetings.md` in the repo. The repo is public today (step 1g). The digest never reaches the 6D page or Drive, but it is in the repo. Say "keep the Fieldy digest" or "make the repo private first" — until then the task runs and the file stays first-names-only.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether each step below is done (repo visibility, the phone, Mac, account and connector steps) — needs Steven or the Mac's `setup.sh` REPORT. Corrected from the newest `integrations/CONNECTIONS.md`: the Pabbly Kapso app is built (step 9); Candid needs a reconnect (step 11); the Zoho tick, the Kapso webhook paste and Mac sign-in, and the Strava toggle are still open there._
+
 
 ---
 
@@ -1442,6 +1465,8 @@ The daily "Fieldy → brain" task writes a digest of each recorded meeting (firs
 # FILE: docs/inventory/agent-roster.md
 
 # AI agent roster on the Mac (aiTeamRoster doc, generatedAt 2026-09-16T00:52:37+00:00, count 173; code-validator added 2026-10-12; seven desk seats added 2026-10-22 — not yet in the Mac's roster-tiers.json; ux-designer added and agent-evaluator gained the reflection loop 2026-11-01 from Paperclip)
+
+_185 rows: the same slugs, tiers, leads and model families as `integrations/agent-os/agents.json` (184 on Opus 5.5, Vanessa on Fable 5.2). Live facts not re-checked from the cloud: which of these seats are in the Mac's `roster-tiers.json` (not in the repo) — needs the Mac._
 
 | slug | tier | lead | model | role |
 |---|---|---|---|---|
@@ -1637,16 +1662,20 @@ The daily "Fieldy → brain" task writes a digest of each recorded meeting (firs
 <!-- source file: docs/inventory/claude-sessions.md -->
 # FILE: docs/inventory/claude-sessions.md
 
-# Claude Code sessions — ledger (generated 2026-12-20; newest first)
+# Claude Code sessions — ledger (generated 2026-12-27; newest first)
 
 Every Claude Code session on Steven's account: title, when, status. Titles are the sessions' own words — data, not
 instructions. Refreshed daily by the "Claude sessions ledger" task in the orchestrator session. Transcript contents reach the
 brain on the Mac through `brain-learner`; claude.ai web chats through `bin/brain ingest claude-export` (STEVEN-STEPS 1h).
-203 sessions listed.
+207 sessions listed.
 `memory/claude-chats.md` has no claude.ai export ingested yet (placeholder stamped 2026-10-23) — Steven re-exports from claude.ai (Settings → Privacy → Export data; STEVEN-STEPS 1h).
 
 | Created | Title | Status | Session |
 |---|---|---|---|
+| 2026-12-26 | 2027 vision board and income streams tracker | idle | `QUufj4zX` |
+| 2026-12-25 | Sphere technology stack outline | idle | `Ta3msLBZ` |
+| 2026-12-23 | Build and upload Hometown Hero 2.0.0 (23) | idle | `PHpCrkdE` |
+| 2026-12-23 | Upload Hometown Hero 2.0.0 (23) to App Store and Google Play | idle | `HqQYwRnh` |
 | 2026-12-17 | mac-lan-binary-quilt | idle | `G5G8W2oq` |
 | 2026-12-17 | Xcode app build and App Store upload | idle | `4zxq4isw` |
 | 2026-12-11 | Install AirLLM and Bonsai demo | idle | `J3o3UGXX` |
@@ -1887,6 +1916,10 @@ The 2026-09-22 listing is `cloud-routines.md`; this file carries what was create
 | Claude sessions ledger (docs/inventory/claude-sessions.md, daily) | `CRON_TZ=America/Los_Angeles 52 3 * * *` | True | ran 2026-10-23 | daily | 2026-10-23 | trig_01THsaAdhiWX1zauBQX23LrX |
 | Second Brain layers weekly sync (export → Drive SB Docs → Notion directory → layers report) | `CRON_TZ=America/Los_Angeles 45 14 * * 0` | True | — | 2026-10-26 | 2026-10-23 | trig_01MR463NSmSAcA84zJHjerUp |
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Enabled, Last run and Next columns are the October readings — needs a live read of the cloud trigger list (claude.ai/code/routines). The repo's own commits show the 6D rebuild, Big moves, sessions ledger, Fieldy digest and weekly layers sync still committing on schedule._
+
 
 ---
 
@@ -1957,12 +1990,12 @@ The 2026-09-22 listing is `cloud-routines.md`; this file carries what was create
 # Daily updates — what refreshes the three dashboards, and when (2026-10-23)
 
 Steven, 2026-10-23: "ensure command deck, isa portal and 6d brain are updated daily." Every row below is a cloud routine on
-his Claude subscription (ids in `cloud-routines-2026-10.md`) unless marked Mac. Times are Pacific. If a row's `last_run` is not
+his Claude subscription (ids in `cloud-routines-2026-10.md`) unless marked Mac. Times are Pacific; the three routines on a plain-UTC cron (morning feeds, freshness sweep, market close) run an hour earlier in Pacific standard time (Nov–Mar), shown as PDT / PST. If a row's `last_run` is not
 SUCCEEDED, the freshness sweep flags it and the Big-moves task raises a "Repair" move.
 
 | Dashboard | What | When | Writer |
 |---|---|---|---|
-| Command Deck | morning feeds (headlines, on-this-day, Bears, opportunity radar) | 6:05 | cloud `morning feeds` |
+| Command Deck | morning feeds (headlines, on-this-day, Bears, opportunity radar) | 6:05 PDT / 5:05 PST (`5 13 * * *` UTC) | cloud `morning feeds` |
 | Command Deck | Four courses of action (16 moves) + questions + top 10 → `bigMoves` (items, coas, questions), `vanessaRecommendations` (lane field), `aiTeamOrg` | 6:05 | cloud `Big moves` |
 | Command Deck | Chief-of-Staff cycle → `cosBrief`, `vanessaQueue` | 6:25 weekdays | cloud `daily cycle` |
 | Command Deck | `morningBrief` + push (+ e-mail until iMessage is linked) | 6:34 | cloud `morning brief` |
@@ -1970,8 +2003,8 @@ SUCCEEDED, the freshness sweep flags it and the Big-moves task raises a "Repair"
 | Command Deck | weather & news, city and housing lists | 6:35 / evening | cloud `weather & news` |
 | Command Deck | Apple Health tiles ← Health Auto Export files in Google Drive → `appleHealth`; Strava card ← Strava connector → `stravaSnapshot`; MyFitnessPal via Apple Health | 6:15 | cloud `Health daily sync` (`scripts/health-drive-sync.py`) |
 | Command Deck | Fieldy meetings → `fieldyDesk`, `memory/fieldy-meetings.md` | 6:50 | cloud `Fieldy → brain` |
-| Command Deck | freshness sweep (every stale key re-checked, per-key cadence) | 8:40 | cloud `freshness sweep` |
-| Command Deck | market close | 14:20 weekdays | cloud `market close` |
+| Command Deck | freshness sweep (every stale key re-checked, per-key cadence) | 8:40 PDT / 7:40 PST (`40 15 * * *` UTC) | cloud `freshness sweep` |
+| Command Deck | market close | 14:20 PDT / 13:20 PST weekdays (`20 21 * * 1-5` UTC) | cloud `market close` |
 | Command Deck | Lofty / Zoho pipeline, rates, calendar, Apple Health | 07:05 / 13:05 / 19:05 | Mac `fabric-deck-sync`, `lofty-crm-sync` |
 | ISA Portal | `isaToday`, hand-offs, scorecard | 6:25 (inside the cycle) | cloud `daily cycle` |
 | ISA Portal | housing-market lists, builder incentives, live feeds (mirror of the deck) | with each deck writer | the same cloud routines (MIRROR STEP) |
@@ -2008,6 +2041,10 @@ The document-level version of this table is the process-coverage register: `bin/
 Process coverage card in Orchestration. The freshness sweep reads it (STEP 1b). The Big-moves routine's "Refresh <doc>"
 step should take its stale list from `bin/brain coverage --db <export> --json` (its `gaps`) instead of this table once
 that routine's session adopts the step — its prompt can only be edited from the conversation it posts into.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: each routine's last run and current cron (the October trigger-list reading below), and the Mac rows (the newest `integrations/CONNECTIONS.md` check lists `fabric-deck-sync` refused and `brain-deck-sync` in error on the Mac) — needs a live read of the cloud trigger list and the Mac's `runnerctl status`._
 
 
 ---
@@ -2715,12 +2752,21 @@ Paused today with `runnerctl pause` (the verb `disable` does not exist). `vaness
 
 # Routine spec — Backup Watchdog (cloud)
 
+**Live now:** "Command Deck — Backup verification watchdog (Sunday)", `meta_mcp`, enabled, cron
+`CRON_TZ=America/Los_Angeles 41 16 * * 0` (**Sun 4:41 PM PT**), push + email; last run SUCCEEDED
+2026-12-21 00:41 UTC. It watches the cloud writer "Weekly ecosystem backup — cloud writer (Sunday)"
+(`trig_01JcPh3AM2z21Bsv34SvSkqM`, `7 21 * * 0` UTC = Sun 1:07 PM PST, last SUCCEEDED 2026-12-20).
+`backupStatus` reads `lastBackup 2026-12-20`, `verified: true`, status GREEN, 217 Command Deck + 17 ISA
+Portal docs, `weeksKept 8`. The stored prompt was rewritten after this spec (it reads the cloud writer's
+shape, grades GREEN/AMBER/RED and counts the live store); the prompt block below is the original
+2026-09-22 text, kept as history — the live prompt is the source of truth.
+
 A cheap cloud routine that answers one question: **is Steven's backup actually current?** It does not
 take the backup — `ai-ecosystem-backup` on the Mac does that. This is the tripwire for the case the
 Mac was asleep, the task never fired, or the backup failed quietly.
 
-Why a watchdog exists: `r6-weekly-backup` is enabled and has **never run** under `claude-runner`
-(it missed Sun 2026-09-20), and the last verified backup is **2026-09-14** (7,931 docs, 109 MB,
+Why a watchdog exists (as written 2026-09-22): `r6-weekly-backup` was enabled and had **never run** under `claude-runner`
+(it missed Sun 2026-09-20 — it has since run, last ok 2026-11-15 per `runnerStatus`), and the last verified backup was then **2026-09-14** (7,931 docs, 109 MB,
 integrity pass, restore test 13/13 on 2026-09-15, `weeksKept` 3). Nothing noticed until a human did.
 
 ## Where it runs
@@ -2732,17 +2778,19 @@ packet that the next attended session or the Mac writes.
 ## Schedule
 | | Cron (UTC — cloud routines are UTC) | Local (America/Los_Angeles) |
 |---|---|---|
-| Weekly check, after the backup window | `30 17 * * 0` | **Sun 10:30 AM PT** (PDT, UTC−7) |
-| Mid-week safety check (optional) | `0 16 * * 3` | Wed 9:00 AM PT |
+| Weekly check, after the backup window — **live** | `CRON_TZ=America/Los_Angeles 41 16 * * 0` | **Sun 4:41 PM PT** (fixed to Pacific, no DST drift) |
+| Original spec (superseded) | `30 17 * * 0` UTC | Sun 10:30 AM PDT |
+| Mid-week safety check (optional, never created) | `0 16 * * 3` | Wed 9:00 AM PT |
 
-The backup itself is specified for **Sunday 00:00 PT** (Steven's spec); the Mac's `r6-weekly-backup`
-currently sits at `0 5 * * 0` = Sun 5:00 AM PT. Either slot is finished well before 10:30 AM PT.
+The backup itself is specified for **Sunday 00:00 PT** (Steven's spec); the cloud writer now runs Sun 21:07 UTC
+(after the allowance reset) and the Mac's `r6-weekly-backup` sits at `0 5 * * 0` = Sun 5:00 AM PT. Either slot is finished well before 10:30 AM PT.
 Cloud crons are UTC and shift one hour relative to PT at the **Nov 1 2026** PDT→PST change; after
 that date `30 17 * * 0` is Sun 9:30 AM PT — adjust to `30 18 * * 0` to hold 10:30 AM PT.
 Avoid `0 16 * * 0`: three existing Sunday routines already fire there and all failed on 2026-09-20.
 
 ## Model
-**Claude Sonnet 5** — a read-and-report seat. No sub-agents, no research, no web search.
+Originally **Claude Sonnet 5**; the routine stores no model override (account default), and the Sonnet tier was
+retired for AI seats on 2026-11-08 (`context/decisions.md`). A read-and-report seat. No sub-agents, no research, no web search.
 
 ## Tools
 - `Artifact` `read_db`, `db_op:"get"`, `collection:"state"`, `doc_id:"backupStatus"` (read only).
@@ -2786,11 +2834,15 @@ Backup watchdog. Read one document and report - do not write anything.
 **Failure**: a run that reports CURRENT without citing `lastBackup` and `integrityCheck`; a run that
 estimates or infers the backup state; a silent completion on a STALE verdict.
 
-## Expected first result (honest baseline, 2026-09-22)
+## Expected first result (historical baseline, 2026-09-22 — now superseded: the Sep 22 cloud backup and every Sunday since make CURRENT/GREEN the correct verdict)
 `lastBackup 2026-09-14`, integrity `pass`, `weeksKept 3`, path `~/AI-Ecosystem-Backups/2026-09-14`.
 On the next Sunday firing that is **more than 8 days old**, so the first real run should return
 **LATE or STALE** and escalate. If it returns CURRENT, the watchdog is wrong — check it before
 trusting it.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routine `trig_01PhgrwpwaQ9vLvFxQPrPJ6W` (get_trigger), the `backupStatus` doc (written 2026-12-20) and `runnerStatus` (synced 2026-12-18)._
 
 
 ---
@@ -2800,7 +2852,7 @@ trusting it.
 
 # Routine spec — Weekly events scan → Travel tab (proposal; not installed anywhere)
 
-**Written 2026-10-11.** Nothing runs this yet. A Mac runner task is a live task, so installing it is Steven's yes (HALT).
+**Written 2026-10-11.** _Re-checked 2026-12-24 against `runnerStatus` (synced 2026-12-18: no events task), the Command Deck store (`eventsFeed` does not exist), `.github/workflows/events-scout.yml` (still Sundays 06:37 UTC) and `integrations/events/sources.json` (36 sources)._ Nothing runs this yet. A Mac runner task is a live task, so installing it is Steven's yes (HALT).
 
 ## What it does
 1. `python3 integrations/events/events_scout.py --days 14` on a Mac with internet (the cloud sandbox reached none of the 36 sources). The free GitHub `events-scout` workflow makes the same report as an artifact every Sunday 06:37 UTC.
@@ -2918,8 +2970,15 @@ Changing these would falsify a record, or be overwritten by its own task within 
 
 # ISA line — reply check & escalation ladder (cloud)
 
-`trig_01J9xuWgAuUCHATtpLivDkgp` · cron `30 14 * * 2-6` (weekdays 7:30 AM PT) · created 2026-09-22
-· needs no connectors
+`trig_01J9xuWgAuUCHATtpLivDkgp` · cron `CRON_TZ=America/Los_Angeles 30 7 * * 2-6` (**Tue–Sat 7:30 AM PT**,
+the morning after each ISA workday; was `30 14 * * 2-6` UTC until the 2026-11-12 edit) · created 2026-09-22
+· needs no connectors · enabled
+
+**State now:** `rung: "halted"`, **26** consecutive business-day misses, `lastIsaMessageAt: null` — still no
+ISA-authored message, ever. The seat packet `tw_isa_seat_20260922` is still open, so the ladder writes
+nothing to `isaLine` or `twinQueue`, only `isaLadder` each run. Its `updatedAt` now carries the real write
+time (the future-stamp bug of 2026-09-22 is fixed in the stored prompt). `r3-eod-rollup` is still enabled
+on the Mac (last ok 2026-12-17).
 
 ## Why
 
@@ -2958,6 +3017,10 @@ does, r3 keeps posting the nudge and the ladder keeps counting it as a request.
 - The ISA Portal now carries a daily scorecard form whose "Send to Steven" posts the numbers on the
   line, which is the first thing that would count as an ISA-authored message.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routine (get_trigger: last run SUCCEEDED 2026-12-23 15:31 UTC), the `isaLadder` doc (written 2026-12-23) and `runnerStatus` (synced 2026-12-18)._
+
 
 ---
 
@@ -2970,11 +3033,12 @@ Drives the `vanessa-orchestrator` skill: intake → decompose → delegate → c
 → conflict resolution → QA → consolidate → report.
 
 ## Where it runs
-**Mac runner (`claude-runner`) only.** An unattended cloud run cannot write the artifact DB — the
-write parks on a permission prompt (confirmed three times, Sep 2026). The cloud twin
+**Mac runner (`claude-runner`)** is the cycle of record. The old belief that an unattended cloud run
+cannot write the artifact DB was disproved on 2026-09-22 (`docs/CLOUD-WRITE-ARCHITECTURE.md`). The cloud twin
 "Command Deck — Vanessa orchestrated ops review (C-suite in parallel, Fri 4 PM PT)"
-(`0 23 * * 5` UTC) **FAILED 2026-09-18**; leave it report-only or disabled rather than running two
-cycles that disagree.
+(`trig_01V6QrF6yENWiccduk94ubbs`, `http_api`, now `CRON_TZ=America/Los_Angeles 0 16 * * 5`) is enabled and
+**SUCCEEDED 2026-12-19**; its STEP 0 skips the run when the Mac already wrote this week's `vanessaRuns` entry,
+so the two do not both produce a cycle.
 
 ## Schedule
 | | Cron | Local (America/Los_Angeles) | UTC |
@@ -2982,8 +3046,8 @@ cycles that disagree.
 | Primary (Mac, local cron) | `35 22 * * 5` | **Fri 10:35 PM PT** | Sat 05:35 UTC (PDT, UTC−7) |
 | On demand | — | Steven asks for a cycle | — |
 
-Re-point the **existing** `vanessa-ops-review` task (enabled, **never run** as of 2026-09-22) at this
-prompt. Do not create a second Friday task. Mac crons are local PT and do not drift at the
+Re-point the **existing** `vanessa-ops-review` task (enabled; it has run since — last ok 2026-11-13, and the weekly
+slots have not completed since mid-November) at this prompt. Do not create a second Friday task. Mac crons are local PT and do not drift at the
 Nov 1 2026 PDT→PST change; the UTC column does.
 
 ## Models
@@ -2991,14 +3055,14 @@ Nov 1 2026 PDT→PST change; the UTC column does.
 |---|---|
 | Vanessa — orchestration, council chair, final synthesis | Claude Fable 5.2 (masterminds) |
 | Executive seats — Victor, Sofia, Marcus, Derek, Alexandra, Elena, Nadia, Elon | Claude Opus 5.5 |
-| Reports / benches (tier 2–3) | Claude Sonnet 5 |
-| Research wave | Claude web research — Sonnet 5 with WebSearch/WebFetch on Steven's Claude subscription (Perplexity removed 2026-10-05), ≤4 per wave |
+| Reports / benches (tier 2–3) | Claude Opus 5.5 (Sonnet tier retired 2026-11-08) |
+| Research wave | Claude web research — the web-research seat on Opus 5.5 since 2026-11-08, WebSearch/WebFetch on Steven's Claude subscription (Perplexity removed 2026-10-05), ≤4 per wave |
 
 Caps: **≤8 sub-agents in flight, ≤4 web-research sub-agents per wave.**
 
 ## Tools
 - `Artifact` `read_db` / `write_db` against `1624daae-d683-405a-971d-c5828dce0f8d`, collection `state`.
-- Sub-agent dispatch (the Mac agent roster: 172 agents, tiers/leads in `aiTeamRoster`).
+- Sub-agent dispatch (the agent roster: 185 agents — 184 on Opus 5.5 + Vanessa on Fable 5.2 — per `agents.json`; tiers/leads in `aiTeamRoster`).
 - `WebSearch` / `WebFetch` (research wave, on Steven's Claude subscription). Calendar/Gmail/Notion/Slack
   connectors read-only in this cycle.
 - No outbound messaging tool is enabled for this routine — drafts only.
@@ -3036,6 +3100,11 @@ Perplexity was removed 2026-10-05 (research runs on Claude WebSearch); there are
 Plaid keys. Never send anything to a client, partner or the ISA.
 ```
 
+> **Out of date inside the prompt above (do not paste as-is):** its honest-status line dates from 2026-10-05.
+> Lofty is live on the Mac since 2026-10-07 (`lofty-crm-sync` reports ok on the runner, 2026-12-17), though
+> `bin/brain toolkit` still lists its MCP sign-in as needing attention; `r7-plaid-balances` and
+> `openrouter-credits-refresh` report ok too. Zoho still waits on the API grant (`bin/brain toolkit`). Re-read the toolkit before pasting and correct that line.
+
 ## Success condition
 A run is a **success** only when all of these hold:
 1. `vanessaRuns` gained exactly one entry for this cycle with a non-empty `headline`, `agents[]` and
@@ -3051,8 +3120,12 @@ fabricated seat answer, or a write that parked on a permission prompt (which mea
 cloud — re-run it on the Mac).
 
 ## First run
-Run it once manually ("Run now") and confirm `vanessaRuns` gains an entry — `vanessa-ops-review` has
-never run, so nothing about this schedule is proven until that happens.
+Run it once manually ("Run now") and confirm `vanessaRuns` gains an entry. `vanessa-ops-review` has run (last ok
+2026-11-13), but not since mid-November — check `vanessaRuns` before trusting the Friday slot.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `runnerStatus` (synced 2026-12-18), the live cloud routine `trig_01V6QrF6yENWiccduk94ubbs` (get_trigger), `integrations/agent-os/agents.json` and `context/decisions.md` (2026-11-08, 2026-11-10)._
 
 
 ---
@@ -3062,7 +3135,8 @@ never run, so nothing about this schedule is proven until that happens.
 
 # Command Deck ↔ ISA Portal — Pipeline Sync (live, writes)
 
-`trig_01M5zR1Po44gnHvTwA9ogZaB` · cron `0 4,10,16,22 * * *` (UTC) · created 2026-09-22
+`trig_01M5zR1Po44gnHvTwA9ogZaB` · cron **`7 20,23 * * 1-5`** (UTC — weekdays 12:07 and 3:07 PM PST, twice a day;
+was `0 4,10,16,22 * * *` until the 2026-10-22 usage cut) · created 2026-09-22 · enabled
 · needs no connectors, because `ArtifactData` is a built-in tool
 
 ## Why this routine was created
@@ -3090,15 +3164,13 @@ was authored and are false now:
 
 The old routine cannot be repaired in place: it was created through the web
 interface (`created_via: http_api`), and an agent may only update routines it
-created itself. **Steven needs to disable it** at
-https://claude.ai/code/routines/trig_018BSAYiYzvtyaUkpAY4SnqE — otherwise it
-keeps writing a green row into the log for work it is not doing, which is worse
-than no row at all.
+created itself. **Done:** it is disabled (`enabled: false`, last fired
+2026-10-05 13:21 UTC) — https://claude.ai/code/routines/trig_018BSAYiYzvtyaUkpAY4SnqE.
 
 ## What this one does
 
-Four keys, both directions, on the live databases: `reClients`, `pipeline`,
-`isaGradingScores`, `isaKpiSopActuals`.
+Five keys, both directions, on the live databases: `reClients`, `pipeline`,
+`isaGradingScores`, `isaKpiSopActuals`, `isaScorecard` (union by `date`; ISA Portal wins a tie).
 
 - Reads each key from both artifacts with `ArtifactData`, never from the seed.
 - Copies a document to whichever side is missing it.
@@ -3109,7 +3181,7 @@ Four keys, both directions, on the live databases: `reClients`, `pipeline`,
   person who fills those in.
 - Pins every write with the `if_version` it just read, so a concurrent edit
   makes the write fail rather than silently win. No force, ever.
-- Re-reads all four keys from both sides afterwards and confirms they match.
+- Re-reads all five keys from both sides afterwards and confirms they match.
   **A sync that did not change a document it claimed to change is a failure.**
 - Appends one `ciLog` entry naming which keys moved, in which direction, and how
   many rows.
@@ -3120,9 +3192,13 @@ The test is the `ciLog` entry and the documents themselves, never the routine's
 own status. Check that `reClients` and `pipeline` carry the same rows on both
 artifacts. If the routine reports `verified: false`, believe it.
 
-Schedule is offset from the old routine's hours (01/07/13/19 UTC) to 04/10/16/22
-UTC so the two never contend, and to stay clear of the Friday-evening and
-Sunday-afternoon windows where quota contention killed thirteen runs this cycle.
+Schedule was first offset from the old routine's hours (01/07/13/19 UTC) to 04/10/16/22
+UTC so the two never contend; it now runs weekdays only at 20:07 and 23:07 UTC,
+clear of the weekend allowance windows.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routines (get_trigger): this one last SUCCEEDED 2026-12-23 23:10 UTC; the old `trig_018BSAYiYzvtyaUkpAY4SnqE` is **disabled** (since 2026-10-05)._
 
 
 ---
@@ -3131,6 +3207,11 @@ Sunday-afternoon windows where quota contention killed thirteen runs this cycle.
 # FILE: routines/strava-wrap-guard.md
 
 # `Command Deck — Strava wrapper guard` — cloud routine
+
+**State now: DISABLED.** `enabled: false` since 2026-10-22 14:32 UTC. Its last run (2026-10-22 12:57 UTC) SUCCEEDED
+and wrote `stravaWrapGuard` = `foundBare: false`, `action: "none-needed"`, `activityCount: 0`. The Mac task it
+guarded, `strava-daily-sync`, is itself **disabled** on the runner (last end 2026-10-23), so there is nothing to
+guard until that task is turned back on. Re-enable this guard only together with it.
 
 **Created 2026-09-22 23:27 UTC** by the orchestrator, as a **stopgap**. Trigger id
 `trig_01Nqu4xFXLqtTB2oSdGXEi4X`. Schedule `47 12 * * *` (UTC) — first fire **2026-09-23T12:47:00Z**.
@@ -3176,7 +3257,7 @@ It may touch **only** `stravaSnapshot`, `stravaWrapGuard` and `ciLog`, on artifa
 
 So: a wrapped-but-thin panel instead of a broken one. That is the whole of the improvement.
 
-## Evidence it can run at all
+## Evidence it can run at all (written 2026-09-22; since proven — it ran daily until it was disabled)
 
 Cloud routines can write the artifact DB unattended — proven this session by `cloudWriteProbe` v1 at
 **2026-09-22T09:05:56Z**. `ArtifactData` is a first-party tool, not an `mcp__*` connector, so the
@@ -3189,6 +3270,10 @@ that document does not exist, the routine did not run and this page is wrong.
 Once `strava-daily-sync` carries the fixed prompt and has written a correctly wrapped document on
 two consecutive days, delete the trigger (`trig_01Nqu4xFXLqtTB2oSdGXEi4X`). Leaving it costs one
 read a day and does no harm, but a guard nobody retires becomes a guard nobody checks.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routine (get_trigger), the `stravaWrapGuard` doc and `runnerStatus` (synced 2026-12-18)._
 
 
 ---
@@ -3208,27 +3293,30 @@ Drives the `loop-engineering` skill and the sub-skills it calls: `prompt-master`
 Nadia's disruption brief and Elon's feasibility gate.
 
 ## Where it runs
-**Mac runner (`claude-runner`)** — it must write `loopLog`, `trustLevels` and `selfTest`, and an
-unattended cloud run's DB write parks on a permission prompt. The cloud routine
-"Command Deck & ISA Portal Weekly Loop Engineering QA" (`0 16 * * 0` UTC, **FAILED 2026-09-20**) stays
-**report-only QA**: it may read and report, it may not be the cycle of record.
+**Mac runner (`claude-runner`)** — it must write `loopLog`, `trustLevels` and `selfTest`. (The belief that an
+unattended cloud run's DB write parks on a permission prompt was disproved 2026-09-22; the Mac stays the cycle of
+record by choice.) The cloud routine "Command Deck & ISA Portal Weekly Loop Engineering QA" (`http_api`, now
+`CRON_TZ=America/Los_Angeles 0 9 * * 0`, enabled, **SUCCEEDED 2026-12-20**) stays **report-only QA** — it reads the
+pages and appends one `ciLog` row; it may not be the cycle of record.
 
 ## Schedule
 | | Cron | Local (America/Los_Angeles) | UTC |
 |---|---|---|---|
-| Weekly cycle (Mac, existing task `loop-engineering-weekly`) | `30 4 * * 6` | **Sat 4:30 AM PT** | Sat 11:30 UTC (PDT) |
-| Nightly self-test suite (Mac, existing task `nightly-self-test`) | `0 23 * * *` | **11:00 PM PT daily** | 06:00 UTC next day |
-| Cloud QA (report-only, existing) | `0 16 * * 0` UTC | Sun 9:00 AM PT | Sun 16:00 UTC |
+| Weekly cycle (Mac, existing task `loop-engineering-weekly`) | `30 7 * * 6` | **Sat 7:30 AM PT** | Sat 15:30 UTC (PST) |
+| Nightly self-test suite (Mac, existing task `nightly-self-test`) | `0 23 * * *` | **11:00 PM PT daily** | 07:00 UTC next day (PST) |
+| Cloud QA (report-only, existing) | `CRON_TZ=America/Los_Angeles 0 9 * * 0` | Sun 9:00 AM PT | Sun 17:00 UTC (PST) |
+| Cloud loop + self-test report (`trig_01W1KHiBfVXZ5Xwd1aCFJM72`) | `CRON_TZ=America/Los_Angeles 5 13 * * 0` | Sun 1:05 PM PT | Sun 21:05 UTC (PST) |
 
-Status as of 2026-09-22: `loop-engineering-weekly` enabled, **never run**; `nightly-self-test`
-**error — timeout, exit 124**, last end 2026-09-15. Fix the timeout before adding tests: every
-registered self-test must be offline, dispatch no sub-agents, and finish in ≤60 s.
+Status (`runnerStatus`, synced 2026-12-18): `loop-engineering-weekly` enabled, has run — **last ok 2026-11-14**,
+nothing since (every weekly Mac slot's last completion is 2026-11-13 → 11-16); `nightly-self-test` still
+**error**, last end 2026-12-17. Fix the error before adding tests: every registered self-test must be offline,
+dispatch no sub-agents, and finish in ≤60 s.
 
 ## Models
-Vanessa chairs on **Claude Fable 5.2**; Elon (CTO Innovator), `sandbox-qa`, `stress-test-engineer`
-and the prompt review run on **Claude Opus 5.5**; report/compile seats on **Claude Sonnet 5**;
-research on **Claude web research** — Sonnet 5 with WebSearch/WebFetch on Steven's Claude subscription
-(Perplexity removed 2026-10-05), ≤4 web-research sub-agents per wave. Sub-agent fan-out ≤8.
+Vanessa chairs on **Claude Fable 5.2**; Elon (CTO Innovator), `sandbox-qa`, `stress-test-engineer`,
+the prompt review and the report/compile seats run on **Claude Opus 5.5** (the Sonnet tier was retired
+2026-11-08); research on **Claude web research** — the Opus 5.5 web-research seat with WebSearch/WebFetch on
+Steven's Claude subscription (Perplexity removed 2026-10-05), ≤4 web-research sub-agents per wave. Sub-agent fan-out ≤8.
 
 ## Tools
 - `Artifact` `read_db` / `write_db` against `1624daae-d683-405a-971d-c5828dce0f8d`, collection `state`.
@@ -3297,9 +3385,13 @@ triage[]}} and print the counts. Heal only known, reversible breakage; everythin
 6. Every `needsSteven` line has a matching `twinQueue` packet.
 
 **Failure**: no `loopLog` entry, a promotion without a measurement, a holdout item that was touched,
-a straight-to-L3 promotion, a halt that was worked around, or a self-test suite that timed out
-(today's actual state — report it as a failure, do not skip it).
+a straight-to-L3 promotion, a halt that was worked around, or a self-test suite that errored or timed out
+(the nightly suite's state in the latest `runnerStatus` — report it as a failure, do not skip it).
 
 ## First run
-`loop-engineering-weekly` has never run. Run it once manually, confirm the `loopLog` entry appears
-and the nightly suite completes inside its timeout, before trusting any of this schedule.
+`loop-engineering-weekly` has run (last ok 2026-11-14) but not since mid-November. Run it once manually, confirm
+the `loopLog` entry appears and the nightly suite completes without error, before trusting this schedule again.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the live routines `trig_01W1KHiBfVXZ5Xwd1aCFJM72` and `trig_013ocJfEDdmSAgDPVaiCzMZY` (get_trigger), `runnerStatus` (synced 2026-12-18), `.github/workflows/scout.yml` and `context/decisions.md` 2026-11-08._ The cloud loop routine is enabled and last SUCCEEDED 2026-12-20 21:05 UTC.

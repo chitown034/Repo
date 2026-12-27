@@ -1,6 +1,6 @@
 # Real-estate playbooks
 
-Second Brain export for NotebookLM · as of 2026-12-20 · bundle `06-wiki-real-estate-playbooks`.
+Second Brain export for NotebookLM · as of 2026-12-27 · bundle `06-wiki-real-estate-playbooks`.
 Every section below begins with `# FILE: <path>` naming the page in the repo (chitown034/Repo, branch claude/stoic-cori-pvn3f8).
 Client pages are never exported; phone numbers and e-mails are masked. Facts carry the page's own dates, not today's.
 
@@ -86,8 +86,12 @@ Legend: **S** = Steven (sign-in, verification, licensed act) · **AI** = Sofia d
 ## What Steven does first (30 minutes)
 
 1. Claim or verify Google Business Profile and Bing Places; 2. claim Zillow (agent and lender), Realtor.com, Homes.com,
-Yelp; 3. send Sofia the DRE number and the site's host login path (never the password) so the entity page and llms.txt can
+Yelp; 3. send Sofia the site's host login path (never the password; the DRE number is already in `context/about-me.md`) so the entity page and llms.txt can
 be drafted for his review; 4. record one 60-second VA explainer on the phone.
+
+## Freshness check
+
+_Live facts not re-checked from the cloud: the vendor citation statistics, llms.txt support by each engine, and which profiles Steven has claimed — needs a live check and Steven. Verified in the repo: the `presence-audit` task (1st, 7:10 AM PT, `wiki/ai-team/toolkit.md`) and the latest audit in `docs/reports/PRESENCE.md` (0 of 16 scored searches)._
 
 
 ---
@@ -123,6 +127,10 @@ page and sample BOE-19-B; SCO Property Tax Postponement; VA.gov home loans and h
 Design: all four boards (Broker Command Center, LO dashboard, Command Deck, 6D Brain) now share the Apple-style system
 font, palette (system blue, true-black dark mode) and radii, applied 2026-11-28.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: every Status and Deadline cell — notably Prop 37 (its certification date has passed), H.R. 9237, CalHFA Dream For All and MyHome funding, and the SCO 2026-27 postponement income limit — needs a live check against the cited official sources, then Alexandra / Steven._
+
 
 ---
 
@@ -130,8 +138,6 @@ font, palette (system blue, true-black dark mode) and radii, applied 2026-11-28.
 # FILE: wiki/real-estate-playbooks/buyer-process.md
 
 # Buyer process
-
-_As of 2026-09-27 (date of the last content change)._
 
 The buyer-side path from lead intake through matching, showings, offer, earnest money, contingencies, and close — the sequence the ISA and Steven actually run, stage by stage.
 
@@ -173,6 +179,10 @@ All wiring instructions are verified by an **outbound phone call to a known numb
 - `wiki/mortgage-programs/disclosure-timing.md` — the LE/CD clock running in parallel on the lending side.
 
 Source: Command Deck, "Real estate transaction — lead to close" card and the buyer-side stage playbook (RE_STAGE_PLAYBOOK), from The Ultimate Realtor Playbook (SPACE/LPT operating manual).
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `wiki/real-estate-playbooks/transaction-stages.md`, `showing-operations.md`, `wiki/mortgage-programs/disclosure-timing.md` (cross-references) and `wiki/ai-team/org-chart.md` (roles); the stage SOP itself is the playbook's and unchanged._
 
 
 ---
@@ -260,6 +270,10 @@ anniversary e-mail + text (`post-close-care.md`, `review-request` skill).
 Open items to confirm in-app: Lofty stage/tag triggers, Lofty tag/note/enrolment endpoints and webhooks, the 2026
 status of the TCPA revoke-all deferral.
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: the Lofty and Zoho menu paths, Lofty's 10DLC handling and the 2026 TCPA revoke-all status — needs a live check in-app and Alexandra / Steven; the footer's `DRE #____` and `Patriot Pacific Financial NMLS #____` placeholders, and whether #1921615 is Steven's own NMLS ID or the company's (`context/about-me.md` lists it as Patriot Pacific's) — needs Alexandra / Steven. Verified in the repo: Pabbly workflows 7–10 are written and still off, `connect-all.sh` step 7b is the Lofty key step, and the Zoho API-access tick is still pending (`wiki/ai-team/toolkit.md`)._
+
 
 ---
 
@@ -305,6 +319,7 @@ A specific transaction, a specific buyer, or a specific address. Those go in `wi
 full-context pages, and they stay on the Mac.
 - `ai-search-visibility.md` — being found by ChatGPT/Perplexity/Gemini/Google AI: GBP + reviews first, entity page + FAQ pages, YouTube; monthly prompt-set audit; DRE/NMLS/EHO ad rules (2026-10-23)
 - `drip-and-text-follow-up.md` — where each drip lives (Lofty Smart Plans, Zoho workflows, Arive→Zoho via Pabbly), the cadences per lane, TCPA/10DLC/CAN-SPAM/DRE-NMLS/EHO rules, who does what (2026-10-23)
+- `mlo-game-plan-2027.md` — 2027 rollout: MLO business, Homeowners Club nonprofit and LPT team kept separate; 7 pillars, 90-day launch, weekly cadence, metrics, owners (2026-12-21)
 
 
 ---
@@ -356,6 +371,10 @@ Day-of call, Day 3 gift + review request, Day 7 thank-you, Day 30 check-in, then
 
 Source: Command Deck, "Real estate transaction — lead to close" card, from The Ultimate Realtor Playbook (SPACE/LPT operating manual).
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: Simone (Listing Marketing Specialist) is not in `wiki/ai-team/org-chart.md` or `docs/inventory/org-chart.json` — needs Steven to confirm the seat; Marguerite (Listing Agent, under Victor, Listing Pod) is verified there._
+
 
 ---
 
@@ -363,8 +382,6 @@ Source: Command Deck, "Real estate transaction — lead to close" card, from The
 # FILE: wiki/real-estate-playbooks/military-relocation.md
 
 # Military relocation
-
-_As of 2026-09-27 (date of the last content change)._
 
 PCS-driven transactions: the ownership-versus-rent question, base-area intelligence, and the dual-licensed referral opportunity that is unique to Steven holding both a real-estate license and a VA-focused MLO license.
 
@@ -392,6 +409,84 @@ The deck's dashboard also runs a separate "Rent, Buy or Wait" military-housing g
 
 Source: Command Deck, AI Team org chart (Rosa, Military & Corporate Relocation) and the VA house-hacking narrative card (VA Loan Mastery Playbook, Ch. 41).
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `wiki/ai-team/org-chart.md` and `docs/inventory/org-chart.json` (Rosa), `context/about-me.md` (licence states), and the wiki for PCS/BAH tables (the gap below is still open); the VA and RESPA content is unchanged._
+
+
+---
+
+<!-- source file: wiki/real-estate-playbooks/mlo-game-plan-2027.md -->
+# FILE: wiki/real-estate-playbooks/mlo-game-plan-2027.md
+
+# MLO Business Game Plan — 2027 rollout (added 2026-12-21)
+
+Lives on the LO dashboard → Operate → **2027 Game Plan** (tabs: Overview, 7 Pillars, 90-Day Launch, Weekly Cadence,
+Marketing, Fundraising & Grants, Metrics). Checkbox progress, sponsor statuses and metrics are saved in the browser
+(`vanessa.gp*` keys). The nonprofit's grant catalog stays in the VRN Command Center artifact
+(claude.ai/artifact/CaZx17jwyUYuJFPUFHhJ3t).
+
+## Structure: three separate entities
+
+| Entity | Kind | Does | Money |
+|---|---|---|---|
+| MLO business | For-profit, under the sponsoring broker/lender | Originates loans; referral partnerships, niche programs, Home Report | Loan comp only, through the lender |
+| Active Duty, Veteran & Hometown Hero Homeowners Club | 501(c)(3) | Sponsorship, donations, education, scholarships, events | Nonprofit's own account only |
+| LPT Realty team | Recruiting, sponsorship line | New agents incl. USC and CSUSM students | LPT revenue share |
+
+Daily loop: first touch on new leads within 5 minutes → work Zoho follow-ups → book qualified leads on TidyCal
+(discovery-call, va-loan-prequal, partner-intro, home-seller-consultation) → not ready goes to opted-in nurture →
+clear the approvals queue.
+
+## Firewall rules
+
+- Separate money, bank accounts, landing pages and event labels per entity.
+- RESPA §8: no fees or things of value for mortgage referrals. Sponsorships buy recognition only.
+- Nonprofit help (education, credit reviews, First Home Fund) is open to members whatever lender or agent they pick;
+  awards use published neutral criteria.
+- 25% real estate referral fees: written agreement, broker-to-broker through LPT, licensees only, brokerage only.
+- Dual-role (agent + MLO on one deal): the broker's and lender's disclosures.
+- VA/military ads: no VA seal or implied government endorsement (MAP Rule / Reg N); Reg Z trigger terms.
+- Marketing email/texts to opted-in contacts only.
+
+## Pillars and owners (Command Deck org chart)
+
+1. Homeowners Club nonprofit — Corinne (Nonprofit & Grants Lead), Paloma drafts grants. Formation: Articles (CA SOS),
+   EIN, SI-100 within 90 days, bylaws + conflict policy, IRS 1023 (1023-EZ only if ≤ $50K/yr receipts and ≤ $250K
+   assets), FTB 3500/3500A, AG Registry CT-1 within 30 days of first assets; fiscal sponsor until the IRS letter;
+   independent board of 3+ unrelated members; Candid profile. Annual: 990 series, CA 199, RRF-1.
+2. Sponsorship & donations — Corinne + Marco. Pechanga first, then Pala, Pauma, Barona, Sycuan, San Manuel, banks/CUs,
+   defense contractors, title/escrow, builders, foundations. Tiers: Presenting, Education, Scholarship, Event,
+   Community Partner.
+3. Churches & schools financial literacy (CreditBuilder IQ, in person and Zoom) — Corinne.
+4. University → LPT pipeline: Track A nonprofit pre-licensing scholarship (135 hours: Principles, Practice, one
+   elective; open to all, not conditioned on joining LPT); Track B separate LPT info session.
+5. Referral partner engine (revenue core): Home Report quarterly, 10 active realtor partners by day 90, Coffee +
+   Scenarios, builder preferred-lender status, Aspire Wealth HNW lending sheet.
+6. Niche loans: VA, DSCR, ITIN/foreign national, HECM, defense-contractor benefit, USO/base access, refis, Annual
+   Mortgage Review.
+7. Seminars & webinars: one monthly webinar, one quarterly in-person seminar; every event labelled nonprofit / MLO /
+   LPT, never blended.
+
+Marketing engine — Sofia: weekly 1-minute Hooked.so avatar video (Steven approves before scheduling), opted-in Zoho
+drips, Google Ads for webinars (Google Ad Grants once the 501(c)(3) is approved). Orin: AEO/AIO/SEO/GEO check on
+scheduled Lofty posts (temeculahomefinder.com) before Steven approves. Booking Concierge books the consults.
+Vanessa runs the plan, the cadence and Friday's metrics review.
+
+## 90-day launch
+
+- Now–Dec 31: nonprofit attorney or formation service; fiscal sponsor; confirm LPT, broker compliance and dual-role
+  disclosures.
+- January: file paperwork, recruit board; sponsorship deck, impact budget, Class Kit; CRM, Home Report, 3 landing
+  pages; 15 partner meetings; 3 churches + 2 schools.
+- February: sponsorship requests; first Home Report send; USC/CSUSM pitches; bulk voucher terms; first webinar.
+- March: first church class; scholarship applications; first LPT info session (separate); double down on top 2.
+
+Weekly: Mon outreach (5 touches) · Tue content · Wed meeting/class/event · Thu pipeline + past clients · Fri metrics.
+
+Priority if focus is needed: realtors + Home Report → VA/military → nonprofit + Pechanga → churches → DSCR →
+university/LPT → CPA/advisor/HECM.
+
 
 ---
 
@@ -402,7 +497,7 @@ Source: Command Deck, AI Team org chart (Rosa, Military & Corporate Relocation) 
 
 How an open house is run on Steven's listing side and what happens to every visitor afterwards: the
 sign-in capture, the Open House Captain's output, Pabbly workflow 9, and the line between what the ISA
-does and what only Steven does. As of 2026-10-22. Sources: skill `.claude/skills/open-house-follow-up`
+does and what only Steven does. Sources: skill `.claude/skills/open-house-follow-up`
 (2026-10-22), `wiki/ai-team/desk-seats.md` § Open House Captain, `integrations/pabbly/WORKFLOWS.md` § B
 row 9, `wiki/ai-team/cross-functional.md` (Client Care Pod, Listing Pod).
 
@@ -454,7 +549,7 @@ first name + last initial only), `tcDeals` (the listing's dates), `reClients` (p
 | Thank-you drafts | Gmail `create_draft`, one per visitor with an email and no "have an agent" | two sentences, the one thing they liked, an offer of comparable homes or the disclosures, Alexandra's line — never sent by the skill |
 | ISA call list | `vanessaQueue` item `Open house <street> — ISA call list` | first name, interest, has-agent?, best time, draft id; `p1` for "buying in 30 days" |
 | Seller feedback | `vanessaQueue` item `Open house <street> — seller feedback` | visitor count, three themes — themed, never attributed to a named visitor |
-| Workflow 9 field map | `integrations/pabbly/templates/workflow-9.md` (first run only) | Forms columns → Lofty lead fields, the 24-hour draft body, the ISA task title |
+| Workflow 9 field map | `integrations/pabbly/templates/workflow-9.md` (first run only — not written yet as of the re-check) | Forms columns → Lofty lead fields, the 24-hour draft body, the ISA task title |
 
 Deck text carries first names, last initials and interest level only — no phone, email or employer.
 Re-running on the same sheet creates no new drafts (dedupe on draft subject `<street> — <first name> <initial>`).
@@ -503,6 +598,10 @@ wording or practice is compliant is Alexandra's draft and Steven's decision (HAL
 - `wiki/real-estate-playbooks/sphere-nurture.md` — neighbours and past clients who signed in join the sphere list.
 - `wiki/ai-team/push-button-system.md` — where the `vanessaQueue` items go and when the cycle works them.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against `wiki/ai-team/desk-seats.md` and `wiki/ai-team/org-chart.md` (Open House Captain, Marguerite, Gwen; Opus 5.5 since 2026-11-08), `projects/isa-portal.md` (ISA hours), `integrations/pabbly/WORKFLOWS.md` § B/C and `integrations/CONNECTIONS.md` (workflow 9 still off), and the `open-house-follow-up` skill._
+
 
 ---
 
@@ -513,7 +612,7 @@ wording or practice is compliant is Alexandra's draft and Steven's decision (HAL
 
 What happens after a real-estate close (Lofty stage → Closed) or a mortgage funding (Zoho deal → Funded):
 the three-email sequence, the review-request rules, the twelve-month care touches, who drafts and who sends.
-As of 2026-10-22. Sources: skill `.claude/skills/review-request` (2026-10-22), `integrations/pabbly/WORKFLOWS.md`
+Sources: skill `.claude/skills/review-request` (2026-10-22), `integrations/pabbly/WORKFLOWS.md`
 § B row 7, `wiki/real-estate-playbooks/transaction-stages.md` (the Funded / Post-close rows),
 `wiki/ai-team/desk-seats.md`, `wiki/ai-team/cross-functional.md` (Client Care Pod).
 
@@ -574,7 +673,7 @@ the street stays in the draft. Re-running for the same close updates the item ra
 CRM deal → Funded**) → Gmail **drafts** on day 1, day 10 and day 30 through Pabbly's Delay step → a **Google
 Calendar task for the ISA** on each of those days. Runs on Pabbly, so it costs no Claude allowance. Status: a
 workflow Steven clicks together in Pabbly's editor (§ C of that file); off until he turns it on and says
-"Pabbly workflow 7 on". The templates it needs are the ones the skill writes to `workflow-7.md`. Zoho's side
+"Pabbly workflow 7 on". The templates it needs are the ones the skill writes to `workflow-7.md` (not written yet as of the re-check — the skill has not had a first run). Zoho's side
 waits on the API permission Steven has to tick (`docs/STEVEN-STEPS.md` 2b). Until the workflow is on, the
 `review-request` skill runs in an attended session whenever `tcDesk` shows a deal at COE with no review item.
 
@@ -607,6 +706,10 @@ No touch carries a rate, a refi suggestion or a home-value figure. The refi list
 - `wiki/real-estate-playbooks/sphere-nurture.md` — where the client goes after day 30.
 - `wiki/real-estate-playbooks/referral-reciprocity.md` — RESPA §8 and the referral ledger.
 - `wiki/ai-team/push-button-system.md` — the `vanessaQueue` the day-1/10/30 item lands in.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against the `review-request` skill (Carmen, Delia), `wiki/ai-team/org-chart.md` and `desk-seats.md` (Harrison, Refi Watch Analyst), `integrations/pabbly/WORKFLOWS.md` and `integrations/CONNECTIONS.md` (workflow 7 still off), `wiki/ai-team/toolkit.md` (Zoho API grant still pending) and `context/about-me.md` (licence line)._
 
 
 ---
@@ -671,11 +774,11 @@ Enter the day's showings in order on the Showings tab, then open the whole run a
 
 ## The one rule that never moves
 
-**Showings never contact a client or listing agent from an automation.** "Send to ISA" drops the itinerary and a coordination checklist (access arrangements with listing agents, buyer confirmations, Showami booking, feedback capture after each stop) onto the ISA line; it reaches the ISA Portal on the next hourly bridge run and a **human** — the ISA — makes the actual contact, confirmation, and booking. No agent, task, or routine sends a showing request, books a Showami agent, or confirms with a client directly.
+**Showings never contact a client or listing agent from an automation.** "Send to ISA" drops the itinerary and a coordination checklist (access arrangements with listing agents, buyer confirmations, Showami booking, feedback capture after each stop) onto the ISA line; it reaches the ISA Portal on the next hourly bridge run (Mac task `isa-comms-bridge-local`, :37 past, 7:37 AM–9:37 PM PT — `projects/isa-portal.md`) and a **human** — the ISA — makes the actual contact, confirmation, and booking. No agent, task, or routine sends a showing request, books a Showami agent, or confirms with a client directly.
 
 ## Automation status — read this before assuming something is live
 
-Showami markets API automation to brokerage/enterprise accounts, but no public developer documentation, base URL, or auth scheme has been found (checked against showami.com, which was unreachable from the research sandbox at last check). The only path that works today is the manual one: **Open Showami** / **Copy Showami request** buttons that pre-fill a complete request for copy-paste. A browser-automation (DOMShell) path for Showami is spec'd but **not installed**, and is deliberately gated: posting a showing request hires a person and spends money, so that verb stays off until Steven approves it in writing. The same gate applies to ShowingTime.
+Showami markets API automation to brokerage/enterprise accounts, but no public developer documentation, base URL, or auth scheme has been found (checked against showami.com, which was unreachable from the research sandbox at last check). The only path that books anything today is the manual one: **Open Showami** / **Copy Showami request** buttons that pre-fill a complete request for copy-paste. Read-only CLI-Anything wrappers for ShowingTime and Showami are installed on the Mac (`wiki/ai-team/toolkit.md`; the agent-Chrome sign-ins are Steven's), but their write verb (`act`) is blocked by design (`context/decisions.md`, 2026-09-22): posting a showing request hires a person and spends money, so that verb stays off until Steven approves it in writing. The same gate applies to ShowingTime.
 
 ## Feedback capture
 
@@ -688,6 +791,10 @@ Every stop has a feedback field logged after the showing, which feeds the buyer-
 
 Source: Command Deck, "Showings — schedule by client" panel and the CLI-Anything connectors card (checked 2026-09-22).
 
+## Freshness check
+
+_Live facts not re-checked from the cloud: whether Showami or ShowingTime now publish a usable API, and whether Steven has signed the agent Chrome in to ShowingTime / Showami — needs a live check and the Mac; the Tobias seat named below is not in `wiki/ai-team/org-chart.md` or `docs/inventory/org-chart.json` — needs Steven to confirm the seat still exists._
+
 
 ---
 
@@ -698,7 +805,7 @@ Source: Command Deck, "Showings — schedule by client" panel and the CLI-Anythi
 
 How past clients and the wider sphere are kept warm without anything being sent by a machine: what the
 sphere list holds, which touches go out each month, how the 11th-of-month routine and Pabbly workflow 8
-divide the work, and what Steven alone does. As of 2026-10-22. Sources: skill
+divide the work, and what Steven alone does. Sources: skill
 `.claude/skills/past-client-nurture` (2026-10-22), cloud routine `trig_01Pn8xLNKTVVFYjYTj8d8JTd`
 (`docs/inventory/cloud-routines-2026-10.md`), `integrations/pabbly/WORKFLOWS.md` § B row 8,
 `wiki/ai-team/desk-seats.md` § Sphere Nurture Coordinator, `wiki/ai-team/org-chart.md` § What the desks run on,
@@ -735,7 +842,7 @@ intake form writes them, 2026-10-22):
 
 Three ways a row gets in: Steven tells Claude "sphere list: <first name>, <relation>, <birthday>, <home
 anniversary>" (`docs/STEVEN-STEPS.md` 6b); the deck's own form; or the ISA Portal's intake form, which writes
-`listOutbox.v.sphere` — the 6:25 AM daily cycle moves pending rows to `sphereList.v.people`, de-duplicated by first
+`listOutbox.v.sphere` — the 6:25 AM weekday cycle moves pending rows to `sphereList.v.people`, de-duplicated by first
 name + month, and marks them `moved`. Addresses and emails live in Steven's records and the Gmail draft, not here.
 The older inputs the skill also reads: `reClients` (past real-estate clients) and `pipeline` (funded mortgage clients).
 
@@ -762,8 +869,9 @@ Running it again the same month adds nothing (dedupe on client + kind + month).
 ## The 11th-of-month routine — `trig_01Pn8xLNKTVVFYjYTj8d8JTd`
 
 "Sphere & past-client touches — monthly drafts (day 11, 7:40 AM PT, drafts only)". Cron
-`CRON_TZ=America/Los_Angeles 40 7 11 * *`, created 2026-10-22, enabled, **first run 2026-11-11** — nothing has run
-yet. It reads `sphereList` and the housing feeds in `liveFeeds`, writes `sphereTouches` (the month's list),
+`CRON_TZ=America/Los_Angeles 40 7 11 * *`, created 2026-10-22, enabled. **It has run:** the deck's `sphereTouches` was
+last written 2026-12-11 with three city market-note drafts and no birthday, anniversary or check-in touches — because
+`sphereList` does not exist on the deck yet (nobody has supplied the list; `docs/STEVEN-STEPS.md` 6b). It reads `sphereList` and the housing feeds in `liveFeeds`, writes `sphereTouches` (the month's list),
 `marketingQueue` drafts and the `vanessaQueue` ISA call list; Alexandra's line on every draft; nothing sent. It runs
 on the 11th because the 1st and 2nd were the days the weekly Claude allowance was already spent
 (`docs/ROUTINE-BUDGET-2026-10-22.md`). Before the 11th each month the same job can be run by hand: "who should I
@@ -800,6 +908,10 @@ check-ins and the ISA call list. Pabbly's drafts are drafts too — the ISA send
 - `wiki/mortgage-programs/refi-review-prep.md` — the Monday refi watch; a different list, never mixed in.
 - `wiki/ai-team/push-button-system.md` — the queue, the schedule and the ISA Portal's `listOutbox`.
 
+## Freshness check
+
+_Re-checked 2026-12-24 against the deck's `sphereTouches` (last written 2026-12-11) and `sphereList` (does not exist yet), `always-on/README.md`, `wiki/ai-team/desk-seats.md`, `integrations/pabbly/WORKFLOWS.md` and `integrations/CONNECTIONS.md` (workflow 8 still off)._
+
 
 ---
 
@@ -807,8 +919,6 @@ check-ins and the ISA call list. Pabbly's drafts are drafts too — the ISA send
 # FILE: wiki/real-estate-playbooks/transaction-stages.md
 
 # Transaction stages
-
-_As of 2026-09-27 (date of the last content change)._
 
 Stage definitions on both sides of a deal — the real-estate closing checklist and the parallel mortgage-file stage table — with the deadline that actually defines each stage, computed from the contract date rather than a template default.
 
@@ -856,3 +966,7 @@ All wiring instructions, on either table, are confirmed by an **outbound phone c
 - `wiki/real-estate-playbooks/buyer-process.md` / `listing-process.md` — the consultation flow that feeds into this table.
 
 Source: Command Deck, "Real estate transaction — lead to close" card (6-phase TC SOP) and the stage-based service playbook data (RE_STAGE_PLAYBOOK / MLO_STAGE_PLAYBOOK), from The Ultimate Realtor Playbook and The Ultimate Mortgage Broker SOP.
+
+## Freshness check
+
+_Re-checked 2026-12-24 against `buyer-process.md`, `listing-process.md`, `wiki/mortgage-programs/disclosure-timing.md` (cross-references); the SOP day offsets and TRID/CD rows are the playbook's and unchanged._
