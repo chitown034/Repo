@@ -1,20 +1,20 @@
 {
- "ts": "2026-12-24T19:23:01Z",
- "date": "2026-12-24",
+ "ts": "2026-12-27T22:46:47Z",
+ "date": "2026-12-27",
  "lenses": [
   {
    "key": "harness",
    "label": "Harness engineering",
    "about": "the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors",
-   "score": 59,
+   "score": 57,
    "metrics": {
     "routines": 72,
     "routines_failing": 10,
     "mac_tasks": 60,
     "mac_tasks_failing": 0,
     "connectors": 65,
-    "connectors_reconnect": 1,
-    "connectors_attention": 47,
+    "connectors_reconnect": 2,
+    "connectors_attention": 45,
     "skills": 60,
     "skills_no_frontmatter": 0,
     "hooks_missing": 0,
@@ -43,8 +43,8 @@
     },
     {
      "kind": "connectors_reconnect",
-     "title": "Reconnect 1 connector(s)",
-     "why": "needs sign-in: EVRoutes \u00b7 Turo connectors",
+     "title": "Reconnect 2 connector(s)",
+     "why": "needs sign-in: EVRoutes \u00b7 Turo connectors, claude.ai connectors",
      "plan": [
       "Steven: claude.ai Settings \u2192 Connectors \u2192 reconnect",
       "next 6D rebuild re-checks"
@@ -61,7 +61,7 @@
    "score": 91,
    "metrics": {
     "nodes": 812,
-    "links": 1072,
+    "links": 1073,
     "file_nodes": 176,
     "orphans": 0,
     "components": 1,
@@ -151,7 +151,7 @@
    "about": "whether the system gets better: loop run history, trend, regressions, untested pages",
    "score": 78,
    "metrics": {
-    "runs_last_7_days": 22,
+    "runs_last_7_days": 23,
     "bench": "72/72",
     "bench_trend_7d": 31,
     "route": "23/23",

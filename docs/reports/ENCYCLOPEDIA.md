@@ -624,9 +624,9 @@ Not ingested yet (2026-10-23). This file is written by bin/brain ingest claude-e
 `memory/claude-chats.md` · Memory · newest date stamp 2026-10-23  
 See also: `integrations/APIS.md`, `integrations/pivo/README.md`, `wiki/real-estate-playbooks/showing-operations.md`
 
-### Claude Code sessions — ledger (generated 2026-12-26; newest first)
+### Claude Code sessions — ledger (generated 2026-12-27; newest first)
 Every Claude Code session on Steven's account: title, when, status.  
-`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-12-26  
+`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-12-27  
 Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `memory.md`  
 See also: `docs/inventory/cloud-routines.md`
 
@@ -712,7 +712,7 @@ Opus 5.5 · Security squad · Cloud-native security specialist designing zero tr
 Linked from: `squad:Security`  
 
 ### Cloud stand-in
-Derek · [attention] Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger ru  
+Derek · [ok] healthy: Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger   
 `connector:Cloud stand-in` · Connectors · newest date stamp undated  
 See also: `integrations/CONNECTIONS.md`
 
@@ -1504,8 +1504,8 @@ Derek · [ok] connected; no recordings since 2026-10-30
 See also: `integrations/CONNECTIONS.md`
 
 ### Fieldy meetings — digest (written daily by the "Fieldy → brain" task)
-Last checked: 2026-12-26  
-`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-12-26  
+Last checked: 2026-12-27  
+`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-12-27  
 Sections: 2026-10-31  
 Linked from: `context/banned-words.md`  
 See also: `integrations/APIS.md`, `routines/fub-removal-2026-09-24.md`

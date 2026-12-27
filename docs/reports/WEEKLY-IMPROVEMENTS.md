@@ -1,12 +1,12 @@
 # Weekly improvements — harness, graph and loop engineering
 
-Run: 2026-12-24T19:23:01Z · 1.1 s · `bin/brain weekly --write`. Plain code, no model calls. Each proposal is carried into the 6D Brain's Self-improvement lane by `bin/brain recs`; nothing here edits a live prompt or task.
+Run: 2026-12-27T22:46:47Z · 1.1 s · `bin/brain weekly --write`. Plain code, no model calls. Each proposal is carried into the 6D Brain's Self-improvement lane by `bin/brain recs`; nothing here edits a live prompt or task.
 
 | Lens | Score | Last week | What it measures |
 |---|---|---|---|
-| Harness engineering | 59/100 | 59 | the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors |
+| Harness engineering | 57/100 | 59 | the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors |
 | Graph engineering | 91/100 | 91 | the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages |
-| Loop engineering | 78/100 | 77 | whether the system gets better: loop run history, trend, regressions, untested pages |
+| Loop engineering | 78/100 | 78 | whether the system gets better: loop run history, trend, regressions, untested pages |
 
 ## Harness engineering
 
@@ -17,8 +17,8 @@ Run: 2026-12-24T19:23:01Z · 1.1 s · `bin/brain weekly --write`. Plain code, no
 | mac tasks | 60 |
 | mac tasks failing | 0 |
 | connectors | 65 |
-| connectors reconnect | 1 |
-| connectors attention | 47 |
+| connectors reconnect | 2 |
+| connectors attention | 45 |
 | skills | 60 |
 | skills no frontmatter | 0 |
 | hooks missing | 0 |
@@ -38,7 +38,7 @@ Proposals:
    - read each routine's last run (list_triggers)
    - fix the prompt's broken step or retire the routine
    - record it in docs/inventory/cloud-routines.md
-2. **Reconnect 1 connector(s)** — needs sign-in: EVRoutes · Turo connectors
+2. **Reconnect 2 connector(s)** — needs sign-in: EVRoutes · Turo connectors, claude.ai connectors
    - Steven: claude.ai Settings → Connectors → reconnect
    - next 6D rebuild re-checks
 
@@ -47,7 +47,7 @@ Proposals:
 | Metric | Value |
 |---|---|
 | nodes | 812 |
-| links | 1072 |
+| links | 1073 |
 | file nodes | 176 |
 | orphans | 0 |
 | components | 1 |
@@ -71,7 +71,7 @@ Proposals:
 
 | Metric | Value |
 |---|---|
-| runs last 7 days | 22 |
+| runs last 7 days | 23 |
 | bench | 72/72 |
 | bench trend 7d | 31 |
 | route | 23/23 |
