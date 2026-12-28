@@ -19,18 +19,24 @@ class ContentPageScreen extends StatefulWidget {
 class _ContentPageScreenState extends State<ContentPageScreen> {
   final _anchorKey = GlobalKey();
   String _filter = '';
+  late String? _anchor = widget.anchor;
 
   @override
   void initState() {
     super.initState();
-    if (widget.anchor != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final ctx = _anchorKey.currentContext;
-        if (ctx != null) {
-          Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic);
-        }
-      });
+    if (_anchor != null) _showAnchor();
+  }
+
+  void _showAnchor() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final ctx = _anchorKey.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 450), curve: Curves.easeOutCubic);
     }
+  });
+
+  void _jump(String heading) {
+    setState(() => _anchor = heading);
+    _showAnchor();
   }
 
   @override
@@ -79,8 +85,12 @@ class _ContentPageScreenState extends State<ContentPageScreen> {
               ),
             ),
           ),
+        if (page.sections.length >= 3 && _filter.isEmpty)
+          SliverToBoxAdapter(
+            child: _SectionButtons(sections: page.sections, onTap: _jump),
+          ),
         SliverToBoxAdapter(
-          child: BlockList(page: page, blocks: blocks, anchor: widget.anchor, anchorKey: _anchorKey),
+          child: BlockList(page: page, blocks: blocks, anchor: _anchor, anchorKey: _anchorKey),
         ),
         if (_filter.isNotEmpty && blocks.isEmpty)
           SliverToBoxAdapter(
@@ -95,6 +105,54 @@ class _ContentPageScreenState extends State<ContentPageScreen> {
           ),
         const SliverToBoxAdapter(child: OrgFooter()),
       ],
+    );
+  }
+}
+
+/// The website's "jump to section" buttons, as one row that scrolls sideways.
+class _SectionButtons extends StatelessWidget {
+  const _SectionButtons({required this.sections, required this.onTap});
+  final List<({String label, String heading})> sections;
+  final ValueChanged<String> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: kPage,
+        child: Row(
+          children: [
+            for (final (i, s) in sections.indexed)
+              Padding(
+                padding: EdgeInsets.only(left: i == 0 ? 0 : 8),
+                child: Semantics(
+                  button: true,
+                  hint: 'Jumps to this section',
+                  child: Material(
+                    color: c.card,
+                    shape: StadiumBorder(side: BorderSide(color: c.separator)),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () => onTap(s.heading),
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          s.label,
+                          style: context.t.labelLarge?.copyWith(color: c.tint, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

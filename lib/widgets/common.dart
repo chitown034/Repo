@@ -69,6 +69,13 @@ class ResourceRow extends StatelessWidget {
       title: card.title,
       subtitle: card.desc,
       subtitleLines: full ? 100 : 2,
+      subtitleWidget: full && card.links.isNotEmpty
+          ? LinkedText(
+              card.desc,
+              links: card.links,
+              style: context.t.bodyMedium?.copyWith(color: context.c.secondaryLabel),
+            )
+          : null,
       onTap: linked ? () => openLink(context, card.url) : null,
       trailing: internal || !linked
           ? null

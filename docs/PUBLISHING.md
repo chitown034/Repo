@@ -65,13 +65,13 @@ All tests should pass.
 
 ## 1. Set the version number
 
-Open `pubspec.yaml` and find the line `version: 2.0.0+26`.
+Open `pubspec.yaml` and find the line `version: 2.0.0+27`.
 
 - `2.0.0` is the version people see in the store.
 - `24` is the build number. **It must be higher than the build number of the version that is live
   now** in both stores. Check it in App Store Connect (your app › TestFlight › builds) and in Play
   Console (your app › Test and release › App bundle explorer). If either is 24 or higher, change
-  `+26` to one more than the highest, for example `+27`.
+  `+27` to one more than the highest, for example `+28`.
 
 Every new upload needs a higher build number than the last one, even after a rejected upload.
 

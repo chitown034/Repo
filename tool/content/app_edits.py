@@ -278,6 +278,12 @@ def main(path):
             if b.get("t") == "table":
                 b["rows"] = [r for r in b["rows"] if "92591" not in json.dumps(r)]
         page["blocks"] = [b for b in blocks if not ADDRESS.search(json.dumps(b, ensure_ascii=False))]
+        if page.get("sections"):  # only buttons that still have somewhere to land
+            names = {b.get("text") if b["t"] == "h" else b.get("title") or b.get("q") for b in page["blocks"]}
+            lost = [s["text"] for s in page["sections"] if s["heading"] not in names]
+            if lost:
+                print(f"{slug}: no landing spot for section buttons {lost}")
+            page["sections"] = [s for s in page["sections"] if s["heading"] in names]
     json.dump(site, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 

@@ -58,6 +58,38 @@ void main() {
     expect(broken, isEmpty);
   });
 
+  test('links inside a card description are kept and match its words', () {
+    final cards = [for (final p in site.pages.values) ...p.cards.where((c) => c.links.isNotEmpty)];
+    expect(cards.length, greaterThan(10));
+    for (final c in cards) {
+      for (final l in c.links) {
+        expect(c.desc, contains(l.text), reason: c.title);
+        expect(l.url, isNotEmpty, reason: c.title);
+      }
+    }
+    final bank = site['family-benefits']!.cards.firstWhere((c) => c.title == 'Kids bank accounts');
+    expect(bank.links.map((l) => l.text), ['Navy Federal', 'USAA']);
+  });
+
+  test('every section button lands on something on its page', () {
+    final pages = site.pages.values.where((p) => p.sections.isNotEmpty).toList();
+    expect(pages.length, greaterThanOrEqualTo(10));
+    for (final p in pages) {
+      final names = {
+        for (final b in p.blocks)
+          switch (b) {
+            HeadingBlock(:final text) => text,
+            CardBlock(:final title) => title,
+            FaqBlock(:final question) => question,
+            _ => '',
+          },
+      };
+      for (final s in p.sections) {
+        expect(names, contains(s.heading), reason: '${p.slug}: ${s.label}');
+      }
+    }
+  });
+
   test('every website page is reachable from the Resources menus', () {
     final listed = {for (final g in catalog) ...g.entries.map((e) => e.slug)};
     const elsewhere = {

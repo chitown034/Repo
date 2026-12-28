@@ -427,13 +427,19 @@ def postprocess(tokens):
 
 def tile(el):
     """A website tile, <div class="k"><small>Label</small><h4>Title</h4><p>...</p><a>Learn more</a></div>,
-    as one card. Tiles with several links are left to the general walk."""
+    as one card. Links inside the description are kept in "links"; the button below it is the card's own link.
+    Tiles with several buttons are left to the general walk."""
     if el.name != "div" or "k" not in (el.get("class") or []):
         return None
     heads, links = el.find_all(list(HEAD)), [a for a in el.find_all("a") if norm_url(a.get("href"))]
-    if len(heads) != 1 or len(links) > 1 or el.find(["table", "ul", "ol", "details", "iframe", "form"]):
+    paras = el.find_all("p")
+    buttons = [a for a in links if not any(p in a.parents for p in paras)] or links[:1]
+    inline = [a for a in links if a not in buttons] if len(links) > 1 else []
+    if len(heads) != 1 or len(buttons) > 1 or el.find(["table", "ul", "ol", "details", "iframe", "form"]):
         return None
-    a = links[0] if links else None
+    a = buttons[0] if buttons else None
+    if len(links) > 1 and any(p in a.parents for p in paras):
+        inline = links  # every link is part of the text
     small = el.find("small")
     desc = []
     for p in el.find_all("p"):
@@ -443,8 +449,26 @@ def tile(el):
     cta = re.sub(r"\s*[\u203a>]+$", "", inline_text(a)) if a else ""
     if a and any(p in a.parents for p in el.find_all("p")) and any(cta in d for d in desc):
         cta = ""  # the link is part of the sentence, not a button
-    return {"title": inline_text(heads[0]), "badge": inline_text(small) if small else "",
+    card = {"title": inline_text(heads[0]), "badge": inline_text(small) if small else "",
             "desc": " ".join(desc), "url": norm_url(a.get("href")) if a else "", "cta": cta}
+    if inline:
+        card["links"] = [{"text": inline_text(x), "url": norm_url(x.get("href"))} for x in inline]
+    return card
+
+
+def sections_of(body, anchors):
+    """The page's row of "jump to section" buttons: each label with the heading it goes to."""
+    out, seen = [], set()
+    for box in body.find_all(["nav", "div", "p"]):
+        jumps = [a for a in box.find_all("a", href=True, recursive=False) if a["href"].startswith("#")]
+        if len(jumps) < 3:
+            continue
+        for a in jumps:
+            head = anchors.get(a["href"][1:])
+            if head and a["href"] not in seen:
+                seen.add(a["href"])
+                out.append({"text": inline_text(a), "heading": head})
+    return out
 
 
 def anchors_of(soup):
@@ -476,7 +500,11 @@ def convert_page(path):
     title = clean(title_el.get_text(" ")) if title_el else ""
     # remove the h1 itself from blocks, keep an intro
     toks = [x for x in toks if not (x["t"] == "h" and x["level"] == 1)]
-    return {"title": title, "blocks": toks, "anchors": anchors}
+    page = {"title": title, "blocks": toks, "anchors": anchors}
+    sections = sections_of(body, anchors)
+    if sections:
+        page["sections"] = sections
+    return page
 
 
 def main():

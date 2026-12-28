@@ -86,4 +86,20 @@ void main() {
     expect(find.text('Mental Health'), findsWidgets);
     expect(find.text('Give an Hour'), findsOneWidget);
   });
+
+  testWidgets('a section button scrolls a long page to its section', (tester) async {
+    tester.view.physicalSize = const Size(1179, 2556);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const HeroApp(home: ContentPageScreen(slug: 'family-benefits')));
+    await tester.pumpAndSettle();
+    final heading = find.text('Save and invest for your child');
+    expect(tester.getTopLeft(heading).dy, greaterThan(852));
+    final button = find.text('Saving for kids');
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(heading).dy, inInclusiveRange(45, 200)); // just below the title bar
+  });
 }

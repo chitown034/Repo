@@ -28,6 +28,7 @@ sealed class Block {
           desc: (j['desc'] as String?) ?? '',
           url: j['url'] as String,
           cta: (j['cta'] as String?) ?? '',
+          links: InlineLink.listFrom(j['links']),
         );
       case 'video':
         return VideoBlock(
@@ -105,12 +106,22 @@ class LinkBlock extends Block {
 }
 
 class CardBlock extends Block {
-  const CardBlock({required this.title, required this.badge, required this.desc, required this.url, required this.cta});
+  const CardBlock({
+    required this.title,
+    required this.badge,
+    required this.desc,
+    required this.url,
+    required this.cta,
+    this.links = const [],
+  });
   final String title;
   final String badge;
   final String desc;
   final String url;
   final String cta;
+
+  /// Links inside [desc], besides the card's own [url].
+  final List<InlineLink> links;
 }
 
 class VideoBlock extends Block {
@@ -229,13 +240,22 @@ class FormFieldSpec {
 }
 
 class SitePage {
-  const SitePage({required this.slug, required this.title, required this.blocks, this.anchors = const {}});
+  const SitePage({
+    required this.slug,
+    required this.title,
+    required this.blocks,
+    this.anchors = const {},
+    this.sections = const [],
+  });
   final String slug;
   final String title;
   final List<Block> blocks;
 
   /// Website section id → the heading it starts with, for `app://slug#id` links.
   final Map<String, String> anchors;
+
+  /// The website's "jump to section" buttons: label and the heading it goes to.
+  final List<({String label, String heading})> sections;
 
   Iterable<CardBlock> get cards => blocks.whereType<CardBlock>();
   FormBlock? get form => blocks.whereType<FormBlock>().firstOrNull;
@@ -276,6 +296,10 @@ class SiteContent {
         slug: slug,
         title: _tidyTitle(m['title'] as String? ?? slug),
         anchors: ((m['anchors'] as Map?) ?? const {}).cast<String, String>(),
+        sections: [
+          for (final s in (m['sections'] as List? ?? const []))
+            (label: (s as Map)['text'] as String, heading: s['heading'] as String),
+        ],
         blocks: [
           for (final b in (m['blocks'] as List))
             if (Block.fromJson(b as Map<String, dynamic>) case final Block block) block,

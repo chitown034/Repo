@@ -435,6 +435,7 @@ class AppleRow extends StatelessWidget {
     this.onTap,
     this.accessory = RowAccessory.chevron,
     this.subtitleLines = 2,
+    this.subtitleWidget,
     this.titleColor,
     this.overline,
   });
@@ -450,6 +451,9 @@ class AppleRow extends StatelessWidget {
   final VoidCallback? onTap;
   final RowAccessory accessory;
   final int subtitleLines;
+
+  /// Replaces [subtitle] when it needs more than plain text, such as links.
+  final Widget? subtitleWidget;
   final Color? titleColor;
 
   @override
@@ -489,12 +493,13 @@ class AppleRow extends StatelessWidget {
                       Text(title, style: context.t.bodyLarge?.copyWith(color: titleColor ?? c.label)),
                       if (subtitle != null && subtitle!.isNotEmpty) ...[
                         const SizedBox(height: 2),
-                        Text(
-                          subtitle!,
-                          maxLines: subtitleLines,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel),
-                        ),
+                        subtitleWidget ??
+                            Text(
+                              subtitle!,
+                              maxLines: subtitleLines,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel),
+                            ),
                       ],
                     ],
                   ),

@@ -1,4 +1,4 @@
-// Development only: opens the app, or one website form with ?form=<page>, or Pay It Forward with made-up contacts with ?refer=1, in a browser for screenshots.
+// Development only: opens the app, or one website form with ?form=<page>, one website page with ?page=<page>, or Pay It Forward with made-up contacts with ?refer=1, in a browser for screenshots.
 // Not part of the store builds, which start from main.dart.
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +8,7 @@ import 'data/prefs.dart';
 import 'data/site_content.dart';
 import 'logic/referral.dart';
 import 'main.dart';
+import 'screens/content_page_screen.dart';
 import 'screens/forms/site_form_screen.dart';
 import 'screens/more/refer_screen.dart';
 
@@ -38,9 +39,10 @@ Future<void> main() async {
     );
     return;
   }
+  final page = Uri.base.queryParameters['page'];
   runApp(
     go == null
-        ? const HeroApp()
+        ? (page == null ? const HeroApp() : HeroApp(home: ContentPageScreen(slug: page)))
         : MaterialApp(
             theme: AppTheme.light(),
             debugShowCheckedModeBanner: false,

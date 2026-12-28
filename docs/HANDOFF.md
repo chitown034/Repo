@@ -29,10 +29,10 @@ Resources, Tools, Contact.
 | | |
 | --- | --- |
 | Framework | Flutter 3.50+, Dart 3.14. Material is `package:material_ui`, Cupertino is `package:cupertino_ui` |
-| Version | `2.0.0+26` in `pubspec.yaml` (build number must beat whatever is live in each store) |
+| Version | `2.0.0+27` in `pubspec.yaml` (build number must beat whatever is live in each store) |
 | Android ID | `com.active_duty.active_dutyMobile` (kept from v1), targets API 36 |
 | iOS bundle ID | `com.activeduty.activedutyMobile`, team `FSUTAP9MFF` (kept from v1), iOS 15+, iPhone and iPad |
-| Tests | 75, `flutter test`; `flutter analyze` clean |
+| Tests | 78, `flutter test`; `flutter analyze` clean |
 
 **Where things are**
 
@@ -125,7 +125,7 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
 ## 6. Status
 
 **Done and pushed**
-- App content matches the website as of December 27, 2026: 8 new pages (Benefits by VA Rating, Free
+- App content matches the website as of December 28, 2026: 8 new pages (Benefits by VA Rating, Free
   Services for Veterans, Health/Legal/Family Help, Family Benefits, Hometown Heroes, Fellowships,
   Volunteer Opportunities, Benefits in Your City), a "New for 2027" section on Home, 2027 VA rates, SB 296
   tax and 2027 military pay calculators; Benefits Finder 2,389 programs (data checked Dec 27, 2026).
@@ -135,7 +135,12 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
   link on them except the site's own footer and menu. Added 8 interactive tools, links inside sentences
   and FAQ answers, all 338 BAH areas (searchable), the board overview, "How we can help" on Contact,
   calculator FAQs, and a file-attachment note on the two forms that take uploads.
-- Google Play bundle for 2.0.0 (26) was built in a cloud session and sent to the owner **unsigned**
+- Website update of December 28, 2026 (build 27): Trump Accounts and other benefits for kids, saving and
+  investing for a child, kids sports, camps and teen jobs, hometown hero banners, free things to do near
+  you, money for veteran-owned businesses, VA claims and appeals, VA travel pay, safe refinancing, and
+  VA-listed apprenticeships in Los Angeles, Orange County and Las Vegas. Links inside card descriptions
+  are kept, and long pages have the website's "jump to section" buttons.
+- Google Play bundle for 2.0.0 (27) was built in a cloud session and sent to the owner **unsigned**
   (built files are not committed; `dist/` is git-ignored).
 
 **Not done / not verified**
