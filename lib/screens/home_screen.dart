@@ -365,49 +365,44 @@ class _EditorialShelf extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return SizedBox(
-      height: 206,
-      child: ListView.separated(
-        padding: kPage,
-        scrollDirection: Axis.horizontal,
-        itemCount: cards.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 12),
-        itemBuilder: (context, i) {
-          final card = cards[i];
-          return SizedBox(
-            width: 252,
-            child: AppleCard(
-              onTap: () => openLink(context, card.url),
-              padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (card.badge.isNotEmpty) Caption(card.badge, color: c.gold),
-                  const SizedBox(height: 8),
-                  Text(
-                    card.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.t.headlineSmall?.copyWith(fontSize: 22),
+    // Cards size to their content, so larger text never clips; all share the tallest height.
+    return SingleChildScrollView(
+      padding: kPage,
+      scrollDirection: Axis.horizontal,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < cards.length; i++) ...[
+              if (i > 0) const SizedBox(width: 12),
+              SizedBox(
+                width: 252,
+                child: AppleCard(
+                  onTap: () => openLink(context, cards[i].url),
+                  padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (cards[i].badge.isNotEmpty) ...[
+                        Caption(cards[i].badge, color: c.gold),
+                        const SizedBox(height: 8),
+                      ],
+                      Text(cards[i].title, style: context.t.headlineSmall?.copyWith(fontSize: 22)),
+                      const SizedBox(height: 6),
+                      Text(cards[i].desc, style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel)),
+                      const Spacer(),
+                      const SizedBox(height: 12),
+                      Text(
+                        '${cards[i].cta.isEmpty ? 'Open' : cards[i].cta}  ›',
+                        style: context.t.titleSmall?.copyWith(color: c.tint),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 6),
-                  Expanded(
-                    child: Text(
-                      card.desc,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel),
-                    ),
-                  ),
-                  Text(
-                    '${card.cta.isEmpty ? 'Open' : card.cta}  ›',
-                    style: context.t.titleSmall?.copyWith(color: c.tint),
-                  ),
-                ],
+                ),
               ),
-            ),
-          );
-        },
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -456,7 +451,8 @@ class _ToolShelf extends StatelessWidget {
       ),
     ];
     return SizedBox(
-      height: 140,
+      // 140 at the default text size; taller with larger text so nothing overflows.
+      height: 84 + MediaQuery.textScalerOf(context).scale(56),
       child: ListView.separated(
         padding: kPage,
         scrollDirection: Axis.horizontal,
@@ -478,7 +474,12 @@ class _ToolShelf extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.t.titleSmall),
-                      Text(sub, style: context.t.bodySmall?.copyWith(color: context.c.secondaryLabel)),
+                      Text(
+                        sub,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.t.bodySmall?.copyWith(color: context.c.secondaryLabel),
+                      ),
                     ],
                   ),
                 ],

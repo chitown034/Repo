@@ -10,6 +10,7 @@ import '../../ui/apple.dart';
 import '../../widgets/data_table_view.dart';
 
 String _usd(double x) {
+  if (!x.isFinite || x.abs() >= 1e15) return '—';
   final n = x.round();
   final s = n.abs().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
   return '${n < 0 ? '-' : ''}\$$s';
@@ -20,9 +21,25 @@ String _pct(double x) => '${x == x.roundToDouble() ? x.toStringAsFixed(0) : x.to
 String _num(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
 
 String _usd2(double x) {
+  if (!x.isFinite || x.abs() >= 1e15) return '—';
   final whole = x.truncate().abs().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
   final cents = ((x.abs() - x.abs().truncate()) * 100).round().toString().padLeft(2, '0');
   return cents == '100' ? _usd2(x.roundToDouble()) : '${x < 0 ? '-' : ''}\$$whole.$cents';
+}
+
+/// Reads a typed amount: "6.25", "6,25" (comma decimal) or "1,250,000"
+/// (comma thousands). Anything unreadable counts as 0.
+@visibleForTesting
+double parseCalcNumber(String text) {
+  var t = text.trim();
+  final commas = ','.allMatches(t).length;
+  if (commas == 1 && !t.contains('.') && RegExp(r',\d{1,2}$').hasMatch(t)) {
+    t = t.replaceAll(',', '.');
+  } else {
+    t = t.replaceAll(',', '');
+  }
+  final v = double.tryParse(t) ?? 0;
+  return v.isFinite ? v : 0;
 }
 
 /// Military & VA home buying calculators (same math as the website).
@@ -490,8 +507,10 @@ class _CalculatorsScreenState extends State<CalculatorsScreen> {
       hoaPerMonth: sbHoa,
     );
     final yearly = r.monthlySavings * 12;
-    final years = {for (var y = 2027; y <= 2031; y++) y: y == 2031 ? '2031 (SB 296, last year)' : '$y (SB 296)'}
-      ..[2026] = '2026 (prior law)';
+    final years = {
+      2026: '2026 (prior law)',
+      for (var y = 2027; y <= 2031; y++) y: y == 2031 ? '2031 (SB 296, last year)' : '$y (SB 296)',
+    };
     return (
       "For lien dates January 1, 2027 through 2031, SB 296 raises California's disabled veterans' exemption to "
           "50% of assessed value up to ${_usd(d.basicCap)}, or 100% up to ${_usd(d.lowIncomeCap)} for low-income "
@@ -930,9 +949,18 @@ class _NumRow extends StatelessWidget {
                 initialValue: _num(value),
                 textAlign: TextAlign.end,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+                // Commas too: the decimal key is "," in many regions, and pasted amounts use them.
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                  LengthLimitingTextInputFormatter(12),
+                ],
                 style: context.t.bodyLarge?.copyWith(color: c.secondaryLabel),
-                onChanged: (v) => onChanged(double.tryParse(v) ?? 0),
+                // The iPhone number pad has no Done key: tapping elsewhere closes it.
+                onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+                onChanged: (v) {
+                  final n = parseCalcNumber(v);
+                  onChanged(suffix != null && suffix!.startsWith('%') ? n.clamp(0, 100).toDouble() : n);
+                },
               ),
             ),
           ),

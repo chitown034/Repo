@@ -22,7 +22,9 @@ import UIKit
 /// Pay It Forward: shows Apple's "New iMessage" sheet inside the app with the friend and Steven
 /// as recipients and the message filled in, then reports whether the user tapped Send or Cancel.
 /// This is what the original app did, so the next friend's text can open as soon as one is sent.
-final class MessageComposerPlugin: NSObject, FlutterPlugin, MFMessageComposeViewControllerDelegate {
+final class MessageComposerPlugin: NSObject, FlutterPlugin, MFMessageComposeViewControllerDelegate,
+  UIAdaptivePresentationControllerDelegate
+{
   private var pending: FlutterResult?
 
   static func register(with registrar: FlutterPluginRegistrar) {
@@ -50,7 +52,14 @@ final class MessageComposerPlugin: NSObject, FlutterPlugin, MFMessageComposeView
     sheet.recipients = args["recipients"] as? [String] ?? []
     sheet.body = args["body"] as? String ?? ""
     pending = result
+    // Swiping the sheet down skips didFinishWith; this reports it as a cancel.
+    sheet.presentationController?.delegate = self
     presenter.present(sheet, animated: true)
+  }
+
+  func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+    pending?("cancelled")
+    pending = nil
   }
 
   func messageComposeViewController(

@@ -33,6 +33,7 @@ class SiteFormScreen extends StatefulWidget {
 class _SiteFormScreenState extends State<SiteFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final Map<String, String> _values = {};
+  bool _sending = false;
 
   String? _validate(FormFieldSpec f, String? v) {
     final value = (v ?? '').trim();
@@ -57,12 +58,19 @@ class _SiteFormScreenState extends State<SiteFormScreen> {
   }
 
   Future<void> _submit() async {
+    if (_sending) return; // a double tap would open two Mail drafts
     if (!_formKey.currentState!.validate()) {
       HapticFeedback.heavyImpact();
       return;
     }
     _formKey.currentState!.save();
-    final ok = await composeEmail(subject: '${widget.title} (App)', body: _body());
+    _sending = true;
+    final bool ok;
+    try {
+      ok = await composeEmail(subject: '${widget.title} (App)', body: _body());
+    } finally {
+      _sending = false;
+    }
     if (!mounted) return;
     if (ok) {
       showToast(context, 'Mail is open with your details. Tap Send to finish.');
@@ -185,7 +193,7 @@ class _SiteFormScreenState extends State<SiteFormScreen> {
                   Text(label, style: context.t.bodyLarge),
                   const SizedBox(height: 8),
                   AppleSegmented<String>(
-                    value: state.value ?? '',
+                    value: state.value,
                     segments: {for (final o in f.options) o: o},
                     onChanged: state.didChange,
                   ),
@@ -268,29 +276,34 @@ class _SiteFormScreenState extends State<SiteFormScreen> {
       body: Form(
         key: _formKey,
         child: AutofillGroup(
-          child: ListView(
+          // Not a lazy ListView: fields scrolled out of view must keep what was
+          // typed in them and still be checked when the form is sent.
+          child: SingleChildScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: EdgeInsets.fromLTRB(0, 16, 0, 32 + MediaQuery.paddingOf(context).bottom),
-            children: [
-              if (widget.intro != null)
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (widget.intro != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(kGutter + 4, 0, kGutter + 4, 16),
+                    child: Text(widget.intro!, style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel)),
+                  ),
+                ..._sections(),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(kGutter + 4, 0, kGutter + 4, 16),
-                  child: Text(widget.intro!, style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel)),
+                  padding: kPage,
+                  child: AppleButton(label: widget.submitLabel, onPressed: _submit),
                 ),
-              ..._sections(),
-              Padding(
-                padding: kPage,
-                child: AppleButton(label: widget.submitLabel, onPressed: _submit),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(32, 12, 32, 0),
-                child: Text(
-                  'Sends from your Mail app to ${Org.email}. Prefer to talk? Call ${Org.phoneDisplay}.',
-                  textAlign: TextAlign.center,
-                  style: context.t.labelSmall?.copyWith(color: c.secondaryLabel),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(32, 12, 32, 0),
+                  child: Text(
+                    'Sends from your Mail app to ${Org.email}. Prefer to talk? Call ${Org.phoneDisplay}.',
+                    textAlign: TextAlign.center,
+                    style: context.t.labelSmall?.copyWith(color: c.secondaryLabel),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

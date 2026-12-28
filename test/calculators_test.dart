@@ -1,4 +1,5 @@
 import 'package:active_duty/logic/calculators.dart';
+import 'package:active_duty/screens/tools/calculators_screen.dart' show parseCalcNumber;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -76,5 +77,14 @@ void main() {
       expect(combinedRating([10]).fundingFeeExempt, isTrue);
       expect(combinedRating([0]).fundingFeeExempt, isFalse);
     });
+  });
+
+  test('typed amounts: comma decimals, comma thousands, and junk', () {
+    expect(parseCalcNumber('6.25'), 6.25);
+    expect(parseCalcNumber('6,25'), 6.25);
+    expect(parseCalcNumber('1,250,000'), 1250000);
+    expect(parseCalcNumber('450,000'), 450000);
+    expect(parseCalcNumber(''), 0);
+    expect(parseCalcNumber('1.2.3'), 0);
   });
 }

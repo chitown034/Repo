@@ -20,6 +20,7 @@ class AppPalette {
     required this.tertiaryLabel,
     required this.separator,
     required this.tint,
+    required this.tintFill,
     required this.red,
     required this.gold,
     required this.green,
@@ -45,6 +46,10 @@ class AppPalette {
 
   /// Brand navy, tuned for legibility as an iOS tint color.
   final Color tint;
+
+  /// Background for filled buttons and selected chips that carry white text
+  /// (the dark-mode [tint] is too light for white text to stay readable).
+  final Color tintFill;
   final Color red;
   final Color gold;
   final Color green;
@@ -61,6 +66,7 @@ class AppPalette {
     tertiaryLabel: Color(0x57283344),
     separator: Color(0x2E283344),
     tint: Color(0xFF14284B),
+    tintFill: Color(0xFF14284B),
     red: Color(0xFFB3262F),
     gold: Color(0xFF8A6A30),
     green: Color(0xFF2E7A4E),
@@ -77,6 +83,7 @@ class AppPalette {
     tertiaryLabel: Color(0x52F5F1E8),
     separator: Color(0x33F5F1E8),
     tint: Color(0xFFD7BC85),
+    tintFill: Color(0xFFD7BC85),
     red: Color(0xFFE5656F),
     gold: Color(0xFFD7BC85),
     green: Color(0xFF63C08A),
@@ -208,6 +215,8 @@ class LargeTitleScaffold extends StatelessWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       body: CustomScrollView(
         controller: controller,
+        // Dragging the page closes the keyboard (the iPhone number pad has no Done key).
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
           CupertinoSliverNavigationBar(
             largeTitle: FittedBox(
@@ -492,7 +501,15 @@ class AppleRow extends StatelessWidget {
                 ),
                 if (value != null) ...[
                   const SizedBox(width: 8),
-                  Text(value!, style: context.t.bodyLarge?.copyWith(color: c.secondaryLabel)),
+                  Flexible(
+                    child: Text(
+                      value!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.end,
+                      style: context.t.bodyLarge?.copyWith(color: c.secondaryLabel),
+                    ),
+                  ),
                 ],
                 ?trailing,
                 if (accessory != RowAccessory.none && trailing == null) ...[
@@ -639,7 +656,7 @@ class AppleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     final (Color bg, Color fg) = switch (kind) {
-      ButtonStyleKind.filled => (c.tint, c.onTint),
+      ButtonStyleKind.filled => (c.tintFill, c.onTint),
       ButtonStyleKind.tinted => (c.tint.withValues(alpha: c.dark ? 0.16 : 0.08), c.tint),
       ButtonStyleKind.gray => (c.fill, c.label),
       ButtonStyleKind.white => (Lux.ivory, Lux.ink),
@@ -707,7 +724,7 @@ class Pill extends StatelessWidget {
     final c = context.c;
     final fg = selected ? c.onTint : c.label;
     return Material(
-      color: selected ? c.tint : c.card,
+      color: selected ? c.tintFill : c.card,
       shape: StadiumBorder(side: BorderSide(color: selected ? Colors.transparent : c.separator, width: 0.6)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -840,7 +857,9 @@ class AppleSearchField extends StatelessWidget {
 
 class AppleSegmented<T extends Object> extends StatelessWidget {
   const AppleSegmented({super.key, required this.value, required this.segments, required this.onChanged});
-  final T value;
+
+  /// The selected key, or null for none yet.
+  final T? value;
   final Map<T, String> segments;
   final ValueChanged<T> onChanged;
 
@@ -880,8 +899,10 @@ Future<int?> showApplePicker(
     context: context,
     builder: (ctx) {
       final c = AppPalette.of(context);
+      // Rows grow with the user's text size so large text isn't clipped.
+      final extent = MediaQuery.textScalerOf(ctx).scale(36).clamp(36.0, 72.0);
       return Container(
-        height: 300,
+        height: 46 + extent * 6 + MediaQuery.paddingOf(ctx).bottom,
         color: c.card,
         child: SafeArea(
           top: false,
@@ -913,7 +934,7 @@ Future<int?> showApplePicker(
               ),
               Expanded(
                 child: CupertinoPicker(
-                  itemExtent: 36,
+                  itemExtent: extent,
                   scrollController: FixedExtentScrollController(initialItem: selected),
                   onSelectedItemChanged: (i) => selected = i,
                   children: [

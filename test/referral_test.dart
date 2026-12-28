@@ -1,3 +1,4 @@
+import 'package:active_duty/app/org.dart';
 import 'package:active_duty/app/theme.dart';
 import 'package:active_duty/logic/referral.dart';
 import 'package:active_duty/main.dart';
@@ -125,6 +126,63 @@ void main() {
       await beat();
       expect(run.done, isTrue);
       expect(opened, ['Maria', 'James']);
+    });
+
+    test('Skip moves past a friend whose text was cancelled', () async {
+      final opened = <String>[];
+      final run = SendRun(
+        people(),
+        beat: Duration.zero,
+        open: (p) async {
+          opened.add(p.firstName);
+          return p.firstName == 'Maria' && !opened.skip(1).contains('Maria')
+              ? ComposeResult.cancelled
+              : ComposeResult.sent;
+        },
+      );
+      await run.send();
+      await beat();
+      expect(run.next?.firstName, 'Maria');
+      run.skip(run.next!);
+      await beat();
+      await beat();
+      expect(opened, ['Maria', 'James']);
+      expect(run.done, isTrue);
+      expect(run.sentCount, 1);
+      expect(run.skippedCount, 1);
+      // Sending to a skipped friend later still works.
+      await run.send(run.people.first);
+      expect(run.people.first.sent, isTrue);
+      expect(run.skippedCount, 0);
+    });
+
+    test('Android texting app: Mark as Sent and Skip work while the app waits', () async {
+      final opened = <String>[];
+      final run = SendRun(
+        people(),
+        beat: Duration.zero,
+        open: (p) async {
+          opened.add(p.firstName);
+          return ComposeResult.opened;
+        },
+      );
+      await run.send();
+      expect(run.waitingOnTextingApp, isTrue);
+      run.markSent(); // e.g. split screen, where the app never went to the background
+      await beat();
+      expect(run.people.first.sent, isTrue);
+      expect(opened, ['Maria', 'James']);
+      run.skip(run.awaiting!);
+      await beat();
+      expect(run.done, isTrue);
+      expect(run.awaiting, isNull);
+      expect(run.sentCount, 1);
+    });
+
+    test('Share Another Way includes how to reach Steven', () {
+      final text = shareReferralText();
+      expect(text, contains(Org.referralCcNumber));
+      expect(text, contains(Org.website));
     });
 
     test('pausing stops the automatic next text', () async {

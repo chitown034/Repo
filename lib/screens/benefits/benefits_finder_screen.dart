@@ -96,13 +96,10 @@ class _BenefitsFinderScreenState extends State<BenefitsFinderScreen> {
   Widget _body(BenefitsDb db) {
     final c = context.c;
     final state = _useState ? db.stateByCode(Prefs.instance.homeState) : null;
-    final results = db.filter(
-      query: _query,
-      categories: _cats,
-      level: _level,
-      state: state,
-      onlyIds: _savedOnly ? Prefs.instance.savedBenefitIds : null,
-    );
+    // The saved list shows every saved item, whatever filters are set.
+    final results = _savedOnly
+        ? db.filter(onlyIds: Prefs.instance.savedBenefitIds)
+        : db.filter(query: _query, categories: _cats, level: _level, state: state);
     return LargeTitleScaffold(
       title: 'Benefits',
       trailing: Row(
@@ -138,7 +135,8 @@ class _BenefitsFinderScreenState extends State<BenefitsFinderScreen> {
         ),
         SliverToBoxAdapter(
           child: SizedBox(
-            height: 36,
+            // Grows with the user's text size so the labels aren't clipped.
+            height: MediaQuery.textScalerOf(context).scale(22) + 14,
             child: ListView(
               scrollDirection: Axis.horizontal,
               padding: kPage,
@@ -152,7 +150,7 @@ class _BenefitsFinderScreenState extends State<BenefitsFinderScreen> {
                 for (final cat in db.categories) ...[
                   const SizedBox(width: 8),
                   Pill(
-                    label: _catLabel(cat),
+                    label: categoryLabel(cat),
                     selected: _cats.contains(cat),
                     onTap: () => setState(() => _cats.contains(cat) ? _cats.remove(cat) : _cats.add(cat)),
                   ),
@@ -219,7 +217,7 @@ class _BenefitsFinderScreenState extends State<BenefitsFinderScreen> {
 
 String _fmt(int n) => n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
 
-String _catLabel(String c) => switch (c) {
+String categoryLabel(String c) => switch (c) {
   'GuardReserve' => 'Guard & Reserve',
   _ => c,
 };
@@ -304,10 +302,11 @@ class _BenefitCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
                   children: [
-                    Tag(_catLabel(benefit.category)),
-                    const SizedBox(width: 6),
+                    Tag(categoryLabel(benefit.category)),
                     Tag(benefit.level, color: levelColor(context, benefit.level)),
                   ],
                 ),

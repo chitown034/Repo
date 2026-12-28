@@ -3,6 +3,13 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+/// Lower-cases text for searching and turns curly quotes (which iPhone
+/// keyboards type by default) into straight ones, so "women’s" finds "women's".
+String normalizeSearch(String text) => text
+    .toLowerCase()
+    .replaceAll(RegExp('[\u2018\u2019\u201B\u2032]'), "'")
+    .replaceAll(RegExp('[\u201C\u201D\u2033]'), '"');
+
 /// A federal, state, or private benefit from the Benefits Finder database
 /// (about 2,350 programs, mirrored from veteransresourcenetwork.org/veteran-benefits-finder).
 class Benefit {
@@ -20,7 +27,7 @@ class Benefit {
     this.hack,
     this.deadline,
     this.org,
-  }) : _haystack = [title, category, level, who, value, org ?? '', ...tags].join(' ').toLowerCase();
+  }) : _haystack = normalizeSearch([title, category, level, who, value, org ?? '', ...tags].join(' '));
 
   final String id;
   final String title;
@@ -39,14 +46,15 @@ class Benefit {
   final String? org;
   final String _haystack;
 
+  /// Codes of the states this item's title, organization or tags name
+  /// (set by [BenefitsDb.parse]). Empty means it isn't tied to one state.
+  Set<String> statesNamed = const {};
+
   bool matchesAll(List<String> terms) => terms.every(_haystack.contains);
 
-  /// Whether a State-level benefit applies to the given state.
-  bool appliesToState(UsState state) {
-    if (level != 'State') return true;
-    final t = '$title ${org ?? ''} ${tags.join(' ')}';
-    return t.contains(state.name) || tags.contains(state.code);
-  }
+  /// Whether a State-level benefit applies to the given state. Items that name
+  /// no particular state (for example the Mortgage Credit Certificate) apply to all.
+  bool appliesToState(UsState state) => level != 'State' || statesNamed.isEmpty || statesNamed.contains(state.code);
 
   factory Benefit.fromJson(Map<String, dynamic> j) => Benefit(
     id: j['id'] as String,
@@ -156,6 +164,22 @@ class BenefitsDb {
 
   UsState? stateByCode(String? code) => code == null ? null : states.where((s) => s.code == code).firstOrNull;
 
+  /// Which states a text names, matching whole words and longest names first,
+  /// so "West Virginia" isn't also read as Virginia, nor "Arkansas" as Kansas.
+  static Set<String> statesNamedIn(String text, List<UsState> states) {
+    final byLength = [...states]..sort((a, b) => b.name.length.compareTo(a.name.length));
+    var rest = text;
+    final codes = <String>{};
+    for (final s in byLength) {
+      final pattern = RegExp('(?<![A-Za-z])${RegExp.escape(s.name)}(?![A-Za-z])');
+      if (pattern.hasMatch(rest)) {
+        codes.add(s.code);
+        rest = rest.replaceAll(pattern, ' ');
+      }
+    }
+    return codes;
+  }
+
   List<Benefit> filter({
     String query = '',
     Set<String> categories = const {},
@@ -163,7 +187,7 @@ class BenefitsDb {
     UsState? state,
     Set<String>? onlyIds,
   }) {
-    final terms = query.toLowerCase().split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
+    final terms = normalizeSearch(query).split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
     return [
       for (final b in items)
         if ((onlyIds == null || onlyIds.contains(b.id)) &&
@@ -188,10 +212,15 @@ class BenefitsDb {
   static BenefitsDb parse(String raw) {
     final j = jsonDecode(raw) as Map<String, dynamic>;
     final contacts = j['contacts'] as Map<String, dynamic>? ?? const {};
+    final states = [for (final s in j['states'] as List) UsState.fromJson(s as Map<String, dynamic>)]
+      ..sort((a, b) => a.name.compareTo(b.name));
+    final items = [for (final i in j['items'] as List) Benefit.fromJson(i as Map<String, dynamic>)];
+    for (final b in items) {
+      if (b.level == 'State') b.statesNamed = statesNamedIn('${b.title} ${b.org ?? ''} ${b.tags.join(' ')}', states);
+    }
     return BenefitsDb(
-      items: [for (final i in j['items'] as List) Benefit.fromJson(i as Map<String, dynamic>)],
-      states: [for (final s in j['states'] as List) UsState.fromJson(s as Map<String, dynamic>)]
-        ..sort((a, b) => a.name.compareTo(b.name)),
+      items: items,
+      states: states,
       phones: [
         for (final p in (contacts['phones'] as List? ?? const []))
           VaPhone((p as Map)['what'] as String, p['number'] as String),

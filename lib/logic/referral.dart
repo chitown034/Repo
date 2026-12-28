@@ -143,10 +143,18 @@ class SendRun extends ChangeNotifier {
   /// The last text that could not be sent.
   Invitee? sendError;
 
+  final Set<Invitee> _skipped = {};
+
   Invitee? get awaiting => _awaiting;
-  Invitee? get next => people.where((p) => !p.sent).firstOrNull;
+  Invitee? get next => people.where((p) => !p.sent && !_skipped.contains(p)).firstOrNull;
   int get sentCount => people.where((p) => p.sent).length;
+  bool isSkipped(Invitee p) => _skipped.contains(p);
+  int get skippedCount => people.where((p) => !p.sent && _skipped.contains(p)).length;
   bool get done => next == null;
+
+  /// The text is open in the phone's texting app (Android, or the fallback
+  /// link), so the app can't see whether it was sent.
+  bool get waitingOnTextingApp => _awaiting != null && _external;
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -157,6 +165,7 @@ class SendRun extends ChangeNotifier {
     final p = person ?? next;
     if (p == null || _disposed) return;
     if (_awaiting != null && _awaiting != p) return;
+    _skipped.remove(p);
     _awaiting = p;
     _external = false;
     _leftApp = false;
@@ -230,6 +239,27 @@ class SendRun extends ChangeNotifier {
       return;
     }
     _complete(p);
+  }
+
+  /// The user says the open text was sent (when the app can't tell by itself).
+  void markSent() {
+    final p = _awaiting;
+    if (p != null) _complete(p);
+  }
+
+  /// Leaves [p] out and moves on to the next person.
+  void skip(Invitee p) {
+    _skipped.add(p);
+    if (_awaiting == p) {
+      _awaiting = null;
+      _external = false;
+      _leftApp = false;
+      _cameBack = false;
+    }
+    if (cancelled == p) cancelled = null;
+    if (sendError == p) sendError = null;
+    _notify();
+    if (next != null) resume();
   }
 
   /// Picks up again with the next unsent person.
