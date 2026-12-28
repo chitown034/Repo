@@ -119,7 +119,7 @@ ADV_T.push({id:"depart",g:L4.g,n:"Rent Out the Home You're Leaving",kw:"departin
   ${advTable(["Program","Status","Payment offset","Still counts as debt","DTI","Why"],R.P.map(p=>[esc(p.n),L3.st(p.st),LX.m(p.offset),LX.m(p.short),L4.dti(p.x,L),esc(p.w)]))}
   <div class="adv-alert"><b>Do not rely on a lease:</b> Fannie's guide, as updated September 2, 2026, does not permit one for a departing home. Use an appraisal with market rents, Form 1007, or three comparable rentals from a market tool.</div>
   <p class="sm"><b>Selling instead?</b> With a signed contract and proof that financing contingencies are cleared, Fannie leaves the old payment out even if the sale closes later. <b>Equity:</b> ${LX.pc(R.eq,1)}.</p>
-  ${L4.warn("Freddie Mac and lender overlays may differ. A VA borrower also needs enough entitlement for a second loan. "+L4.ver)}${L3.go([["vaent","VA entitlement"],["bridge","Buy before you sell"],["reslab","Reserves"]])}${l3Src(["l4dep","l4depS","l4depF","l4depV","l4depVx"])}`},
+  ${L4.warn("Fannie's rule is reported as required for applications dated December 1, 2026 or later. Trade sources say Freddie Mac still wants a signed lease plus a deposit (Guide 5306.1); confirm with the AE. A VA borrower also needs enough entitlement for a second loan. "+L4.ver)}${L3.go([["vaent","VA entitlement"],["bridge","Buy before you sell"],["reslab","Reserves"]])}${l3Src(["l4dep","l4depS","l4depF","l4depV","l4depVx"])}`},
  b:()=>L3.after("depart"),txt:s=>{const R=ADV.depart(s);return`Keeping the current home as a rental: DTI ${LX.pc(R.xAll,1)} with both payments.\n`+R.P.map(p=>`${p.n}: ${p.st==="no"?"rent not usable ("+p.w+")":"DTI "+LX.pc(p.x,1)}`).join("\n")+"\nEstimate only."}});
 
 /* ===== 5) Which debt to pay off ===== */
