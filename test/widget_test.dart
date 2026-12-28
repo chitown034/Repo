@@ -25,7 +25,7 @@ void main() {
     await tester.pumpWidget(const HeroApp());
     await tester.pump();
     expect(find.text('Serving those who served.'), findsOneWidget);
-    expect(find.text('Find Benefits'), findsOneWidget);
+    expect(find.text('Find Your Benefits'), findsOneWidget);
 
     await tester.tap(find.text('Resources'));
     await tester.pumpAndSettle();

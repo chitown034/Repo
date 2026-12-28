@@ -48,6 +48,21 @@ const catalog = <CatalogGroup>[
       ),
       CatalogEntry('va-disability-claims-assistance', 'VA Disability Claims', CupertinoIcons.doc_text_fill),
       CatalogEntry(
+        'benefits-by-va-rating',
+        'Benefits by VA Rating',
+        CupertinoIcons.chart_bar_square_fill,
+        'What each disability rating opens up, from 10% to 100%.',
+      ),
+      CatalogEntry(
+        'free-services-for-veterans',
+        'Free Services for Veterans',
+        CupertinoIcons.hand_raised_fill,
+        'Free legal, health, tax, home repair and family help from people who care.',
+      ),
+      CatalogEntry('health-legal-and-family-help', 'Health, Legal & Family Help', CupertinoIcons.heart_circle_fill),
+      CatalogEntry('family-benefits', 'Family Benefits', CupertinoIcons.person_3_fill),
+      CatalogEntry('hometown-heroes', 'Hometown Heroes', CupertinoIcons.star_fill),
+      CatalogEntry(
         'veteran-and-disabled-veteran-benefits-by-state',
         'Benefits by State',
         CupertinoIcons.map_fill,
@@ -96,6 +111,8 @@ const catalog = <CatalogGroup>[
     CatalogEntry('transitioning-assistance-programs', 'Transition Assistance', CupertinoIcons.arrow_2_circlepath),
     CatalogEntry('military-spouse-opportunities', 'Military Spouse Opportunities', CupertinoIcons.person_2_fill),
     CatalogEntry('mentorship-programs', 'Mentorship Programs', CupertinoIcons.hand_raised_fill),
+    CatalogEntry('fellowships', 'Fellowships', CupertinoIcons.person_badge_plus_fill),
+    CatalogEntry('volunteer-opportunities', 'Volunteer Opportunities', CupertinoIcons.heart_fill),
     CatalogEntry('entrepreneurship-business', 'Entrepreneurship / Business', CupertinoIcons.cart_fill),
     CatalogEntry('resume', 'Resume', CupertinoIcons.doc_person_fill),
     CatalogEntry('resume-assistance', 'Resume Assistance', CupertinoIcons.pencil_ellipsis_rectangle),
@@ -159,6 +176,7 @@ const catalog = <CatalogGroup>[
     CatalogEntry('orange-county', 'Orange County', CupertinoIcons.building_2_fill),
     CatalogEntry('los-angeles-county', 'Los Angeles County', CupertinoIcons.building_2_fill),
     CatalogEntry('clark-county-las-vegas', 'Clark County & Las Vegas', CupertinoIcons.building_2_fill),
+    CatalogEntry('city-benefits', 'Benefits in Your City', CupertinoIcons.map_pin_ellipse),
   ]),
 ];
 

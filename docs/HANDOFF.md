@@ -1,6 +1,6 @@
 # Handoff: Hometown Hero app and Pay It Forward page
 
-Last updated: December 17, 2026.
+Last updated: December 28, 2026.
 
 This document is for whoever picks up this work next, person or AI session. It covers what exists,
 where it lives, what state it's in, the owner's standing rules, and what is still open.
@@ -19,7 +19,9 @@ hosted on SiteFLEX (not in either repository; only the owner can edit it).
 ## 2. The app (`chitown034/Repo`)
 
 **What it is.** A Flutter rebuild (v2) of the 2021 app, with all website content built in and an
-Apple-style design (large titles, iOS tab bar, grouped lists, dark mode). Five tabs: Home, Benefits,
+Apple-style, luxury design (large titles, iOS tab bar, grouped lists, dark mode): warm ivory and
+midnight navy with champagne gold accents, DM Serif Display for titles over San Francisco (Inter on
+Android) body text, one navy-and-gold icon style (red only for the Veterans Crisis Line). Five tabs: Home, Benefits,
 Resources, Tools, Contact.
 
 **Key facts**
@@ -27,22 +29,23 @@ Resources, Tools, Contact.
 | | |
 | --- | --- |
 | Framework | Flutter 3.50+, Dart 3.14. Material is `package:material_ui`, Cupertino is `package:cupertino_ui` |
-| Version | `2.0.0+23` in `pubspec.yaml` (build number must beat whatever is live in each store) |
+| Version | `2.0.0+24` in `pubspec.yaml` (build number must beat whatever is live in each store) |
 | Android ID | `com.active_duty.active_dutyMobile` (kept from v1), targets API 36 |
 | iOS bundle ID | `com.activeduty.activedutyMobile`, team `FSUTAP9MFF` (kept from v1), iOS 15+, iPhone and iPad |
-| Tests | 47, `flutter test`; `flutter analyze` clean |
+| Tests | 49, `flutter test`; `flutter analyze` clean |
 
 **Where things are**
 
 | Path | What |
 | --- | --- |
-| `lib/ui/apple.dart` | Design system: scaffold, rows, cards, buttons, pickers |
+| `lib/ui/apple.dart`, `lib/app/theme.dart` | Design system: palette (`AppPalette`, `Lux`, `Gradients`), type, scaffold, rows, cards, buttons (incl. `gold` and `ghost`), pickers |
+| `assets/fonts/` | DM Serif Display (SIL Open Font License, registered in `main.dart`) |
 | `lib/screens/` | Tabs and screens (`home_screen.dart`, `benefits/`, `resources_screen.dart`, `tools/`, `more/`) |
 | `lib/screens/more/refer_screen.dart`, `lib/logic/referral.dart` | Pay It Forward (contacts, messages, send run) |
 | `lib/services/message_composer.dart`, `ios/Runner/AppDelegate.swift`, `android/.../MainActivity.kt` | Native message sheet (iPhone) and SMS intent (Android) |
 | `lib/app/org.dart` | Organization facts (phone, email, hours, links, `benefitCount`) |
 | `assets/content/site.json` | All website pages, converted |
-| `assets/content/benefits.json` | Benefits Finder data (2,357 programs, 52 state guides) |
+| `assets/content/benefits.json` | Benefits Finder data (2,389 programs, 52 state guides; rebuilt by `benefits_data.py`) |
 | `assets/content/calculators.json` | Data for the Tax (SB 296) and Pay (2027 military pay) calculators, from the website's scripts |
 | `lib/screens/tools/calculators_screen.dart`, `lib/logic/calculators.dart` | Six calculators: Payment, Fee, BAH, Rating, Tax, Pay |
 | `lib/widgets/data_table_view.dart` | Website tables: numeric grid or one card per row |
@@ -85,7 +88,11 @@ flutter test
 ```
 
 `refresh.sh` also rebuilds `assets/content/calculators.json` (`calc_data.py`) and fails loudly if the
-website's calculator scripts change shape. It downloads every page in the sitemap (plus `terms-and-conditions`,
+website's calculator scripts change shape, and rebuilds `assets/content/benefits.json` from the Benefits
+Finder page (`benefits_data.py`; it prints the program count: update `Org.benefitCount`,
+`test/content_test.dart` and `store/LISTING.md` to match). `app_edits.py` turns the website's tiles
+(label, small heading, description, link) into resource cards and drops the website's own search and
+filter text. A new website page must also be added to `lib/data/catalog.dart` (a test fails until it is). It downloads every page in the sitemap (plus `terms-and-conditions`,
 `why-do-you-want-this-job`, `veteran-services-by-state`, which the sitemap leaves out), converts them
 (`convert.py`) and reapplies the app's edits (`app_edits.py`): no street address, "Temecula" never as
 the organization's location, footer text removed, sentences split around links rejoined, empty
@@ -109,17 +116,19 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
 - Pay It Forward messages: personal, the friend's first name filled in, **no em dashes**, 300
   characters or fewer. Four tones (Default, Short, Family, Direct); the app also keeps the original v1
   "Seminar Invite". Steven's number in every text: 619-368-7141.
-- Design: "like a developer from Apple" on both platforms.
+- Design: "like a developer from Apple" on both platforms, with a "high quality luxury professional look".
 - Real Estate Careers links to https://stevenshearrill.lpt.com/.
 
 ## 6. Status
 
 **Done and pushed**
-- App content matches the website as of December 13, 2026 (its December 12 update: 2027 VA rates,
-  SB 296 property tax and 2027 military pay calculators, tables on 13 pages); Benefits Finder 2,357 programs (data checked
-  Nov 30, 2026).
+- App content matches the website as of December 27, 2026: 8 new pages (Benefits by VA Rating, Free
+  Services for Veterans, Health/Legal/Family Help, Family Benefits, Hometown Heroes, Fellowships,
+  Volunteer Opportunities, Benefits in Your City), a "New for 2027" section on Home, 2027 VA rates, SB 296
+  tax and 2027 military pay calculators; Benefits Finder 2,389 programs (data checked Dec 27, 2026).
+- Luxury redesign (December 28, 2026), checked in light and dark mode on every tab.
 - Store screenshots, Play graphics, listing text, privacy policy, publishing guide.
-- Google Play bundle for 2.0.0 (23) was built in a cloud session and sent to the owner **unsigned**
+- Google Play bundle for 2.0.0 (24) was built in a cloud session and sent to the owner **unsigned**
   (built files are not committed; `dist/` is git-ignored).
 
 **Not done / not verified**
@@ -138,7 +147,7 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
    old copy was still on the phone under the same name. Unconfirmed: the owner was asked to delete old
    copies, reinstall from the link, and send a screenshot of "Show" if it fails again.
 6. **Store screenshots** were taken when the Benefits Finder had 2,345 programs and show that number;
-   retake them (or leave them) before the next submission. `LISTING.md` text already says 2,357.
+   retake them (or leave them) before the next submission. `LISTING.md` text already says 2,389. The screenshots also show the old (pre-luxury) design.
 7. **Website (SiteFLEX) edits** the owner asked about earlier (removing a sunset photo, menu order,
    Real Estate Careers link, address and Temecula) can only be made by the owner in SiteFLEX. The address
    is now gone from the site; "Temecula" still appears there.

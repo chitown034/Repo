@@ -30,7 +30,7 @@ class ToolsScreen extends StatelessWidget {
           children: [
             for (final (i, icon, color, title, sub) in const [
               (0, CupertinoIcons.house_fill, Hue.navy, 'Loan Payment', 'PITI + HOA with the funding fee financed'),
-              (1, CupertinoIcons.percent, Hue.red, 'Funding Fee', 'Purchase, cash-out, and IRRRL rates'),
+              (1, CupertinoIcons.percent, Hue.navy, 'Funding Fee', 'Purchase, cash-out, and IRRRL rates'),
               (2, CupertinoIcons.money_dollar_circle_fill, Hue.green, 'BAH Buying Power', '41% DTI guideline estimate'),
               (
                 3,
@@ -70,7 +70,7 @@ class ToolsScreen extends StatelessWidget {
             ),
             AppleRow(
               icon: CupertinoIcons.videocam_fill,
-              iconColor: Hue.red,
+              iconColor: Hue.navy,
               title: 'Free VA Home Buying Webinar',
               subtitle: '10 common mistakes VA homebuyers make',
               onTap: () => pushScreen(context, const WebinarScreen(), title: 'Tools'),

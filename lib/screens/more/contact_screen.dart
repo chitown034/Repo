@@ -129,7 +129,7 @@ class ContactScreen extends StatelessWidget {
               children: [
                 AppleRow(
                   icon: CupertinoIcons.heart_fill,
-                  iconColor: Hue.red,
+                  iconColor: Hue.navy,
                   title: 'Donate',
                   accessory: RowAccessory.external,
                   onTap: () => donate(context),

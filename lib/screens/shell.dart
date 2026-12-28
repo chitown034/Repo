@@ -82,8 +82,8 @@ class _AppShellState extends State<AppShell> {
           height: 54,
           iconSize: 25,
           activeColor: context.c.tint,
-          inactiveColor: const Color(0xFF8E8E93),
-          backgroundColor: (context.c.dark ? const Color(0xFF161618) : const Color(0xFFF9F9F9)).withValues(alpha: 0.94),
+          inactiveColor: context.c.secondaryLabel,
+          backgroundColor: (context.c.dark ? const Color(0xFF0B0E13) : const Color(0xFFFBF9F5)).withValues(alpha: 0.92),
           border: Border(top: BorderSide(color: context.c.separator, width: 0.5)),
           items: const [
             BottomNavigationBarItem(

@@ -173,11 +173,61 @@ def drop_empty_headings(blocks):
 KEEP_HEADINGS = {"board-members", "testimonials", "home"}
 
 
+WEB_FILTER_TEXT = re.compile(
+    r"^(Type a word such as .*|Showing all \d+ \w+\.|Everything( \w+)+ and history|\d+ opportunities\. Checked .*)$"
+)
+
+
+def drop_web_filters(blocks):
+    """Remove the website's search-box and filter-chip text; the app has its own search."""
+    out = []
+    for b in blocks:
+        if b.get("t") == "text" and WEB_FILTER_TEXT.match(b["text"].strip()):
+            continue
+        if b.get("t") == "h" and b["text"].strip() == "What do you need?":
+            continue
+        out.append(b)
+    return out
+
+
+def tiles_to_cards(blocks):
+    """Website tiles (optional short label, h4 title, description, optional link) become cards."""
+    out = []
+    i = 0
+    while i < len(blocks):
+        b = blocks[i]
+        if b.get("t") == "h" and b.get("level") == 4:
+            badge = ""
+            prev = out[-1] if out else None
+            if prev and prev.get("t") == "text" and len(prev["text"]) <= 60 and not prev["text"].rstrip().endswith((".", ":", "?", "!")):
+                badge = out.pop()["text"].strip()
+            j = i + 1
+            desc = []
+            while j < len(blocks) and blocks[j].get("t") == "text" and len(desc) < 2:
+                desc.append(blocks[j]["text"].strip())
+                j += 1
+            url = cta = ""
+            if j < len(blocks) and blocks[j].get("t") == "link":
+                url = blocks[j]["url"]
+                cta = re.sub(r"\s*[\u203a>]+$", "", blocks[j]["text"]).strip()
+                j += 1
+            if desc or url:
+                out.append({"t": "card", "title": b["text"], "desc": " ".join(desc), "url": url, "badge": badge, "cta": cta})
+                i = j
+                continue
+            if badge:
+                out.append({"t": "text", "text": badge})
+        out.append(b)
+        i += 1
+    return out
+
+
 def main(path):
     site = json.load(open(path, encoding="utf-8"))
     site = walk(site)
     for slug, page in site.items():
         blocks = compact_hours([b for b in page["blocks"] if not (b.get("t") == "text" and not b["text"].strip())])
+        blocks = tiles_to_cards(drop_web_filters(blocks))
         if slug.endswith("-county") or slug.startswith("clark-county"):  # county guides only
             blocks = drop_empty_heading_lists(blocks)
         if slug not in KEEP_HEADINGS:
@@ -185,6 +235,9 @@ def main(path):
             blocks = drop_empty_headings(blocks)
         else:  # only clear mid-sentence links, so company names and phone links stay separate
             blocks = merge_link_sentences(blocks, loose=False)
+        for b in blocks:  # table rows that share the club's ZIP code go too
+            if b.get("t") == "table":
+                b["rows"] = [r for r in b["rows"] if "92591" not in json.dumps(r)]
         page["blocks"] = [b for b in blocks if not ADDRESS.search(json.dumps(b, ensure_ascii=False))]
     json.dump(site, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 

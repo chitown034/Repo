@@ -10,6 +10,10 @@ const anchorHeadings = {
   'ah-keephome': 'Keep your home',
   'ah-utility': 'Utility bill',
   'ah-grants': 'Emergency grants',
+  'gs-pay': '2027 GS pay scale',
+  'hybrid-schools': 'Post-9/11 GI Bill schools in high housing',
+  'housing': 'More help with housing',
+  'volunteer': 'Volunteer near you',
 };
 
 /// Opens any link found in site content:

@@ -52,7 +52,7 @@ class MoreScreen extends StatelessWidget {
               ),
               AppleRow(
                 icon: CupertinoIcons.heart_fill,
-                iconColor: Hue.red,
+                iconColor: Hue.navy,
                 title: 'Donate',
                 subtitle: 'Tax-deductible as allowed by law',
                 accessory: RowAccessory.external,

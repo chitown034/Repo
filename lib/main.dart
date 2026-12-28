@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +13,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Fonts are fetched once and cached; the app falls back to system fonts offline.
   GoogleFonts.config.allowRuntimeFetching = true;
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/fonts/DMSerifDisplay-OFL.txt');
+    yield LicenseEntryWithLineBreaks(['DM Serif Display'], text);
+  });
   await Future.wait([Prefs.instance.load(), SiteContent.load()]);
   // Warm the benefits database in the background.
   BenefitsDb.load();

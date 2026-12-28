@@ -57,6 +57,38 @@ void main() {
     expect(broken, isEmpty);
   });
 
+  test('every website page is reachable from the Resources menus', () {
+    final listed = {for (final g in catalog) ...g.entries.map((e) => e.slug)};
+    const elsewhere = {
+      'home',
+      'about-us',
+      'board-members',
+      'testimonials',
+      'support-local-charities',
+      'trusted-affiliates',
+      'contact-us',
+      'terms-and-conditions',
+      'va-home-buying-webinar',
+      'calculators',
+    };
+    for (final slug in site.pages.keys) {
+      if (elsewhere.contains(slug)) continue;
+      expect(listed, contains(slug), reason: '$slug is on the website but not in the app menus');
+    }
+  });
+
+  test('website tiles become resource cards, without the website filter text', () {
+    for (final slug in ['free-services-for-veterans', 'family-benefits', 'volunteer-opportunities', 'fellowships']) {
+      final page = site[slug]!;
+      expect(page.cards.length, greaterThan(10), reason: slug);
+      final text = page.blocks.whereType<TextBlock>().map((b) => b.text).join(' ');
+      expect(text, isNot(contains('Type a word such as')), reason: slug);
+      expect(text, isNot(contains('Showing all')), reason: slug);
+    }
+    final latest = site['home']!.blocks.whereType<CardBlock>().where((c) => c.url.contains('#'));
+    expect(latest.length, greaterThanOrEqualTo(6));
+  });
+
   test('real estate careers points to the LPT link, not the old eXp link', () {
     final careers = catalog.firstWhere((g) => g.title == 'Careers');
     expect(careers.entries.any((e) => e.url == 'https://stevenshearrill.lpt.com/'), isTrue);
@@ -134,7 +166,7 @@ void main() {
 
   group('benefits database', () {
     test('loads all programs and states', () {
-      expect(db.items.length, 2357);
+      expect(db.items.length, 2389);
       // The count shown on Home and Tools matches the data.
       expect(
         Org.benefitCount,

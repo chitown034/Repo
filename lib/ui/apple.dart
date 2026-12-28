@@ -49,37 +49,41 @@ class AppPalette {
   final Color gold;
   final Color green;
 
+  // Luxury palette: warm ivory, deep navy ink, champagne gold accents.
   static const light = AppPalette._(
     dark: false,
-    bg: Color(0xFFF2F2F7),
+    bg: Color(0xFFF6F3EE),
     card: Color(0xFFFFFFFF),
-    cardRaised: Color(0xFFF2F2F7),
-    fill: Color(0x1F767680),
-    label: Color(0xFF000000),
-    secondaryLabel: Color(0x993C3C43),
-    tertiaryLabel: Color(0x4D3C3C43),
-    separator: Color(0x4A3C3C43),
-    tint: Color(0xFF1D4F91),
-    red: Color(0xFFD33A44),
-    gold: Color(0xFFB8901A),
-    green: Color(0xFF248A3D),
+    cardRaised: Color(0xFFF1ECE3),
+    fill: Color(0x14243042),
+    label: Color(0xFF0E1624),
+    secondaryLabel: Color(0xA3283344),
+    tertiaryLabel: Color(0x57283344),
+    separator: Color(0x2E283344),
+    tint: Color(0xFF14284B),
+    red: Color(0xFFB3262F),
+    gold: Color(0xFF8A6A30),
+    green: Color(0xFF2E7A4E),
   );
 
   static const darkPalette = AppPalette._(
     dark: true,
-    bg: Color(0xFF000000),
-    card: Color(0xFF1C1C1E),
-    cardRaised: Color(0xFF2C2C2E),
-    fill: Color(0x3D767680),
-    label: Color(0xFFFFFFFF),
-    secondaryLabel: Color(0x99EBEBF5),
-    tertiaryLabel: Color(0x4DEBEBF5),
-    separator: Color(0xA6545458),
-    tint: Color(0xFF6FA8FF),
-    red: Color(0xFFFF6B73),
-    gold: Color(0xFFE5C04F),
-    green: Color(0xFF30D158),
+    bg: Color(0xFF07090D),
+    card: Color(0xFF12161D),
+    cardRaised: Color(0xFF1B2029),
+    fill: Color(0x2EA9B4C6),
+    label: Color(0xFFF5F1E8),
+    secondaryLabel: Color(0x99F5F1E8),
+    tertiaryLabel: Color(0x52F5F1E8),
+    separator: Color(0x33F5F1E8),
+    tint: Color(0xFFD7BC85),
+    red: Color(0xFFE5656F),
+    gold: Color(0xFFD7BC85),
+    green: Color(0xFF63C08A),
   );
+
+  /// Text and icons drawn on top of [tint] (ivory on navy, ink on champagne).
+  Color get onTint => dark ? const Color(0xFF0E1624) : const Color(0xFFFDFBF7);
 
   static AppPalette of(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? darkPalette : light;
 }
@@ -106,36 +110,69 @@ class Hue {
   static const gray = Color(0xFF8E8E93);
 }
 
-/// Hero gradients (Apple Card / Wallet feel) built from the logo's navy and steel.
+/// Signature surfaces: midnight navy and champagne gold.
 class Gradients {
   Gradients._();
   static const navy = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF2B3D55), Color(0xFF15202E), Color(0xFF0B1119)],
+    colors: [Color(0xFF1C2E4D), Color(0xFF0F1B30), Color(0xFF080E1A)],
+  );
+  static const midnight = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF0B1528), Color(0xFF07101F)],
+  );
+  static const gold = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFE9D3A4), Color(0xFFC9A766), Color(0xFFB08C4C)],
   );
   static const red = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFF0626B), Color(0xFFC8333E)],
+    colors: [Color(0xFFC7414A), Color(0xFF9E1F29)],
   );
+}
+
+/// Fixed luxury tones used on dark (navy) surfaces in both modes.
+class Lux {
+  Lux._();
+  static const champagne = Color(0xFFDCC293);
+  static const ivory = Color(0xFFF5F1E8);
+  static const ink = Color(0xFF0E1624);
+  static const navy = Color(0xFF14284B);
+  static const hairline = Color(0x33DCC293);
+  static const serif = 'DMSerifDisplay';
 }
 
 // ───────────────────────────── Shape ─────────────────────────────
 
 ShapeBorder squircle(double r) => RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(r));
 
-Decoration cardDecoration(BuildContext context, {double radius = 20, Color? color, Gradient? gradient}) =>
-    ShapeDecoration(
-      shape: squircle(radius),
-      color: gradient == null ? (color ?? context.c.card) : null,
-      gradient: gradient,
-      shadows: context.c.dark
-          ? null
-          : const [BoxShadow(color: Color(0x0F000000), blurRadius: 16, offset: Offset(0, 4))],
-    );
+Decoration cardDecoration(BuildContext context, {double radius = 22, Color? color, Gradient? gradient}) {
+  final c = context.c;
+  final onDark = gradient != null;
+  return ShapeDecoration(
+    shape: RoundedSuperellipseBorder(
+      borderRadius: BorderRadius.circular(radius),
+      side: BorderSide(
+        color: onDark ? Lux.hairline : (c.dark ? const Color(0x1FF5F1E8) : const Color(0x0F0E1624)),
+        width: onDark ? 0.8 : 0.6,
+      ),
+    ),
+    color: gradient == null ? (color ?? c.card) : null,
+    gradient: gradient,
+    shadows: c.dark
+        ? null
+        : const [
+            BoxShadow(color: Color(0x0A0E1624), blurRadius: 2, offset: Offset(0, 1)),
+            BoxShadow(color: Color(0x0F0E1624), blurRadius: 28, offset: Offset(0, 12), spreadRadius: -6),
+          ],
+  );
+}
 
-const kGutter = 16.0;
+const kGutter = 18.0;
 const kPage = EdgeInsets.symmetric(horizontal: kGutter);
 
 // ───────────────────────────── Navigation ─────────────────────────────
@@ -173,7 +210,11 @@ class LargeTitleScaffold extends StatelessWidget {
         controller: controller,
         slivers: [
           CupertinoSliverNavigationBar(
-            largeTitle: Text(title),
+            largeTitle: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(title, maxLines: 1),
+            ),
             middle: Text(title),
             alwaysShowMiddle: false,
             automaticallyImplyTitle: false,
@@ -268,7 +309,8 @@ class Caption extends StatelessWidget {
     text.toUpperCase(),
     style: context.t.labelSmall?.copyWith(
       color: color ?? context.c.secondaryLabel,
-      letterSpacing: 0.6,
+      fontSize: 11.5,
+      letterSpacing: 1.4,
       fontWeight: FontWeight.w600,
     ),
   );
@@ -283,8 +325,8 @@ class InsetSection extends StatelessWidget {
     required this.children,
     this.header,
     this.footer,
-    this.dividerIndent = 58,
-    this.margin = const EdgeInsets.fromLTRB(kGutter, 0, kGutter, 22),
+    this.dividerIndent = 62,
+    this.margin = const EdgeInsets.fromLTRB(kGutter, 0, kGutter, 26),
   });
 
   final List<Widget> children;
@@ -301,11 +343,11 @@ class InsetSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (header != null) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 7), child: Caption(header!)),
-          ClipRSuperellipse(
-            borderRadius: BorderRadius.circular(14),
-            child: ColoredBox(
-              color: c.card,
+          if (header != null) Padding(padding: const EdgeInsets.fromLTRB(18, 0, 16, 9), child: Caption(header!)),
+          DecoratedBox(
+            decoration: cardDecoration(context, radius: 18),
+            child: ClipRSuperellipse(
+              borderRadius: BorderRadius.circular(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -332,20 +374,39 @@ class InsetSection extends StatelessWidget {
   }
 }
 
-/// Rounded-square colored icon, as in the iOS Settings app.
+/// Rounded-square icon. Every badge shares one signature look (midnight navy with a
+/// champagne glyph) so lists read as a single, quiet system; red stays red for urgent help.
 class IconBadge extends StatelessWidget {
-  const IconBadge(this.icon, {super.key, this.color = Hue.navy, this.size = 30});
+  const IconBadge(this.icon, {super.key, this.color = Hue.navy, this.size = 32});
   final IconData icon;
   final Color color;
   final double size;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: ShapeDecoration(color: color, shape: squircle(size * 0.25)),
-    child: Icon(icon, color: Colors.white, size: size * 0.62),
-  );
+  Widget build(BuildContext context) {
+    final urgent = color == Hue.red;
+    final dark = context.c.dark;
+    return Container(
+      width: size,
+      height: size,
+      decoration: ShapeDecoration(
+        gradient: urgent
+            ? Gradients.red
+            : LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: dark
+                    ? const [Color(0xFF253247), Color(0xFF172133)]
+                    : const [Color(0xFF1E3358), Color(0xFF0F1D35)],
+              ),
+        shape: RoundedSuperellipseBorder(
+          borderRadius: BorderRadius.circular(size * 0.28),
+          side: BorderSide(color: urgent ? Colors.transparent : Lux.hairline, width: 0.6),
+        ),
+      ),
+      child: Icon(icon, color: urgent ? Lux.ivory : Lux.champagne, size: size * 0.54),
+    );
+  }
 }
 
 /// Trailing accessory for rows.
@@ -391,12 +452,12 @@ class AppleRow extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 46),
+          constraints: const BoxConstraints(minHeight: 52),
           child: Padding(
-            padding: EdgeInsets.fromLTRB(16, subtitle == null ? 11 : 10, 14, subtitle == null ? 11 : 10),
+            padding: EdgeInsets.fromLTRB(16, subtitle == null ? 13 : 12, 14, subtitle == null ? 13 : 12),
             child: Row(
               children: [
-                if (lead != null) ...[lead, const SizedBox(width: 12)],
+                if (lead != null) ...[lead, const SizedBox(width: 14)],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -404,12 +465,17 @@ class AppleRow extends StatelessWidget {
                     children: [
                       if (overline != null && overline!.isNotEmpty) ...[
                         Text(
-                          overline!,
+                          overline!.toUpperCase(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: context.t.labelSmall?.copyWith(color: c.tint, fontWeight: FontWeight.w600),
+                          style: context.t.labelSmall?.copyWith(
+                            color: c.gold,
+                            fontSize: 11,
+                            letterSpacing: 1.1,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 3),
                       ],
                       Text(title, style: context.t.bodyLarge?.copyWith(color: titleColor ?? c.label)),
                       if (subtitle != null && subtitle!.isNotEmpty) ...[
@@ -537,13 +603,18 @@ class AppleCard extends StatelessWidget {
               color: Colors.transparent,
               shape: squircle(radius),
               clipBehavior: Clip.antiAlias,
-              child: InkWell(onTap: onTap, child: body),
+              child: InkWell(
+                onTap: onTap,
+                hoverColor: Colors.transparent,
+                highlightColor: context.c.label.withValues(alpha: 0.05),
+                child: body,
+              ),
             ),
     );
   }
 }
 
-enum ButtonStyleKind { filled, tinted, gray, white, red }
+enum ButtonStyleKind { filled, tinted, gray, white, red, gold, ghost }
 
 /// Large iOS button (50pt, 17pt semibold, continuous corners).
 class AppleButton extends StatelessWidget {
@@ -554,7 +625,7 @@ class AppleButton extends StatelessWidget {
     this.icon,
     this.kind = ButtonStyleKind.filled,
     this.expand = true,
-    this.height = 50,
+    this.height = 52,
   });
 
   final String label;
@@ -568,12 +639,15 @@ class AppleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     final (Color bg, Color fg) = switch (kind) {
-      ButtonStyleKind.filled => (c.tint, Colors.white),
-      ButtonStyleKind.tinted => (c.tint.withValues(alpha: c.dark ? 0.22 : 0.12), c.tint),
+      ButtonStyleKind.filled => (c.tint, c.onTint),
+      ButtonStyleKind.tinted => (c.tint.withValues(alpha: c.dark ? 0.16 : 0.08), c.tint),
       ButtonStyleKind.gray => (c.fill, c.label),
-      ButtonStyleKind.white => (Colors.white, const Color(0xFF0B1119)),
+      ButtonStyleKind.white => (Lux.ivory, Lux.ink),
       ButtonStyleKind.red => (c.red, Colors.white),
+      ButtonStyleKind.gold => (Lux.champagne, Lux.ink),
+      ButtonStyleKind.ghost => (Colors.transparent, Lux.champagne),
     };
+    final gradient = kind == ButtonStyleKind.gold ? Gradients.gold : null;
     final content = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -583,7 +657,7 @@ class AppleButton extends StatelessWidget {
         Flexible(
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(label, maxLines: 1, style: context.t.labelLarge?.copyWith(color: fg)),
+            child: Text(label, maxLines: 1, style: context.t.labelLarge?.copyWith(color: fg, letterSpacing: -0.1)),
           ),
         ),
       ],
@@ -591,20 +665,28 @@ class AppleButton extends StatelessWidget {
     return Opacity(
       opacity: onPressed == null ? 0.4 : 1,
       child: Material(
-        color: bg,
-        shape: squircle(14),
+        color: gradient == null ? bg : Colors.transparent,
+        shape: RoundedSuperellipseBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: kind == ButtonStyleKind.ghost
+              ? const BorderSide(color: Color(0x66DCC293), width: 0.8)
+              : BorderSide.none,
+        ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onPressed == null
-              ? null
-              : () {
-                  HapticFeedback.selectionClick();
-                  onPressed!();
-                },
-          highlightColor: fg.withValues(alpha: 0.12),
-          child: SizedBox(
-            height: height,
-            child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: content),
+        child: Ink(
+          decoration: gradient == null ? null : BoxDecoration(gradient: gradient),
+          child: InkWell(
+            onTap: onPressed == null
+                ? null
+                : () {
+                    HapticFeedback.selectionClick();
+                    onPressed!();
+                  },
+            highlightColor: fg.withValues(alpha: 0.12),
+            child: SizedBox(
+              height: height,
+              child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18), child: content),
+            ),
           ),
         ),
       ),
@@ -623,10 +705,10 @@ class Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final fg = selected ? Colors.white : c.label;
+    final fg = selected ? c.onTint : c.label;
     return Material(
       color: selected ? c.tint : c.card,
-      shape: const StadiumBorder(),
+      shape: StadiumBorder(side: BorderSide(color: selected ? Colors.transparent : c.separator, width: 0.6)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
@@ -634,7 +716,7 @@ class Pill extends StatelessWidget {
           onTap();
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -686,7 +768,10 @@ class CircleAction extends StatelessWidget {
     return Expanded(
       child: Material(
         color: c.card,
-        shape: squircle(14),
+        shape: RoundedSuperellipseBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: c.separator, width: 0.5),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,

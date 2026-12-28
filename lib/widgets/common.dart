@@ -12,10 +12,10 @@ import '../ui/apple.dart';
   final s = text.toLowerCase();
   if (url.startsWith('tel:')) return (CupertinoIcons.phone_fill, Hue.green);
   if (url.startsWith('mailto:')) return (CupertinoIcons.envelope_fill, Hue.blue);
-  if (url.endsWith('.pdf')) return (CupertinoIcons.doc_text_fill, Hue.red);
+  if (url.endsWith('.pdf')) return (CupertinoIcons.doc_text_fill, Hue.navy);
   for (final (keys, icon, color) in const [
     (['crisis', 'mental', 'therapy', 'counsel', 'ptsd'], CupertinoIcons.heart_fill, Hue.pink),
-    (['health', 'medical', 'nurs', 'dental', 'care'], CupertinoIcons.bandage_fill, Hue.red),
+    (['health', 'medical', 'nurs', 'dental', 'care'], CupertinoIcons.bandage_fill, Hue.navy),
     (['home', 'housing', 'homeless', 'rent', 'mortgage', 'loan', 'real estate'], CupertinoIcons.house_fill, Hue.orange),
     (['utility', 'energy', 'liheap', 'bill'], CupertinoIcons.bolt_fill, Hue.yellow),
     (
@@ -56,6 +56,7 @@ class ResourceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final internal = card.url.startsWith('app://');
+    final linked = card.url.isNotEmpty;
     final (icon, color) = iconFor('${card.badge} ${card.title}', card.url);
     return AppleRow(
       icon: icon,
@@ -63,8 +64,8 @@ class ResourceRow extends StatelessWidget {
       overline: overline ?? card.badge,
       title: card.title,
       subtitle: card.desc,
-      onTap: () => openLink(context, card.url),
-      trailing: internal
+      onTap: linked ? () => openLink(context, card.url) : null,
+      trailing: internal || !linked
           ? null
           : Row(
               mainAxisSize: MainAxisSize.min,

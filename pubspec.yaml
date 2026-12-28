@@ -1,7 +1,7 @@
 name: active_duty
 description: "Active Duty Veteran & Hometown Hero — free VA home buying education, benefits, careers, and local resources."
 publish_to: 'none'
-version: 2.0.0+23
+version: 2.0.0+24
 
 environment:
   sdk: ^3.14.0
@@ -37,6 +37,14 @@ flutter:
     - assets/content/
     - assets/images/
     - assets/tools/
+    - assets/fonts/DMSerifDisplay-OFL.txt
+  fonts:
+    # Display serif for large titles and headlines (SIL Open Font License).
+    - family: DMSerifDisplay
+      fonts:
+        - asset: assets/fonts/DMSerifDisplay-Regular.ttf
+        - asset: assets/fonts/DMSerifDisplay-Italic.ttf
+          style: italic
 
 flutter_launcher_icons:
   android: "launcher_icon"

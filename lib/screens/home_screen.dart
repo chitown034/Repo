@@ -1,5 +1,4 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../app/org.dart';
 import '../app/routes.dart';
@@ -39,6 +38,7 @@ class HomeScreen extends StatelessWidget {
     final faqs = home.blocks.whereType<FaqBlock>().toList();
     final sources = cardsInSection(home, 'Go straight to the source');
     final housing = cardsInSection(home, 'roof overhead');
+    final latest = cardsInSection(home, 'New for 2027');
 
     return LargeTitleScaffold(
       title: 'Hometown Hero',
@@ -59,6 +59,12 @@ class HomeScreen extends StatelessWidget {
       ),
       slivers: [
         SliverToBoxAdapter(child: _HeroCard(stats: stats)),
+        if (latest.isNotEmpty) ...[
+          const SliverToBoxAdapter(
+            child: SectionTitle('New for 2027', subtitle: 'The guides veterans and families ask for most.'),
+          ),
+          SliverToBoxAdapter(child: _EditorialShelf(cards: latest)),
+        ],
         const SliverToBoxAdapter(
           child: SectionTitle(
             'Start Here',
@@ -194,17 +200,17 @@ class HomeScreen extends StatelessWidget {
           child: Padding(
             padding: kPage,
             child: AppleCard(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(22),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Caption('Our Mission', color: context.c.tint),
-                  const SizedBox(height: 8),
+                  Caption('Our Mission', color: context.c.gold),
+                  const SizedBox(height: 12),
                   Text(
                     'We empower active-duty military, veterans, and local heroes with the full scope of '
                     'benefits for home buying, retirement planning, and beyond, through expert guidance, '
                     'employment assistance, and contributions to local charities.',
-                    style: context.t.bodyLarge?.copyWith(height: 1.45),
+                    style: context.t.headlineSmall?.copyWith(fontSize: 21, height: 1.35, fontStyle: FontStyle.italic),
                   ),
                 ],
               ),
@@ -226,16 +232,12 @@ class _HeroCard extends StatelessWidget {
     final t = context.t;
     return Padding(
       padding: const EdgeInsets.fromLTRB(kGutter, 6, kGutter, 0),
-      child: ClipRSuperellipse(
-        borderRadius: BorderRadius.circular(26),
-        child: AppleCard(
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF081120), Color(0xFF0E1F3D), Color(0xFF081120)],
-          ),
-          radius: 26,
-          padding: EdgeInsets.zero,
+      child: AppleCard(
+        gradient: Gradients.midnight,
+        radius: 28,
+        padding: EdgeInsets.zero,
+        child: ClipRSuperellipse(
+          borderRadius: BorderRadius.circular(28),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -244,74 +246,104 @@ class _HeroCard extends StatelessWidget {
                 image: true,
                 child: AspectRatio(
                   aspectRatio: 3,
-                  child: Image.asset('assets/images/hero_banner.jpg', fit: BoxFit.cover),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset('assets/images/hero_banner.jpg', fit: BoxFit.cover),
+                      // Let the banner dissolve into the midnight card.
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [0.6, 1],
+                            colors: [Color(0x000B1528), Color(0xFF0B1528)],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                padding: const EdgeInsets.fromLTRB(22, 4, 22, 22),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(Org.tagline, style: t.displaySmall?.copyWith(color: Colors.white)),
-                    const SizedBox(height: 8),
+                    const Caption('Nonprofit · 501(c)(3)', color: Lux.champagne),
+                    const SizedBox(height: 10),
+                    Text(Org.tagline, style: t.displaySmall?.copyWith(color: Lux.ivory)),
+                    const SizedBox(height: 10),
                     Text(
                       'Free education, benefits guidance, and career support for active duty, veterans, military '
                       'families, and the hometown heroes who keep our communities safe.',
-                      style: t.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.78), height: 1.45),
+                      style: t.bodyMedium?.copyWith(color: Lux.ivory.withValues(alpha: 0.72), height: 1.5),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 22),
+                    AppleButton(
+                      kind: ButtonStyleKind.gold,
+                      label: 'Find Your Benefits',
+                      onPressed: () => AppShell.selectTab(context, 1),
+                    ),
+                    const SizedBox(height: 10),
                     Row(
                       children: [
                         Expanded(
                           child: AppleButton(
-                            kind: ButtonStyleKind.white,
-                            label: 'Find Benefits',
-                            onPressed: () => AppShell.selectTab(context, 1),
+                            kind: ButtonStyleKind.ghost,
+                            icon: CupertinoIcons.person_badge_plus,
+                            label: 'Pay It Forward',
+                            onPressed: () => pushScreen(context, const ReferScreen(), title: 'Home'),
                           ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: AppleButton(
-                            kind: ButtonStyleKind.red,
-                            icon: CupertinoIcons.heart_fill,
+                            kind: ButtonStyleKind.ghost,
+                            icon: CupertinoIcons.heart,
                             label: 'Donate',
                             onPressed: () => donate(context),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    AppleButton(
-                      icon: CupertinoIcons.person_badge_plus_fill,
-                      label: 'Pay It Forward',
-                      onPressed: () => pushScreen(context, const ReferScreen(), title: 'Home'),
-                    ),
                     if (stats.isNotEmpty) ...[
-                      const SizedBox(height: 18),
-                      Container(height: 0.5, color: Colors.white.withValues(alpha: 0.18)),
-                      const SizedBox(height: 14),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final s in stats)
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(s.value, style: t.titleLarge?.copyWith(color: Colors.white)),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    s.label,
-                                    maxLines: 3,
-                                    style: t.labelSmall?.copyWith(
-                                      color: Colors.white.withValues(alpha: 0.6),
-                                      fontSize: 11,
-                                    ),
+                      const SizedBox(height: 22),
+                      Container(height: 0.6, color: Lux.hairline),
+                      const SizedBox(height: 16),
+                      LayoutBuilder(
+                        builder: (context, box) => Wrap(
+                          runSpacing: 16,
+                          children: [
+                            for (final s in stats)
+                              SizedBox(
+                                width: box.maxWidth / 2,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 12),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        s.value,
+                                        maxLines: 1,
+                                        style: t.headlineMedium?.copyWith(color: Lux.champagne),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        s.label,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: t.bodySmall?.copyWith(
+                                          color: Lux.ivory.withValues(alpha: 0.62),
+                                          height: 1.3,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ],
@@ -320,6 +352,62 @@ class _HeroCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Horizontally scrolling editorial cards (label, serif title, summary, call to action).
+class _EditorialShelf extends StatelessWidget {
+  const _EditorialShelf({required this.cards});
+  final List<CardBlock> cards;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return SizedBox(
+      height: 206,
+      child: ListView.separated(
+        padding: kPage,
+        scrollDirection: Axis.horizontal,
+        itemCount: cards.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
+        itemBuilder: (context, i) {
+          final card = cards[i];
+          return SizedBox(
+            width: 252,
+            child: AppleCard(
+              onTap: () => openLink(context, card.url),
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (card.badge.isNotEmpty) Caption(card.badge, color: c.gold),
+                  const SizedBox(height: 8),
+                  Text(
+                    card.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.t.headlineSmall?.copyWith(fontSize: 22),
+                  ),
+                  const SizedBox(height: 6),
+                  Expanded(
+                    child: Text(
+                      card.desc,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel),
+                    ),
+                  ),
+                  Text(
+                    '${card.cta.isEmpty ? 'Open' : card.cta}  ›',
+                    style: context.t.titleSmall?.copyWith(color: c.tint),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -354,7 +442,7 @@ class _ToolShelf extends StatelessWidget {
       ),
       (
         CupertinoIcons.videocam_fill,
-        Hue.red,
+        Hue.navy,
         'Free VA Webinar',
         'Reserve your seat',
         () => openLink(context, 'app://va-home-buying-webinar'),
@@ -368,7 +456,7 @@ class _ToolShelf extends StatelessWidget {
       ),
     ];
     return SizedBox(
-      height: 132,
+      height: 140,
       child: ListView.separated(
         padding: kPage,
         scrollDirection: Axis.horizontal,
@@ -380,7 +468,7 @@ class _ToolShelf extends StatelessWidget {
             width: 168,
             child: AppleCard(
               onTap: onTap,
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -412,12 +500,12 @@ class _WebinarCard extends StatelessWidget {
     return Padding(
       padding: kPage,
       child: AppleCard(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Caption('Free VA Home Buying Webinar', color: c.red),
-            const SizedBox(height: 6),
+            Caption('Free VA Home Buying Webinar', color: c.gold),
+            const SizedBox(height: 8),
             Text('10 common mistakes VA homebuyers make.', style: context.t.headlineSmall),
             const SizedBox(height: 6),
             Text(
@@ -435,7 +523,7 @@ class _WebinarCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 3),
                 child: Row(
                   children: [
-                    Icon(CupertinoIcons.checkmark_circle_fill, size: 18, color: c.green),
+                    Icon(CupertinoIcons.checkmark_seal_fill, size: 18, color: c.gold),
                     const SizedBox(width: 8),
                     Expanded(child: Text(s, style: context.t.bodyMedium)),
                   ],
@@ -475,25 +563,26 @@ class _DonateCard extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(kGutter, 0, kGutter, 0),
     child: AppleCard(
       gradient: Gradients.navy,
-      padding: const EdgeInsets.all(20),
+      radius: 26,
+      padding: const EdgeInsets.all(22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Caption('Support the Mission', color: Color(0xFFB9C7DA)),
-          const SizedBox(height: 6),
-          Text('Help a hero come home.', style: context.t.headlineSmall?.copyWith(color: Colors.white)),
-          const SizedBox(height: 6),
+          const Caption('Support the Mission', color: Lux.champagne),
+          const SizedBox(height: 10),
+          Text('Help a hero come home.', style: context.t.headlineMedium?.copyWith(color: Lux.ivory)),
+          const SizedBox(height: 8),
           Text(
             'Your gift funds free webinars, resource guides, scholarships, and local charities that support '
             'military and first responder families.',
-            style: context.t.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.78)),
+            style: context.t.bodyMedium?.copyWith(color: Lux.ivory.withValues(alpha: 0.72), height: 1.5),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           Row(
             children: [
               Expanded(
                 child: AppleButton(
-                  kind: ButtonStyleKind.red,
+                  kind: ButtonStyleKind.gold,
                   icon: CupertinoIcons.heart_fill,
                   label: 'Donate',
                   onPressed: () => donate(context),
@@ -502,7 +591,7 @@ class _DonateCard extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: AppleButton(
-                  kind: ButtonStyleKind.white,
+                  kind: ButtonStyleKind.ghost,
                   label: 'Contact Us',
                   onPressed: () => AppShell.selectTab(context, 4),
                 ),

@@ -13,8 +13,8 @@ class Brand {
   static const navy900 = Color(0xFF15202E);
   static const navy700 = Color(0xFF2B3D55);
   static const steelLight = Color(0xFFB9C7DA);
-  static const red = Color(0xFFC8414B);
-  static const gold = Color(0xFFC9A227);
+  static const red = Color(0xFFB3262F);
+  static const gold = Color(0xFFC9A766);
 }
 
 /// Apple Human Interface Guidelines theme. iPhones use the system font
@@ -30,6 +30,15 @@ class AppTheme {
   static TextTheme _text(Color ink) {
     TextStyle s(double size, FontWeight w, double tracking, {double height = 1.25}) =>
         TextStyle(fontSize: size, fontWeight: w, letterSpacing: tracking, height: height, color: ink);
+    // Display serif for titles: an editorial, luxury voice over San Francisco body text.
+    TextStyle serif(double size, {double height = 1.12, double tracking = -0.2}) => TextStyle(
+      fontFamily: Lux.serif,
+      fontSize: size,
+      fontWeight: FontWeight.w400,
+      letterSpacing: tracking,
+      height: height,
+      color: ink,
+    );
     final base = TextTheme(
       displayLarge: s(40, FontWeight.w700, -0.8),
       displayMedium: s(36, FontWeight.w700, -0.7),
@@ -37,17 +46,25 @@ class AppTheme {
       headlineLarge: s(30, FontWeight.w700, -0.5),
       headlineMedium: s(28, FontWeight.w700, -0.5, height: 1.18), // Title 1
       headlineSmall: s(22, FontWeight.w700, -0.35), // Title 2
-      titleLarge: s(20, FontWeight.w600, -0.3), // Title 3
+      titleLarge: s(20, FontWeight.w600, -0.35), // Title 3
       titleMedium: s(17, FontWeight.w600, -0.3), // Headline
       titleSmall: s(15, FontWeight.w600, -0.15), // Subheadline (bold)
-      bodyLarge: s(17, FontWeight.w400, -0.3, height: 1.3), // Body
-      bodyMedium: s(15, FontWeight.w400, -0.15, height: 1.33), // Subheadline
-      bodySmall: s(13, FontWeight.w400, -0.05), // Footnote
+      bodyLarge: s(17, FontWeight.w400, -0.3, height: 1.32), // Body
+      bodyMedium: s(15, FontWeight.w400, -0.15, height: 1.38), // Subheadline
+      bodySmall: s(13, FontWeight.w400, -0.05, height: 1.3), // Footnote
       labelLarge: s(17, FontWeight.w600, -0.3), // Buttons
       labelMedium: s(15, FontWeight.w500, -0.15),
       labelSmall: s(12, FontWeight.w500, 0), // Caption
     );
-    return _systemFont ? base : GoogleFonts.interTextTheme(base);
+    final sans = _systemFont ? base : GoogleFonts.interTextTheme(base);
+    return sans.copyWith(
+      displayLarge: serif(44, height: 1.05, tracking: -0.6),
+      displayMedium: serif(38, height: 1.08, tracking: -0.4),
+      displaySmall: serif(35, height: 1.1, tracking: -0.3),
+      headlineLarge: serif(32),
+      headlineMedium: serif(29, height: 1.14),
+      headlineSmall: serif(25, height: 1.16, tracking: -0.1),
+    );
   }
 
   static ThemeData light() => _build(AppPalette.light, Brightness.light);
@@ -57,7 +74,7 @@ class AppTheme {
     final text = _text(c.label);
     final scheme = ColorScheme.fromSeed(seedColor: c.tint, brightness: brightness).copyWith(
       primary: c.tint,
-      onPrimary: Colors.white,
+      onPrimary: c.onTint,
       secondary: c.red,
       onSecondary: Colors.white,
       tertiary: c.gold,
@@ -80,10 +97,10 @@ class AppTheme {
         primaryColor: c.tint,
         textStyle: text.bodyLarge,
         actionTextStyle: text.bodyLarge?.copyWith(color: c.tint),
-        navTitleTextStyle: text.titleMedium,
+        navTitleTextStyle: text.titleMedium?.copyWith(letterSpacing: -0.2),
         navLargeTitleTextStyle: text.displaySmall,
         navActionTextStyle: text.bodyLarge?.copyWith(color: c.tint),
-        tabLabelTextStyle: text.labelSmall?.copyWith(fontSize: 10, letterSpacing: 0.1),
+        tabLabelTextStyle: text.labelSmall?.copyWith(fontSize: 10, letterSpacing: 0.2, fontWeight: FontWeight.w600),
         pickerTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w400),
       ),
     );
@@ -96,7 +113,8 @@ class AppTheme {
       // No Material ripples: iOS uses a quiet gray press highlight.
       splashFactory: NoSplash.splashFactory,
       highlightColor: c.fill,
-      hoverColor: c.fill.withValues(alpha: 0.5),
+      hoverColor: Colors.transparent,
+      focusColor: Colors.transparent,
       dividerTheme: DividerThemeData(color: c.separator, thickness: 0.5, space: 0.5),
       iconTheme: IconThemeData(color: c.tint),
       textSelectionTheme: TextSelectionThemeData(cursorColor: c.tint, selectionHandleColor: c.tint),
@@ -112,8 +130,8 @@ class AppTheme {
         errorStyle: text.bodySmall?.copyWith(color: c.red),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: c.dark ? const Color(0xFF2C2C2E) : const Color(0xF21C1C1E),
-        contentTextStyle: text.titleSmall?.copyWith(color: Colors.white),
+        backgroundColor: c.dark ? const Color(0xFF1B2029) : const Color(0xF20E1624),
+        contentTextStyle: text.titleSmall?.copyWith(color: Lux.ivory),
         behavior: SnackBarBehavior.floating,
         elevation: 0,
       ),

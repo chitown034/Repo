@@ -11,7 +11,7 @@ class Org {
   static const phoneDisplay = '(951) 267-0016';
 
   /// Number of programs in the bundled Benefits Finder (a test checks it matches the data).
-  static const benefitCount = '2,357';
+  static const benefitCount = '2,389';
   static const hours = 'Monday to Friday, 9 AM to 5 PM Pacific';
   static const phoneTel = 'tel:9512670016';
   static const website = 'https://www.veteransresourcenetwork.org';

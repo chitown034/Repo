@@ -15,7 +15,8 @@ class ResourcesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = SiteContent.instance;
-    final total = content.pages.values.fold<int>(0, (n, p) => n + p.cards.length);
+    final count = content.pages.values.fold<int>(0, (n, p) => n + p.cards.length).toString();
+    final total = count.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => ',');
     return LargeTitleScaffold(
       title: 'Resources',
       slivers: [
