@@ -6,7 +6,7 @@ claims it; the status words come from `integrations/CONNECTIONS.md` (connectors)
 
 ## Counts
 
-toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
+toolkit: 60 skills · 7 Claude mods (plugins) · 55 connectors (5 ok, 50 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
 
 ## Vanessa — Chief of Staff / orchestrator
 
@@ -305,6 +305,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 54 connectors (5 ok, 49 need at
 - `MyFitnessPal · Strava · BodyPark` — *attention*: all three flow through Apple Health → Health Auto Export → the cloud Health daily sync (Strava also by connector)
 - `Pabbly Connect` — *attention*: workflows written (integrations/pabbly/WORKFLOWS.md); built in Pabbly's editor, not by a script
 - `Strava` — *ok*: connected; newest activity 2026-09-12 (as of the 2026-12-26 sync)
+- `Google Docs mirror (NotebookLM)` — *attention*: weekly rewrite of 2026-12-27 not done: the approval request went unanswered; 12 Docs are from 2026-12-20, 02-who-and-decisions from 2026-11-23
 
 **MCP servers**
 - `playwright` — *ok*: browser automation for sites with no API · installed
