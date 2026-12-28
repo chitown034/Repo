@@ -8,9 +8,9 @@ import '../../services/links.dart';
 import '../../ui/apple.dart';
 import '../../widgets/block_list.dart';
 import '../../widgets/common.dart';
+import '../../widgets/pay_it_forward_card.dart';
 import '../forms/site_form_screen.dart';
 import 'more_screen.dart';
-import 'refer_screen.dart';
 
 class ContactScreen extends StatelessWidget {
   const ContactScreen({super.key, this.isTab = false});
@@ -97,6 +97,8 @@ class ContactScreen extends StatelessWidget {
             child: AppleButton(icon: CupertinoIcons.square_pencil, label: 'Send Us a Message', onPressed: message),
           ),
         ),
+        const SliverToBoxAdapter(child: PayItForwardCard(from: 'Contact')),
+        const SliverToBoxAdapter(child: SizedBox(height: 22)),
         SliverToBoxAdapter(
           child: InsetSection(
             header: 'Follow Us',
@@ -140,12 +142,6 @@ class ContactScreen extends StatelessWidget {
                   title: 'Donate',
                   accessory: RowAccessory.external,
                   onTap: () => donate(context),
-                ),
-                AppleRow(
-                  icon: CupertinoIcons.person_badge_plus_fill,
-                  iconColor: Hue.blue,
-                  title: 'Pay It Forward',
-                  onTap: () => pushScreen(context, const ReferScreen(), title: 'Contact'),
                 ),
                 AppleRow(
                   icon: CupertinoIcons.ellipsis,

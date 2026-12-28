@@ -29,10 +29,10 @@ Resources, Tools, Contact.
 | | |
 | --- | --- |
 | Framework | Flutter 3.50+, Dart 3.14. Material is `package:material_ui`, Cupertino is `package:cupertino_ui` |
-| Version | `2.0.0+25` in `pubspec.yaml` (build number must beat whatever is live in each store) |
+| Version | `2.0.0+26` in `pubspec.yaml` (build number must beat whatever is live in each store) |
 | Android ID | `com.active_duty.active_dutyMobile` (kept from v1), targets API 36 |
 | iOS bundle ID | `com.activeduty.activedutyMobile`, team `FSUTAP9MFF` (kept from v1), iOS 15+, iPhone and iPad |
-| Tests | 74, `flutter test`; `flutter analyze` clean |
+| Tests | 75, `flutter test`; `flutter analyze` clean |
 
 **Where things are**
 
@@ -55,7 +55,9 @@ Resources, Tools, Contact.
 | `store/` | App Store and Google Play screenshots, Play icon and feature graphic, `LISTING.md` listing text |
 | `docs/PUBLISHING.md` | Step-by-step App Store and Google Play instructions |
 
-**Pay It Forward in the app.** On open it asks for contacts and lists them with checkboxes. Tapping
+**Pay It Forward in the app.** It has its own card (`lib/widgets/pay_it_forward_card.dart`) on Home and
+Contact, is first under Featured Tools, and is also in the Home hero, Tools, Webinar and More. Keep it
+prominent, and keep it in any preview of the app: the owner asked for it back when a preview left it out. On open it asks for contacts and lists them with checkboxes. Tapping
 "Send to N Friends" opens one 3-way text per friend (friend + sender + Steven, 619-368-7141) with the
 chosen message and the friend's first name. iPhone uses Apple's in-app message sheet and moves to the
 next friend as soon as one is sent; Android opens the texting app and moves on when the user returns.
@@ -133,7 +135,7 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
   link on them except the site's own footer and menu. Added 8 interactive tools, links inside sentences
   and FAQ answers, all 338 BAH areas (searchable), the board overview, "How we can help" on Contact,
   calculator FAQs, and a file-attachment note on the two forms that take uploads.
-- Google Play bundle for 2.0.0 (25) was built in a cloud session and sent to the owner **unsigned**
+- Google Play bundle for 2.0.0 (26) was built in a cloud session and sent to the owner **unsigned**
   (built files are not committed; `dist/` is git-ignored).
 
 **Not done / not verified**

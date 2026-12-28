@@ -1,4 +1,4 @@
-// Development only: opens the app, or one website form with ?form=<page>, in a browser for screenshots.
+// Development only: opens the app, or one website form with ?form=<page>, or Pay It Forward with made-up contacts with ?refer=1, in a browser for screenshots.
 // Not part of the store builds, which start from main.dart.
 import 'package:material_ui/material_ui.dart';
 
@@ -6,8 +6,10 @@ import 'app/theme.dart';
 import 'data/benefits.dart';
 import 'data/prefs.dart';
 import 'data/site_content.dart';
+import 'logic/referral.dart';
 import 'main.dart';
 import 'screens/forms/site_form_screen.dart';
+import 'screens/more/refer_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,6 +17,27 @@ Future<void> main() async {
   await Future.wait([Prefs.instance.load(), SiteContent.load()]);
   BenefitsDb.load();
   final go = Uri.base.queryParameters['form'];
+  if (Uri.base.queryParameters['refer'] == '1') {
+    final sample = [
+      for (final (i, n) in [
+        'Alex Morgan',
+        'Brianna Cole',
+        'Carlos Reyes',
+        'Dana Whitfield',
+        'Eric Olsen',
+        'Faith Kim',
+      ].indexed)
+        Invitee(n, '(555) 555-010$i')..selected = i == 0 || i == 2,
+    ];
+    runApp(
+      MaterialApp(
+        theme: AppTheme.light(),
+        debugShowCheckedModeBanner: false,
+        home: ReferScreen(loadContacts: () async => sample, compose: (_, _) async => ComposeResult.cancelled),
+      ),
+    );
+    return;
+  }
   runApp(
     go == null
         ? const HeroApp()

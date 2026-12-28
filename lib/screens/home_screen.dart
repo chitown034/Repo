@@ -6,6 +6,7 @@ import '../data/site_content.dart';
 import '../services/links.dart';
 import '../ui/apple.dart';
 import '../widgets/common.dart';
+import '../widgets/pay_it_forward_card.dart';
 import 'more/more_screen.dart';
 import 'more/refer_screen.dart';
 import 'search_screen.dart';
@@ -65,6 +66,8 @@ class HomeScreen extends StatelessWidget {
           ),
           SliverToBoxAdapter(child: _EditorialShelf(cards: latest)),
         ],
+        const SliverToBoxAdapter(child: SizedBox(height: 28)),
+        const SliverToBoxAdapter(child: PayItForwardCard(from: 'Home')),
         const SliverToBoxAdapter(
           child: SectionTitle(
             'Start Here',
@@ -415,6 +418,13 @@ class _ToolShelf extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = <(IconData, Color, String, String, VoidCallback)>[
       (
+        CupertinoIcons.person_badge_plus_fill,
+        Hue.blue,
+        'Pay It Forward',
+        'Introduce a friend',
+        () => pushScreen(context, const ReferScreen(), title: 'Home'),
+      ),
+      (
         CupertinoIcons.checkmark_shield_fill,
         Hue.navy,
         'Benefits Finder',
@@ -441,13 +451,6 @@ class _ToolShelf extends StatelessWidget {
         'Free VA Webinar',
         'Reserve your seat',
         () => openLink(context, 'app://va-home-buying-webinar'),
-      ),
-      (
-        CupertinoIcons.person_badge_plus_fill,
-        Hue.blue,
-        'Pay It Forward',
-        'Introduce a friend',
-        () => pushScreen(context, const ReferScreen(), title: 'Home'),
       ),
     ];
     return SizedBox(
