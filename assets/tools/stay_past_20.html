@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://www.veteransresourcenetwork.org/"><title>Stay-or-go calculator</title><style>:root{
+--color-theme-secondary: #3d4b65;
+}
+
+
+    #module_2d5c8cc2-7ea8-42c8-bb7e-7abb85fe1da3 {
+            --header-text: #ffffff;
+    }
+
+
+    #module_8ef4fecf-e02b-4f59-a006-23deadd8da12 {
+            --footer-text: #ffffff;
+            --footer-background: #0f0f0f;
+    }
+
+
+#oc{background:#f4f6fa;padding:64px 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0b1b33}
+#oc .oc-in{max-width:1180px;margin:0 auto}
+#oc .oc-k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a57f12;font-weight:700;margin:0 0 8px;text-align:center}
+#oc h2{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:0 0 12px;text-align:center;font-weight:800;color:#0b1b33}
+#oc .oc-sub{font-size:17px;color:#4b5770;max-width:780px;margin:0 auto 30px;line-height:1.55;text-align:center}
+#oc .oc-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:940px){#oc .oc-grid{grid-template-columns:minmax(0,1fr)}}
+#oc .oc-card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:18px;box-shadow:0 6px 24px rgba(11,27,51,.06);min-width:0}
+#oc .oc-card h3{font-size:17px;margin:0 0 10px;font-weight:700;color:#0b1b33}
+#oc .oc-f{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+#oc .oc-f .full{grid-column:1/-1}
+#oc label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#4b5770;font-weight:600}
+#oc input,#oc select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cfd7e3;border-radius:9px;background:#f8fafc;color:#0b1b33;min-width:0;width:100%}
+#oc input[type=range]{padding:0;accent-color:#0b1b33}
+#oc .oc-chk{flex-direction:row;align-items:center;gap:8px}
+#oc .oc-chk input{width:auto}
+#oc fieldset{border:0;padding:0;margin:0 0 16px}
+#oc legend{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a57f12;font-weight:800;margin-bottom:8px}
+#oc .oc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+#oc .oc-kpi{background:#0b1b33;color:#fff;border-radius:14px;padding:14px 16px}
+#oc .oc-kpi small{display:block;font-size:12px;color:rgba(255,255,255,.72);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+#oc .oc-kpi b{display:block;font-size:26px;line-height:1.15;margin:4px 0 2px;color:#f5c451;font-variant-numeric:tabular-nums}
+#oc .oc-kpi span{font-size:12.5px;color:rgba(255,255,255,.8)}
+#oc .oc-kpi.alt{background:#fff;color:#0b1b33;border:1px solid #e3e8f0}
+#oc .oc-kpi.alt small,#oc .oc-kpi.alt span{color:#4b5770}
+#oc .oc-kpi.alt b{color:#0b1b33}
+#oc .oc-verdict{border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:16px;line-height:1.5;border-left:5px solid #f5c451;background:#fff8e6;color:#3d320e}
+#oc .oc-verdict.good{background:#e6f5ec;border-color:#1d7f47;color:#0f3d24}
+#oc .oc-tbl{overflow-x:auto;border:1px solid #e3e8f0;border-radius:12px}
+#oc table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+#oc th,#oc td{padding:8px 10px;border-bottom:1px solid #edf1f6;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#oc th{background:#f4f6fa;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#4b5770}
+#oc th:first-child,#oc td:first-child{text-align:left}
+#oc tr.tot td{font-weight:800;background:#fbfcfe}
+#oc #ocCmp td,#oc #ocCmp th{white-space:normal;text-align:left;min-width:120px}
+#oc .oc-bars{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+#oc .oc-bar{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;font-size:12px;color:#4b5770}
+#oc .oc-bar .tr{display:flex;flex-direction:column;gap:3px}
+#oc .oc-bar i{display:block;height:11px;border-radius:6px;transition:width .6s}
+#oc .oc-bar i.s{background:#8aa4c8}
+#oc .oc-bar i.g{background:#f5c451}
+#oc .oc-leg{display:flex;gap:16px;font-size:12px;color:#4b5770;margin-top:6px}
+#oc .oc-leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#oc .oc-leg .s:before{background:#8aa4c8}#oc .oc-leg .g:before{background:#f5c451}
+#oc ul.oc-list{margin:0;padding-left:18px;line-height:1.65;color:#33405a;font-size:14px}
+#oc .oc-note{font-size:12.5px;color:#6b7690;line-height:1.5;margin-top:12px}
+#oc .oc-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:720px){#oc .oc-2{grid-template-columns:1fr}#oc .oc-f{grid-template-columns:1fr}}
+
+.avr{max-width:1100px;margin:0 auto;padding:40px 20px;color:#0b1433;font-size:17px;line-height:1.6}.avr h2{font-size:34px;line-height:1.15;margin:0 0 14px;color:#0b1433}.avr h3{font-size:23px;margin:34px 0 10px;color:#0b1433;border-top:3px solid #c9a227;padding-top:14px}.avr .tw{overflow-x:auto;margin:12px 0}.avr table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}.avr th{background:#0b1433;color:#fff;text-align:left;padding:9px 10px}.avr td{border-bottom:1px solid #d9deec;padding:8px 10px;vertical-align:top}.avr a{color:#1d4ed8}.avr ul,.avr ol{padding-left:22px}.avr li{margin:4px 0}.avr .upd{font-size:14px;color:#4a5578}</style><style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:14px 16px 48px;background:#F6F3EE;color:#0E1624;
+ font:16px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+.app-tool{max-width:760px;margin:0 auto}
+.app-tool section{margin:0!important;padding:0!important;background:none!important;border:0!important}
+.app-tool select,.app-tool input,.app-tool textarea{font-size:16px}
+a{color:#14284B}
+</style></head><body><div class="app-tool"><section id="50ff188e-f4cb-42f1-97e6-25318182bcf0" class="container-fluid page-retirement-planning"><div id="47a48e0e-fbb1-424e-a519-dca72fd7727b" class="row"><div id="30cac305-6ad2-436c-82e1-5e07991482f8" class="col"><section id="module_b0f9f1a9-9127-4e49-9ed3-621058e0a464"><section id="oc"><div class="oc-in"><div class="oc-grid">
+<div class="oc-card" id="ocForm">
+<fieldset><legend>Your service</legend><div class="oc-f">
+<label>Retirement system<select id="ocSys"><option value="h3">High-3 (2.5% per year)</option><option value="brs">Blended Retirement (2.0% per year)</option></select></label>
+<label>Pay grade<select id="ocGrade"></select></label>
+<label>Age at 20 years of service<input id="ocAge" max="60" min="34" type="number" value="39"/></label>
+<label>Years you are thinking of staying<input id="ocN" max="10" min="1" type="number" value="4"/></label>
+<label>Monthly BAH (tax-free)<input id="ocBah" step="50" type="number" value="3300"/></label>
+<label>Monthly BAS (tax-free)<input id="ocBas" step="1" type="number" value="477"/></label>
+<label>Military pay raise %/yr<input id="ocMr" step="0.1" type="number" value="3"/></label>
+<label>Special and incentive pays $/mo (taxable)<input id="ocSip" step="25" title="Sea pay, flight pay, SDAP, hazardous duty, dive, jump, and similar pays" type="number" value="0"/></label>
+<label>Clothing allowance $/yr (tax-free)<input id="ocClo" step="25" type="number" value="650"/></label>
+<label>CONUS COLA or other taxable pay $/mo<input id="ocCol" step="25" type="number" value="0"/></label>
+<label>Reenlistment or retention bonus $<input id="ocSrb" step="1000" type="number" value="0"/></label>
+</div></fieldset>
+<fieldset><legend>VA disability</legend><div class="oc-f">
+<label>Expected VA rating<select id="ocRate"><option>0</option><option>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option selected="">70</option><option>80</option><option>90</option><option>100</option></select></label>
+<label class="oc-chk"><input checked="" id="ocSp" type="checkbox"/> Married</label>
+<label class="full">Monthly VA compensation (tax-free)<input id="ocVa" step="1" type="number"/></label>
+</div></fieldset>
+<fieldset><legend>Civilian job</legend><div class="oc-f">
+<label>Starting salary $<input id="ocSal" step="1000" type="number" value="95000"/></label>
+<label>Raise %/yr<input id="ocCr" step="0.1" type="number" value="3"/></label>
+<label>401(k) match % of pay<input id="ocMatch" step="0.5" type="number" value="4"/></label>
+<label>Sign-on bonus $<input id="ocSign" step="1000" type="number" value="0"/></label>
+<label>Health premiums $/yr vs. TRICARE<input id="ocHc" step="100" type="number" value="1200"/></label>
+<label>Effective tax rate on taxable pay %<input id="ocTax" step="1" type="number" value="20"/></label>
+</div></fieldset>
+<fieldset style="margin:0"><legend>Lifetime</legend><div class="oc-f">
+<label>Plan to age<input id="ocLe" max="105" min="60" type="number" value="85"/></label>
+<label>Discount rate %<input id="ocDr" step="0.25" type="number" value="4"/></label>
+<label>Retired pay COLA %/yr<input id="ocCola" step="0.1" type="number" value="2.5"/></label>
+<label>Stop civilian work at age<input id="ocCiv" max="75" min="45" type="number" value="62"/></label>
+<label class="oc-chk full"><input checked="" id="ocHs" type="checkbox"/> Count the civilian career head start you give up</label>
+</div></fieldset>
+</div>
+<div style="min-width:0">
+<div class="oc-verdict" id="ocVerdict"></div>
+<div class="oc-kpis" id="ocKpis"></div>
+<div class="oc-card">
+<h3>Take-home each year: stay vs. retire and work</h3>
+<div class="oc-bars" id="ocBars"></div>
+<div class="oc-leg"><span class="s">Stay in uniform</span><span class="g">Retire, VA comp, civilian job</span></div>
+</div>
+<div class="oc-card" style="margin-top:16px">
+<h3>High-3 vs. Blended Retirement System (BRS)</h3>
+<p class="oc-note" style="margin:0 0 10px">Same pay, rating, and civilian job, run under both systems. The system you picked above drives the rest of the results.</p>
+<div class="oc-tbl"><table id="ocCmp"></table></div>
+</div>
+<div class="oc-card" style="margin-top:16px">
+<h3>Year-by-year math (after tax)</h3>
+<div class="oc-tbl"><table id="ocTbl"></table></div>
+<p class="oc-note" id="ocPen"></p>
+</div>
+</div>
+</div></div></section></section></div></div></section></div><script>
+(function(){
+var PAY={'E-6':[5268,5268,5268,5268,5268],'E-7':[6245,6475,6598,7067,7067],'E-8':[6995,7308,7482,7909,8068],'E-9':[8105,8423,8756,9268,9730],'W-3':[8477,8672,8879,9162,9162],'W-4':[9228,9669,10032,10445,10654],'O-3':[9004,9004,9004,9004,9004],'O-4':[10510,10510,10510,10510,10510],'O-5':[12033,12394,12394,12394,12394],'O-6':[13751,14113,14479,15189,15493]};
+var VA={0:[0,0],10:[186.92,186.92],20:[369.50,369.50],30:[572.36,640.36],40:[824.49,915.49],50:[1173.68,1286.68],60:[1486.68,1622.68],70:[1873.55,2032.55],80:[2177.83,2359.83],90:[2447.34,2651.34],100:[4080.37,4307.87]};
+function $(id){return document.getElementById(id)}
+var g=$('ocGrade');Object.keys(PAY).forEach(function(k){var o=document.createElement('option');o.textContent=k;if(k==='E-7')o.selected=true;g.appendChild(o)});
+function basePay(gr,yos){var t=PAY[gr];return yos>=30?t[4]:yos>=26?t[3]:yos>=24?t[2]:yos>=22?t[1]:t[0]}
+function v(id){return +$(id).value||0}
+function m(x){var s=x<0?'-':'';return s+'$'+Math.round(Math.abs(x)).toLocaleString('en-US')}
+function k(x){var a=Math.abs(x),s=x<0?'-':'';return a>=1e6?s+'$'+(a/1e6).toFixed(2)+'M':s+'$'+Math.round(a/1000)+'K'}
+var vaTouched=false;$('ocVa').addEventListener('input',function(){vaTouched=true});
+function setVa(){if(!vaTouched)$('ocVa').value=VA[v('ocRate')][$('ocSp').checked?1:0].toFixed(2)}
+['ocRate','ocSp'].forEach(function(i){$(i).addEventListener('change',function(){vaTouched=false;setVa();calc()})});
+$('ocGrade').addEventListener('change',function(){var gr=$('ocGrade').value;if(gr.charAt(0)!=='E'&&v('ocBas')===477)$('ocBas').value=328;if(gr.charAt(0)==='E'&&v('ocBas')===328)$('ocBas').value=477;calc()});
+function core(sys){
+ var gr=$('ocGrade').value,age=v('ocAge'),N=Math.max(1,Math.min(10,Math.round(v('ocN')))),mr=v('ocMr')/100,cr=v('ocCr')/100,t=v('ocTax')/100,c=v('ocCola')/100,d=v('ocDr')/100;
+ var mult=sys==='h3'?0.025:0.02,cap=sys==='h3'?0.75:0.60,rate=v('ocRate'),vaM=v('ocVa');
+ var pay=[];for(var y=-2;y<=N;y++){pay.push(basePay(gr,20+Math.max(0,y))*Math.pow(1+mr,y))}
+ function high3(end){return (pay[end]+pay[end+1]+pay[end+2])/3*12}
+ var P20=Math.min(cap,mult*20)*high3(0);
+ var PN=Math.min(cap,mult*(20+N))*high3(N);
+ function retire(P,yrVa){var vaY=yrVa*12;if(rate>=50)return {taxable:P,va:vaY};if(vaY>=P)return {taxable:0,va:vaY};return {taxable:P-vaY,va:vaY}}
+ var rows=[],tStay=0,tGo=0;
+ for(var y=1;y<=N;y++){
+  var gf=Math.pow(1+mr,y-1),bp=pay[y+2]*12,bah=v('ocBah')*12*gf,bas=v('ocBas')*12*gf,sip=(v('ocSip')+v('ocCol'))*12,clo=v('ocClo'),srb=(y===1?v('ocSrb'):0),brs=sys==='brs'?bp*0.05:0;
+  var other=sip+clo+srb+brs,gross=bp+bah+bas+other;
+  var stay=(bp+sip+srb)*(1-t)+bah+bas+clo+brs;
+  var sal=v('ocSal')*Math.pow(1+cr,y-1),P=P20*Math.pow(1+c,y),vaY=vaM*12*Math.pow(1+c,y-1),r=retire(P,vaY/12);
+  var go=sal*(1-t)+sal*v('ocMatch')/100+r.taxable*(1-t)+r.va-v('ocHc')+(y===1?v('ocSign')*(1-t):0);
+  tStay+=stay;tGo+=go;rows.push([age+y-1,stay,go,go-stay,sal,P,vaY,bp,bah,bas,other,gross]);
+ }
+ var forgone=tGo-tStay;
+ var P20atExit=P20*Math.pow(1+c,N),dP=Math.max(0,PN-P20atExit),dPnet=dP*(1-t);
+ var R=Math.max(0,v('ocLe')-(age+N)),rr=(1+d)/(1+c)-1,af=rr>0?(1-Math.pow(1+rr,-R))/rr:R;
+ var pvGain=dPnet*af;
+ var pvForgone=0;rows.forEach(function(r,i){pvForgone+=r[3]*Math.pow(1+d,N-1-i)});
+ var W=Math.max(0,v('ocCiv')-(age+N)),hs=0;if($('ocHs').checked){for(var j=0;j<W;j++){hs+=v('ocSal')*(Math.pow(1+cr,N)-1)*Math.pow(1+cr,j)*(1-t+v('ocMatch')/100)/Math.pow(1+d,j+1)}}
+ var trueCost=pvForgone+hs-pvGain;
+ var be=dPnet>0?forgone/dPnet:Infinity;
+ var R0=Math.max(0,v('ocLe')-age),af0=rr>0?(1-Math.pow(1+rr,-R0))/rr:R0;
+ return {P20:P20,PN:PN,P20atExit:P20atExit,dP:dP,forgone:forgone,pvGain:pvGain,hs:hs,trueCost:trueCost,be:be,N:N,age:age,mult:mult,cap:cap,brsTsp:rows.reduce(function(a,r){return a+(sys==='brs'?r[7]*0.05:0)},0),life20:Math.min(cap,mult*20)*high3(0)*(1-t)*af0,h3:high3(0)};
+}
+function compare(){
+ var a=core('h3'),b=core('brs'),N=a.N;
+ function row(l,x,y,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td>'+x+'</td><td>'+y+'</td></tr>'}
+ var tc=function(o){return o.trueCost>0?'Costs '+m(o.trueCost):'Ahead '+m(-o.trueCost)};
+ $('ocCmp').innerHTML='<thead><tr><th></th><th>High-3</th><th>Blended Retirement (BRS)</th></tr></thead><tbody>'+
+  row('Multiplier','2.5% per year of service','2.0% per year of service')+
+  row('High-3 average base pay at 20',m(a.h3/12)+'/mo',m(b.h3/12)+'/mo')+
+  row('Retired pay at 20 years',m(a.P20/12)+'/mo ('+(a.mult*2000).toFixed(0)+'%)',m(b.P20/12)+'/mo ('+(b.mult*2000).toFixed(0)+'%)')+
+  row('Lifetime value of retiring at 20 (after tax)',k(a.life20),k(b.life20))+
+  row('Retired pay at '+(20+N)+' years',m(a.PN/12)+'/mo ('+(Math.min(a.cap,a.mult*(20+N))*100).toFixed(0)+'%)',m(b.PN/12)+'/mo ('+(Math.min(b.cap,b.mult*(20+N))*100).toFixed(0)+'%)')+
+  row('Extra retired pay from staying '+N+' more',m(a.dP/12)+'/mo',m(b.dP/12)+'/mo')+
+  row('Government TSP contributions while staying','None','About '+m(b.brsTsp)+' (1% automatic + up to 4% match)')+
+  row('Take-home you give up by staying',m(a.forgone),m(b.forgone))+
+  row('True cost of staying '+N+' more year'+(N>1?'s':''),tc(a),tc(b),'tot')+
+  row('Lump sum option at retirement','No','Yes: 25% or 50% of retired pay up front, reduced pay until age 67')+
+  row('If you leave before 20','No retirement benefit','You keep your TSP and the government contributions')+
+  '</tbody>';
+}
+function calc(){
+ var sys=$('ocSys').value,gr=$('ocGrade').value,age=v('ocAge'),N=Math.max(1,Math.min(10,Math.round(v('ocN')))),mr=v('ocMr')/100,cr=v('ocCr')/100,t=v('ocTax')/100,c=v('ocCola')/100,d=v('ocDr')/100;
+ var mult=sys==='h3'?0.025:0.02,cap=sys==='h3'?0.75:0.60,rate=v('ocRate'),vaM=v('ocVa');
+ var pay=[];for(var y=-2;y<=N;y++){pay.push(basePay(gr,20+Math.max(0,y))*Math.pow(1+mr,y))}
+ function high3(end){return (pay[end]+pay[end+1]+pay[end+2])/3*12}
+ var P20=Math.min(cap,mult*20)*high3(0);
+ var PN=Math.min(cap,mult*(20+N))*high3(N);
+ function retire(P,yrVa){var vaY=yrVa*12;if(rate>=50)return {taxable:P,va:vaY};if(vaY>=P)return {taxable:0,va:vaY};return {taxable:P-vaY,va:vaY}}
+ var rows=[],tStay=0,tGo=0;
+ for(var y=1;y<=N;y++){
+  var gf=Math.pow(1+mr,y-1),bp=pay[y+2]*12,bah=v('ocBah')*12*gf,bas=v('ocBas')*12*gf,sip=(v('ocSip')+v('ocCol'))*12,clo=v('ocClo'),srb=(y===1?v('ocSrb'):0),brs=sys==='brs'?bp*0.05:0;
+  var other=sip+clo+srb+brs,gross=bp+bah+bas+other;
+  var stay=(bp+sip+srb)*(1-t)+bah+bas+clo+brs;
+  var sal=v('ocSal')*Math.pow(1+cr,y-1),P=P20*Math.pow(1+c,y),vaY=vaM*12*Math.pow(1+c,y-1),r=retire(P,vaY/12);
+  var go=sal*(1-t)+sal*v('ocMatch')/100+r.taxable*(1-t)+r.va-v('ocHc')+(y===1?v('ocSign')*(1-t):0);
+  tStay+=stay;tGo+=go;rows.push([age+y-1,stay,go,go-stay,sal,P,vaY,bp,bah,bas,other,gross]);
+ }
+ var forgone=tGo-tStay;
+ var P20atExit=P20*Math.pow(1+c,N),dP=Math.max(0,PN-P20atExit),dPnet=dP*(1-t);
+ var R=Math.max(0,v('ocLe')-(age+N)),rr=(1+d)/(1+c)-1,af=rr>0?(1-Math.pow(1+rr,-R))/rr:R;
+ var pvGain=dPnet*af;
+ var pvForgone=0;rows.forEach(function(r,i){pvForgone+=r[3]*Math.pow(1+d,N-1-i)});
+ var W=Math.max(0,v('ocCiv')-(age+N)),hs=0;if($('ocHs').checked){for(var j=0;j<W;j++){hs+=v('ocSal')*(Math.pow(1+cr,N)-1)*Math.pow(1+cr,j)*(1-t+v('ocMatch')/100)/Math.pow(1+d,j+1)}}
+ var trueCost=pvForgone+hs-pvGain;
+ var be=dPnet>0?forgone/dPnet:Infinity;
+ var g1=rows[0][11],taxAdv=(rows[0][8]+rows[0][9]+v('ocClo'))*t/(1-t);
+ $('ocKpis').innerHTML='<div class="oc-kpi alt"><small>Total military pay, year 1</small><b>'+k(g1)+'</b><span>base, BAH, BAS and all other pays. Worth about '+k(g1+taxAdv)+' as a taxable salary</span></div>'+
+  '<div class="oc-kpi"><small>Take-home you give up</small><b>'+k(forgone)+'</b><span>over '+N+' more year'+(N>1?'s':'')+', after tax</span></div>'+
+  '<div class="oc-kpi"><small>Extra retired pay</small><b>'+m(dP/12)+'/mo</b><span>'+m(PN/12)+'/mo at '+(20+N)+' years vs. '+m(P20atExit/12)+' at 20 (same year $)</span></div>'+
+  '<div class="oc-kpi alt"><small>Lifetime value of bigger pension</small><b>'+k(pvGain)+'</b><span>after tax, ages '+(age+N)+' to '+v('ocLe')+', valued at the day you retire</span></div>'+
+  (hs>0?'<div class="oc-kpi alt"><small>Career head start lost</small><b>'+k(hs)+'</b><span>lower civilian pay from starting '+N+' year'+(N>1?'s':'')+' later, to age '+v('ocCiv')+'</span></div>':'')+
+  '<div class="oc-kpi alt"><small>Years to break even</small><b>'+(isFinite(be)?be.toFixed(1)+' yrs':'Never')+'</b><span>'+(isFinite(be)?'of retirement, to about age '+Math.round(age+N+be):'staying adds no pension value')+'</span></div>';
+ var vd=$('ocVerdict');
+ if(trueCost>0){vd.className='oc-verdict';vd.innerHTML='<b>Staying '+N+' more year'+(N>1?'s':'')+' costs about '+m(trueCost)+'</b> after counting the bigger pension. You would give up '+m(forgone)+' in take-home pay'+(rate>0?', including '+m(rows.reduce(function(a,r){return a+r[6]},0))+' of tax-free VA compensation':'')+(hs>0?', plus about '+m(hs)+' in future civilian pay from starting your second career later':'')+'. The extra retired pay alone would take about '+(isFinite(be)?be.toFixed(1)+' years':'forever')+' of retirement to pay it back.'}
+ else{vd.className='oc-verdict good';vd.innerHTML='<b>Staying '+N+' more year'+(N>1?'s':'')+' comes out about '+m(-trueCost)+' ahead</b> after counting everything. The bigger pension over your lifetime outweighs the '+m(Math.max(0,forgone))+' in take-home pay'+(hs>0?' and '+m(hs)+' in delayed civilian career growth':'')+' you give up.'}
+ var mx=Math.max.apply(null,rows.map(function(r){return Math.max(r[1],r[2])}))||1;
+ $('ocBars').innerHTML=rows.map(function(r,i){return '<div class="oc-bar"><span>Year '+(i+1)+'</span><div class="tr"><i class="s" style="width:'+(r[1]/mx*100).toFixed(1)+'%" title="Stay '+m(r[1])+'"></i><i class="g" style="width:'+(r[2]/mx*100).toFixed(1)+'%" title="Go '+m(r[2])+'"></i></div></div>'}).join('');
+ $('ocTbl').innerHTML='<thead><tr><th>Age</th><th>Stay: base pay</th><th>Stay: BAH</th><th>Stay: BAS</th><th>Stay: other pays</th><th>Stay: total pay</th><th>Stay: take-home</th><th>Go: salary</th><th>Go: retired pay</th><th>Go: VA comp</th><th>Go: take-home</th><th>Cost of staying</th></tr></thead><tbody>'+
+  rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+m(r[7])+'</td><td>'+m(r[8])+'</td><td>'+m(r[9])+'</td><td>'+m(r[10])+'</td><td>'+m(r[11])+'</td><td>'+m(r[1])+'</td><td>'+m(r[4])+'</td><td>'+m(r[5])+'</td><td>'+m(r[6])+'</td><td>'+m(r[2])+'</td><td>'+m(r[3])+'</td></tr>'}).join('')+
+  '<tr class="tot"><td>Total</td>'+[7,8,9,10,11].map(function(i){return '<td>'+m(rows.reduce(function(a,r){return a+r[i]},0))+'</td>'}).join('')+'<td>'+m(tStay)+'</td><td></td><td></td><td></td><td>'+m(tGo)+'</td><td>'+m(forgone)+'</td></tr></tbody>';
+ $('ocPen').innerHTML='Retired pay if you retire at 20: '+m(P20/12)+'/mo ('+(Math.min(cap,mult*20)*100).toFixed(0)+'% of High-3). At '+(20+N)+' years: '+m(PN/12)+'/mo ('+(Math.min(cap,mult*(20+N))*100).toFixed(0)+'% of a higher High-3). '+(rate>=50?'With a '+rate+'% rating you qualify for concurrent receipt (CRDP), so retired pay and VA comp are paid in full.':rate>0?'Below 50%, retired pay is reduced by your VA comp (the VA share is tax-free) unless you qualify for CRSC.':'')+' Stay pay counts everything: base pay, BAH, BAS, special and incentive pays, clothing allowance, any bonus'+(sys==='brs'?', and the 5% BRS TSP contribution':'')+'. BAH, BAS, and clothing allowance are tax-free, so take-home is figured after tax on the taxable pays only. Go column includes the 401(k) match minus extra health premiums.';
+}
+$('ocForm').addEventListener('input',function(){calc();compare()});
+['ocRate','ocSp','ocGrade'].forEach(function(id){$(id).addEventListener('change',compare)});
+setVa();calc();compare();
+})();
+</script></body></html>
