@@ -23,11 +23,12 @@ SITEWIDE = [
     "Hometown Hero Homeowners Club, Inc. is a Temecula, California nonprofit providing",
     "Benefits Finder · Career Command Center",
     "Call Active Duty Veteran And Hometown Hero",
-    "Terms and Conditions of Use",
     "Thanks! Your form has been sent.",
     "By placing this call you agree",
     "this call may be recorded by",
 ]
+# Site-wide fragments dropped only when a block is exactly this text.
+SITEWIDE_EXACT = {"Terms and Conditions of Use"}
 FOOTER_LINKS = {"Benefits Finder", "Career Command Center", "Housing & Utility Help",
                 "VA Home Buying Webinar", "Calculators"}
 SKIP_PAGES = {"sitemap", "veteran-benefits-finder", "career-command-center"}
@@ -57,6 +58,80 @@ def norm_url(href):
     return u
 
 
+def inline_text(el):
+    """Text of an element with inline tags joined as written (no stray spaces before punctuation)."""
+    parts = []
+    for d in el.descendants:
+        if isinstance(d, Comment):
+            continue
+        if isinstance(d, NavigableString):
+            parts.append(str(d))
+        elif isinstance(d, Tag) and d.name == "br":
+            parts.append(" ")
+    t = clean("".join(parts))
+    return re.sub(r"\s+([.,;:!?)])", r"\1", t)
+
+
+def rich(el):
+    """A paragraph or list item with inline links: its full text plus each link, in order.
+
+    Returns None when the element is only a single link (it stays a link row)."""
+    text = inline_text(el)
+    links = []
+    for a in el.find_all("a"):
+        url = norm_url(a.get("href"))
+        label = inline_text(a)
+        if url and label and label in text:
+            links.append({"text": label, "url": url})
+    if not text:
+        return None
+    # Nothing but links (a row of buttons): each stays its own link.
+    rest = text
+    for a in el.find_all("a"):
+        rest = rest.replace(inline_text(a), "", 1)
+    if not re.search(r"\w", rest):
+        return None
+    if len(links) == 1 and re.sub(r"\W", "", links[0]["text"]) == re.sub(r"\W", "", text):
+        return None
+    return {"text": text, "links": links} if links else {"text": text}
+
+def answer(el):
+    """Text of an expandable section, one line per paragraph, heading or list item, plus its links."""
+    lines, links, run = [], [], []
+
+    def flush(prefix=""):
+        t = re.sub(r"\s+([.,;:!?)])", r"\1", clean("".join(run)))
+        run.clear()
+        if t:
+            lines.append(prefix + t)
+
+    def visit(node, prefix=""):
+        for ch in node.children:
+            if isinstance(ch, Comment):
+                continue
+            if isinstance(ch, NavigableString):
+                run.append(str(ch))
+            elif isinstance(ch, Tag) and ch.name not in ("script", "style", "svg", "summary"):
+                if ch.name == "a":
+                    url, label = norm_url(ch.get("href")), inline_text(ch)
+                    if url and label:
+                        links.append({"text": label, "url": url})
+                if ch.name == "br":
+                    run.append(" ")
+                elif ch.name in BLOCK:
+                    flush(prefix)
+                    if ch.name in HEAD and lines:
+                        lines.append("")  # space before a sub-heading
+                    visit(ch, "• " if ch.name == "li" else prefix)
+                    flush("• " if ch.name == "li" else prefix)
+                else:
+                    visit(ch, prefix)
+
+    visit(el)
+    flush()
+    return "\n".join(lines), links
+
+
 def has_block(el):
     return any(isinstance(d, Tag) and d.name in BLOCK for d in el.descendants)
 
@@ -69,7 +144,13 @@ def yt_id(src):
 def parse_form(form):
     fields = []
     seen = set()
-    for ctl in form.find_all(["input", "select", "textarea"]):
+    upload = "cfs-field--upload"
+    for ctl in form.find_all(lambda t: t.name in ("input", "select", "textarea") or upload in (t.get("class") or [])):
+        if ctl.name == "div":  # file upload box, which has no <input> of its own
+            label = clean(ctl.find("label").get_text(" "))
+            fields.append({"name": ctl.get("data-field-key") or label, "label": label, "type": "file",
+                           "required": False})
+            continue
         name = ctl.get("name") or ""
         typ = ctl.get("type") or ctl.name
         if typ in ("hidden", "submit", "button") or name.startswith("__") or name in seen:
@@ -178,6 +259,15 @@ class Walker:
 
     def node(self, el):
         n = el.name
+        if el.has_attr("data-app-tool"):
+            # A website tool bundled by web_tools.py; the app opens it from a card.
+            self.emit(t="tool", asset=el["data-app-tool"], title=el.get("data-title", ""),
+                      desc=el.get("data-desc", ""), cta=el.get("data-cta", ""))
+            return
+        card = tile(el)
+        if card and card["title"] and (card["desc"] or card["url"]):
+            self.emit(t="card", **card)
+            return
         if n in ("script", "style", "noscript", "svg", "img", "button", "select", "input",
                  "textarea", "label", "option", "br", "hr", "picture", "source"):
             return
@@ -186,9 +276,9 @@ class Walker:
             q = clean(s.get_text(" ")) if s else ""
             if s:
                 s.extract()
-            a = clean(el.get_text(" "))
+            a, links = answer(el)
             if q and a:
-                self.emit(t="faq", q=q, a=a)
+                self.emit(t="faq", q=q, a=a, **({"links": links} if links else {}))
             return
         if n == "iframe":
             vid = yt_id(el.get("src") or el.get("data-src"))
@@ -216,8 +306,13 @@ class Walker:
                     self.emit(t="card", title=title or ps.pop(0), badge=badge,
                               desc=" ".join(ps), url=url,
                               cta=clean(more.get_text(" ")) if more else "")
+                elif url and clean(el.get_text(" ")):
+                    # A button whose label sits in a <div> ("Learn More").
+                    self.emit(t="link", text=clean(el.get_text(" ")), url=url)
                 return
             text = clean(el.get_text(" "))
+            if not text and el.find("i"):  # icon-only social link
+                text = clean(el.get("aria-label"))
             if url:
                 self.emit(t="link", text=text, url=url)
             return
@@ -232,13 +327,24 @@ class Walker:
                 if card:
                     self.emit(t="card", **card)
                     continue
-                if has_block(li) or li.find("a"):
+                if not has_block(li) and li.find("a"):
+                    r = rich(li)
+                    if r:
+                        self.emit(t="bullet", **r)
+                    else:
+                        self.walk(li)
+                elif has_block(li):
                     self.walk(li)
                 else:
                     t = clean(li.get_text(" "))
                     if t:
                         self.emit(t="bullet", text=t)
             return
+        if not has_block(el) and el.find("a") and n not in ("div", "section", "article"):
+            r = rich(el)
+            if r:
+                self.emit(t="text", **r)
+                return
         if not has_block(el) and not el.find("a"):
             t = clean(el.get_text(" "))
             if t:
@@ -260,7 +366,8 @@ def postprocess(tokens):
     # drop sitewide boilerplate
     # Drop site-wide header/footer text, but never a FAQ answer that happens to repeat it.
     toks = [x for x in tokens
-            if x.get("t") == "faq" or not any(s in json.dumps(x, ensure_ascii=False) for s in SITEWIDE)]
+            if x.get("t") == "faq" or not (any(s in json.dumps(x, ensure_ascii=False) for s in SITEWIDE)
+                                           or x.get("text") in SITEWIDE_EXACT)]
     # drop trailing footer quick links
     while toks and ((toks[-1]["t"] == "text" and toks[-1]["text"] == "·") or
                     (toks[-1]["t"] == "link" and toks[-1]["text"] in FOOTER_LINKS)):
@@ -318,12 +425,49 @@ def postprocess(tokens):
     return final
 
 
+def tile(el):
+    """A website tile, <div class="k"><small>Label</small><h4>Title</h4><p>...</p><a>Learn more</a></div>,
+    as one card. Tiles with several links are left to the general walk."""
+    if el.name != "div" or "k" not in (el.get("class") or []):
+        return None
+    heads, links = el.find_all(list(HEAD)), [a for a in el.find_all("a") if norm_url(a.get("href"))]
+    if len(heads) != 1 or len(links) > 1 or el.find(["table", "ul", "ol", "details", "iframe", "form"]):
+        return None
+    a = links[0] if links else None
+    small = el.find("small")
+    desc = []
+    for p in el.find_all("p"):
+        t = inline_text(p)
+        if t and not (a and p.find("a") is a and t == inline_text(a)):
+            desc.append(t)
+    cta = re.sub(r"\s*[\u203a>]+$", "", inline_text(a)) if a else ""
+    if a and any(p in a.parents for p in el.find_all("p")) and any(cta in d for d in desc):
+        cta = ""  # the link is part of the sentence, not a button
+    return {"title": inline_text(heads[0]), "badge": inline_text(small) if small else "",
+            "desc": " ".join(desc), "url": norm_url(a.get("href")) if a else "", "cta": cta}
+
+
+def anchors_of(soup):
+    """Element id -> text of the heading it starts, so app://page#id links can scroll there."""
+    out = {}
+    for el in soup.find_all(id=True):
+        if el.name in HEAD:
+            h = el
+        else:
+            h = el.find(list(HEAD)) or el.find_next(list(HEAD))
+        text = clean(h.get_text(" ")) if h else ""
+        if text and el["id"] not in out:
+            out[el["id"]] = text
+    return out
+
+
 def convert_page(path):
     soup = BeautifulSoup(open(path, encoding="utf-8", errors="ignore"), "html.parser")
     for t in soup(["script", "style", "noscript", "head"]):
         t.decompose()
     for t in soup.select("header, footer, nav"):
         t.decompose()
+    anchors = anchors_of(soup)
     body = soup.body or soup
     title_el = body.find("h1")
     w = Walker()
@@ -332,7 +476,7 @@ def convert_page(path):
     title = clean(title_el.get_text(" ")) if title_el else ""
     # remove the h1 itself from blocks, keep an intro
     toks = [x for x in toks if not (x["t"] == "h" and x["level"] == 1)]
-    return {"title": title, "blocks": toks}
+    return {"title": title, "blocks": toks, "anchors": anchors}
 
 
 def main():
@@ -345,6 +489,12 @@ def main():
         if slug in SKIP_PAGES:
             continue
         pages[slug] = convert_page(os.path.join(src, f))
+    # Keep only the anchors that some link in the content points to.
+    used = set(re.findall(r"app://([a-z0-9-]+)#([A-Za-z0-9_-]+)", json.dumps(pages)))
+    for slug, page in pages.items():
+        keep = {k: v for k, v in page.pop("anchors").items() if (slug, k) in used}
+        if keep:
+            page["anchors"] = keep
     json.dump(pages, open(out, "w"), ensure_ascii=False, indent=0)
     for k, v in pages.items():
         c = {}

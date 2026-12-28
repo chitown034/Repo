@@ -3,10 +3,12 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import '../app/routes.dart';
 import '../data/site_content.dart';
 import '../screens/forms/site_form_screen.dart';
+import '../screens/tools/web_tool_screen.dart';
 import '../services/links.dart';
 import '../ui/apple.dart';
 import 'common.dart';
 import 'data_table_view.dart';
+import 'linked_text.dart';
 
 /// Consecutive blocks of the same kind, rendered together.
 sealed class _Group {}
@@ -70,6 +72,26 @@ List<_Group> _group(List<Block> blocks) {
   return out;
 }
 
+/// The block an `app://page#section` link should land on: the heading, card or expandable section
+/// named [anchor], else the first heading that contains it.
+Block? _anchorTarget(List<Block> blocks, String? anchor) {
+  if (anchor == null) return null;
+  final a = anchor.toLowerCase();
+  String? name(Block b) => switch (b) {
+    HeadingBlock(:final text) => text,
+    CardBlock(:final title) => title,
+    FaqBlock(:final question) => question,
+    _ => null,
+  };
+  final named = [
+    for (final b in blocks)
+      if (name(b)?.toLowerCase().contains(a) ?? false) b,
+  ];
+  return named.where((b) => name(b)!.toLowerCase() == a).firstOrNull ??
+      named.whereType<HeadingBlock>().firstOrNull ??
+      named.firstOrNull;
+}
+
 /// Renders converted website content in the app's Apple-style layout.
 class BlockList extends StatelessWidget {
   const BlockList({super.key, required this.page, required this.blocks, this.anchorKey, this.anchor});
@@ -77,7 +99,7 @@ class BlockList extends StatelessWidget {
   final SitePage page;
   final List<Block> blocks;
 
-  /// Key attached to the first heading containing [anchor].
+  /// Key attached to the block [anchor] names.
   final GlobalKey? anchorKey;
   final String? anchor;
 
@@ -85,19 +107,14 @@ class BlockList extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.t;
     final c = context.c;
-    var anchorUsed = false;
+    final target = _anchorTarget(blocks, anchor);
     final children = <Widget>[];
     for (final g in _group(blocks)) {
       switch (g) {
-        case _Single(block: HeadingBlock(:final text, :final level)):
-          Key? key;
-          if (!anchorUsed && anchor != null && text.toLowerCase().contains(anchor!.toLowerCase())) {
-            key = anchorKey;
-            anchorUsed = true;
-          }
+        case _Single(block: HeadingBlock(:final text, :final level) && final heading):
           children.add(
             KeyedSubtree(
-              key: key,
+              key: identical(heading, target) ? anchorKey : null,
               child: level <= 2
                   ? SectionTitle(text, top: 22)
                   : Padding(
@@ -113,13 +130,15 @@ class BlockList extends StatelessWidget {
               child: Caption(text, color: c.tint),
             ),
           );
-        case _Single(block: TextBlock(:final text)):
+        case _Single(block: TextBlock(:final text, :final links)):
           children.add(
             Padding(
               padding: const EdgeInsets.fromLTRB(kGutter + 4, 2, kGutter + 4, 12),
-              child: Text(text, style: t.bodyLarge?.copyWith(height: 1.45)),
+              child: LinkedText(text, links: links, style: t.bodyLarge?.copyWith(height: 1.45)),
             ),
           );
+        case _Single(block: ToolBlock tool):
+          children.add(_ToolCard(page: page, tool: tool));
         case _Single(block: TableBlock table):
           children.add(DataTableView(table: table));
         case _Single(block: FormBlock form):
@@ -127,7 +146,17 @@ class BlockList extends StatelessWidget {
         case _Single():
           break;
         case _Cards(:final cards):
-          children.add(InsetSection(children: [for (final card in cards) ResourceRow(card: card)]));
+          children.add(
+            InsetSection(
+              children: [
+                for (final card in cards)
+                  KeyedSubtree(
+                    key: identical(card, target) ? anchorKey : null,
+                    child: ResourceRow(card: card, full: true),
+                  ),
+              ],
+            ),
+          );
         case _Videos(:final videos):
           children.add(
             Padding(
@@ -136,7 +165,7 @@ class BlockList extends StatelessWidget {
             ),
           );
         case _Faqs(:final faqs):
-          children.add(FaqSection(faqs: faqs));
+          children.add(FaqSection(faqs: faqs, open: target, openKey: anchorKey));
         case _Stats(:final stats):
           children.add(
             Padding(
@@ -165,11 +194,26 @@ class BlockList extends StatelessWidget {
               dividerIndent: 50,
               children: [
                 for (final b in bullets)
-                  AppleRow(
-                    leading: Icon(CupertinoIcons.checkmark_circle_fill, color: c.green, size: 22),
-                    title: b.text,
-                    accessory: RowAccessory.none,
-                  ),
+                  if (b.links.isEmpty)
+                    AppleRow(
+                      leading: Icon(CupertinoIcons.checkmark_circle_fill, color: c.green, size: 22),
+                      title: b.text,
+                      accessory: RowAccessory.none,
+                    )
+                  else
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(CupertinoIcons.checkmark_circle_fill, color: c.green, size: 22),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: LinkedText(b.text, links: b.links, style: t.bodyLarge),
+                          ),
+                        ],
+                      ),
+                    ),
               ],
             ),
           );
@@ -179,6 +223,45 @@ class BlockList extends StatelessWidget {
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
   }
+}
+
+/// Opens one of the website's interactive tools.
+class _ToolCard extends StatelessWidget {
+  const _ToolCard({required this.page, required this.tool});
+  final SitePage page;
+  final ToolBlock tool;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(kGutter, 4, kGutter, 22),
+    child: AppleCard(
+      padding: const EdgeInsets.all(20),
+      gradient: Gradients.navy,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Caption('Interactive tool', color: Lux.champagne),
+          const SizedBox(height: 8),
+          Text(tool.title, style: context.t.headlineSmall?.copyWith(color: Lux.ivory)),
+          const SizedBox(height: 6),
+          Text(
+            tool.desc,
+            style: context.t.bodyMedium?.copyWith(color: Lux.ivory.withValues(alpha: 0.75), height: 1.45),
+          ),
+          const SizedBox(height: 16),
+          AppleButton(
+            label: tool.cta.isEmpty ? 'Open Tool' : tool.cta,
+            kind: ButtonStyleKind.gold,
+            onPressed: () => pushScreen(
+              context,
+              WebToolScreen(title: tool.title, asset: tool.asset, webPath: page.slug),
+              title: 'Back',
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _LinkGroup extends StatelessWidget {

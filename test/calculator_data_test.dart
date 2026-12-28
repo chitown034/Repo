@@ -119,7 +119,8 @@ void main() {
 
     test('BAH areas', () {
       final sd = p.bah.firstWhere((a) => a.code == 'CA038');
-      expect(sd.name, 'San Diego');
+      expect(sd.name, 'San Diego, CA');
+      expect(p.bah.length, 338);
       expect(sd.withDependents[p.grades.indexOf('E-5')], 3945);
       expect(p.bah.firstWhere((a) => a.code == 'CA041').withoutDependents[p.grades.indexOf('O-3')], 3564);
     });

@@ -23,6 +23,13 @@ class ContactScreen extends StatelessWidget {
     final page = SiteContent.instance['contact-us'];
     final fields = page?.form?.fields ?? const [];
     final faqs = page?.blocks.whereType<FaqBlock>().toList() ?? const <FaqBlock>[];
+    // "How we can help" from the website, without its links to screens this one already lists.
+    final help =
+        page?.blocks
+            .skipWhile((b) => !(b is HeadingBlock && b.text == 'How we can help'))
+            .takeWhile((b) => !(b is HeadingBlock && b.text == 'Frequently asked questions'))
+            .toList() ??
+        const <Block>[];
     void message() => pushScreen(
       context,
       SiteFormScreen(title: 'New Message', fields: fields, webPath: 'contact-us'),
@@ -155,6 +162,10 @@ class ContactScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: BlockList(page: page, blocks: faqs),
           ),
+          if (help.isNotEmpty)
+            SliverToBoxAdapter(
+              child: BlockList(page: page, blocks: help),
+            ),
         ],
         const SliverToBoxAdapter(child: CrisisCard(compact: true)),
         const SliverToBoxAdapter(child: OrgFooter()),

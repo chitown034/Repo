@@ -29,10 +29,10 @@ Resources, Tools, Contact.
 | | |
 | --- | --- |
 | Framework | Flutter 3.50+, Dart 3.14. Material is `package:material_ui`, Cupertino is `package:cupertino_ui` |
-| Version | `2.0.0+24` in `pubspec.yaml` (build number must beat whatever is live in each store) |
+| Version | `2.0.0+25` in `pubspec.yaml` (build number must beat whatever is live in each store) |
 | Android ID | `com.active_duty.active_dutyMobile` (kept from v1), targets API 36 |
 | iOS bundle ID | `com.activeduty.activedutyMobile`, team `FSUTAP9MFF` (kept from v1), iOS 15+, iPhone and iPad |
-| Tests | 67, `flutter test`; `flutter analyze` clean |
+| Tests | 74, `flutter test`; `flutter analyze` clean |
 
 **Where things are**
 
@@ -49,7 +49,8 @@ Resources, Tools, Contact.
 | `assets/content/calculators.json` | Data for the Tax (SB 296) and Pay (2027 military pay) calculators, from the website's scripts |
 | `lib/screens/tools/calculators_screen.dart`, `lib/logic/calculators.dart` | Six calculators: Payment, Fee, BAH, Rating, Tax, Pay |
 | `lib/widgets/data_table_view.dart` | Website tables: numeric grid or one card per row |
-| `assets/tools/career_command_center.html` | Career Command Center (runs in a WebView) |
+| `assets/tools/*.html`, `lib/screens/tools/web_tool_screen.dart` | The website's 9 interactive tools (Career Command Center, Benefits Screener, Benefits by VA Rating, City Benefits Finder, CHAMPVA check, Resume Match, Retirement Planner, Stay-or-Go, GS Pay). They run offline in a WebView |
+| `lib/services/links.dart` | Opens links; a link to a club website page opens that screen (and section) in the app |
 | `tool/content/` | Website refresh pipeline (see section 4) |
 | `store/` | App Store and Google Play screenshots, Play icon and feature graphic, `LISTING.md` listing text |
 | `docs/PUBLISHING.md` | Step-by-step App Store and Google Play instructions |
@@ -128,7 +129,11 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
   tax and 2027 military pay calculators; Benefits Finder 2,389 programs (data checked Dec 27, 2026).
 - Luxury redesign (December 28, 2026), checked in light and dark mode on every tab.
 - Store screenshots, Play graphics, listing text, privacy policy, publishing guide.
-- Google Play bundle for 2.0.0 (24) was built in a cloud session and sent to the owner **unsigned**
+- Website coverage check (December 28, 2026, build 25): all 85 website pages are in the app, and every
+  link on them except the site's own footer and menu. Added 8 interactive tools, links inside sentences
+  and FAQ answers, all 338 BAH areas (searchable), the board overview, "How we can help" on Contact,
+  calculator FAQs, and a file-attachment note on the two forms that take uploads.
+- Google Play bundle for 2.0.0 (25) was built in a cloud session and sent to the owner **unsigned**
   (built files are not committed; `dist/` is git-ignored).
 
 **Not done / not verified**

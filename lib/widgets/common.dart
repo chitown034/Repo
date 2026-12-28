@@ -6,6 +6,7 @@ import '../data/prefs.dart';
 import '../data/site_content.dart';
 import '../services/links.dart';
 import '../ui/apple.dart';
+import 'linked_text.dart';
 
 /// Icon + color for a link, chosen from its badge/title so lists read like Settings.
 (IconData, Color) iconFor(String text, String url) {
@@ -49,8 +50,11 @@ import '../ui/apple.dart';
 
 /// A website resource as an inset-list row.
 class ResourceRow extends StatelessWidget {
-  const ResourceRow({super.key, required this.card, this.overline});
+  const ResourceRow({super.key, required this.card, this.overline, this.full = false});
   final CardBlock card;
+
+  /// Shows the whole description instead of two lines.
+  final bool full;
   final String? overline;
 
   @override
@@ -64,6 +68,7 @@ class ResourceRow extends StatelessWidget {
       overline: overline ?? card.badge,
       title: card.title,
       subtitle: card.desc,
+      subtitleLines: full ? 100 : 2,
       onTap: linked ? () => openLink(context, card.url) : null,
       trailing: internal || !linked
           ? null
@@ -196,15 +201,34 @@ class VideoShelf extends StatelessWidget {
 }
 
 class FaqSection extends StatelessWidget {
-  const FaqSection({super.key, required this.faqs, this.header});
+  const FaqSection({super.key, required this.faqs, this.header, this.open, this.openKey});
   final List<FaqBlock> faqs;
   final String? header;
+
+  /// Question to show already open (the target of a link), and the key to scroll to it.
+  final Block? open;
+  final Key? openKey;
 
   @override
   Widget build(BuildContext context) => InsetSection(
     header: header,
     dividerIndent: 16,
-    children: [for (final f in faqs) DisclosureRow(title: f.question, body: f.answer)],
+    children: [
+      for (final f in faqs)
+        DisclosureRow(
+          key: identical(f, open) ? openKey : null,
+          title: f.question,
+          body: f.answer,
+          initiallyOpen: identical(f, open),
+          content: f.links.isEmpty && !f.answer.contains('\n\n')
+              ? null
+              : LinkedText(
+                  f.answer,
+                  links: f.links,
+                  style: context.t.bodyMedium?.copyWith(color: context.c.secondaryLabel, height: 1.45),
+                ),
+        ),
+    ],
   );
 }
 

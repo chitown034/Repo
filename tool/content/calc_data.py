@@ -111,8 +111,23 @@ def sb296(src):
     }
 
 
+def packed_bah(src):
+    """BAH rates packed as "CODE|Name|base36,...;..." (each value times a multiplier)."""
+    m = re.search(r'B=\(function\(\)\{var o=\{\};"([^"]+)"\.split\(";"\)', src)
+    if not m:
+        return None
+    mult = int(number(src, r"parseInt\(x,36\)\*(\d+)"))
+    split = int(number(src, r"w:v\.slice\(0,(\d+)\)"))
+    out = {}
+    for row in m.group(1).split(";"):
+        code, name, vals = row.split("|")
+        v = [int(x, 36) * mult for x in vals.split(",")]
+        out[code] = {"n": name, "w": v[:split], "o": v[split:]}
+    return out
+
+
 def pay(src):
-    bah = js_value(src, "B")
+    bah = packed_bah(src) or js_value(src, "B")
     return {
         "grades": js_value(src, "G"),
         "years": js_value(src, "YL"),

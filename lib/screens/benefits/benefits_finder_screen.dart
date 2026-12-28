@@ -159,6 +159,20 @@ class _BenefitsFinderScreenState extends State<BenefitsFinderScreen> {
             ),
           ),
         ),
+        if (!_savedOnly && _query.isEmpty)
+          SliverToBoxAdapter(
+            child: InsetSection(
+              margin: const EdgeInsets.fromLTRB(kGutter, 16, kGutter, 0),
+              children: [
+                AppleRow(
+                  icon: CupertinoIcons.checkmark_seal_fill,
+                  title: 'Not sure where to start?',
+                  subtitle: 'Answer a few questions to see what you may qualify for',
+                  onTap: () => pushScreen(context, const BenefitsScreenerScreen(), title: 'Benefits'),
+                ),
+              ],
+            ),
+          ),
         if (state != null)
           SliverToBoxAdapter(
             child: Padding(

@@ -9,6 +9,7 @@ import '../more/refer_screen.dart';
 import '../shell.dart';
 import 'calculators_screen.dart';
 import 'career_center_screen.dart';
+import 'web_tool_screen.dart';
 import 'webinar_screen.dart';
 
 class ToolsScreen extends StatelessWidget {
@@ -58,6 +59,95 @@ class ToolsScreen extends StatelessWidget {
           ],
         ),
       ),
+      const SliverToBoxAdapter(
+        child: SectionTitle('Find What You Qualify For', subtitle: 'Answer a few questions. Nothing is saved or sent.'),
+      ),
+      SliverToBoxAdapter(
+        child: InsetSection(
+          children: [
+            for (final (icon, title, sub, asset, page) in const [
+              (
+                CupertinoIcons.checkmark_seal_fill,
+                'Benefits Screener',
+                'See what you may qualify for',
+                'benefits_screener',
+                'veteran-benefits-finder',
+              ),
+              (
+                CupertinoIcons.chart_bar_alt_fill,
+                'Benefits by VA Rating',
+                'Monthly pay and what each rating opens up',
+                'rating_chart',
+                'benefits-by-va-rating',
+              ),
+              (
+                CupertinoIcons.location_solid,
+                'City Benefits Finder',
+                'What is open to you in your city',
+                'city_finder',
+                'city-benefits',
+              ),
+              (
+                CupertinoIcons.person_3_fill,
+                'CHAMPVA Eligibility Check',
+                'Health coverage for spouses and children',
+                'champva_checker',
+                'family-benefits',
+              ),
+            ])
+              AppleRow(
+                icon: icon,
+                title: title,
+                subtitle: sub,
+                onTap: () => pushScreen(
+                  context,
+                  WebToolScreen(title: title, asset: asset, webPath: page),
+                  title: 'Tools',
+                ),
+              ),
+          ],
+        ),
+      ),
+      const SliverToBoxAdapter(child: SectionTitle('Pay & Retirement')),
+      SliverToBoxAdapter(
+        child: InsetSection(
+          children: [
+            for (final (icon, title, sub, asset, page) in const [
+              (
+                CupertinoIcons.graph_circle_fill,
+                'Retirement Planner',
+                'Income, taxes, Social Security and more',
+                'retirement_planner',
+                'retirement-planning',
+              ),
+              (
+                CupertinoIcons.arrow_right_arrow_left_circle_fill,
+                'Stay-or-Go Calculator',
+                'Staying in past 20 years or retiring now',
+                'stay_past_20',
+                'retirement-planning',
+              ),
+              (
+                CupertinoIcons.money_dollar_circle_fill,
+                '2027 GS Pay by Area',
+                'Every grade and step for federal jobs',
+                'gs_pay',
+                'employment-assistance',
+              ),
+            ])
+              AppleRow(
+                icon: icon,
+                title: title,
+                subtitle: sub,
+                onTap: () => pushScreen(
+                  context,
+                  WebToolScreen(title: title, asset: asset, webPath: page),
+                  title: 'Tools',
+                ),
+              ),
+          ],
+        ),
+      ),
       const SliverToBoxAdapter(child: SectionTitle('Careers & Benefits')),
       SliverToBoxAdapter(
         child: InsetSection(
@@ -68,6 +158,20 @@ class ToolsScreen extends StatelessWidget {
               title: 'Career Command Center',
               subtitle: 'Search job boards, track applications, practice interviews',
               onTap: () => pushScreen(context, const CareerCenterScreen(), title: 'Tools'),
+            ),
+            AppleRow(
+              icon: CupertinoIcons.doc_text_search,
+              title: 'Resume Match Checker',
+              subtitle: 'Compare your resume with a job posting',
+              onTap: () => pushScreen(
+                context,
+                const WebToolScreen(
+                  title: 'Resume Match Checker',
+                  asset: 'resume_match',
+                  webPath: 'employment-assistance',
+                ),
+                title: 'Tools',
+              ),
             ),
             AppleRow(
               icon: CupertinoIcons.checkmark_shield_fill,

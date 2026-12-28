@@ -7,6 +7,7 @@
 - Empty category-heading lists left by the website's search widget are dropped.
 - Sentences split around links are rejoined; "[link] description" pairs become resource rows;
   stray one-letter lines and headings with nothing under them are dropped.
+- The Federal Benefits Guide's label-and-link lists become one card per benefit and per state.
 
 Usage: python3 -I app_edits.py <site.json>   (edits the file in place)
 """
@@ -222,12 +223,50 @@ def tiles_to_cards(blocks):
     return out
 
 
+STATE_CODES = re.compile(r"(?:[A-Z]{2} ){10,}[A-Z]{2}")
+
+
+def benefit_label_cards(blocks):
+    """The Federal Benefits Guide lists "Name:", a sentence and "Link: ..." (federal), and per state
+    "Key Benefits: ...", "Disability %: ..." and "Resource: ...". Each becomes one tappable card."""
+    def value(b, label):
+        t = b.get("text", "")
+        return t[len(label):].strip() if b.get("t") == "bullet" and t.startswith(label) else None
+
+    out, i = [], 0
+    while i < len(blocks):
+        b, n1, n2, n3 = (blocks[i + k] if i + k < len(blocks) else {} for k in range(4))
+        if b.get("t") == "text" and b["text"].endswith(":") and n1.get("t") == "text" and value(n2, "Link:") and n2.get("links"):
+            out.append({"t": "card", "title": b["text"].rstrip(":"), "desc": n1["text"], "badge": "",
+                        "url": n2["links"][0]["url"], "cta": ""})
+            i += 3
+        elif b.get("t") == "h" and value(n1, "Key Benefits:") and value(n2, "Disability %:") and n3.get("links"):
+            benefits = value(n1, "Key Benefits:")
+            out.append({"t": "card", "title": b["text"], "badge": f"Disability {value(n2, 'Disability %:')}",
+                        "desc": f"{benefits}. {n3['links'][0]['text']}", "url": n3["links"][0]["url"], "cta": ""})
+            i += 4
+        else:
+            out.append(b)
+            i += 1
+    return out
+
+
+def drop_menu_text(blocks):
+    """Text of the website's drop-down menus and A-Z jump bar, which do nothing in the app."""
+    return [b for b in blocks if not (b.get("t") == "text" and (
+        STATE_CODES.fullmatch(b["text"].strip()) or re.search(r"\bChoose (a state|one)\b.*\b.*", b["text"]) and len(b["text"]) > 200))]
+
+
 def main(path):
     site = json.load(open(path, encoding="utf-8"))
     site = walk(site)
     for slug, page in site.items():
         blocks = compact_hours([b for b in page["blocks"] if not (b.get("t") == "text" and not b["text"].strip())])
-        blocks = tiles_to_cards(drop_web_filters(blocks))
+        blocks = drop_web_filters(drop_menu_text(blocks))
+        if slug != "terms-and-conditions":  # a legal document stays headings and paragraphs
+            blocks = tiles_to_cards(blocks)
+        if slug == "veteran-services-by-state":
+            blocks = benefit_label_cards(blocks)
         if slug.endswith("-county") or slug.startswith("clark-county"):  # county guides only
             blocks = drop_empty_heading_lists(blocks)
         if slug not in KEEP_HEADINGS:

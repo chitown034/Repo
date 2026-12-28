@@ -501,7 +501,9 @@ class AppleRow extends StatelessWidget {
                 ),
                 if (value != null) ...[
                   const SizedBox(width: 8),
-                  Flexible(
+                  // Natural width, so a short value sits against the trailing edge.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.45),
                     child: Text(
                       value!,
                       maxLines: 1,
@@ -531,9 +533,12 @@ class AppleRow extends StatelessWidget {
 
 /// Expandable row for FAQs and long sections (iOS disclosure style).
 class DisclosureRow extends StatefulWidget {
-  const DisclosureRow({super.key, required this.title, required this.body, this.initiallyOpen = false});
+  const DisclosureRow({super.key, required this.title, required this.body, this.initiallyOpen = false, this.content});
   final String title;
   final String body;
+
+  /// Replaces [body] when it needs more than plain text, such as links.
+  final Widget? content;
   final bool initiallyOpen;
 
   @override
@@ -572,10 +577,12 @@ class _DisclosureRowState extends State<DisclosureRow> {
                 firstChild: const SizedBox(width: double.infinity),
                 secondChild: Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: SelectableText(
-                    widget.body,
-                    style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel, height: 1.45),
-                  ),
+                  child:
+                      widget.content ??
+                      SelectableText(
+                        widget.body,
+                        style: context.t.bodyMedium?.copyWith(color: c.secondaryLabel, height: 1.45),
+                      ),
                 ),
                 crossFadeState: _open ? CrossFadeState.showSecond : CrossFadeState.showFirst,
                 duration: const Duration(milliseconds: 200),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/site_content.dart';
 import '../../services/links.dart';
 import '../../ui/apple.dart';
+import '../../widgets/block_list.dart';
 import '../../widgets/common.dart';
 
 class BoardMember {
@@ -49,7 +50,9 @@ class BoardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final members = parseBoard(SiteContent.instance['board-members']!);
+    final page = SiteContent.instance['board-members']!;
+    final members = parseBoard(page);
+    final about = page.blocks.indexWhere((b) => b is HeadingBlock && b.text.startsWith('Our Board'));
     return LargeTitleScaffold(
       title: 'Board Members',
       slivers: [
@@ -69,6 +72,10 @@ class BoardScreen extends StatelessWidget {
             ],
           ),
         ),
+        if (about >= 0)
+          SliverToBoxAdapter(
+            child: BlockList(page: page, blocks: page.blocks.sublist(about)),
+          ),
         const SliverToBoxAdapter(child: OrgFooter()),
       ],
     );

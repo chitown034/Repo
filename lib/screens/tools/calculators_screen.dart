@@ -7,6 +7,8 @@ import '../../data/site_content.dart';
 import '../../logic/calculators.dart';
 import '../../services/links.dart';
 import '../../ui/apple.dart';
+import '../../ui/search_picker.dart';
+import '../../widgets/block_list.dart';
 import '../../widgets/data_table_view.dart';
 
 String _usd(double x) {
@@ -101,7 +103,8 @@ class _CalculatorsScreenState extends State<CalculatorsScreen> {
         _data = d;
         place = d.sb296.defaultPlace;
         _setCounty(d.sb296.countyFor(place) ?? 0);
-        bahCode = d.pay.bah.isEmpty ? 'none' : d.pay.bah.first.code;
+        // San Diego first, as on the website.
+        bahCode = d.pay.bah.any((a) => a.code == 'CA038') ? 'CA038' : (d.pay.bah.firstOrNull?.code ?? 'none');
       });
     });
   }
@@ -146,6 +149,12 @@ class _CalculatorsScreenState extends State<CalculatorsScreen> {
         SliverToBoxAdapter(
           child: KeyedSubtree(key: ValueKey(_tab), child: inputs),
         ),
+        if (_notes() case (final title, final page, final notes) when notes.isNotEmpty) ...[
+          SliverToBoxAdapter(child: SectionTitle(title)),
+          SliverToBoxAdapter(
+            child: BlockList(page: page, blocks: notes),
+          ),
+        ],
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(kGutter, 0, kGutter, 0),
@@ -175,6 +184,23 @@ class _CalculatorsScreenState extends State<CalculatorsScreen> {
         ),
       ],
     );
+  }
+
+  /// What the website explains under this calculator: its FAQs, the SB 296 rules or the pay notes.
+  (String, SitePage, List<Block>)? _notes() {
+    final page = SiteContent.isLoaded ? SiteContent.instance['calculators'] : null;
+    if (page == null) return null;
+    List<Block> bulletsAfter(String heading) => page.blocks
+        .skipWhile((b) => !(b is HeadingBlock && b.text.startsWith(heading)))
+        .skip(1)
+        .takeWhile((b) => b is! HeadingBlock)
+        .whereType<BulletBlock>()
+        .toList();
+    return switch (_tab) {
+      4 => ('SB 296 at a Glance', page, bulletsAfter('SB 296 at a glance')),
+      5 => ('About 2027 Military Pay', page, bulletsAfter('2027 military pay')),
+      _ => ('Questions', page, page.blocks.whereType<FaqBlock>().toList()),
+    };
   }
 
   (String, Widget, Widget) _payment() {
@@ -459,6 +485,18 @@ class _CalculatorsScreenState extends State<CalculatorsScreen> {
       initial: keys.indexOf(current).clamp(0, keys.length - 1),
     );
     if (i != null) setState(() => onPicked(keys[i]));
+  }
+
+  Future<void> _pickArea(Map<String, String> options) async {
+    final keys = options.keys.toList();
+    final i = await showSearchPicker(
+      context,
+      title: 'BAH Area',
+      placeholder: 'City, state or code',
+      options: options.values.toList(),
+      selected: keys.indexOf(bahCode),
+    );
+    if (i != null && mounted) setState(() => bahCode = keys[i]);
   }
 
   void _lookUpPlace(String q) {
@@ -759,9 +797,9 @@ class _CalculatorsScreenState extends State<CalculatorsScreen> {
       ],
     );
     final bahOptions = {
-      for (final a in p.bah) a.code: '${a.name} (${a.code})',
-      'other': 'Other duty station: enter your BAH',
       'none': 'No BAH (in government quarters)',
+      'other': 'Enter my own BAH amount',
+      for (final a in p.bah) a.code: '${a.name} (${a.code})',
     };
 
     return (
@@ -813,11 +851,7 @@ class _CalculatorsScreenState extends State<CalculatorsScreen> {
                 segments: const {true: 'With', false: 'Without'},
                 onChanged: (v) => setState(() => withDeps = v),
               ),
-              _PickRow(
-                label: 'BAH Area',
-                value: bahOptions[bahCode] ?? '',
-                onTap: () => _pick('BAH Area', bahOptions, bahCode, (v) => bahCode = v),
-              ),
+              _PickRow(label: 'BAH Area', value: bahOptions[bahCode] ?? '', onTap: () => _pickArea(bahOptions)),
               if (bahCode == 'other')
                 _NumRow(
                   label: 'Your BAH',

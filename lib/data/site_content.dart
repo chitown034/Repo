@@ -14,11 +14,11 @@ sealed class Block {
       case 'h':
         return HeadingBlock(j['text'] as String, j['level'] as int);
       case 'text':
-        return TextBlock(j['text'] as String);
+        return TextBlock(j['text'] as String, links: InlineLink.listFrom(j['links']));
       case 'eyebrow':
         return EyebrowBlock(j['text'] as String);
       case 'bullet':
-        return BulletBlock(j['text'] as String);
+        return BulletBlock(j['text'] as String, links: InlineLink.listFrom(j['links']));
       case 'link':
         return LinkBlock(j['text'] as String, j['url'] as String);
       case 'card':
@@ -36,9 +36,16 @@ sealed class Block {
           source: (j['source'] as String?) ?? '',
         );
       case 'faq':
-        return FaqBlock(j['q'] as String, j['a'] as String);
+        return FaqBlock(j['q'] as String, j['a'] as String, links: InlineLink.listFrom(j['links']));
       case 'stat':
         return StatBlock(j['value'] as String, (j['label'] as String?) ?? '');
+      case 'tool':
+        return ToolBlock(
+          asset: j['asset'] as String,
+          title: j['title'] as String,
+          desc: (j['desc'] as String?) ?? '',
+          cta: (j['cta'] as String?) ?? '',
+        );
       case 'table':
         return TableBlock.fromJson(j);
       case 'form':
@@ -54,9 +61,30 @@ class HeadingBlock extends Block {
   final int level;
 }
 
-class TextBlock extends Block {
-  const TextBlock(this.text);
+/// A link inside a sentence: the words that are tappable and where they go.
+class InlineLink {
+  const InlineLink(this.text, this.url);
   final String text;
+  final String url;
+
+  static List<InlineLink> listFrom(Object? j) => [
+    for (final l in (j as List? ?? const [])) InlineLink((l as Map)['text'] as String, l['url'] as String),
+  ];
+}
+
+class TextBlock extends Block {
+  const TextBlock(this.text, {this.links = const []});
+  final String text;
+  final List<InlineLink> links;
+}
+
+/// An interactive website tool bundled in assets/tools/ (see tool/content/web_tools.py).
+class ToolBlock extends Block {
+  const ToolBlock({required this.asset, required this.title, this.desc = '', this.cta = ''});
+  final String asset;
+  final String title;
+  final String desc;
+  final String cta;
 }
 
 class EyebrowBlock extends Block {
@@ -65,8 +93,9 @@ class EyebrowBlock extends Block {
 }
 
 class BulletBlock extends Block {
-  const BulletBlock(this.text);
+  const BulletBlock(this.text, {this.links = const []});
   final String text;
+  final List<InlineLink> links;
 }
 
 class LinkBlock extends Block {
@@ -95,9 +124,10 @@ class VideoBlock extends Block {
 }
 
 class FaqBlock extends Block {
-  const FaqBlock(this.question, this.answer);
+  const FaqBlock(this.question, this.answer, {this.links = const []});
   final String question;
   final String answer;
+  final List<InlineLink> links;
 }
 
 class StatBlock extends Block {
@@ -140,7 +170,7 @@ class FormBlock extends Block {
   final List<FormFieldSpec> fields;
 }
 
-enum FormFieldKind { text, email, phone, longText, select, choice }
+enum FormFieldKind { text, email, phone, longText, select, choice, file }
 
 class FormFieldSpec {
   const FormFieldSpec({
@@ -164,7 +194,9 @@ class FormFieldSpec {
     final label = (j['label'] as String).replaceAll(RegExp(r'[:\s]+$'), '');
     final lower = label.toLowerCase();
     FormFieldKind kind;
-    if (type == 'select') {
+    if (type == 'file') {
+      kind = FormFieldKind.file;
+    } else if (type == 'select') {
       kind = FormFieldKind.select;
     } else if (type == 'radio' || type == 'checkbox') {
       kind = FormFieldKind.choice;
@@ -197,10 +229,13 @@ class FormFieldSpec {
 }
 
 class SitePage {
-  const SitePage({required this.slug, required this.title, required this.blocks});
+  const SitePage({required this.slug, required this.title, required this.blocks, this.anchors = const {}});
   final String slug;
   final String title;
   final List<Block> blocks;
+
+  /// Website section id → the heading it starts with, for `app://slug#id` links.
+  final Map<String, String> anchors;
 
   Iterable<CardBlock> get cards => blocks.whereType<CardBlock>();
   FormBlock? get form => blocks.whereType<FormBlock>().firstOrNull;
@@ -240,6 +275,7 @@ class SiteContent {
       pages[slug] = SitePage(
         slug: slug,
         title: _tidyTitle(m['title'] as String? ?? slug),
+        anchors: ((m['anchors'] as Map?) ?? const {}).cast<String, String>(),
         blocks: [
           for (final b in (m['blocks'] as List))
             if (Block.fromJson(b as Map<String, dynamic>) case final Block block) block,

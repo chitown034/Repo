@@ -51,7 +51,10 @@ class _ContentPageScreenState extends State<ContentPageScreen> {
       blocks = [
         for (final b in blocks)
           if ((b is CardBlock && terms.every('${b.title} ${b.badge} ${b.desc}'.toLowerCase().contains)) ||
-              (b is LinkBlock && terms.every(b.text.toLowerCase().contains)))
+              (b is LinkBlock && terms.every(b.text.toLowerCase().contains)) ||
+              (b is BulletBlock && terms.every(b.text.toLowerCase().contains)) ||
+              (b is ToolBlock && terms.every('${b.title} ${b.desc}'.toLowerCase().contains)) ||
+              (b is FaqBlock && terms.every('${b.question} ${b.answer}'.toLowerCase().contains)))
             b,
       ];
     }

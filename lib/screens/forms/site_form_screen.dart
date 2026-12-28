@@ -73,7 +73,13 @@ class _SiteFormScreenState extends State<SiteFormScreen> {
     }
     if (!mounted) return;
     if (ok) {
-      showToast(context, 'Mail is open with your details. Tap Send to finish.');
+      final file = widget.fields.any((f) => f.kind == FormFieldKind.file);
+      showToast(
+        context,
+        file
+            ? 'Mail is open with your details. Attach your file, then tap Send.'
+            : 'Mail is open with your details. Tap Send to finish.',
+      );
       return;
     }
     await Clipboard.setData(ClipboardData(text: _body()));
@@ -86,14 +92,14 @@ class _SiteFormScreenState extends State<SiteFormScreen> {
       cancel: widget.webPath != null ? 'Close' : null,
     );
     if (useWeb && widget.webPath != null && mounted) {
-      await openLink(context, '${Org.website}/${widget.webPath}');
+      await openInBrowser(context, '${Org.website}/${widget.webPath}');
     }
   }
 
   bool _compact(FormFieldSpec f) => switch (f.kind) {
     FormFieldKind.longText => false,
     FormFieldKind.choice => f.options.length <= 3 && f.options.every((o) => o.length <= 12),
-    FormFieldKind.select => true,
+    FormFieldKind.select || FormFieldKind.file => true,
     _ => f.label.length <= 26,
   };
 
@@ -201,6 +207,16 @@ class _SiteFormScreenState extends State<SiteFormScreen> {
               ),
             ),
           ),
+        );
+      case FormFieldKind.file:
+        // The form goes out as an email, so files are attached there.
+        return AppleRow(
+          icon: CupertinoIcons.paperclip,
+          title: label,
+          subtitle:
+              'Attach your file in Mail before you tap Send.${widget.webPath == null ? '' : ' Or tap here to upload it on our website.'}',
+          subtitleLines: 4,
+          onTap: widget.webPath == null ? null : () => openInBrowser(context, '${Org.website}/${widget.webPath}'),
         );
       default:
         return _textField(f, hint: label);
