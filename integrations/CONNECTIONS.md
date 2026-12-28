@@ -747,3 +747,5 @@ Read from ListConnectors and the Command Deck documents (runnerStatus, whatsappK
 | Zoho CRM API | connector listed connected; the Zoho API grant for the Lofty session (Developer Permissions → API access) was not re-tested today | grant in Zoho Setup if still open | Steven |
 | WhatsApp (Kapso) | deck document unchanged since 2026-10-31: line connected, webhook paste + Mac sign-in pending | STEVEN-STEPS step 5 | Steven |
 | Strava | connected; newest activity 2026-09-12 (as of the 2026-12-26 sync) | phone toggle: Apple Health / Fitbod → Strava | Steven |
+
+| Google Docs mirror (NotebookLM) | weekly rewrite of 2026-12-27 not done: the approval request went unanswered; 12 Docs are from 2026-12-20, `02-who-and-decisions` from 2026-11-23 | approve the Composio workbench request and the rewrite runs | Steven |

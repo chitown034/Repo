@@ -145,7 +145,7 @@
     },
     "updated": 12,
     "failures": 1,
-    "note": "observed 2026-12-24 from Drive modifiedTime: 12 of 13 SB Docs rewritten 2026-12-20 16:38 UTC by the weekly run, which did not write this manifest; 02-who-and-decisions still 2026-11-23 (not rewritten). sha values are from the 2026-11-23 run and were not recomputed.",
+    "note": "observed 2026-12-24 from Drive modifiedTime: 12 of 13 SB Docs rewritten 2026-12-20 16:38 UTC by the weekly run, which did not write this manifest; 02-who-and-decisions still 2026-11-23 (not rewritten). sha values are from the 2026-11-23 run and were not recomputed. 2026-12-27 run: export committed, Docs not rewritten (approval unanswered). The export now splits 12-integrations into part1 and part2; both go, in order, into the one SB 12-integrations Doc.",
     "notion_directory": {
       "date": "2026-11-23",
       "page": "https://app.notion.com/p/402c1760a749811eaea5d07005df0179"

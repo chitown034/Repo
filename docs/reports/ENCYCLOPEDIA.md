@@ -1,6 +1,6 @@
 # Encyclopedia of the second brain
 
-Generated 2026-12-27 by `bin/brain encyclopedia` from `brain/index.json` — 801 pages, 959 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
+Generated 2026-12-28 by `bin/brain encyclopedia` from `brain/index.json` — 801 pages, 959 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
 
 Jump: [#](#other) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
@@ -1687,7 +1687,7 @@ Linked from: `references/google-drive.md`
 See also: `docs/SETUP-RUNBOOK.md`, `integrations/notebooklm/README.md`
 
 ### Graph engineering — 91/100
-the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages · week of 2026-12-24 · next: Back up 1 single point(s) of failure in the map; Put 159 idle agen  
+the shape of the knowledge: 6D Brain graph edges, islands, dead links, undated pages · week of 2026-12-27 · next: Back up 1 single point(s) of failure in the map; Put 159 idle agen  
 `eng:graph` · Engineering · newest date stamp undated  
 
 ### Growth Hacker
@@ -1717,8 +1717,8 @@ Opus 5.5 · tier 3 · HarmonyOS application development expert specializing in A
 `agent:harmonyos-app-resolver` · AI agents · newest date stamp undated  
 Linked from: `seat:Derek`  
 
-### Harness engineering — 59/100
-the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors · week of 2026-12-24 · next: Repair 10 cloud routine(s) whose last run failed; Reconnect 1  
+### Harness engineering — 57/100
+the scaffolding agents run inside: routines, Mac tasks, skills, hooks, router, connectors · week of 2026-12-27 · next: Repair 10 cloud routine(s) whose last run failed; Reconnect 2  
 `eng:harness` · Engineering · newest date stamp undated  
 
 ### harness-optimizer
@@ -2180,7 +2180,7 @@ Victor · Sync Lofty (formerly Chime), Steven's real-estate CRM since 2026-09-22
 See also: `wiki/ai-team/toolkit.md`
 
 ### Loop engineering — 78/100
-whether the system gets better: loop run history, trend, regressions, untested pages · week of 2026-12-24 · next: Monitor 75 automation loop(s) with no known last run; Teach the ag  
+whether the system gets better: loop run history, trend, regressions, untested pages · week of 2026-12-27 · next: Monitor 75 automation loop(s) with no known last run; Teach the ag  
 `eng:loop` · Engineering · newest date stamp undated  
 
 ### loop-engineering
