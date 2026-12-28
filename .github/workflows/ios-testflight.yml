@@ -1,4 +1,4 @@
-# Builds the iPhone/iPad app on a GitHub-hosted Mac (Xcode 26) and uploads it to App Store Connect,
+# Builds the iPhone/iPad app on a GitHub-hosted Mac (newest Xcode on it) and uploads it to App Store Connect,
 # where it appears in TestFlight. No Mac or certificate files needed: Xcode signs it with the team's
 # cloud-managed distribution certificate using an App Store Connect API key (Admin access).
 #
@@ -55,6 +55,16 @@ jobs:
           channel: stable
           flutter-version: 3.50.0
           cache: true
+
+      # Only apps built with Xcode 27.1 or newer fill the whole screen of an iPhone Duo.
+      - name: Use the newest Xcode
+        run: |
+          newest=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          [ -z "$newest" ] || sudo xcode-select -s "$newest"
+          v=$(xcodebuild -version | head -1 | awk '{print $2}')
+          if [ "$(printf '%s\n27.1\n' "$v" | sort -V | head -1)" != "27.1" ]; then
+            echo "::warning::Built with Xcode $v. The app will not fill an iPhone Duo's screen until this Mac has Xcode 27.1."
+          fi
 
       - name: Show tool versions
         run: |

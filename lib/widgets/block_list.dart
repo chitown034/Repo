@@ -147,8 +147,8 @@ class BlockList extends StatelessWidget {
           break;
         case _Cards(:final cards):
           children.add(
-            InsetSection(
-              children: [
+            _CardColumns(
+              rows: [
                 for (final card in cards)
                   KeyedSubtree(
                     key: identical(card, target) ? anchorKey : null,
@@ -355,5 +355,31 @@ class _FormCta extends StatelessWidget {
         ],
       ),
     ),
+  );
+}
+
+/// Resource cards in one list, or in two side by side where the window is wide enough (an open
+/// iPhone Duo in landscape, iPad, tablets).
+class _CardColumns extends StatelessWidget {
+  const _CardColumns({required this.rows});
+  final List<Widget> rows;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      if (box.maxWidth < 700 || rows.length < 4) return InsetSection(children: rows);
+      final half = (rows.length / 2).ceil();
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: InsetSection(margin: const EdgeInsets.fromLTRB(kGutter, 0, 7, 26), children: rows.sublist(0, half)),
+          ),
+          Expanded(
+            child: InsetSection(margin: const EdgeInsets.fromLTRB(7, 0, kGutter, 26), children: rows.sublist(half)),
+          ),
+        ],
+      );
+    },
   );
 }

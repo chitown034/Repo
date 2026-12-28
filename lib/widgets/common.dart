@@ -408,7 +408,8 @@ class TileGrid extends StatelessWidget {
     padding: kPage,
     child: LayoutBuilder(
       builder: (context, box) {
-        final cols = (box.maxWidth / minTileWidth).floor().clamp(2, 4);
+        // Always an even number, so no tile sits across the fold of an open iPhone Duo.
+        final cols = box.maxWidth >= minTileWidth * 4 ? 4 : 2;
         const gap = 12.0;
         final rows = <Widget>[];
         for (var i = 0; i < children.length; i += cols) {

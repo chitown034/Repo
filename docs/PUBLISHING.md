@@ -24,7 +24,8 @@ Google's review (from a few hours to a few days).
 - Google Play Console account that owns the current Android app.
 
 **On a Mac** (needed for iPhone; also works for Android)
-1. Install **Xcode 26 or later** from the Mac App Store. Since April 28, 2026, Apple only accepts
+1. Install **Xcode 27.1 or later** from the Mac App Store. The app only fills an iPhone Duo's screen when
+   it is built with 27.1 or later. Since April 28, 2026, Apple only accepts
    uploads built with Xcode 26 or later.
 2. Open Xcode once, accept the license, and let it install its components.
 3. Install **Flutter 3.50 or later**: https://docs.flutter.dev/get-started/install/macos
@@ -148,7 +149,7 @@ showing the address by turning off EU countries under **Pricing and Availability
 ### 2f. No Mac? Build on GitHub's Macs instead of steps 2a to 2c
 
 The repository includes an automatic build (`.github/workflows/ios-testflight.yml`) that runs on a
-GitHub-hosted Mac with Xcode 26, signs the app with your team's cloud-managed distribution
+GitHub-hosted Mac with the newest Xcode it has, signs the app with your team's cloud-managed distribution
 certificate, and uploads it to App Store Connect. It then shows up in TestFlight like any other build.
 
 **One-time setup**

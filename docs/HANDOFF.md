@@ -32,7 +32,7 @@ Resources, Tools, Contact.
 | Version | `2.0.0+27` in `pubspec.yaml` (build number must beat whatever is live in each store) |
 | Android ID | `com.active_duty.active_dutyMobile` (kept from v1), targets API 36 |
 | iOS bundle ID | `com.activeduty.activedutyMobile`, team `FSUTAP9MFF` (kept from v1), iOS 15+, iPhone and iPad |
-| Tests | 78, `flutter test`; `flutter analyze` clean |
+| Tests | 91, `flutter test`; `flutter analyze` clean |
 
 **Where things are**
 
@@ -140,13 +140,20 @@ New pages need a line in `lib/data/catalog.dart` (and county guides in the Home 
   you, money for veteran-owned businesses, VA claims and appeals, VA travel pay, safe refinancing, and
   VA-listed apprenticeships in Los Angeles, Orange County and Las Vegas. Links inside card descriptions
   are kept, and long pages have the website's "jump to section" buttons.
+- iPhone Duo and regular iPhones (build 27): the layout follows the window's size, never the device name.
+  Tabs move to the side when a window is short for its width (Duo cover screen, Duo open sideways, Split
+  View, any phone on its side) and stay at the bottom otherwise; resource cards use two columns from 700
+  points wide; grids always have 2 or 4 columns so nothing sits on the fold; opening or folding keeps the
+  current page. Tested at 466 x 678, 890 x 626 and 626 x 890 points. **Build with Xcode 27.1 or newer**,
+  or the app does not fill the Duo's screen. Flutter 3.50 does not report a half-folded Duo to apps
+  (flutter/flutter#192515), so nothing moves away from the fold in that pose yet.
 - Google Play bundle for 2.0.0 (27) was built in a cloud session and sent to the owner **unsigned**
   (built files are not committed; `dist/` is git-ignored).
 
 **Not done / not verified**
 1. **Nothing has run on a real phone.** The Swift message sheet and Kotlin SMS intent were written
    without Xcode or an Android device; Android does compile, iOS has never been built.
-2. **App Store build:** either on a Mac with Xcode 26+ (`flutter build ipa`, then upload from Xcode's
+2. **App Store build:** either on a Mac with Xcode 27.1+ (`flutter build ipa`, then upload from Xcode's
    Organizer), or with the GitHub Actions workflow `.github/workflows/ios-testflight.yml` (GitHub's
    Macs; needs three App Store Connect API key secrets, see `docs/PUBLISHING.md` section 2f). The
    workflow has not run yet: it waits for the owner to add the secrets, and it has never been tested.
