@@ -136,7 +136,7 @@ G("heloc_full",{name:"HELOC, HELOAN (closed-end seconds), piggyback 80/10/10, su
  refi:["Subordination when refinancing the first (allow 2–4 weeks; fee $100–$300; CLTV must fit); 'resubordination' of existing HELOC"],
  pitfalls:["Forgetting the fully-drawn payment in DTI","Subordination denied due to CLTV after new first","Solar/PACE liens counted as 2nds","HELOC on primary → TRID doesn't apply but HELOC early disclosure does"],
  docs:["Standard full doc, mortgage statement for first, HOI, tax/insurance, AVM/appraisal, note & deed for subordination"]}),
-G("reverse_full",{name:"Reverse: HECM, HECM-for-Purchase, proprietary jumbo reverse",manual:"HUD 4000.1 Section II.B / HECM Handbook 4235.1; Mortgagee Letters; proprietary (Longbridge Platinum, Finance of America HomeSafe, Fairway/Mutual of Omaha)",
+G("reverse_full",{name:"Reverse: HECM, HECM-for-Purchase, proprietary jumbo reverse",manual:"HUD 4000.1 Section II.B; 24 CFR Part 206; Mortgagee Letters; proprietary (Longbridge Platinum, Finance of America HomeSafe, Fairway/Mutual of Omaha)",
  eligibility:["62+ (55+ proprietary in some states); primary residence; own outright or pay off with proceeds; HUD counseling certificate before application; non-borrowing spouse (NBS) deferral rules","Property: 1–4 units (owner occupies one), FHA condos, manufactured (HUD), PUDs"],
  income:["Financial assessment: residual income by region/family size, credit history, property charge history → LESA (set-aside) if weak"],
  credit:["No score minimum; 24 months property charge history; BK OK if discharged; federal debt current"],

@@ -10,7 +10,7 @@ Object.assign(LX_SRC,{
  l4gu:["Fannie: add 25% of verified non-taxable income (or the actual federal + state tax rate if higher) when the income and its tax-exempt status are likely to continue","Fannie Mae Selling Guide B3-3.1-01","v","2026-12-25"],
  l4guSS:["Fannie Social Security: 15% of the benefit may be treated as non-taxable without extra documents, then grossed up 25%","Fannie Mae Selling Guide, Social Security income topic","v","2026-12-25"],
  l4guF:["FHA: gross-up may not exceed the greater of 15% or the borrower's prior-year tax rate; 15% if no return was required","HUD Handbook 4000.1 II.A.4.c Nontaxable Income (rev. 8/12/2026)","v","2026-12-25"],
- l4guV:["VA: current income tax tables set the adjustment; it may be used for DTI only. Residual income uses actual income","38 CFR 36.4340(f)(4)","v","2026-12-25"],
+ l4guV:["VA: use 125% of the non-taxable income, for DTI only. Residual income uses actual income","VA Lenders Handbook M26-7 Ch. 4, Topic 10; 38 CFR 36.4340(f)(4)","v","2026-12-28"],
  l4guU:["USDA gross-up percentage","HB-1-3555 Ch. 9 — not checked; set from the handbook","p"],
  l4dep:["Fannie departing residence: 75% of market rent less the full PITIA. A surplus only offsets that home's PITIA; a shortfall counts as debt. Rent is proved by an appraisal with market rents, Form 1007, or market tools with at least three comparables. Leases are not permitted. A current housing payment must be documented","Fannie Mae Selling Guide B3-3.8-05 (09/02/2026)","v","2026-12-25"],
  l4depS:["Fannie: a home pending sale is left out of the ratios with an executed contract and confirmation that financing contingencies are cleared","Fannie Mae Selling Guide B3-6-06","v","2026-12-25"],
@@ -67,11 +67,11 @@ ADV_T.push({id:"varinc",g:L4.g,n:"Overtime, Bonus & Commission Income",kw:"varia
 /* ===== 2) Non-taxable gross-up ===== */
 ADV.grossup=s=>{const tx=LX.p(s.taxable),dis=LX.p(s.dis),bah=LX.p(s.bah),oth=LX.p(s.oth),ss=LX.p(s.ss),sp=Math.min(100,LX.p(s.ssPct,15))/100,tr=LX.p(s.tax),nt=dis+bah+oth+ss*sp,act=tx+dis+bah+oth+ss,h=LX.p(s.piti),d=LX.p(s.debts);
  const row=(n,p,w,lim)=>{const has=p!=null,add=has?nt*p/100:0,q=act+add,x=L4.pct(h+d,q);return{n,p,add,q,x,w,lim,has,pow:L4.loan(add*lim/100,s.rate)}};const b=v=>v===""||v==null?null:LX.p(v);
- return{nt,act,x0:L4.pct(h+d,act),P:[row("Conventional (Fannie)",Math.max(25,tr),tr>25?"actual tax rate is above 25%":"flat 25%",LX.p(s.dC,50)),row("FHA",Math.max(15,tr),tr>15?"prior-year tax rate":"15% floor",LX.p(s.dF,50)),row("VA",b(s.vaP),"from current tax tables; DTI only",LX.p(s.dV,41)),row("USDA",b(s.usP),"set from the handbook",LX.p(s.dU,41))]}};
+ return{nt,act,x0:L4.pct(h+d,act),P:[row("Conventional (Fannie)",Math.max(25,tr),tr>25?"actual tax rate is above 25%":"flat 25%",LX.p(s.dC,50)),row("FHA",Math.max(15,tr),tr>15?"prior-year tax rate":"15% floor",LX.p(s.dF,50)),row("VA",b(s.vaP),"VA handbook: 125% of the income; DTI only",LX.p(s.dV,41)),row("USDA",b(s.usP),"set from the handbook",LX.p(s.dU,41))]}};
 ADV_T.push({id:"grossup",g:L4.g,n:"Non-Taxable Income Gross-Up",kw:"gross up grossup non taxable income va disability compensation bah bas social security child support dti veterans",
- d:()=>({taxable:5200,dis:2400,bah:0,ss:0,ssPct:15,oth:0,tax:12,vaP:"",usP:"",piti:3600,debts:450,rate:lxR30(),dC:50,dF:50,dV:41,dU:41}),
+ d:()=>({taxable:5200,dis:2400,bah:0,ss:0,ssPct:15,oth:0,tax:12,vaP:25,usP:"",piti:3600,debts:450,rate:lxR30(),dC:50,dF:50,dV:41,dU:41}),
  f:s=>`<div class="adv-form"><div class="adv-sec">Monthly income</div>${advF("taxable","Taxable income $",s.taxable)}${advF("dis","VA disability $",s.dis)}${advF("bah","BAH, BAS and other allowances $",s.bah)}${advF("ss","Social Security $",s.ss)}${advF("ssPct","Non-taxable share of Social Security %",s.ssPct)}${advF("oth","Other verified non-taxable $",s.oth)}
- <div class="adv-sec">Gross-up</div>${advF("tax","Prior-year tax rate %, federal + state",s.tax)}${lxPH("vaP","VA % (from tax tables)",s.vaP)}${lxPH("usP","USDA %",s.usP)}
+ <div class="adv-sec">Gross-up</div>${advF("tax","Prior-year tax rate %, federal + state",s.tax)}${advF("vaP","VA %",s.vaP)}${lxPH("usP","USDA %",s.usP)}
  <div class="adv-sec">Payment</div>${advF("piti","New house payment $",s.piti)}${advF("debts","Other debts $",s.debts)}${advF("rate","Rate % (illustrative)",s.rate)}
  <div class="adv-sec">DTI limits used</div>${advF("dC","Conventional %",s.dC)}${advF("dF","FHA %",s.dF)}${advF("dV","VA guideline %",s.dV)}${advF("dU","USDA %",s.dU)}</div>`,
  o:s=>{const R=ADV.grossup(s),c=R.P[0];
@@ -119,7 +119,7 @@ ADV_T.push({id:"depart",g:L4.g,n:"Rent Out the Home You're Leaving",kw:"departin
   ${advTable(["Program","Status","Payment offset","Still counts as debt","DTI","Why"],R.P.map(p=>[esc(p.n),L3.st(p.st),LX.m(p.offset),LX.m(p.short),L4.dti(p.x,L),esc(p.w)]))}
   <div class="adv-alert"><b>Do not rely on a lease:</b> Fannie's guide, as updated September 2, 2026, does not permit one for a departing home. Use an appraisal with market rents, Form 1007, or three comparable rentals from a market tool.</div>
   <p class="sm"><b>Selling instead?</b> With a signed contract and proof that financing contingencies are cleared, Fannie leaves the old payment out even if the sale closes later. <b>Equity:</b> ${LX.pc(R.eq,1)}.</p>
-  ${L4.warn("Fannie's rule is reported as required for applications dated December 1, 2026 or later. Trade sources say Freddie Mac still wants a signed lease plus a deposit (Guide 5306.1); confirm with the AE. A VA borrower also needs enough entitlement for a second loan. "+L4.ver)}${L3.go([["vaent","VA entitlement"],["bridge","Buy before you sell"],["reslab","Reserves"]])}${l3Src(["l4dep","l4depS","l4depF","l4depV","l4depVx"])}`},
+  ${L4.warn("Fannie's rule is reported as required for applications dated December 1, 2026 or later. Freddie Mac still wants a current signed lease, backed by an appraisal or proof of the deposit and first month's rent (Guide 5306.1). Other lender rules may differ. A VA borrower also needs enough entitlement for a second loan. "+L4.ver)}${L3.go([["vaent","VA entitlement"],["bridge","Buy before you sell"],["reslab","Reserves"]])}${l3Src(["l4dep","l4depS","l4depF","l4depV","l4depVx"])}`},
  b:()=>L3.after("depart"),txt:s=>{const R=ADV.depart(s);return`Keeping the current home as a rental: DTI ${LX.pc(R.xAll,1)} with both payments.\n`+R.P.map(p=>`${p.n}: ${p.st==="no"?"rent not usable ("+p.w+")":"DTI "+LX.pc(p.x,1)}`).join("\n")+"\nEstimate only."}});
 
 /* ===== 5) Which debt to pay off ===== */
