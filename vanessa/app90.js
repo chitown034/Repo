@@ -32,7 +32,7 @@ function dlEvents(f){const E=[];const add=(date,label,kind,note)=>{if(date)E.pus
   add(dlAdd(acc,+f.loan||17),"Loan contingency removal","cont","RPA default 17 days; edit to contract");
   add(dlAdd(acc,2),"Order appraisal (target)","loan","Keeps the appraisal inside the contingency window")}
  if(coe){const cd=dlBizBack(coe,3);add(cd,"CD must be received (TRID 3 business days)","trid","Received ≥3 business days before consummation (Reg Z specific business days). Mailed CDs: allow 3 more business days.");
-  add(dlBizBack(cd,1),"Send CD (target, e-delivery)","trid","One business day of cushion before the receipt deadline");
+  add(dlBizBack(cd,3),"Send CD by (email or mail)","trid","Emailed and mailed CDs both count as received 3 business days after sending, unless you hold proof of earlier receipt (12 CFR 1026.19(f)(1)(iii), comment 2).");
   add(dlAdd(coe,-5),"Final walkthrough (target)","escrow","");add(coe,"Close of escrow","coe","")}
  if(f.lock)add(f.lock,"Rate lock expires","lock",coe&&f.lock<coe?"Lock expires BEFORE close — extend or re-lock":"");
  return E.sort((a,b)=>a.date<b.date?-1:1)}
@@ -118,7 +118,7 @@ const FR_DONE=[
  {t:"Fannie Mae SEL-2026-10 (Nov 4, 2026)",d:"ADUs in eligible condo projects; VantageScore 4.0 for manual underwriting and DU 12.1. Rental-income changes (SEL-2026-08) moved to Dec 1, 2026."},
  {t:"Freddie Mac Bulletin 2026-15",d:"Most changes effective Nov 4, 2026 (VantageScore 4.0, ADU rental income); CHOICEReno eXPress changes for LPA submissions on/after Jan 25, 2027."},
  {t:"California, effective Jan 1, 2027",d:"AB 3100: conventional loans originated on/after Jan 1, 2027 must let a remaining spouse assume the loan in a divorce. AB 801: DFPI fair-lending exams of CRMLA licensees."},
- {t:"Fed funds",d:"3.75%–4.00%. Last FOMC Oct 27–28 (hold). Next Dec 8–9, statement Dec 9 2:00 pm ET."}];
+ {t:"Fed funds",d:"4.00%–4.25% after a 25 bp hike on Dec 9 (12–0). Median 2027 projection 4.6% (about two more hikes). Next FOMC Jan 26–27, decision Jan 27 2:00 pm ET."}];
 function frSets(){const rows=[];const add=(t,asOf,kind,note)=>rows.push({t,asOf,kind,note});
  add("Market snapshot (rates, curve, calendar)",String(market.asOf||"").split(" · ")[0],"market","Live Claude Code feed overrides it when connected");
  try{add("County loan limits",COUNTY_LIMITS.asOf,"limits",`Conforming ${COUNTY_LIMITS.confYear||COUNTY_LIMITS.year}; FHA ${COUNTY_LIMITS.fhaYear||2026}; ${(COUNTY_LIMITS.pending||[]).length} counties pending`)}catch(e){}
