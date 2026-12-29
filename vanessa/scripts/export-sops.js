@@ -1,0 +1,8 @@
+/* Writes the SOPs and checklists stored in this repo as Markdown: node scripts/export-sops.js → docs/sops/. Company (Trainual) items are never in the repo build. */
+const {chromium}=require("playwright"),fs=require("fs"),path=require("path"),D=path.join(__dirname,"..","docs","sops");
+(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto("file://"+path.join(__dirname,"..","dist","vanessa-dashboard.html"));await p.waitForTimeout(3000);
+ const A=await p.evaluate(()=>SOPR.all().filter(x=>["sop","check","auto"].includes(x.ty)).map(x=>({t:x.t,ty:x.ty,area:x.area,owner:x.owner,when:x.when,why:x.why,steps:x.steps,qc:x.qc}))),AR=await p.evaluate(()=>SOPR.AR);await b.close();
+ fs.mkdirSync(D,{recursive:true});const N={sop:"SOP",check:"Checklist",auto:"Automation"},sl=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");let idx=`# SOPs and checklists\n\n${A.length} procedures. Built from VANESSA with \`node vanessa/scripts/export-sops.js\`; edit the source, not these files.\n\nTraining content. Confirm program rules against the current guide and your lender.\n`;
+ for(const a of AR){const L=A.filter(x=>x.area===a);if(!L.length)continue;const f=sl(a)+".md";idx+=`\n## [${a}](${f})\n\n${L.map(x=>`- ${x.t} (${N[x.ty]})`).join("\n")}\n`;
+  fs.writeFileSync(path.join(D,f),`# ${a}\n\n${L.map(x=>`## ${x.t}\n\n${N[x.ty]}${x.owner?` · Owner: ${x.owner}`:""}${x.when?`\n\n**When:** ${x.when}`:""}${x.why?`\n\n**Why:** ${x.why}`:""}\n\n${x.steps.map((s,i)=>`${x.ty==="check"?"- [ ]":i+1+"."} **${s[0]}**${s[1]?` ${s[1]}`:""}`).join("\n")}${x.qc.length?`\n\n**Done right when**\n\n${x.qc.map(q=>"- [ ] "+q).join("\n")}`:""}\n`).join("\n")}`)}
+ fs.writeFileSync(path.join(D,"README.md"),idx);console.log(A.length+" procedures written")})();
