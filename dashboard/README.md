@@ -62,6 +62,8 @@ Round 20 (Dec 28, 2026): Musk's Money Playbook page (14 sourced moves from Zip2 
 
 Round 21 fills gaps found in an audit of the dashboard. **My VA Benefits** combines ratings the way VA does and shows benefits worth checking, with a warning about business work and TDIU. **Owner Taxes** covers quarterly payments, S-corp savings, a solo 401(k) and 2027 dates. **If Something Happens** tracks who can run and sign for each venture. **Keep, Fix or Stop** compares all ventures against a loss limit, a stop date and return targets. **Contracts & IP** has a renewal tracker, a 12-clause check and ownership rules. VA answers, backup names and venture numbers are saved with the rest of the dashboard's private data; they are not in this repo. VA and IRS figures were checked December 28, 2026.
 
+Round 22 adds **Affiliate Income**: sign-up links for card, trading, prop firm and software programs, an earnings planner with dropdowns, graphs and formulas, a viral-post estimate, an income log that can feed real rates back into the planner, platform pay rules, and disclosure text to copy. Each program shows where its pay figure comes from (company page, blog estimate, old company post or placeholder). Click, sign-up and approval rates are planning assumptions, and the planner opens on the low ones. Prop firm ratings are from propfirmmatch.com search results on December 29, 2026.
+
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,
 incentive negotiation terms, workforce grants, tax credit stack, 12-month scale sequence), Programs Max
