@@ -66,6 +66,8 @@ Round 22 adds **Affiliate Income**: sign-up links for card, trading, prop firm a
 
 Round 23 adds the **Toolbox**: an invoice and quote maker with a list of who owes you, focus timer, notes to tasks, QR code maker, tracked links, writing checker, expense and mileage logs, loan payoff, date calculator, option scorer, time zones and a unit converter, plus three calculators. QR codes are made in the page with no outside service. Wi-Fi passwords and text pasted into the writing checker are not saved. Late invoices show under Needs attention. The 2027 mileage rate (76.5 cents) is built in.
 
+Round 24 adds three pages. **Reports** charts the user's own trackers (money in and out, tasks, pipelines, hours, revenue, net worth) and leaves example rows out unless "Sample data" is chosen. **Weekly Planner** blocks protected time first, fills work around it, and exports a repeating calendar file. **Training & Licenses** has exam facts, a study planner, a practice-score chart and 38 practice questions written for this dashboard (not real exam questions). It also adds four tools (checklists, deposit split, proposal planner, teleprompter), a calculator and key questions for every venture, 26 library items, 9 workflows, 12 message templates, 5 agent loops, 20 glossary terms and new briefing dates.
+
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,
 incentive negotiation terms, workforce grants, tax credit stack, 12-month scale sequence), Programs Max
