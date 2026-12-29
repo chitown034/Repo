@@ -21,6 +21,7 @@ hold the actual detail once you know which seat or layer you need.
 | `agent-loop.md` | Agent Loop (2026-12-24): goal → sense → plan → act → check → learn in the Broker Command Center, Sellbird + Bland as outreach tools behind approval, guardrails, lessons; seat Loop Orchestrator |
 | `agentic-loop-engineering.md` | Agentic loop engineering and the AGI track (2026-12-24): the five phases, L permission levels vs M maturity stages, patterns, failure modes, three lenses, where each dashboard shows it |
 | `top-producer.md` | Top Producer (2026-12-24): ten-page operating system in the Broker Command Center, ranked daily moves, scoreboard, prospecting, listing health, deal risk; seat Paige |
+| `live-tools.md` | Live Tools (2026-12-29): Quick Command, Inbox Radar, Meeting Prep, Notes to Action, File Finder, Decision Lab, Data Vault in the Broker Command Center; existing seats |
 | `cross-functional.md` | Who leads, who joins, the parallel waves, the gates and the HALT words — the rules `bin/brain route` runs |
 | `bot-crew.md` | The Bot Crew: 355 chat agents mirroring this org chart — 13 executive/mentor cards, named and desk seats, 8 pods and 12 workflows runnable, org-chart panel, 20 connectors behind approval cards (2026-10-22) |
 | `desk-seats.md` | The seven desk seats (Opus 5.5 since 2026-11-08) added 2026-10-22 (refi watch, sphere nurture, voicemail/inbox triage, document intake, open house, travel desk, meeting scribe): role, owns, HALT, starting page |
