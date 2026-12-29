@@ -61,7 +61,7 @@ const STRATEGIES = [
   { t:"Agent-paid buydown from the LISTING agent's commission", tags:["credit","lowpay"], x:"Use when the seller won't budge but the agent will, especially on slower listings." },
   { t:"House-hack a 2–4 unit with projected rent", tags:["multi","fthb"], x:"FHA/VA allow a percentage of market rent from other units toward qualifying income." },
   { t:"Asset depletion / utilization qualifying", tags:["retired","asset"], x:"Liquid assets ÷ term (e.g. 360 months) instead of a traditional income calc — LendSure, HomeXpress offer natively." },
-  { t:"Limited-review condo before Non-QM", tags:["condo"], x:"Some agency lenders will do Limited Review on a second-home/investment purchase under 75% LTV when the building fails warrantability." },
+  { t:"Check for a condo review waiver before Non-QM", tags:["condo"], x:"Fannie and Freddie no longer offer a Limited Review at lower LTV. Project review is waived for detached units, 2–4 unit projects and stand-alone 5–10 unit projects, and a reserve study can cure a low reserve budget." },
   { t:"1-year tax-return exception for new self-employed", tags:["selfemp"], x:"Some AUS findings allow 1 year of self-employment with 2+ years in the same field before defaulting to Non-QM." },
   { t:"Bridge loan against departing home's equity", tags:["bridge"], x:"Enables a non-contingent offer; pay off the bridge at the old-home closing." },
   { t:"Physician loan: signed contract counts as income", tags:["physician"], x:"A signed future-employment contract starting within 60–90 days qualifies under most doctor programs — start the file early." },

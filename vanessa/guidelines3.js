@@ -35,7 +35,7 @@ G("investment_conv",{name:"Conventional investment property (1–4 units) & seco
  income:["Rental income on subject: 75% of lease or 1007/1025 (Fannie) or Schedule E; landlord history no longer required (Fannie 2023) but limits apply without history (rental income only to offset PITIA? — current rule: no history → can use to offset but not add beyond)","Second home: no rental income used"],
  credit:["620; LLPAs: investment +1.125–4.125%; second home +1.125–4.125% (2023 grid)"],
  assets:["5% own funds on 2–4 units/investment when gifts used; reserves 6 months on subject investment + 2–6% UPB on others","IPC 2% investment; 6% second home (10–25% down)"],
- property:["Condos: full/limited review; non-warrantable → Non-QM","Appraisal with rent schedule (1007) and operating income statement (216) for 2–4"],
+ property:["Condos: Full Review or waiver; non-warrantable → Non-QM","Appraisal with rent schedule (1007) and operating income statement (216) for 2–4"],
  limits:["Conforming; high-balance LTV lower (investment 75%)"],
  refi:["Rate/term 75% investment; cash-out 75% 1-unit / 70% 2–4; delayed financing"],
  pitfalls:["Occupancy misrepresentation (second home used as rental)","Counting rental income without vacancy factor","Hitting the 10-property cap mid-process","Missing reserves on other REO"],

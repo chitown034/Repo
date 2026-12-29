@@ -111,7 +111,7 @@ ADV.hpiStats=k=>{const S=((window.ADV_HPI||{}).series||[]).find(s=>s.k===k);if(!
 .adv-chart svg{width:100%;height:auto;display:block}
 .adv-pres{position:fixed;inset:0;z-index:9999;background:var(--bg);overflow:auto;padding:24px max(16px,4vw)}.adv-pres .adv-pin{font-size:clamp(15px,1.6vw,22px)}.adv-pres .adv-k .v{font-size:clamp(24px,3vw,44px)}.adv-pres .adv-t{font-size:clamp(13px,1.4vw,19px)}
 .adv-presbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
-.adv-chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}.adv-chk input{margin-top:3px}
+.adv-chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}.adv-chk input{margin-top:3px}@media(max-width:560px){#adv_body>.row:first-child>h3{flex:1 0 100%}}
 .adv-pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:340px;overflow:auto;overflow-wrap:anywhere}
 #adv_printwrap{display:none}@media print{body.adv-print>*{display:none!important}body.adv-print>#adv_printwrap{display:block!important;color:#000;background:#fff;padding:0}}
 `;document.head.appendChild(s)})();
@@ -119,7 +119,7 @@ const advP1=x=>x==null||!isFinite(x)?"—":(+x).toFixed(1)+"%",advP2=x=>x==null|
 const advNum=v=>{if(typeof v!=="string")return v;const t=v.replace(/[$,%\s]/g,"");return t!==""&&!isNaN(+t)?+t:v};
 function advF(k,label,v,o={}){if(o.sel)return`<label class="adv-f"><span>${esc(label)}</span><select data-k="${k}">${o.sel.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v)?"selected":""}>${esc(b)}</option>`).join("")}</select></label>`;
  if(o.chk)return`<label class="adv-f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="${k}" ${v?"checked":""}><span>${esc(label)}</span></label>`;
- return`<label class="adv-f"><span>${esc(label)}</span><input data-k="${k}" ${o.t?`type="${o.t}"`:'inputmode="decimal"'} value="${esc(v??"")}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} aria-label="${esc(label)}"></label>`}
+ return`<label class="adv-f"><span>${esc(label)}</span><input data-k="${k}" ${o.t?`type="${o.t}"`:'type="text" inputmode="decimal"'} value="${esc(v??"")}" ${o.ph?`placeholder="${esc(o.ph)}"`:""} aria-label="${esc(label)}"></label>`}
 const advK=(v,l,c="")=>`<div class="adv-k ${c}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
 function advSetPath(o,k,v){const p=k.split(".");let x=o;for(let i=0;i<p.length-1;i++){const q=/^\d+$/.test(p[i])?+p[i]:p[i];x=x[q]=x[q]??{}}x[p[p.length-1]]=v}
 function advGauge(val,lim,label,room,max=100){const f=Math.max(0,Math.min(1,val/max)),L=Math.max(0,Math.min(1,lim/max)),a=t=>Math.PI*(1-t),pt=(t,r)=>[60+r*Math.cos(a(t)),62-r*Math.sin(a(t))];const [x,y]=pt(f,46),[lx1,ly1]=pt(L,36),[lx2,ly2]=pt(L,56);const ok=val<=lim;
