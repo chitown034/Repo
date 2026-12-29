@@ -6,7 +6,7 @@
 </head>
 <body>
 <title>Retirement Horizon</title>
-<meta name="claude:search" content="Retirement planning dashboard covering savings, Social Security, pensions, annuities, taxes, insurance, military and federal benefits, with 2027 figures and market rates as of December 24, 2026. Includes odds of success from market simulations, stress tests, AGI scenarios, AI stock exposure, and an agent loop that proposes plan changes for approval.">
+<meta name="claude:search" content="Retirement planning dashboard covering savings, Social Security, pensions, annuities, taxes, insurance, military and federal benefits, with 2027 figures and market rates as of December 29, 2026. Includes odds of success from market simulations, stress tests, AGI scenarios, AI stock exposure, and an agent loop that proposes plan changes for approval.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: sticky ledger header with tab rail; assumptions column on the left, analysis canvas on the right; stacks to one column on phones. */
@@ -502,7 +502,7 @@ kbd{white-space:nowrap}
 <nav class="tabs side" id="sideNav" aria-label="Sections">
   <div class="grp" role="group" aria-label="Plan"><div class="grp-t">Plan</div>
     <a href="#overview" data-group="Plan" title="The plan at a glance: odds of success, balances, income, taxes, ledger"><span class="ico" style="background:#0A84FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Summary</span></a>
-    <a href="#today" data-group="Plan" title="Markets, 2027 limits, tax playbook, calendar and deadlines as of Dec 24, 2026"><span class="ico" style="background:#00C7BE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h16"/><path d="m4.5 14 4-4 3.5 3 7-7.5"/><path d="M15 5.5h4v4"/><circle cx="18.5" cy="18.5" r="0.5"/></svg></span><span>Rates &amp; rules today</span></a>
+    <a href="#today" data-group="Plan" title="Markets, 2027 limits, tax playbook, calendar and deadlines as of Dec 29, 2026"><span class="ico" style="background:#00C7BE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h16"/><path d="m4.5 14 4-4 3.5 3 7-7.5"/><path d="M15 5.5h4v4"/><circle cx="18.5" cy="18.5" r="0.5"/></svg></span><span>Rates &amp; rules today</span></a>
     <a href="#outlook" data-group="Plan" title="Stress tests, tax-law timeline, Social Security, ACA cliff and Fed calendar for 2027"><span class="ico" style="background:#5856D6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span>2027 outlook</span></a>
     <a href="#ai" data-group="Plan" title="AGI scenarios on your plan, AI exposure, and an agent loop that proposes changes for your approval"><span class="ico" style="background:#0F766E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8.5A8 8 0 0 0 5.2 7"/><path d="M5 3.5V7.2h3.7"/><path d="M5 15.5A8 8 0 0 0 18.8 17"/><path d="M19 20.5v-3.7h-3.7"/><circle cx="12" cy="12" r="1.8"/></svg></span><span>AI &amp; AGI</span></a>
     <a href="#cockpit" data-group="Plan" title="Five lenses, balance sheet, Sankey, risk radar, goals, liquidity"><span class="ico" style="background:#5E5CE6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1.3"/></svg></span><span>Family office cockpit</span></a>
@@ -526,7 +526,7 @@ kbd{white-space:nowrap}
   <div class="grp" role="group" aria-label="Protect"><div class="grp-t">Protect</div>
     <a href="#insurance" data-group="Protect" title="Life (term, whole, IUL, GUL), mortgage, LTC, disability"><span class="ico" style="background:#FF3B30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 0 1 17 0Z"/><path d="M12 12v6a2 2 0 0 0 4 0M12 3.5V2.5"/></svg></span><span>Insurance</span></a>
     <a href="#healthcare" data-group="Protect" title="Medigap vs. Advantage, IRMAA, ACA before 65"><span class="ico" style="background:#FF2D55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10Z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg></span><span>Medicare &amp; healthcare</span></a>
-    <a href="#benefits" data-group="Protect" title="SSDI, VA ratings, CRDP/CRSC, SSI, 22 benefits"><span class="ico" style="background:#30B0C7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13.5h3l4 2.5h5a1.5 1.5 0 0 0 0-3H12"/><path d="M6.5 19.5l2-1h6l5.5-4.5a1.5 1.5 0 0 0-2-2.2L15 14"/><path d="M14 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><span>Disability &amp; VA</span></a>
+    <a href="#benefits" data-group="Protect" title="SSDI, VA ratings, the new veterans law, CRDP/CRSC, SSI, 22 benefits"><span class="ico" style="background:#30B0C7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13.5h3l4 2.5h5a1.5 1.5 0 0 0 0-3H12"/><path d="M6.5 19.5l2-1h6l5.5-4.5a1.5 1.5 0 0 0-2-2.2L15 14"/><path d="M14 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><span>Disability &amp; VA</span></a>
   </div>
   <div class="grp" role="group" aria-label="Taxes & tools"><div class="grp-t">Taxes & tools</div>
     <a href="#taxes" data-group="Taxes & tools" title="Bracket fill, Roth conversions, tax torpedo, 22 strategies"><span class="ico" style="background:#FF9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h8l4 4v11h-12Z"/><path d="m9.5 16 5-6"/><circle cx="10" cy="10.5" r=".9"/><circle cx="14" cy="15.5" r=".9"/></svg></span><span>Taxes &amp; strategy</span></a>
@@ -691,6 +691,9 @@ kbd{white-space:nowrap}
       </div>
       <div class="card"><div class="card-head"><h3>Your 2027 tax playbook</h3><p>From your plan's projected 2027 year, in 2027 dollars, using the published 2027 tables. Each line shows where you sit against a threshold and what to do about it.</p></div>
         <div class="kpis" id="tdPlayK"></div><div class="tbl-wrap"><table id="tdPlay"></table></div></div>
+      <div class="card" id="pcCard"><div class="card-head"><h3 id="pcH">Set your first 2027 paycheck</h3><p id="pcSub"></p></div>
+        <div class="inline-fields" id="pcIn"><div class="field"><label for="pcFreq">Paid</label><select id="pcFreq" data-k="pcFreq"><option value="52">Weekly</option><option value="26">Every two weeks</option><option value="24">Twice a month</option><option value="12">Monthly</option></select></div></div>
+        <div class="kpis" id="pcK" style="margin-top:12px"></div><div class="tbl-wrap" style="margin-top:12px"><table id="pcT"></table></div><div class="insights" id="pcOut" style="margin-top:12px"></div></div>
       <div class="card"><div class="card-head"><h3>Every 2026 → 2027 change</h3><p>Final figures from IRS Rev. Proc. 2026-35 and Notice 2026-66, SSA's October 14 announcement, CMS's November 17 release, FHFA (November 24), HUD (December 2) and VA. Estimates and pending items are marked.</p></div>
         <div class="chips" id="tdCats" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"></div>
         <div class="tbl-wrap" style="max-height:520px"><table id="tdTable"></table></div></div>
@@ -722,13 +725,14 @@ kbd{white-space:nowrap}
         <li><a href="https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm" target="_blank" rel="noopener">BLS: consumer prices up 3.7% over the year ended November 2026</a> · <a href="https://www.usinflationcalculator.com/inflation/us-cpi-nov-2026-prices-fall-as-inflation-holds-at-3-7/100073434/" target="_blank" rel="noopener">CPI category detail</a> · <a href="https://www.ajot.com/news/transportation-consumer-price-index-november-2026" target="_blank" rel="noopener">Transportation CPI</a> (Dec 10–11, 2026)</li>
         <li><a href="https://www.bankrate.com/banking/cds/current-cd-interest-rates/" target="_blank" rel="noopener">Bankrate CD rates and survey averages</a> (Dec 18, 2026) · <a href="https://www.nerdwallet.com/banking/best/cd-rates" target="_blank" rel="noopener">NerdWallet rates</a> · <a href="https://fedratecalc.com/3-month-treasury-bill-rate/" target="_blank" rel="noopener">3-month T-bill</a> (Dec 3, 2026) · <a href="https://hansgoldstein.com/myga-rate-index/" target="_blank" rel="noopener">MYGA rate index</a> (Dec 1–8, 2026)</li>
         <li><a href="https://www.lpl.com/research/blog/weekly-market-performance-december-11-2026.html" target="_blank" rel="noopener">LPL weekly market performance</a> (Dec 11, 2026) · <a href="https://www.chase.com/personal/investments/learning-and-insights/article/2026-market-recap-stocks-bonds-gold-oil" target="_blank" rel="noopener">J.P. Morgan 2026 market recap</a> · <a href="https://www.omnicalculator.com/insights/finance/what-happened-to-1000-in-bitcoin-and-gold-in-2026" target="_blank" rel="noopener">Gold and bitcoin in 2026</a> · <a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12182026-nid18122026/" target="_blank" rel="noopener">Index closes Dec 18</a></li>
+        <li><a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html" target="_blank" rel="noopener">AP index closes</a> · <a href="https://www.cnbc.com/2026/12/28/treasury-yields-holiday-week.html" target="_blank" rel="noopener">Treasury yields</a> (Dec 28, 2026) · <a href="https://realtywire.com/case-shiller-october-2026-home-prices/" target="_blank" rel="noopener">Case-Shiller, October</a> (Dec 29) · <a href="https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html" target="_blank" rel="noopener">Consumer confidence</a> (Dec 22)</li>
         <li><a href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026" target="_blank" rel="noopener">BEA: PCE inflation, November</a> · <a href="https://stockanalysis.com/news/us-gdp-third-estimate-q3-2026/" target="_blank" rel="noopener">Third-quarter GDP, third estimate</a> (Dec 23, 2026) · <a href="https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html" target="_blank" rel="noopener">Treasury yields and Fed odds</a> · <a href="https://www.greenwichtime.com/business/article/how-major-us-stock-indexes-fared-thursday-22596909.php" target="_blank" rel="noopener">Index closes</a> (Dec 24, 2026)</li>
         <li><a href="https://virginiabusiness.com/feds-williams-signals-more-policy-tightening-likely-in-2027/" target="_blank" rel="noopener">Reuters: Williams says further tightening likely in 2027</a> (Dec 15) · <a href="https://stockanalysis.com/news/fed-williams-ai-demand-higher-rates/" target="_blank" rel="noopener">Williams on AI demand and "somewhat higher" rates</a> (Dec 18, 2026)</li>
       </ul><p class="small muted" style="margin-top:8px">Market figures move daily; check the source before acting. Still pending: the military pay raise (the NDAA failed in the House December 16 and the Senate December 20; the President's 7/6/5 plan is set for January 1) and the 2027 GS pay order. Payment dates assume federal holidays as published.</p></div>
     </section>
 
     <section class="view" id="v-outlook" aria-labelledby="h-ol">
-      <div class="view-head"><div><span class="eyebrow">Plan</span><h2 id="h-ol">2027 outlook</h2><span class="pill good" style="margin-top:6px;display:inline-block">As of December 24, 2026</span></div><p>How today's economy could change your plan, which tax-law provisions start and end when, Social Security in 2027 claim age by claim age, the health-insurance subsidy cliff before Medicare, and the Fed's 2027 meeting calendar.</p></div>
+      <div class="view-head"><div><span class="eyebrow">Plan</span><h2 id="h-ol">2027 outlook</h2><span class="pill good" style="margin-top:6px;display:inline-block">As of December 29, 2026</span></div><p>How today's economy could change your plan, which tax-law provisions start and end when, Social Security in 2027 claim age by claim age, the health-insurance subsidy cliff before Medicare, and the Fed's 2027 meeting calendar.</p></div>
       <div class="kpis" id="olK"></div>
       <div class="card"><div class="card-head"><h3>Stress test: today's economy against your plan</h3><p>Each scenario re-runs your full projection and 400 market simulations. Success means the money lasts to age you plan to.</p></div>
         <div class="tbl-wrap"><table id="olStress"></table></div></div>
@@ -736,6 +740,9 @@ kbd{white-space:nowrap}
         <div class="card"><div class="card-head"><h3>Odds the money lasts, by scenario</h3></div><div class="chart"><canvas id="chOlStress" aria-label="Plan success by stress scenario"></canvas></div></div>
         <div class="card"><div class="card-head"><h3>What the stress test says</h3></div><div class="insights" id="olStressOut"></div></div>
       </div>
+      <div class="card"><div class="card-head"><h3>Wall Street's 2027 stock targets, run through your plan</h3><p>Where strategists expect the S&amp;P 500 to end 2027, against 7,419 on December 28. Each row applies that one-year move to your stock share, then shows the odds your money lasts and what is left in today's dollars.</p></div>
+        <div class="tbl-wrap"><table id="olTgt"></table></div><div class="insights" id="olTgtOut" style="margin-top:12px"></div>
+        <p class="small muted" style="margin-top:8px">Sources: <a href="https://www.cnbc.com/2026/12/15/sp-500-2027-wall-street-strategist-survey-ai-outlook.html" target="_blank" rel="noopener">CNBC strategist survey</a> (Dec 15, 2026) · <a href="https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs" target="_blank" rel="noopener">targets by firm</a>. The rest of the portfolio is assumed to earn 4%.</p></div>
       <div class="card"><div class="card-head"><h3>Tax-law timeline, 2025 to 2030</h3><p>What the 2025 reconciliation act (signed July 4, 2025) changed, when each piece starts and ends, and whether it is likely to apply to your household.</p></div>
         <div class="tbl-wrap"><table id="olLaw" class="law"></table></div><div class="insights" id="olLawOut" style="margin-top:12px"></div></div>
       <div class="card"><div class="card-head"><h3>Social Security in 2027, claim age by claim age</h3><p>Your benefit at each claiming age in 2027 dollars (after the 3.6% COLA), with lifetime totals to your plan age and the age at which waiting beats claiming at 62.</p></div>
@@ -759,7 +766,7 @@ kbd{white-space:nowrap}
 
     <!-- ADVISOR -->
     <section class="view" id="v-ai" aria-labelledby="h-ai">
-      <div class="view-head"><div><span class="eyebrow">Plan</span><h2 id="h-ai">AI &amp; AGI</h2><span class="pill good" style="margin-top:6px;display:inline-block">As of December 24, 2026</span></div><p>What artificial general intelligence could do to your income, investments and prices, and a working agent loop that searches for improvements to your plan and stops for your approval.</p></div>
+      <div class="view-head"><div><span class="eyebrow">Plan</span><h2 id="h-ai">AI &amp; AGI</h2><span class="pill good" style="margin-top:6px;display:inline-block">As of December 29, 2026</span></div><p>What artificial general intelligence could do to your income, investments and prices, and a working agent loop that searches for improvements to your plan and stops for your approval.</p></div>
       <div class="kpis" id="aiK"></div>
       <div class="card" id="aiLoopCard"><div class="card-head"><h3>Your plan's agent loop</h3><p>Choose what the plan has to survive, a goal and your limits, then run it. Each pass tries every change you allow, picks the one that helps most, and keeps it only if a separate check on 1,000 fresh simulations agrees. It runs in this page by fixed rules, with no AI model, and cannot change your plan until you approve.</p></div>
         <div class="ai-loop"><div id="aiRing"></div><div>
@@ -791,7 +798,7 @@ kbd{white-space:nowrap}
       <div class="grid g2">
         <div class="card"><div class="card-head"><h3>How much of your money rides on AI</h3><p>Seven AI-linked companies are about a third of the S&amp;P 500. Change the drop to see your loss.</p></div>
           <div class="inline-fields"><div class="field"><label for="aiDrop">Those companies fall %</label><input type="number" id="aiDrop" data-k="aiDrop" min="0" max="95" step="5"></div></div>
-          <div class="kpis" id="aiExpK" style="margin-top:12px"></div><div class="tbl-wrap" style="margin-top:12px"><table id="aiExp"></table></div></div>
+          <div class="kpis" id="aiExpK" style="margin-top:12px"></div><div class="tbl-wrap" style="margin-top:12px"><table id="aiExp"></table></div><div class="insights" id="aiExpOut" style="margin-top:12px"></div></div>
         <div class="card"><div class="card-head"><h3>AI and your paycheck</h3><p>What the evidence says so far, and what it means at your age.</p></div><div class="insights" id="aiJob"></div></div>
       </div>
       <div class="card"><div class="card-head"><h3>Loop engineering: building an agent you can trust with money</h3><p>Loop engineering means designing the cycle an AI agent repeats (gather, act, check, repeat) and, above all, when it must stop. These are the parts, using a retirement plan as the example.</p></div><div class="tbl-wrap"><table id="aiParts"></table></div></div>
@@ -805,6 +812,7 @@ kbd{white-space:nowrap}
         <li><a href="https://crr.bc.edu/ai-may-force-these-workers-to-retire-earlier-than-planned/" target="_blank" rel="noopener">Center for Retirement Research: AI and older workers</a> (2026) · <a href="https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/" target="_blank" rel="noopener">Challenger job cuts, November</a> (Dec 3, 2026)</li>
         <li><a href="https://historyofmarket.com/articles/magnificent-7-sp500-weight" target="_blank" rel="noopener">Magnificent Seven weight in the S&amp;P 500</a> (Dec 19, 2026) · <a href="https://valueaddvc.com/ai-spending" target="_blank" rel="noopener">2026 AI capital spending by company</a></li>
         <li><a href="https://aitoolsreview.co.uk/insights/agi-timeline-predictions-2026" target="_blank" rel="noopener">AGI forecasts compared</a> (Nov 2026) · <a href="https://felloai.com/when-will-agi-happen/" target="_blank" rel="noopener">AGI predictions tracked</a> (secondary summaries; check originals)</li>
+        <li><a href="https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html" target="_blank" rel="noopener">AI chip export limits become law</a> · <a href="https://247wallst.com/investing/2026/12/28/cathie-woods-flagship-ark-fund-sold-about-half-its-nvidia-stake-in-two-weeks-the-stock-is-down-25-this-year-as-chip-export-fears-mount/" target="_blank" rel="noopener">Nvidia in 2026</a> (Dec 28, 2026)</li>
       </ul></div>
     </section>
 
@@ -1690,7 +1698,7 @@ kbd{white-space:nowrap}
       </div>
 
       <div class="card">
-        <div class="card-head"><h3>VA disability: combined rating &amp; compensation</h3><p>VA combines ratings with "whole person" math, not addition. 2026 rates (2.8% COLA), tax-free.</p></div>
+        <div class="card-head"><h3>VA disability: combined rating &amp; compensation</h3><p>VA combines ratings with "whole person" math, not addition. 2027 rates (3.6% COLA, paid from December 2026), tax-free.</p></div>
         <div class="grid g-side">
           <div style="display:flex; flex-direction:column; gap:10px; min-width:0">
             <div class="tbl-wrap"><table id="vaRatings"></table></div>
@@ -1704,7 +1712,7 @@ kbd{white-space:nowrap}
               <div class="field"><label for="vaSmck">SMC-K awards</label><input type="number" id="vaSmck" data-k="vaSmck" min="0" max="3"></div>
               <div class="field"><label for="vaRetPay">Military retired pay $/mo</label><input type="number" id="vaRetPay" data-k="vaRetPay" step="50"></div>
               <div class="field"><label for="vaYos">Years of service</label><input type="number" id="vaYos" data-k="vaYos"></div>
-              <label class="check" style="width:auto"><input type="checkbox" id="vaCombat" data-k="vaCombat"> Combat-related (CRSC)</label>
+              <label class="check" style="width:auto"><input type="checkbox" id="vaCombat" data-k="vaCombat"> Combat-related</label>
               <label class="check" style="width:auto"><input type="checkbox" id="vaTdiu" data-k="vaTdiu"> Individual unemployability (TDIU)</label>
             </div>
           </div>
@@ -1715,9 +1723,25 @@ kbd{white-space:nowrap}
         </div>
         <div class="grid g2" style="margin-top:14px">
           <div><h4 style="margin-bottom:6px">Lifetime value to age <span class="lbl-le"></span></h4><div class="chart sm"><canvas id="chVA"></canvas></div></div>
-          <div><h4 style="margin-bottom:6px">2026 monthly rates</h4><div class="tbl-wrap" style="max-height:260px"><table id="vaTable"></table></div></div>
+          <div><h4 style="margin-bottom:6px">2027 monthly rates</h4><div class="tbl-wrap" style="max-height:260px"><table id="vaTable"></table></div></div>
         </div>
         <div class="insights" id="vaOut" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card" id="srCard">
+        <div class="card-head"><h3>New veterans law: does it raise your pay?</h3><p>The Major Richard Star Take Care of America's Veterans Act was signed December 28, 2026. If you were medically retired for a combat-related disability, this compares your monthly pay before and after. VA pay comes from the simulator above.</p></div>
+        <div class="inline-fields">
+          <div class="field"><label for="srType">How you retired</label><select id="srType" data-k="srType"><option value="med">Medical (Ch. 61)</option><option value="reg">20 or more years</option></select></div>
+          <div class="field"><label for="srBase">High-36 average basic pay $/mo</label><input type="number" id="srBase" data-k="srBase" step="100" min="0"></div>
+          <div class="field"><label for="srYos">Years of service</label><input type="number" id="srYos" data-k="srYos" step="0.5" min="0" max="40"></div>
+          <div class="field"><label for="srDod">DoD disability rating %</label><input type="number" id="srDod" data-k="srDod" step="10" min="0" max="100"></div>
+          <label class="check" style="width:auto"><input type="checkbox" id="srCombat" data-k="srCombat"> Combat-related disability</label>
+        </div>
+        <div class="kpis" id="srK" style="margin-top:12px"></div>
+        <div class="grid g2" style="margin-top:14px"><div class="chart sm"><canvas id="chStar" aria-label="Monthly pay before and after the new law"></canvas></div><div class="insights" id="srOut"></div></div>
+        <h4 style="margin:18px 0 8px">What else is in the law</h4>
+        <div class="tbl-wrap"><table id="srLaw"></table></div>
+        <p class="small muted" style="margin-top:8px">Sources: <a href="https://www.military.com/trump-signs-sweeping-veterans-benefits-bill-into-law-what-happens-next" target="_blank" rel="noopener">Military.com on the signing</a> · <a href="https://nvlsp.org/wp-content/uploads/2026/12/12-23-2026-NVLSP-HR9237_Section101_CRSC_FAQ.pdf" target="_blank" rel="noopener">NVLSP guide to Section 101</a> · <a href="https://militaryretirementcalc.com/blog/major-richard-star-act-calculator" target="_blank" rel="noopener">worked pay examples</a> · <a href="https://www.congress.gov/bill/119th-congress/house-bill/9237/text" target="_blank" rel="noopener">bill text</a>. Read through search summaries, not the enrolled law.</p>
       </div>
 
       <div class="grid g2">
@@ -1825,7 +1849,7 @@ kbd{white-space:nowrap}
       <div id="meBody"></div>
     </section>
 
-    <p class="disclaimer">Educational planning model, not tax, legal or investment advice. Tax law reflects the 2025 reconciliation act (TCJA rates made permanent, the $6,000 senior deduction for 2025–2028, new Trump Accounts) and 2027 IRS/SSA/CMS/VA figures as announced through December 24, 2026 (2026 figures where 2027 is not yet final, such as military basic pay and GS pay); limits change every fall, so confirm current numbers at irs.gov and ssa.gov. State taxes are simplified. Annuity, pension and insurance prices are actuarial approximations; real quotes differ.</p>
+    <p class="disclaimer">Educational planning model, not tax, legal or investment advice. Tax law reflects the 2025 reconciliation act (TCJA rates made permanent, the $6,000 senior deduction for 2025–2028, new Trump Accounts) and 2027 IRS/SSA/CMS/VA figures as announced through December 29, 2026 (2026 figures where 2027 is not yet final, such as military basic pay and GS pay); limits change every fall, so confirm current numbers at irs.gov and ssa.gov. State taxes are simplified. Annuity, pension and insurance prices are actuarial approximations; real quotes differ.</p>
   </main>
 </div>
 <nav class="tabbar" aria-label="Quick navigation">
@@ -1927,6 +1951,7 @@ const DEFAULTS = {
   mpPay:'', mpCover:'bal',
   piHou:33, piGro:9, piDin:6, piGas:3, piUtl:5, piMed:12, piTrv:2, piCar:3, piOth:27,
   aiTgt:'rough', aiGoal:90, aiMax:6, aiLSpend:true, aiLClaim:true, aiLSave:true, aiLWork:false,
+  srType:'med', srBase:5000, srYos:12, srDod:50, srCombat:true, pcFreq:26,
   aiCrash:35, aiJobYrs:3, aiPayCut:30, aiExtraLe:6, aiDrop:50
 };
 
@@ -2092,7 +2117,7 @@ const BENEFITS = [
  {n:'VA disability compensation', tag:'Veterans', amt:'$187–$4,080/mo veteran alone (from Dec 1, 2026), tax-free', elig:'Service-connected condition', note:'Use the simulator above. Rates rise with COLA each December.'},
  {n:'VA pension (Veterans Pension)', tag:'Veterans', amt:'Fills income up to the Maximum Annual Pension Rate', elig:'Wartime service, 65+ or disabled, limited income and net worth (~$159K limit)', note:'Aid & Attendance and Housebound add-ons help pay for care. 3-year look-back on asset transfers.'},
  {n:'Dependency & Indemnity Compensation (DIC)', tag:'Veterans', amt:'About $1,760/mo base for a surviving spouse (from Dec 1, 2026), tax-free', elig:'Survivors of service members who died in service or from service-connected conditions, or veterans rated 100% for 10 years', note:'Add-ons for children and Aid & Attendance. The SBP-DIC offset was fully eliminated in 2023.'},
- {n:'CRDP & CRSC', tag:'Veterans', amt:'Restores military retired pay otherwise offset by VA comp', elig:'CRDP: 20+ year retirees rated 50%+. CRSC: combat-related ratings, any percentage', note:'You receive whichever is larger, not both. CRSC is tax-free.'},
+ {n:'CRDP & CRSC', tag:'Veterans', amt:'Restores military retired pay otherwise offset by VA comp', elig:'CRDP: 20+ year retirees rated 50%+, and from January 2027 combat-disabled medical retirees with under 20 years. CRSC: combat-related ratings, any percentage', note:'You choose one, not both. CRSC is tax-free.'},
  {n:'TRICARE & TRICARE For Life', tag:'Health', amt:'Low-cost coverage; TFL wraps Medicare', elig:'Military retirees and families', note:'Must enroll in Medicare Part B at 65 to keep TFL.'},
  {n:'VA health care & CHAMPVA', tag:'Health', amt:'Low or no cost', elig:'Veterans by priority group; CHAMPVA for families of 100% P&T veterans', note:'Priority Group 1 (50%+) has no copays.'},
  {n:'Veteran property-tax exemptions', tag:'Veterans', amt:'Partial to full exemption', elig:'Varies by state and rating (e.g., Illinois: full exemption at 70%+)', note:'Check your county assessor; many states also waive vehicle fees.'},
@@ -3690,7 +3715,7 @@ function renderAdvisor(){
     [age, 'Now', `Max the match, HSA and IRAs; check beneficiaries; build 1–2 years of cash before retiring.${age >= 50 ? ' Catch-up contributions are open.' : ''}`],
     [55, 'Rule of 55', 'Leaving your employer at 55+ unlocks penalty-free withdrawals from that plan. HSA catch-up +$1,000.'],
     [59.5, '59½', 'Penalty-free IRA and 401(k) withdrawals; in-service rollovers often allowed.'],
-    [60, 'Super catch-up (60–63)', '401(k) catch-up rises to $11,250 a year through age 63.'],
+    [60, 'Super catch-up (60–63)', '401(k) catch-up rises to $11,750 a year in 2027 ($11,250 in 2026) through age 63.'],
     [62, 'First Social Security / reverse mortgage eligibility', 'Earliest claiming age (30% reduction). HECM eligibility opens; a standby line opened now grows the longest.'],
     [63, 'IRMAA look-back year', 'Income at 63 sets Medicare premiums at 65. Plan Roth conversions with this in mind.'],
     [S.retireAge, 'Retirement', 'Switch to the withdrawal order; start the Roth conversion window; choose pension option and annuity purchases.'],
@@ -4673,6 +4698,7 @@ function renderMilitary(){
   $('#mvOut').innerHTML = insight('acc','HOW', `Each extra year adds ${S.mvSys === 'brs' ? '2.0%' : '2.5%'} of high-3 to your pension (capped at ${S.mvSys === 'brs' ? '60%' : '75%'}), but while serving you aren't collecting the ${fmt(now.retMo)}/mo you've already earned. In effect you work for military pay <i>minus</i> that pension and <i>minus</i> the civilian pay you could earn.`) +
     insight(bestN === 0 ? 'warn' : 'good', 'BEST', bestN === 0 ? 'With these inputs, retiring at 20 maximizes lifetime value.' : `With these inputs, lifetime value peaks at <b>${+S.mvYos + bestN} years</b> of service.`) +
     insight('', 'VA', `VA compensation is tax-free and counts the same either way unless your rating changes. At 50%+ with 20 years you receive both retired pay and VA pay (CRDP); below 50% VA pay replaces part of retired pay unless the disability is combat-related (CRSC). Get every condition documented before separating, and file a BDD claim 90–180 days before your last day.`) +
+    insight('acc', 'NEW LAW', `Signed December 28: if a combat-related disability ends your career before 20 years, you now keep full medical retired pay plus VA pay from January 2027. That lowers the cost of a medical retirement but does not change a regular 20-year retirement. <a href="#benefits">Estimate it ›</a>`) +
     insight('', 'TAXES', `BAH and BAS are tax-free. ${STATES[S.state] && STATES[S.state].retExempt ? `${STATES[S.state].name} does not tax military retired pay.` : 'Many states exempt military retired pay; check yours on the Tools tab state comparison.'} Retired pay is federally taxable except the portion replaced by VA compensation.`) +
     insight('', 'NOT IN THE MATH', 'Not counted: deployment and family time, promotion odds, GI Bill transfer (needs a 4-year commitment), TSP growth, Social Security differences, civilian job security, and the value of the TRICARE retiree benefit for your family beyond the premium difference.') +
     insight('', 'SBP', `SBP costs 6.5% of retired pay (${fmt(stay.retMo/0.935*.065)}/mo at ${stay.yos} years) and pays your spouse 55% for life, inflation-adjusted. Compare with term life on the Insurance tab.`);
@@ -4699,7 +4725,7 @@ const PAGE_HELP = {
   investing: { q:'How much risk am I taking and what withdrawal rate is safe?', steps:['Read the Monte Carlo fan: the median and the 10th to 90th percentile range.','See sequence-of-returns risk: same average, different order.','Check the safe withdrawal rate for your allocation and horizon.','Compare glide paths and withdrawal strategies.'], tip:'The first 5 to 10 years of retirement carry most of the sequence risk. A cash or bond buffer protects them.', rel:['advisor','portfolio','overview'] },
   insurance: { q:'How much life, disability and long-term care coverage do I need?', steps:['Size life insurance with DIME (Debt, Income, Mortgage, Education).','Compare term + invest vs. whole life, IUL and GUL, including stress and market tests.','Check mortgage protection, final expense, disability income gap, long-term care and umbrella.','Read the Q&A for common questions.'], tip:'Buy term for income replacement; consider permanent coverage only for permanent needs such as estate liquidity.', rel:['wealth','benefits','healthcare'] },
   healthcare: { q:'What will health care cost before and after 65?', steps:['Compare Medigap G or N, Medicare Advantage, TRICARE For Life and retiree plans by health level.','See costs to the end of the plan with medical inflation.','Check IRMAA tiers against your projected income.','Before 65, estimate ACA premiums after subsidy and watch the 400% poverty-level cliff.'], tip:'Medigap is guaranteed issue only in your first six months on Part B. After that, most states allow underwriting.', rel:['taxes','insurance','overview'] },
-  benefits: { q:'What would I get if I became disabled, and what VA benefits do I qualify for?', steps:['Estimate SSDI with family benefits and the timeline to first check and Medicare.','Simulate a disability: income and nest egg vs. staying healthy.','Combine VA ratings with the bilateral factor and see 2026 pay.','Check CRDP and CRSC, SSI and 22 other benefits.'], tip:'VA compensation is tax-free and does not count for IRMAA, ACA or Social Security taxation.', rel:['military','insurance','social-security'] },
+  benefits: { q:'What would I get if I became disabled, and what VA benefits do I qualify for?', steps:['Estimate SSDI with family benefits and the timeline to first check and Medicare.','Simulate a disability: income and nest egg vs. staying healthy.','Combine VA ratings with the bilateral factor and see 2027 pay.','Use the new veterans law estimator to see whether the Star Act raises your pay.','Check CRDP and CRSC, SSI and 22 other benefits.'], tip:'VA compensation is tax-free and does not count for IRMAA, ACA or Social Security taxation.', rel:['military','insurance','social-security'] },
   taxes: { q:'How much will I pay in tax and how do I pay less over my lifetime?', steps:['See a full retirement-year return.','Fill low brackets with Roth conversions; test the conversion.','Watch the Social Security tax torpedo and IRMAA thresholds.','Work through 22 strategies.'], tip:'The years between retirement and RMDs are often the cheapest time to convert to Roth.', rel:['accounts','healthcare','advisor'] },
   tools: { q:'What else should I check each year?', steps:['Compare state taxes if you might move.','Choose the best way to give: cash, donor-advised fund, appreciated stock, QCD.','Model equity compensation and build a Treasury, TIPS or CD ladder.','Save scenarios side by side, back up the plan, and use the 32-item annual checklist.'], tip:'Copy your plan backup into a note before switching browsers or devices.', rel:['taxes','wealth','planner'] },
   leak: { q:'What are small daily habits costing my retirement?', steps:['Enter what you spend on fast food, alcohol, stimulants and treats.','See the 10, 20 and 30-year cost if invested instead.','Compare redirecting the money to the S&P 500 vs. an IUL on 1996–2025 returns.'], tip:'Automate the redirect: move the same amount to savings the day you get paid.', rel:['planner','insurance','investing'] },
@@ -4735,6 +4761,8 @@ const GLOSSARY = [
  ['COLA','Cost-of-living adjustment applied to Social Security, many pensions and VA pay. Social Security\'s COLA is 3.6% for 2027 (2.8% in 2026).','social-security'],
  ['Combined rating (VA)','VA "whole person" math: each rating applies to the remaining healthy percentage, then the total rounds to the nearest 10%. 50% + 50% = 75%, rounded to 80%.','benefits'],
  ['Continuation pay','A one-time BRS bonus at roughly 8 to 12 years of service in exchange for additional service.','military'],
+ ['Star Act','Law signed December 28, 2026 that lets combat-disabled veterans medically retired with under 20 years receive full retired pay and VA pay together, for months from January 2027.','benefits'],
+ ['Chapter 61 retirement','Medical retirement from the military. Pay is based on the larger of your DoD disability rating or 2.5% per year of service, up to 75% of high-36 average basic pay.','benefits'],
  ['CRDP','Concurrent Retirement and Disability Pay: military retirees with 20+ years and a VA rating of 50% or more receive full retired pay and VA compensation.','benefits'],
  ['CRSC','Combat-Related Special Compensation: restores retired pay offset by VA compensation for combat-related disabilities, at any rating.','benefits'],
  ['CRT','Charitable remainder trust: pays you income for life or a term and leaves the remainder to charity. Funding it before a sale can spread out capital gains.','business'],
@@ -5181,26 +5209,30 @@ function shellInit(){
   if (!UI.welcomed && !S._touched && !/[?&]nowelcome/.test(location.search)) setTimeout(openWelcome, 400);
 }
 
-/* ---------- RATES & RULES TODAY (data as of Nov 29, 2026) ---------- */
-const ASOF = '2026-12-24';
+/* ---------- RATES & RULES TODAY (data as of Dec 29, 2026) ---------- */
+const ASOF = '2026-12-29';
 const MKT = [
   { k:'m30', l:'30-year mortgage', v:7.21, f:'%', s:'Freddie Mac, Dec 24, 2026; 7.15% a week earlier', prev:6.18, prevL:'a year ago' },
   { k:'m15', l:'15-year mortgage', v:6.59, f:'%', s:'Freddie Mac, Dec 24, 2026', prev:6.55, prevL:'prior week' },
   { k:'ff', l:'Fed funds target', text:'4.00–4.25%', s:'Raised 0.25 pt Dec 9 (12–0); officials see 4.6% by end-2027' },
-  { k:'t10', l:'10-year Treasury', v:5.03, f:'%', s:'Dec 24, 2026; back above 5% since Dec 21 (4.98% on Dec 18)' },
+  { k:'t10', l:'10-year Treasury', v:5.03, f:'%', s:'Dec 28, 2026; between 5.04% and 5.09% in early trading Dec 29' },
   { k:'tips', l:'10-year TIPS real yield', v:2.84, f:'%', s:'Dec 18, 2026; 2026 high 2.95% on Oct 5' },
   { k:'ib', l:'I bond rate', v:5.51, f:'%', s:'1.40% fixed (highest since 2006), Nov 2026–Apr 2027' },
   { k:'cpi', l:'Inflation (CPI)', v:3.7, f:'%', s:'12 months to November; core 2.9%; December data Jan 13' },
   { k:'pce', l:'PCE inflation (the Fed\'s gauge)', v:3.8, f:'%', s:'12 months to November, released Dec 23; core 3.4%; Fed goal 2%' },
   { k:'gdp', l:'Economic growth (GDP)', v:4.3, f:'%', s:'Third quarter, annual rate; final estimate Dec 23, fastest since 2023' },
   { k:'jobs', l:'Unemployment rate', v:4.0, f:'%', s:'November; payrolls −6,000; December report in early January' },
-  { k:'spx', l:'S&P 500', text:'7,431', s:'Dec 24 close (+1.8% for the week); within 5% of its record' }
+  { k:'spx', l:'S&P 500', text:'7,419', s:'Dec 28 close (−0.2%); up 8.4% in 2026 before dividends' },
+  { k:'home', l:'Home prices (Case-Shiller)', v:1.9, f:'%', s:'12 months to October, released Dec 29; behind inflation for 17 straight months' },
+  { k:'conf', l:'Consumer confidence', text:'92.2', s:'December, down from 102.4; Conference Board, Dec 22' }
 ];
 const MKT_HIST = { // weekly Freddie Mac 30-year average
   labels:['Dec 4 ’25','Aug 27','Oct 22','Oct 29','Nov 12','Nov 19','Nov 25','Dec 3','Dec 10','Dec 17','Dec 24 ’26'], m30:[6.19, 6.66, 7.32, 7.24, 7.11, 7.28, 7.21, 7.21, 7.23, 7.15, 7.21] };
 
-/* What changed since the Dec 6 update */
+/* What changed this month */
 const NEWS = [
+  ['Final', 'New veterans law signed December 28', 'The Major Richard Star Take Care of America\'s Veterans Act lets combat-disabled medical retirees keep full retired pay and VA pay from January 2027. It also adds $10,000 a year for veterans needing the highest care, raises survivor pay, and opens VA home loans to more Guard and Reserve members. The Benefits page has an estimator.', 'benefits'],
+  ['Next', 'AI chip export limits start January 1', 'The Export Controls Modernization Act became law without the President\'s signature and bars sales of Nvidia\'s advanced Blackwell chips to China. Nvidia was down about 25% in 2026 as of December 28. Check how much of your money rides on AI.', 'ai'],
   ['Market', 'The Fed\'s inflation gauge rose to 3.8%', 'PCE prices were up 3.8% in the 12 months to November (3.7% expected) and core PCE 3.4%, reported December 23. The economy grew at a 4.3% annual rate in the third quarter. Futures put the odds of another increase on January 27 at about 85%.', 'outlook'],
   ['Market', 'New York Fed: rates need to go "somewhat higher"', 'President John Williams said December 15 that higher borrowing costs will likely be needed next year, and on December 18 tied that to AI spending pushing up demand and prices.', 'ai'],
   ['Next', 'AI was named in 28% of November\'s announced job cuts', 'Challenger counted 20,992 AI-attributed cuts in November and 142,393 this year, up 160% from the same months of 2025. The new AI page tests what losing work early would do to your plan.', 'ai'],
@@ -5211,7 +5243,8 @@ const NEWS = [
   ['Final', 'FHA 2027 loan limits: $556,010 to $1,283,100', 'HUD raised the one-unit floor from $541,287 (65% of the $855,400 conforming limit) and the high-cost ceiling from $1,249,125, for case numbers from January 1, 2027.', 'rentals'],
   ['Final', 'Roth IRA income limits for 2027', 'Direct Roth contributions phase out between $158,000 and $173,000 (single) and $250,000 and $260,000 (joint), up from $153,000–$168,000 and $242,000–$252,000. The playbook below checks your projected income.', 'accounts'],
   ['Final', '2027 out-of-pocket caps', 'HSA-eligible plans may charge at most $8,700 self / $17,400 family in-network; all ACA plans at most $12,000 / $24,000 (up 13%). Budget the cap, not the deductible, for a bad health year.', 'healthcare'],
-  ['Market', 'Stocks near a record; 10-year Treasury back above 5%', 'The S&P 500 closed at 7,431 on December 24, its highest in six weeks, after the U.S. and China extended their trade truce by six months. The 10-year yield is about 5.03%, and Freddie Mac\'s 30-year mortgage average rose to 7.21% (15-year 6.59%).', 'investing']
+  ['Market', 'Stocks drift lower into year end', 'The S&P 500 closed at 7,419 on December 28, up 8.4% for 2026. Chip stocks fell after new AI export limits became law. The 10-year Treasury is just above 5%, and Freddie Mac\'s 30-year mortgage average is 7.21%.', 'investing'],
+  ['Market', 'Home prices are losing to inflation', 'The Case-Shiller national index rose 1.9% in the 12 months to October (2.1% in September), the 17th month in a row behind inflation. The FHFA index fell 0.6% in October alone. If your plan counts on home equity, test slower growth.', 'rentals']
 ];
 
 /* 2026 -> 2027 changes. st: F final, E estimate, P pending */
@@ -5290,6 +5323,10 @@ const CHG = [
  ['Estate & gifts','529 five-year superfund (per donor)','$95,000','$100,000','F','accounts'],
  ['Veterans & military','VA disability compensation','2026 rates','+3.6% from Dec 1, 2026','F','benefits'],
  ['Veterans & military','Military retired pay and SBP COLA','2.8%','3.6%','F','military'],
+ ['Veterans & military','Combat-disabled medical retirees under 20 years','VA pay reduces retired pay','Full retired pay plus VA pay, months from January 2027 (law signed Dec 28)','F','benefits'],
+ ['Veterans & military','Supplement for veterans at the top aid-and-attendance levels','None','$833.33/mo ($10,000 a year) from Jan 1','F','benefits'],
+ ['Veterans & military','DIC for a surviving spouse','$1,699.36/mo','$1,760.53 posted; about $1,777 once the new law\'s extra 1% is added','E','benefits'],
+ ['Veterans & military','VA home loan, Guard and Reserve active-duty service','90 days','14 days plus completed entry training; funding fee 1 point higher','F','benefits'],
  ['Veterans & military','Basic pay raise (Jan 2027)','3.8%','President\'s plan 7% / 6% / 5% applies Jan 1 unless a law changes it (the 6% / 5% NDAA failed in the House Dec 16 and Senate Dec 20)','P','military'],
  ['Veterans & military','BAH average increase','+4.2%','+2.3% (tables out Dec 10)','F','military'],
  ['Federal employees','FERS retiree COLA','2.0%','2.6%','F','pension'],
@@ -5335,7 +5372,7 @@ function yeItems(){
 
 function renderToday(){
   const c = COL(), P = PLAN, a0 = ageOn(S.birth), mfj = S.filing === 'mfj', sa = mfj ? ageOn(S.spBirth) : 0, fil = mfj ? 'mfj' : 'single';
-  $('#tdAsOf').textContent = 'Updated December 24, 2026';
+  $('#tdAsOf').textContent = 'Updated December 29, 2026';
   kpis('tdMkt', MKT.map(m => ({ l:m.l, text: m.text || (m.v.toFixed(2).replace(/0$/, '') + m.f), s: m.s + (m.prev !== undefined ? ` · ${m.prev}% ${m.prevL}` : '') })));
   chart('chTdMort', { type:'line', data:{ labels: MKT_HIST.labels, datasets:[ Object.assign(line('30-year fixed', MKT_HIST.m30, c.tax, {borderWidth:2.5, pointRadius:3}), {}) ] }, options: (() => { const o = baseOpts({ xType:'category', legend:false, tip: v => v.toFixed(2) + '%' }); o.scales.y.ticks = { callback: v => v + '%' }; o.scales.y.min = 6; return o; })() });
 
@@ -5350,7 +5387,7 @@ function renderToday(){
   out.push(insight('acc', 'ANNUITIES', `Higher rates raise guaranteed income. At about 5.25% pricing, $100,000 buys roughly <b>${fmt(q5.annual)}/yr</b> for life (10-year certain) at ${Math.max(60, S.retireAge)}, versus ${fmt(q4.annual)} at 4% pricing. Locking part of essential spending into a SPIA or MYGA is cheaper than it has been in years.`));
   out.push(insight('', 'CASH', 'Money-market funds and short Treasuries pay close to the 4.00–4.25% fed funds range set on December 9; officials expect it to rise further in 2027. I bonds pay 5.51% now with a 1.40% fixed rate for life of the bond ($10,000 per person per year).'));
   out.push(insight('', 'DEBT', `With 30-year mortgages at 7.21%, paying down any loan above about 6.5% is a guaranteed return that beats bonds after tax. Reverse-mortgage (HECM) and securities-based lines of credit cost more when rates are high, which lowers HECM borrowing limits, even though the 2027 home-value cap rises to $1,283,100. The 2027 conforming limit of $855,400 keeps more loans out of jumbo pricing.`));
-  out.push(insight('warn', 'STOCKS', 'The S&P 500 closed at 7,431 on Dec 24, within 5% of its record. About a third of the index is seven AI-linked companies, so an index fund is a bigger AI bet than it looks (see AI &amp; AGI). Near retirement, keep 1 to 2 years of spending in cash and bonds so you are not forced to sell after a drop.'));
+  out.push(insight('warn', 'STOCKS', 'The S&P 500 closed at 7,419 on Dec 28, up 8.4% this year. About a third of the index is seven AI-linked companies, so an index fund is a bigger AI bet than it looks (see AI &amp; AGI). Near retirement, keep 1 to 2 years of spending in cash and bonds so you are not forced to sell after a drop.'));
   out.push(insight(a0 < S.retireAge ? 'warn' : '', 'JOBS', `Payrolls fell 6,000 in November and unemployment is 4.0%. ${a0 < S.retireAge ? 'If you are still working, keep 6 months of expenses liquid and run the Advisor\'s early-retirement and layoff scenarios.' : 'A softer job market usually pulls bond yields down, which raises bond prices but lowers future annuity and CD rates.'}`));
   $('#tdMktOut').innerHTML = out.join('');
 
@@ -5387,11 +5424,13 @@ function renderToday(){
   $('#tdYe').innerHTML = ye.map(([d, t, why, applies, pg]) => { const n = daysTo(d); const done = !!S.ye[t]; const dt = new Date(d + 'T12:00:00');
     return `<label class="ye ${applies ? '' : 'na'} ${done ? 'done' : ''}"><input type="checkbox" data-ye="${esc(t)}" ${done ? 'checked' : ''}><span class="ye-d"><b>${dt.toLocaleDateString('en-US', {month:'short', day:'numeric'})}</b><span class="${n < 0 ? 'muted' : n <= 14 ? 'due' : 'muted'}">${n < 0 ? 'Passed' : n === 0 ? 'Today' : n + ' days'}</span></span><span><b>${esc(t)}</b>${applies ? '' : ' <span class="pill">May not apply</span>'}<br><span class="small">${why}</span> <a class="small" href="#${pg}">Open ›</a></span></label>`; }).join('');
 
-  renderTdNew(); renderPlaybook(); renderCalendar(); renderInflation(); renderSafeYield(); renderScorecard();
+  renderTdNew(); renderPlaybook(); renderCalendar(); renderInflation(); renderSafeYield(); renderScorecard(); renderPaycheck();
   // Watch list
   $('#tdWatch').innerHTML = [
     ['Defense bill: a last chance by January 3', 'The NDAA failed in the House (205–216, December 16) and the Senate (56–42 on a procedural vote, December 20). This Congress ends January 3; after that the bill starts over. The President\'s 7% / 6% / 5% plan sets January pay either way unless a law changes it.', 'military'],
-    ['Federal GS pay order', 'The President\'s plan holds most General Schedule pay at 2026 rates (0%) with 3.8% for covered law enforcement. The executive order setting 2027 rates usually comes in the last weeks of December.', 'pension'],
+    ['DFAS and VA instructions for the new veterans law', 'January 2027 is the first month covered, and January retired pay arrives February 1. Neither agency had posted how it will find or pay people as of December 29. There is no back pay for earlier years.', 'benefits'],
+    ['Fed minutes, December 30', 'Notes from the December 8–9 meeting, out at 2 p.m. ET. Look for how many officials see more than two increases in 2027.', 'outlook'],
+    ['Federal GS pay order', 'The President\'s plan holds most General Schedule pay at 2026 rates (0%) with 3.8% for covered law enforcement. No signed order for 2027 had turned up as of December 29; new rates start with the first pay period of January either way.', 'pension'],
     ['Freddie Mac survey, December 31', 'Weekly mortgage averages post Thursdays. The 30-year rate rose to 7.21% on December 24 and has stayed between 7.1% and 7.3% since late October.', 'rentals'],
     ['December jobs report, early January', 'November payrolls fell 6,000. Another negative month would raise the odds the Fed pauses; a rebound supports more increases.', 'investing'],
     ['December CPI, January 13', 'Headline inflation is 3.7%. A reading above 3.5% argues for keeping a higher inflation assumption in your plan.', 'investing'],
@@ -5437,22 +5476,22 @@ const SAFE = [
   { n:'Bank savings, national average', y:0.39, tx:'all', acc:'Any time', safe:'FDIC to $250,000', d:'NerdWallet national average, Dec 2026' },
   { n:'1-year CD, national average', y:2.15, tx:'all', acc:'1 year; early-withdrawal penalty', safe:'FDIC', d:'Bankrate survey, Dec 18, 2026' },
   { n:'Top nationally available CD', y:5.00, tx:'all', acc:'Fixed term; penalty to break', safe:'FDIC', d:'Bankrate top rate (Barclays), Dec 2026' },
-  { n:'3-month Treasury bill', y:4.32, tx:'fed', acc:'Sell any day or hold 13 weeks', safe:'U.S. government', d:'Coupon-equivalent, Dec 3, 2026 (before the Dec 9 hike; likely a little higher now)' },
-  { n:'2-year Treasury note', y:4.86, tx:'fed', acc:'Sell any day; price moves', safe:'U.S. government', d:'Dec 24, 2026' },
-  { n:'10-year Treasury note', y:5.03, tx:'fed', acc:'Sell any day; price moves', safe:'U.S. government', d:'Dec 24, 2026' },
-  { n:'30-year Treasury bond', y:5.42, tx:'fed', acc:'Sell any day; large price swings', safe:'U.S. government', d:'Dec 24, 2026' },
+  { n:'3-month Treasury bill', y:4.49, tx:'fed', acc:'Sell any day or hold 13 weeks', safe:'U.S. government', d:'Treasury par curve, Dec 28, 2026 (one tracker shows 4.42%)' },
+  { n:'2-year Treasury note', y:4.86, tx:'fed', acc:'Sell any day; price moves', safe:'U.S. government', d:'Dec 28, 2026' },
+  { n:'10-year Treasury note', y:5.03, tx:'fed', acc:'Sell any day; price moves', safe:'U.S. government', d:'Dec 28, 2026' },
+  { n:'30-year Treasury bond', y:5.43, tx:'fed', acc:'Sell any day; large price swings', safe:'U.S. government', d:'Dec 28, 2026' },
   { n:'10-year TIPS', y:2.84, tx:'fed', real:true, acc:'Sell any day; price moves', safe:'U.S. government, inflation-indexed', d:'Real yield, Dec 18, 2026; shown here with 3.7% inflation added' },
   { n:'Series I savings bond', y:5.51, tx:'fedDef', acc:'Locked 1 year; 3-month interest penalty before 5 years', safe:'U.S. government', d:'Nov 2026–Apr 2027; 1.40% fixed for life; $10,000 per person per year' },
   { n:'5-year fixed annuity (MYGA)', y:6.30, tx:'def', acc:'5 years; surrender charges (often 10% free yearly)', safe:'Insurer (A- or better) + state guaranty fund', d:'Best A- or better rate, Hans Goldstein survey, Dec 1–8, 2026' }
 ];
 /* 2026 price change since Dec 31, 2025 */
 const SCORE = [
-  { n:'S&P 500', r:8.5, d:'Dec 24 (7,431 vs 6,846)', k:'stock' },
-  { n:'Nasdaq Composite', r:8.4, d:'Dec 24 (25,187 vs 23,242)', k:'stock' },
-  { n:'Russell 2000 (small caps)', r:6.6, d:'Dec 11, LPL', k:'stock' },
+  { n:'Russell 2000 (small caps)', r:8.5, d:'Dec 28 (2,692), AP', k:'stock' },
+  { n:'S&P 500', r:8.4, d:'Dec 28 (7,419 vs 6,846)', k:'stock' },
+  { n:'Nasdaq Composite', r:8.0, d:'Dec 28 (25,091 vs 23,242)', k:'stock' },
+  { n:'Dow Jones Industrials', r:5.0, d:'Dec 28 (50,482 vs 48,063)', k:'stock' },
   { n:'Emerging-market stocks', r:4.6, d:'Dec 11, LPL (MSCI EM)', k:'stock' },
   { n:'Treasury bills', r:3.4, d:'Through Nov 30, J.P. Morgan', k:'cash' },
-  { n:'Dow Jones Industrials', r:5.2, d:'Dec 24 (50,539 vs 48,063)', k:'stock' },
   { n:'Developed international stocks', r:2.5, d:'Dec 11, LPL (MSCI EAFE)', k:'stock' },
   { n:'U.S. investment-grade bonds', r:-0.5, d:'Slightly negative through Nov 30, J.P. Morgan (estimate)', k:'bond' },
   { n:'Gold', r:-15, d:'Mid-December, about −15% (−17% at end of November)', k:'alt' },
@@ -5526,7 +5565,7 @@ function renderScorecard(){
   out.push(insight('warn', 'TAX LOSSES', 'Gold (about −15%) and bitcoin (about −47%) are 2026\'s losers. A loss sold by <b>Thursday, December 31</b> offsets gains and up to $3,000 of ordinary income, with the rest carried forward. Do not buy the same or a "substantially identical" fund within 30 days before or after (wash-sale rule; a similar but different fund is fine). Bitcoin held directly has not been covered by the wash-sale rule, but check for any 2026 change, and treat bitcoin ETFs as securities.'));
   out.push(insight('', '0% GAINS', `If your 2026 taxable income stays under $98,900 (joint) or $49,450 (single), long-term gains are taxed at 0% federally. Selling winners up to that line and buying them back resets your cost basis tax-free; the wash-sale rule does not apply to gains.`));
   if (a0 >= 70) out.push(insight('acc', 'RMD + QCD', `At ${a0}, take any remaining 2026 RMD by December 31. From age 70½, a qualified charitable distribution (up to $111,000 in 2026) counts toward the RMD and stays out of income; ask the custodian to send it now so it clears this year.`));
-  out.push(insight('', 'DEADLINE', 'December 31, 2026 is a Thursday and the last trading day of the year. Trades settle the next business day (T+1), but the trade date decides the tax year for sales. Four full trading days remain after Christmas: December 28 to 31.'));
+  out.push(insight('', 'DEADLINE', 'December 31, 2026 is a Thursday and the last trading day of the year. Trades settle the next business day (T+1), but the trade date decides the tax year for sales. Three trading days remain as of December 29; the last is Thursday, December 31.'));
   $('#tdScoreOut').innerHTML = out.join('');
 }
 function renderPlaybook(){
@@ -5610,7 +5649,7 @@ function renderCalendar(){
   $('#tdPay').innerHTML = tbl(['2027 benefit month', 'Social Security (you)', 'SSI, VA and military retired pay'], rows);
 }
 
-/* ---------- 2027 OUTLOOK (as of Dec 24, 2026) ---------- */
+/* ---------- 2027 OUTLOOK (as of Dec 29, 2026) ---------- */
 const FOMC27 = [['2026-12-09','Dec 8–9, 2026','Raised 0.25 pt to 4.00–4.25% (12–0); median 2027 projection 4.6%'],['2027-01-27','Jan 26–27','Statement and press conference'],['2027-03-17','Mar 16–17','With economic projections (dot plot)'],['2027-04-28','Apr 27–28','Statement and press conference'],['2027-06-09','Jun 8–9','With economic projections'],['2027-07-28','Jul 27–28','Statement and press conference'],['2027-09-15','Sep 14–15','With economic projections'],['2027-10-27','Oct 26–27','Strategy-only meeting; no rate decision planned'],['2027-11-17','Nov 16–17','Last 2027 decision (moved up from December); with projections']];
 const SS27F = { bend:[1340, 8077], maxFra:4188, maxFra26:4152, famBend:[1712, 2471, 3223] };
 
@@ -5687,6 +5726,8 @@ function renderOutlook(){
     insight('acc', 'INFLATION', `Inflation is the quiet risk: at 3.7% for life, legacy ${st[1].leg < base.leg ? 'falls' : 'rises'} by ${fmtK(Math.abs(st[1].leg - base.leg))} in today's dollars. Social Security and TIPS adjust; pensions and most annuities do not.`),
     insight('', 'SEQUENCE', `A crash right at retirement cuts legacy by ${fmtK(Math.max(0, base.leg - st[5].leg))} versus ${fmtK(Math.max(0, base.leg - st[4].leg))} for a bear market next year, while you are still saving. Withdrawals during a drop lock in losses, so the first five years of retirement carry most of the risk.`)
   ].join('');
+
+  renderTargets(base);
 
   // Law timeline
   const nw = +S.bPre + +S.bRoth + +S.bHsa + +S.bTax + (+S.homeValue || 0);
@@ -5797,12 +5838,14 @@ function renderBenefits(){
   let received, mode;
   if (!ret){ received = vaM; mode = 'VA compensation only'; }
   else if (yos >= 20 && vaR >= 50){ received = ret + vaM; mode = 'CRDP: full retired pay + VA'; }
+  else if (S.vaCombat && yos < 20){ received = ret + vaM; mode = 'Star Act, from January 2027: both paid in full'; }
   else if (S.vaCombat){ received = ret + vaM; mode = 'CRSC restores the offset'; }
   else { received = Math.max(ret, vaM); mode = 'VA waiver offsets retired pay'; }
   const next = vaCombine([...S.vaRatings, {r:10, b:false}]); const nextM = vaMonthly(S, next.rounded);
   $('#vaCallout').innerHTML = `<div><span class="eyebrow">Combined rating</span><div class="v">${vaR}%</div></div><div><p>Exact VA math: <b>${va.exact.toFixed(1)}%</b>${va.bilVal ? `, bilateral factor applied (${va.bilVal.toFixed(1)}%)` : ''}${S.vaTdiu ? '. TDIU pays at the 100% rate.' : ''}. Ratings combine against the remaining "healthy" percentage, so 50% + 50% = 75%, rounded to 80%.</p></div>`;
+  renderStar(vaM, vaR);
   kpis('vaKpis', [
-    { l:'Monthly VA compensation', v: vaM, f: v => fmt(v,2), s:'Tax-free, 2026 rates' },
+    { l:'Monthly VA compensation', v: vaM, f: v => fmt(v,2), s:'Tax-free, 2027 rates' },
     { l:'Per year', v: vaM*12, f: v => fmt(v), s: `Like ${fmt(vaM*12/(1 - S.diTax/100 - .0765))} of taxable wages` },
     { l:'Total received / mo', v: received, f: v => fmt(v), s: mode },
     { l:'One more 10% condition', text: `${next.rounded}%`, s: next.rounded > vaR ? `+${fmt(nextM - vaM)}/mo` : 'Would not change your rating' }
@@ -5816,7 +5859,7 @@ function renderBenefits(){
   $('#vaTable').innerHTML = tbl(['Rating','Veteran alone','+ spouse','+ spouse & child'], rowsVA, [1,2,3]);
   $('#vaOut').innerHTML = insight('acc','100%', vaR >= 100 ? '<b>At 100% permanent &amp; total:</b> CHAMPVA for family, DEA education benefits (Ch. 35), commissary access, and property-tax exemptions in many states (Illinois: full exemption at 70%+).' : `Each step up raises pay sharply: 90% → 100% adds about ${fmt(VA27.alone[100] - VA27.alone[90])}/mo. File for increases when conditions worsen, and claim secondary conditions.`) +
     insight('good','TAX', 'VA compensation is not taxable, does not count toward Social Security taxation, IRMAA or ACA subsidy income, and does not reduce SSDI.') +
-    insight('', 'RETIREES', 'Military retirees: CRDP restores full retired pay at 50%+ with 20 years; CRSC covers combat-related ratings at any level (you get the larger of the two). Below that, retired pay is reduced dollar-for-dollar by VA pay, but the VA part is tax-free.') +
+    insight('', 'RETIREES', 'Military retirees: CRDP restores full retired pay at 50%+ with 20 years; CRSC covers combat-related ratings at any level (you choose one). From January 2027, combat-disabled medical retirees with under 20 years also receive both in full. Otherwise retired pay is reduced dollar-for-dollar by VA pay, but the VA part is tax-free.') +
     insight('', 'SURVIVORS', `DIC pays a surviving spouse about ${fmt(VA27.dic)}/mo (from Dec 1, 2026) if death is service-connected or the veteran was rated 100% for 10 years. Pair with SBP and VA life insurance (VALife, guaranteed issue up to $40,000 for service-connected veterans).`) +
     insight('', 'NOTE', 'Dependent add-ons here are approximate; the VA rate tables on va.gov are authoritative.');
   // SSI
@@ -5908,7 +5951,7 @@ function renderLeak(){
     insight('good','PLAN', `Redirecting ${fmt(m)}/mo into your plan at your ${S.rPre}% return adds about <b>${fmtK((() => { let b = 0; const yrs = Math.max(1, S.retireAge - ageOn(S.birth)); for (let i = 0; i < yrs; i++) b = (b + m*12)*(1 + S.rPre/100); return b / Math.pow(1+S.infl/100, yrs); })())}</b> (today's dollars) by age ${S.retireAge}.`);
 }
 
-/* ---------- AI & AGI (as of Dec 24, 2026) ---------- */
+/* ---------- AI & AGI (as of Dec 29, 2026) ---------- */
 const AI_D = { goal:90, max:6, crash:35, job:3, pay:30, le:6, drop:50 };
 const aiN = (k, d, lo, hi) => clamp(S[k] === '' || S[k] === undefined || isNaN(+S[k]) ? d : +S[k], lo, hi);
 /* Share of each fund type in the seven largest AI-linked companies. Only the S&P 500 figure (32.7%, Dec 19, 2026) is published; the rest are estimates. */
@@ -5952,7 +5995,7 @@ function aiEval(n, d, ch, shock){
 
 /* The loop: propose (seed 21) -> check on separate simulations (seed 4711) -> keep or reject -> stop rule */
 function aiLevers(){
-  const a0 = ageOn(S.birth), working = a0 < S.retireAge && +S.salary > 0, cap = 25500 + (a0 >= 60 && a0 <= 63 ? 11250 : a0 >= 50 ? 8500 : 0);
+  const a0 = ageOn(S.birth), working = a0 < S.retireAge && +S.salary > 0, a27 = 2027 - parseDate(S.birth).y, cap = 25500 + (a27 >= 60 && a27 <= 63 ? 11750 : a27 >= 50 ? 8500 : 0);
   return [
     { on: S.aiLSpend, n:'spend 3% less', step: s => { const v = Math.round(s.spend*.97/100)*100; return v >= S.spend*.85 && v < s.spend ? { spend: v } : null; } },
     { on: S.aiLClaim, n:'claim Social Security a year later', step: s => +s.claim < 70 && a0 <= s.claim ? { claim: +s.claim + 1 } : null },
@@ -6077,6 +6120,7 @@ function renderAI(){
   const drop = aiN('aiDrop', AI_D.drop, 0, 95)/100, loss = h.ai*drop;
   kpis('aiExpK', [{ l:'Loss from those seven alone', v: loss, s: `${pct(loss/t, 1)} of your holdings` }, { l:'In years of spending', text: (loss/Math.max(1, S.spend)).toFixed(1), s: `At ${fmtK(+S.spend)} a year` }]);
   $('#aiExp').innerHTML = tbl(['Holding', 'Value', 'In the seven', 'Dollars'], h.H.filter(x => AI_LT[x.t]).map(x => [esc(x.n), fmtK(+x.v), pct(AI_LT[x.t], 0) + (/500/.test(x.n) ? '' : ' est.'), fmtK(x.v*AI_LT[x.t])]), [1, 2, 3]) + '';
+  $('#aiExpOut').innerHTML = insight('warn', 'JANUARY 1', 'A new law bars sales of Nvidia\'s advanced Blackwell chips to China. Nvidia\'s own forecast already assumed no China data-center sales, so the direct hit may be small.') + insight('', 'ONE STOCK', 'Nvidia was down about 25% in 2026 while the S&P 500 was up 8.4%. An index fund softened that fall; owning the single stock did not.');
   $('#aiJob').innerHTML = [
     insight('warn', 'LAYOFFS', 'Employers blamed AI for <b>20,992</b> announced cuts in November, 28% of the total, and 142,393 so far this year, up 160% on 2025. These are announcements, not completed layoffs, and all announced cuts are down 41% this year.'),
     insight('', 'AGE 55+', 'Boston College researchers found workers 55 and older in AI-exposed jobs leaving work more often since ChatGPT, more into unemployment than retirement, mostly in well-paid office jobs such as programming and accounting. Other payroll studies find no clear gap for older workers.'),
@@ -6140,6 +6184,91 @@ const AI_LENS = {
 function aiLens(v){
   const L = AI_LENS[v], el = document.getElementById('v-' + v); if (!L || !el || el.querySelector('.ai-lens')) return;
   el.insertAdjacentHTML('beforeend', `<details class="card ai-lens" open><summary>AI and this page</summary><dl><div><dt>What AI changes</dt><dd>${esc(L[0])}</dd></div><div><dt>An assistant can</dt><dd>${esc(L[1])}</dd></div><div><dt>Keep for yourself</dt><dd>${esc(L[2])}</dd></div></dl><a class="small" href="#ai">Open AI &amp; AGI ›</a></details>`);
+}
+
+/* ---------- New veterans law, 2027 targets, first paycheck (Dec 29, 2026) ---------- */
+/* Monthly pay before and after the Star Act. Before: 10 USC 1413a(b)(3) caps CRSC so that retired pay kept plus CRSC never exceeds pay for years of service alone. */
+function starCalc(type, base, yos, dod, combat, va, vaR){
+  const L = base*Math.min(.75, .025*yos), ret = type === 'med' ? Math.max(L, base*Math.min(75, dod)/100) : L, kept = Math.max(0, ret - va), waived = ret - kept;
+  let before, after, how;
+  if (type === 'reg' || yos >= 20){
+    if (vaR >= 50){ before = Math.max(L, kept) + va; how = 'CRDP'; } else if (combat){ before = kept + Math.min(waived, Math.max(0, L - kept)) + va; how = 'CRSC'; } else { before = kept + va; how = 'offset'; }
+    after = type === 'med' && combat ? ret + va : before;
+  } else {
+    const crsc = combat ? Math.min(waived, Math.max(0, L - kept)) : 0; before = kept + crsc + va; how = crsc ? 'CRSC' : 'offset'; after = combat ? ret + va : before;
+  }
+  return { L, ret, kept, before, after, gain: after - before, how, va };
+}
+function renderStar(va, vaR){
+  if (!$('#srK')) return;
+  const c = COL(), med = S.srType !== 'reg', yos = Math.max(0, +S.srYos || 0), x = starCalc(S.srType, Math.max(0, +S.srBase || 0), yos, Math.max(0, +S.srDod || 0), !!S.srCombat, va, vaR);
+  $('#srDod').closest('.field').hidden = !med;
+  const yrs = Math.max(0, S.le - ageOn(S.birth));
+  kpis('srK', [
+    { l:'Before the law', v: x.before, f: v => fmt(v) + '/mo', s: x.how === 'offset' ? 'VA pay replaced part of retired pay' : `Retired pay, ${x.how} and VA pay` },
+    { l:'From January 2027', v: x.after, f: v => fmt(v) + '/mo', s: x.gain > 0 ? 'Full retired pay plus VA pay' : 'No change under this law' },
+    { l:'Raise', v: x.gain, f: v => fmt(v) + '/mo', s: x.gain > 0 ? `${fmt(x.gain*12)} a year` : 'See why at right' },
+    { l:`Total to age ${S.le}`, v: x.gain*12*yrs, s: 'Today\'s dollars, before tax' }
+  ]);
+  chart('chStar', { type:'bar', data:{ labels:['Before','From January 2027'], datasets:[ bar('Retired pay and CRSC', [x.before - va, x.after - va], c.pen), bar('VA pay', [va, va], c.hsa) ] }, options: baseOpts({ xType:'category', stacked:true }) });
+  $('#srOut').innerHTML = [
+    x.gain > 0 ? insight('good', 'YOU', `Your full retired pay is about <b>${fmt(x.ret)}</b> a month. Until now VA pay of ${fmt(va)} cut into it. The estimated raise is <b>${fmt(x.gain)}</b> a month.`)
+      : insight('', 'YOU', !med ? (vaR >= 50 ? 'A 20-year retiree rated 50% or more already receives both payments through CRDP, so nothing changes.' : 'The new law does not help 20-year retirees rated under 50%. A combat-related rating can still restore pay through CRSC.') : !S.srCombat ? 'The law covers combat-related disabilities only. A VA rating alone is not enough; the service must find the condition combat-related.' : 'VA pay was not cutting into your retired pay, so there is nothing to restore.'),
+    med && yos >= 20 ? insight('warn', 'UNCLEAR', 'Reports differ on how the law treats medical retirees with 20 or more years. Treat this result as the upper end.') : '',
+    insight('acc', 'TIMING', 'January 2027 is the first month covered, and January retired pay arrives February 1. There is no back pay for earlier years.'),
+    insight('warn', 'WHAT TO DO', 'If your branch never ruled your disability combat-related, file DD Form 2860 (the CRSC claim) and gather the records. Do not switch from CRSC until DFAS explains the choice: CRSC is tax-free, and the tax on the new pay is not settled.')
+  ].join('');
+  $('#srLaw').innerHTML = tbl(['Change', 'Who it helps', 'Starts', 'What to do'], [
+    ['Survivor pay (DIC) rises by the COLA plus 1%', 'Surviving spouses. About $1,777 a month by our math, versus $1,760.53 posted', 'Backdated to Dec 1, 2026', 'Nothing; watch for VA\'s corrected rate'],
+    ['Survivor pay continues after remarriage at any age', 'Surviving spouses with DIC or an SBP annuity who remarried before 55', 'Dec 28, 2026 for DIC, per one report', 'File now if payments stopped; restart rules are not published'],
+    ['$833.33 a month extra ($10,000 a year)', 'Veterans paid special monthly compensation at the R or T levels', 'Jan 1, 2027 in the Senate text the House adopted', 'Nothing; it should be automatic'],
+    ['VA home loans after 14 days of active duty', 'Guard and Reserve members who finished entry training', 'No later start date given; wait for VA lender guidance', 'Expect a funding fee 1 point higher if this is your only basis'],
+    ['Refinance (IRRRL) and assumption fees unchanged', 'Anyone with a VA loan', 'Now', 'The proposed increases were dropped; IRRRL stays 0.50%']
+  ].map(r => [`<b>${r[0]}</b>`, r[1], r[2], r[3]]));
+}
+
+const TGT27 = [['Goldman Sachs bear case', 5600], ['JPMorgan research', 7700], ['Average of 13 strategists', 8423], ['Goldman Sachs and Morgan Stanley', 8700], ['Deutsche Bank (highest)', 9000], ['Goldman Sachs bull case', 9400]];
+function renderTargets(base){
+  const now = 7419, w = S.stock/100, a27 = 2027 - parseDate(S.birth).y, port = +S.bPre + +S.bRoth + +S.bHsa + +S.bTax;
+  const rows = TGT27.map(([n, t]) => { const m = t/now - 1, r = m*w + .04*(1 - w), x = aiEval(n, '', {}, { [a27]: r }); return { n, t, m, r, d: port*r, succ: x.succ, leg: x.leg }; });
+  const sg = v => `<span class="${v >= 0 ? 'pos' : 'neg'}">${v >= 0 ? '+' : '−'}${pct(Math.abs(v), 1)}</span>`;
+  $('#olTgt').innerHTML = tbl(['Forecast', 'S&P 500', 'Stocks', 'Your mix', 'Gain or loss', 'Odds', `Left at ${S.le}`], rows.map(x => Object.assign([`<b>${x.n}</b>`, x.t.toLocaleString('en-US'), sg(x.m), sg(x.r), `${x.d >= 0 ? '+' : '−'}${fmtK(Math.abs(x.d))}`, `<span class="pill ${x.succ >= .85 ? 'good' : x.succ >= .7 ? 'warn' : 'bad'}">${pct(x.succ, 0)}</span>`, fmtK(x.leg)], { _hl: x.n.startsWith('Average') })), [1, 2, 3, 4, 5, 6]);
+  const lo = rows[0], hi = rows[rows.length - 1], sp = Math.abs(hi.succ - lo.succ);
+  $('#olTgtOut').innerHTML = insight(sp > .1 ? 'warn' : 'good', 'WHAT IT MEANS', sp > .1 ? `One bad or good year moves your odds between <b>${pct(lo.succ, 0)}</b> and <b>${pct(hi.succ, 0)}</b>. Your plan leans on the next year going well, so a larger cash and bond cushion is worth more than picking the right forecast.` : `Your odds ${Math.round(sp*100) ? `move only from ${pct(lo.succ, 0)} to ${pct(hi.succ, 0)}` : `are about <b>${pct(lo.succ, 0)}</b> in every row`}, so your plan does not depend on which forecast is right. What changes is the money left at ${S.le}: about ${fmtK(lo.leg)} in the bear case and ${fmtK(hi.leg)} in the bull case.`)
+    + insight('', 'THE RANGE', 'The same firm\'s bull and bear cases run from 5,600 to 9,400. JPMorgan and Jefferies both cut their targets in December. Use the range to test your plan, not to time a purchase.');
+}
+
+function renderPaycheck(){
+  const by = parseDate(S.birth).y, a27 = 2027 - by, mfj = S.filing === 'mfj', working = ageOn(S.birth) < S.retireAge && +S.salary > 0, f = +S.pcFreq || 26;
+  $('#pcIn').hidden = !working;
+  if (!working){
+    const r = PLAN.rows.find(x => x.year === 2027) || PLAN.rows[0], ss = (r.ss || 0)/12, med = a27 >= 65 ? 209.40 : 0, dollars = v => fmt(v);
+    $('#pcH').textContent = 'Your January 2027 deposits'; $('#pcSub').textContent = 'What each check should look like after the 3.6% COLA and the new Medicare premium.';
+    kpis('pcK', [{ l:'Social Security, before premiums', v: ss, f: v => dollars(v) + '/mo', s: ss ? '2027 average in your plan' : 'Not claimed yet' }, { l:'Medicare Part B', v: med, f: v => dollars(v) + '/mo', s: med ? 'Standard premium; more if IRMAA applies' : 'Starts at 65' }, { l:'Pension', v: (r.pension || 0)/12, f: v => dollars(v) + '/mo', s: 'Before tax withholding' }]);
+    $('#pcT').innerHTML = ''; $('#pcOut').innerHTML = insight('acc', 'CHECK IT', 'Compare the first January deposit with your SSA COLA notice (in your my Social Security account). If the Medicare amount looks too high after a retirement or divorce, file Form SSA-44.') + insight('', 'WITHHOLDING', 'Changing tax withheld from Social Security takes Form W-4V; from a pension or IRA, W-4P or W-4R. Do it now to avoid an April bill.');
+    return;
+  }
+  const sal = +S.salary, lim = 25500 + (a27 >= 60 && a27 <= 63 ? 11750 : a27 >= 50 ? 8500 : 0), cu = lim - 25500, mine = Math.min(lim, sal*(+S.k401 || 0)/100), need = Math.min(100, lim/sal*100), gap = lim - mine;
+  const r0 = PLAN.rows.find(x => x.year === 2027) || PLAN.rows[0], fedR = r0.bracket || .22, stR = S.state === 'custom' ? (+S.stateRate || 0)/100 : ((STATES[S.state] || {}).rate || 0), keep = 1 - fedR - stR;
+  const hsa = a27 < 65 ? (mfj ? 9000 : 4500) + (a27 >= 55 ? 1000 : 0) : 0, ira = 7500 + (a27 >= 50 ? 1100 : 0), roth = cu > 0 && sal > 155000, wb = 192300, ssEnd = sal > wb ? Math.ceil(wb/(sal/f)) : 0;
+  $('#pcH').textContent = 'Set your first 2027 paycheck'; $('#pcSub').textContent = 'Payroll changes take a cycle or two, so enter these with your employer this week. All limits are the published 2027 figures.';
+  kpis('pcK', [
+    { l:'Your 401(k) limit', v: lim, f: v => fmt(v), s: cu ? `Includes a ${fmt(cu)} catch-up at ${a27}` : 'Employee contributions' },
+    { l:'You are set to save', v: mine, f: v => fmt(v), s: `${+S.k401 || 0}% of pay` },
+    { l:'To reach the limit', text: need.toFixed(1) + '% of pay', s: `${fmt(lim/f)} each paycheck` },
+    { l:'Cost to your take-home', v: Math.max(0, gap/f*keep), f: v => fmt(v), s: gap > 0 ? `Per paycheck, for ${fmt(gap/f)} more saved` : 'Already at the limit' }
+  ]);
+  const row = (n, y, note) => [`<b>${n}</b>`, fmt(y), fmt(y/f), `<span class="small">${note}</span>`];
+  $('#pcT').innerHTML = tbl(['Set this', '2027 total', 'Per paycheck', 'Why'], [
+    row('401(k), 403(b), TSP', lim, roth ? 'Your 2026 pay from this employer looks above $155,000, so the catch-up part must be Roth.' : 'Spread it over the whole year so you never miss an employer match.'),
+    hsa ? row('HSA', hsa, `${mfj ? 'Family' : 'Self-only'} limit${a27 >= 55 ? ' plus $1,000 at 55+' : ''}. Includes any employer money. Payroll contributions also skip the 7.65% Social Security and Medicare tax.`) : null,
+    row('IRA (set up at your broker)', ira, a27 >= 50 ? 'Includes the $1,100 catch-up. An automatic transfer on payday works well.' : 'An automatic transfer on payday works well.')
+  ].filter(Boolean), [1, 2]);
+  $('#pcOut').innerHTML = [
+    gap > 0 ? insight('acc', 'NEXT STEP', `You are ${fmt(gap)} short of the limit. If that is too much, raise your rate by 1 point: it saves ${fmt(sal*.01)} a year and costs about <b>${fmt(sal*.01/f*keep)}</b> a paycheck after tax.`) : insight('good', 'NEXT STEP', 'You are set to reach the limit. Confirm the dollar amount in your payroll system, because a percentage set in 2026 can fall short of the higher 2027 limit.'),
+    ssEnd ? insight('', 'BIGGER CHECKS LATER', `Social Security tax stops after ${fmt(wb)} of wages, around paycheck ${ssEnd} of ${f}. Your take-home then rises by about ${fmt(sal/f*.062)} each time.`) : insight('', 'PAYROLL TAX', `All of your pay is under the ${fmt(wb)} Social Security wage base, so 6.2% applies all year.`),
+    insight('warn', 'MATCH', 'Reaching the limit early can cost you match money if your employer matches each paycheck and has no year-end true-up. Ask before front-loading.')
+  ].join('');
 }
 
 /* ---------- Router & init ---------- */
