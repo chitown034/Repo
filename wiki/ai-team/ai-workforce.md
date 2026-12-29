@@ -34,3 +34,11 @@ The bots use fixed templates and work without Claude.
 ## Chief of Staff
 Top three priorities (from the Producer Cockpit), commitments due, a 30-day scorecard per bot, the hand-off log, and
 a morning brief. A morning job runs the team after 6 AM (drafts only). Vanessa's tool: `ai_workforce`.
+
+## Quality pass (2026-12-29)
+Every page of the Broker Command Center (134) and the LO dashboard (185) was checked at phone and desktop width for
+errors, overflow and bad output. Fixed: about 180 unlabeled form fields (now named for screen readers and voice
+control), an error on the LO Home Report page, and two LO pages that overflowed on desktop. The AI Workforce runs once
+on first open, drops drafts for removed contacts, greets companies and initials as "Hi there", and pages its queue.
+The home page reminds Steven when the dashboard has not been backed up, and automatic backup turns on after the first
+manual backup. The Command Deck and 6D Brain passed with no changes.
