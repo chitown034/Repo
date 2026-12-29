@@ -64,6 +64,8 @@ Round 21 fills gaps found in an audit of the dashboard. **My VA Benefits** combi
 
 Round 22 adds **Affiliate Income**: sign-up links for card, trading, prop firm and software programs, an earnings planner with dropdowns, graphs and formulas, a viral-post estimate, an income log that can feed real rates back into the planner, platform pay rules, and disclosure text to copy. Each program shows where its pay figure comes from (company page, blog estimate, old company post or placeholder). Click, sign-up and approval rates are planning assumptions, and the planner opens on the low ones. Prop firm ratings are from propfirmmatch.com search results on December 29, 2026.
 
+Round 23 adds the **Toolbox**: an invoice and quote maker with a list of who owes you, focus timer, notes to tasks, QR code maker, tracked links, writing checker, expense and mileage logs, loan payoff, date calculator, option scorer, time zones and a unit converter, plus three calculators. QR codes are made in the page with no outside service. Wi-Fi passwords and text pasted into the writing checker are not saved. Late invoices show under Needs attention. The 2027 mileage rate (76.5 cents) is built in.
+
 Tabs: Scale & Capital (organic growth, lease financing, revenue-based financing, group leverage with
 pros/cons/terms, RBF / lease-vs-buy / waterfall calculators, capital tracker, advanced funding strategies,
 incentive negotiation terms, workforce grants, tax credit stack, 12-month scale sequence), Programs Max
