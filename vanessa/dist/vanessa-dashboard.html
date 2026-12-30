@@ -58872,7 +58872,7 @@ try{if(typeof PB_TOOLS==="function"&&!PB_TOOLS.__mw){const t0=PB_TOOLS;PB_TOOLS=
 try{if(typeof buildNav==="function"&&document.getElementById("nav"))buildNav()}catch(x){}
 })(window.MW);
 
-/* app185: Loan Advisor — Other Income (16 types), Close the Gap, What Moves the Payment, Document Expiration.
+/* app185: Loan Advisor — Other Income (16 types), Close the Gap, What Moves the Payment. Also gives the document tracker (app143) its FHA and VA day limits.
    Rules read from the Fannie Mae Selling Guide published December 9, 2026. FHA and VA document ages are the ones already cited in the Handbook Library.
    Also gives five older tools a plain message when their main number is blank or zero, where they used to stop or show NaN. */
 (function(){
@@ -58881,8 +58881,6 @@ Object.assign(LX_SRC,{
  xoTrend:["When an average is used: stable or rising income uses the most recent two years; falling income uses the most recent year only",FG+"B3-3.4-05, -07, -08, -17","v",D],
  xoCont:["Income that must be shown to continue is measured as at least three years from the application date",FG+"B3-3.4-11, -12, -13, -15, -16, -18","v",D],
  xoSS:["Social Security: 15% may be treated as nontaxable without extra papers, then grossed up 25%",FG+"B3-3.4-15 (10/07/2026)","v",D],
- xoAge:["Credit, income and asset documents may be no more than four months old on the note date. The newest statement in a series is the one that counts",FG+"B1-1-03 (04/02/2025)","v",D],
- xoApp:["Appraisal: over four months old needs an update done within four months of the note; over 12 months needs a new appraisal",FG+"B4-1.2-04 (06/04/2025)","v",D],
  xoFha:["FHA: documents 120 days at funding; appraisal 180 days","HUD Handbook 4000.1, general requirements (Handbook Library)","v","2026-12-29"],
  xoVa:["VA: 120 days, or 180 for new construction","VA Pamphlet 26-7 ch. 4 (Handbook Library)","v","2026-12-29"]});
 
@@ -58971,34 +58969,18 @@ ADV_T.push({id:"whatmoves",g:"Purchase",n:"What Moves the Payment Most",kw:"sens
  <p class="sm">Spend the client's effort at the top of the list. Insurance quotes and tax rates are often guesses early on, so confirm them before the offer. ${L4.ver}</p><p class="sm">${LX.ill}</p>${L3.go([["sellercr","Buydown or price cut"],["dpopt","How much to put down"],["insstress","Insurance stress test"],["closegap","Close the gap"]])}`},
  b:()=>L3.after("whatmoves"),txt:s=>{const R=ADV.whatmoves(s);return`Payment ${LX.m(R.p)}/mo. Biggest drivers: ${R.R.slice(0,3).map(r=>`${r.l} swings it ${LX.m(r.v)}`).join("; ")}. Illustrative, not a quote.`}});
 
-/* ===== 4) Document expiration ===== */
-ADV.docage=s=>{const c=LX.d(s.close);if(!c)return{ok:false};const slip=LX.addD(c,Math.round(LX.p(s.slip))),fha=s.prog==="fha",va=s.prog==="va",k=va&&s.nc?180:120,lim=d=>fha||va?LX.addD(d,k):LX.addM(d,4),day=(a,b)=>Math.round((b-a)/864e5);
- const R=[["cr","Credit report"],["ps","Paystub"],["bk","Newest bank statement"]].map(([f,l])=>{const d=LX.d(s[f]);if(!d)return{l,d:null};const e=lim(d);return{l,d,e,left:day(c,e),slip:day(slip,e)}});
- const a=LX.d(s.ap);let ap={l:"Appraisal",d:null};if(a){const e=fha?LX.addD(a,180):LX.addM(a,4),e2=fha?e:LX.addM(a,12);ap={l:"Appraisal",d:a,e,left:day(c,e),slip:day(slip,e),upd:!fha&&slip>e&&slip<=e2,neu:slip>e2,va}}
- if(!va)R.push(ap);const D=R.filter(r=>r.d).sort((x,y)=>x.e-y.e);return{ok:true,c,slip,R,D,first:D[0]||null,bad:D.filter(r=>r.slip<0),va,ap}};
-ADV_T.push({id:"docage",g:"Closing & Funds",n:"Will the Documents Expire?",kw:"document expiration age of documents credit report expires 120 days four months paystub bank statement appraisal update delayed closing new construction",
- d:()=>{const t=new Date();t.setHours(12,0,0,0);return{prog:"conv",nc:false,close:LX.iso(LX.addD(t,45)),slip:30,cr:LX.iso(LX.addD(t,-60)),ps:LX.iso(LX.addD(t,-15)),bk:LX.iso(LX.addD(t,-20)),ap:""}},
- f:s=>`<div class="adv-form">${advF("prog","Loan",s.prog,{sel:[["conv","Conventional (Fannie Mae)"],["fha","FHA"],["va","VA"]]})}${advF("close","Planned closing",s.close,{t:"date"})}${advF("slip","Days it could slip",s.slip)}${advF("nc","New construction (VA)",s.nc,{chk:1})}<div class="adv-sec">Dates on the documents</div>${advF("cr","Credit report",s.cr,{t:"date"})}${advF("ps","Paystub",s.ps,{t:"date"})}${advF("bk","Newest bank statement",s.bk,{t:"date"})}${advF("ap","Appraisal effective date",s.ap,{t:"date"})}</div>`,
- o:s=>{const R=ADV.docage(s);if(!R.ok)return L4.warn("Enter the planned closing date.")+`<p class="sm">${L4.ver}</p>`;const f=R.first;
- return`<div class="adv-kpis">${advK(f?LX.ds(f.e):"—",f?`first to expire: ${esc(f.l.toLowerCase())}`:"add document dates",f&&f.left<0?"bad":"navy")}${advK(f?(f.left<0?"Expired":f.left+" days"):"—","to spare at closing",f&&f.left<0?"bad":"good")}${advK(String(R.bad.length),`would expire if closing slips ${Math.round(LX.p(s.slip))} days`,R.bad.length?"bad":"good")}</div>
- ${advTable(["Document","Dated","Good through","At closing","If it slips"],R.R.map(r=>r.d?[esc(r.l),LX.ds(r.d),LX.ds(r.e),r.left<0?L3.st("no"):r.left+" days left",r.slip<0?"<b>Expired</b>":r.slip+" days left"]:[esc(r.l),"not entered","—","—","—"]))}
- ${R.ap.upd?L4.warn("<b>Appraisal update needed if it slips.</b> Between 4 and 12 months, the appraiser must inspect the outside and confirm the value has not dropped. If it has dropped, a new appraisal is required."):R.ap.neu?L4.warn("<b>A new appraisal would be needed.</b>"):""}
- ${R.va?L4.warn("VA appraisals follow the date on the Notice of Value. Check that notice; this tool does not calculate it."):""}
- <h4 style="margin:10px 0 4px">What to do</h4>${L5.li([f?`Set a reminder to refresh the ${esc(f.l.toLowerCase())} by ${LX.ds(LX.addD(f.e,-14))}`:"Enter the dates on file","A new credit report can change the score, so protect it: no new accounts, no missed payments","Lender limits can be shorter. Ask before you rely on the last day"])}
- ${L4.warn("Conventional counts to the note date. FHA counts to funding, so leave extra days. "+L4.ver)}${L3.go([["lockfloat","Lock extension cost"],["closedate","Closing date"],["#sops","Checklists"]].filter(x=>x[0][0]!=="#"||PAGE[x[0].slice(1)]))}${l3Src(["xoAge","xoApp","xoFha","xoVa"])}`},
- b:()=>L3.after("docage"),txt:s=>{const R=ADV.docage(s);return!R.ok||!R.first?"Enter the closing and document dates.":`Closing ${LX.ds(R.c)}: first to expire is the ${R.first.l.toLowerCase()}, good through ${LX.ds(R.first.e)}. ${R.bad.length} document(s) would expire if closing moves to ${LX.ds(R.slip)}. Lender limits may be shorter.`}});
-
 /* ---------- registration ---------- */
-const N=[["othinc","Other income: 16 types and whether they count"],["closegap","Five ways to close a DTI gap"],["whatmoves","What moves the payment most"],["docage","Document and appraisal expiration dates"]];
+const N=[["othinc","Other income: 16 types and whether they count"],["closegap","Five ways to close a DTI gap"],["whatmoves","What moves the payment most"]];
 try{N.forEach(([id,l])=>{if(!ADV_ELITE.some(e=>e[1]===id))ADV_ELITE.push([l,id])})}catch(e){}
 const go=id=>({hash:"loanadv",pre:()=>store.set("adv_tab",id)});
-if(typeof SEARCH_ROUTES!=="undefined")SEARCH_ROUTES.unshift([/^(other income|social security income|trust income|royalt|foster care|boarder|capital gains income|dividend income|notes? receivable|unemployment income|seasonal income|public assistance)/i,go("othinc")],[/^(close the gap|dti too high|denied|turn(ed)? down|ways to qualify|what will it take)/i,go("closegap")],[/^(what moves|payment drivers|payment sensitivity)/i,go("whatmoves")],[/^(document (age|expir)|expired? doc|credit report expir|docs? expir|appraisal expir)/i,go("docage")]);
+if(typeof SEARCH_ROUTES!=="undefined")SEARCH_ROUTES.unshift([/^(other income|social security income|trust income|royalt|foster care|boarder|capital gains income|dividend income|notes? receivable|unemployment income|seasonal income|public assistance)/i,go("othinc")],[/^(close the gap|dti too high|denied|turn(ed)? down|ways to qualify|what will it take)/i,go("closegap")],[/^(what moves|payment drivers|payment sensitivity)/i,go("whatmoves")]);
 try{if(typeof AP_ACTIONS!=="undefined")N.forEach(([id])=>AP_ACTIONS.push({t:"Loan Advisor › "+advTool(id).n,k:"Action",run:()=>advGo(id)}))}catch(e){}
 if(typeof PB_TOOLS==="function"&&!PB_TOOLS.__x185){const t0=PB_TOOLS,num={type:"number"},str={type:"string"},mk=(name,id,description,p,out)=>({name,description,inputSchema:{type:"object",properties:p},execute:async i=>out(Object.assign(advTool(id).d(),i||{}))});PB_TOOLS=()=>[...t0(),
  mk("adv_other_income","othinc","Does a non-job income type count (Fannie Mae), and how much. type: "+T.map(x=>x[0]).join("|")+". mo (monthly) or y1,y2 (yearly), hist (months), yrs (years left), oth, piti, debts.",{type:str,mo:num,y1:num,y2:num,hist:num,yrs:num,oth:num,piti:num,debts:num},s=>{const R=ADV.othinc(s);return{income:R.t[1],counts:!R.bad.length,why:R.bad,monthly:R.use,method:R.how,documents:R.t[6],section:R.t[5],note:L4.ver}}),
- mk("adv_close_gap","closegap","Five single changes that would bring DTI to a limit. inc, debts, price, down, rate, lim.",{inc:num,debts:num,price:num,down:num,rate:num,lim:num},s=>{const R=ADV.closegap(s);return{dti:R.dti,overBy:R.need,...R.o,note:"Illustrative. "+L4.ver}}),
- mk("adv_document_age","docage","When loan documents expire. prog (conv|fha|va), close, cr, ps, bk, ap as YYYY-MM-DD, slip days.",{prog:str,close:str,cr:str,ps:str,bk:str,ap:str,slip:num},s=>{const R=ADV.docage(s);return R.ok?{first:R.first&&{doc:R.first.l,goodThrough:LX.iso(R.first.e)},expireIfDelayed:R.bad.map(x=>x.l),note:L4.ver}:{error:"closing date needed"}})];Object.assign(PB_TOOLS,t0);PB_TOOLS.__x185=1}
+ mk("adv_close_gap","closegap","Five single changes that would bring DTI to a limit. inc, debts, price, down, rate, lim.",{inc:num,debts:num,price:num,down:num,rate:num,lim:num},s=>{const R=ADV.closegap(s);return{dti:R.dti,overBy:R.need,...R.o,note:"Illustrative. "+L4.ver}})];Object.assign(PB_TOOLS,t0);PB_TOOLS.__x185=1}
 
+/* ---------- document tracker: FHA and VA limits already cited in the Handbook Library; a typed value still wins ---------- */
+if(typeof DA!=="undefined"&&DA.lastGood&&!DA.__g){DA.__g=1;const l0=DA.lastGood,G={fha:{credit:120,appr:180},va:{credit:120}};DA.lastGood=(f,k,kind,dt)=>{const v=(G[f.prog]||{})[kind],g=f.gov||{};if(!v||P3.p(g[kind]))return l0(f,k,kind,dt);return{d:DA.addD(dt,v),rule:v+" days ("+(f.prog==="fha"?"HUD 4000.1, at funding":"VA Pamphlet 26-7 ch. 4; 180 if new construction")+")"}}}
 /* ---------- older tools: plain message when the main number is missing ---------- */
 [["mil",["price"],"the price"],["ioarm",["loan"],"the loan amount"],["bonds",["par","yrs"],"the par value and years"]].forEach(([id,ks,l])=>{const t=ADV_T.find(x=>x.id===id);if(!t||t.__g)return;t.__g=1;const miss=s=>ks.some(k=>!(LX.n(s[k])>0)),o=t.o,x=t.txt,b=t.b;
  t.o=s=>miss(s)?L4.warn(`Enter ${l} to see results.`):o(s);if(x)t.txt=s=>miss(s)?`Enter ${l} first.`:x(s);if(b)t.b=(s,...a)=>miss(s)?undefined:b(s,...a)});
