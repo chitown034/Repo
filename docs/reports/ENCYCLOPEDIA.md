@@ -1,6 +1,6 @@
 # Encyclopedia of the second brain
 
-Generated 2026-12-29 by `bin/brain encyclopedia` from `brain/index.json` — 802 pages, 961 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
+Generated 2026-12-30 by `bin/brain encyclopedia` from `brain/index.json` — 808 pages, 974 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
 
 Jump: [#](#other) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
@@ -76,15 +76,15 @@ Linked from: `squad:Marketing`
 This is not AGI. It is an agentic loop. Claude plans and grades the work.  
 `wiki/ai-team/agent-loop.md` · AI team · newest date stamp 2026-12-24  
 Sections: The loop; Missions; Autonomy levels; Sellbird and Bland; Guardrails checked on every step; Where it is wired in  
-Linked from: `wiki/ai-team/agentic-loop-engineering.md`  
-See also: `wiki/ai-team/desk-seats.md`, `wiki/ai-team/engineering-core.md`, `wiki/ai-team/top-producer.md`
+Linked from: `wiki/ai-team/ai-workforce.md`, `wiki/ai-team/engineering-core.md`  
+See also: `wiki/ai-team/agentic-loop-engineering.md`, `wiki/ai-team/desk-seats.md`, `wiki/ai-team/top-producer.md`
 
 ### Agent OS — run any AI agent through Laya, Jarvis and Orca
 How the org chart works as an operating system: Laya picks the lane, Jarvis recalls first, Orca runs the agents side…  
 `wiki/ai-team/agent-os.md` · AI team · newest date stamp 2026-11-08  
 Sections: The four steps for any request; The commands (plain code, no model call); Control from Orca and Jarvis (added 2026-10-12); Agent files — the org chart as launchable seats (added 2026-10-12; 172 then, 185 roster seats now); Coverage and limits; Seats added after the Mac snapshot; Freshness check  
-Linked from: `wiki/dashboard-ops/freshness-routines.md`  
-See also: `integrations/agency-agents/README.md`, `integrations/agent-os/README.md`, `integrations/jarvis/README.md`
+Linked from: `integrations/jarvis/README.md`, `wiki/ai-team/ai-workforce.md`, `wiki/dashboard-ops/freshness-routines.md`  
+See also: `integrations/agency-agents/README.md`, `integrations/agent-os/README.md`, `wiki/ai-team/capability-matrix.md`
 
 ### Agent OS — turn it on for Mac 1, Mac 2 and the Alienware
 Every roster agent (185 in integrations/agent-os/agents.json) reachable through Laya (lane), Jarvis (recall) and Orca…  
@@ -112,7 +112,8 @@ Linked from: `squad:Security`
 How the second brain and the dashboards improve themselves, in plain words.  
 `wiki/ai-team/agentic-loop-engineering.md` · AI team · newest date stamp 2026-12-24  
 Sections: The five phases; L levels and M stages: the difference; Patterns; How agentic loops fail, and the fix; Three engineering lenses; Where it lives  
-See also: `integrations/pivo/README.md`, `references/company-brain-blueprint.md`, `wiki/ai-team/agent-loop.md`
+Linked from: `wiki/ai-team/agent-loop.md`  
+See also: `integrations/pivo/README.md`, `wiki/ai-team/engineering-core.md`
 
 ### Agentic Search Optimizer
 Opus 5.5 · Marketing squad · Expert in WebMCP readiness and agentic task completion — audits whether AI agents can actually accomplish tasks on your site (book, buy, register, subs  
@@ -123,8 +124,8 @@ Linked from: `squad:Marketing`
 Same brain, same rules. CLAUDE.md is the router and is authoritative; this file is its mirror for agents that do not…  
 `AGENTS.md` · Router · newest date stamp undated  
 Sections: Read order on every task; Non-negotiables; Writing back; HALT  
-Linked from: `memory/ai-team.md`  
-See also: `CLAUDE.md`, `README.md`, `docs/MASTER-FINDINGS.md`
+Linked from: `docs/MASTER-FINDINGS.md`, `wiki/dashboard-ops/connections.md`  
+See also: `CLAUDE.md`, `README.md`, `memory/ai-team.md`
 
 ### AI agent roster on the Mac (aiTeamRoster doc, generatedAt 2026-09-16T00:52:37+00:00, count
 _185 rows: the same slugs, tiers, leads and model families as integrations/agent-os/agents.json (184 on Opus 5.5…  
@@ -163,9 +164,9 @@ See also: `docs/CAIO-DISRUPTION-BRIEF.md`, `docs/inventory/agent-roster.md`, `in
 
 ### AI team
 Who owns what, which model a seat runs on, what it may decide on its own.  
-`wiki/ai-team/index.md` · AI team · newest date stamp 2026-12-24  
+`wiki/ai-team/index.md` · AI team · newest date stamp 2026-12-30  
 Sections: Pages; Routing by lane; Delegation rules; Trust levels; Freshness check  
-Linked from: `wiki/ai-team/bot-crew.md`, `wiki/ai-team/capability-matrix.md`, `wiki/ai-team/desk-seats.md`, `wiki/ai-team/model-tiering-dispatch.md`, `wiki/ai-team/org-chart.md`, `wiki/dashboard-ops/connections.md`  
+Linked from: `wiki/ai-team/bot-crew.md`, `wiki/ai-team/capability-matrix.md`, `wiki/ai-team/desk-seats.md`, `wiki/ai-team/org-chart.md`  
 See also: `wiki/ai-team/mentors-and-benches.md`
 
 ### AI Team org chart
@@ -173,11 +174,11 @@ The full seat map behind Vanessa: Steven at the top, then Steve (digital twin) /
 `wiki/ai-team/org-chart.md` · AI team · newest date stamp 2026-11-23  
 Sections: The shape; Standing pods — cross-functional teams that work in parallel (2026-10-22); What the desks run on (2026-10-22, evening); Tools per seat (skills · plugins · connectors · routines · Mac tasks); Added 2026-11-01: Paperclip, fitted with no duplicates; 2026-11-02: every seat reports to Vanessa; The named seats worth knowing by name; What "bench" means  
 Linked from: `docs/inventory/agent-roster.md`, `wiki/ai-team/cross-functional.md`  
-See also: `wiki/ai-team/desk-seats.md`, `wiki/ai-team/index.md`
+See also: `wiki/ai-team/index.md`, `wiki/ai-team/model-tiering-dispatch.md`
 
 ### AI Team toolkit — skills, Claude mods, connectors, MCP servers, APIs, routines, Mac tasks
 Generated by bin/brain toolkit --write from the tree (zero tokens).  
-`wiki/ai-team/toolkit.md` · AI team · newest date stamp 2026-12-27  
+`wiki/ai-team/toolkit.md` · AI team · newest date stamp 2026-12-30  
 Sections: Counts; Vanessa — Chief of Staff / orchestrator; Steve — Digital twin; Kevin — Standards mentor; Apex — Trade mentor; James — Wealth mentor; Maxwell — Broker coach; Alexandra — CCO — compliance  
 Linked from: `skill:agent-browser`, `skill:ai-ecosystem-backup`, `skill:apex-trade-journal`, `skill:apple-design`, `skill:apple-health-notion`, `skill:cli-anything-connectors`  
 See also: `docs/ROUTINE-BUDGET-2026-10-22.md`, `docs/inventory/cloud-routines-2026-10.md`, `routines/weekly-loop.md`
@@ -186,6 +187,13 @@ See also: `docs/ROUTINE-BUDGET-2026-10-22.md`, `docs/inventory/cloud-routines-20
 Steve · cron CRON_TZ=America/Los_Angeles 57 7 * * * · on · SUCCEEDED @ 2026-10-20T14:58  
 `routine:AI twin autopilot (posts only approved items)` · Cloud routines · newest date stamp undated  
 See also: `always-on/README.md`
+
+### AI Workforce: 14 bots and one Chief of Staff (added 2026-12-29)
+A page in the Broker Command Center (#workforce, under Vanessa).  
+`wiki/ai-team/ai-workforce.md` · AI team · newest date stamp 2026-12-29  
+Sections: How work flows; Guardrails; Chief of Staff; Quality pass (2026-12-29)  
+Linked from: `routines/isa-escalation-ladder.md`  
+See also: `wiki/ai-team/agent-loop.md`, `wiki/ai-team/agent-os.md`, `wiki/ai-team/five-agents.md`
 
 ### ai-ecosystem-backup
 Derek · Weekly full backup of Steven's AI ecosystem (v2): both artifact stores, the redacted Claude Desktop configuration, the Master Findings Table and the latest Weekly Report, i  
@@ -208,8 +216,8 @@ See also: `wiki/ai-team/capability-matrix.md`, `wiki/real-estate-playbooks/post-
 Dated facts about ai-team, one line each, appended by bin/brain remember --topic ai-team.  
 `memory/ai-team.md` · Memory · newest date stamp 2026-10-09  
 Sections: Entries  
-Linked from: `wiki/dashboard-ops/task-catalog.md`  
-See also: `AGENTS.md`, `integrations/jarvis/README.md`
+Linked from: `AGENTS.md`, `wiki/dashboard-ops/task-catalog.md`  
+See also: `integrations/jarvis/README.md`
 
 ### AirLLM — big open models on the Mac, one layer at a time (added 2026-11-23)
 Source: https://github.com/lyogavin/airllm (Apache-2.0), commit 7f7b518 (2026-11-23), PyPI airllm==4.0.0.  
@@ -226,7 +234,7 @@ See also: `agent:a11y-architect`, `agent:ad-compliance-reviewer`, `agent:apprais
 One PowerShell script, alienware-setup.ps1, that checks and installs the AI tools on the ALIENWARE gaming PC: Orca…  
 `integrations/alienware/README.md` · Integrations · newest date stamp undated  
 Sections: What it will and will not do; Step by step; The five parts; Orca on Windows (serve and pair); Opening Bonsai afterwards; Undo (roll back); What is verified, and what is not; Top risks  
-Linked from: `docs/PASTE-TO-CLAUDE-ON-MAC.md`, `integrations/agent-os/README.md`, `integrations/airllm/README.md`, `integrations/anydesk/README.md`, `wiki/ai-team/computer-hub.md`  
+Linked from: `docs/PASTE-TO-CLAUDE-ON-MAC.md`, `integrations/agent-os/README.md`, `integrations/airllm/README.md`, `wiki/ai-team/computer-hub.md`  
 
 ### AnyDesk
 Derek · [attention] install scripted (connect-all 6d)  
@@ -253,7 +261,7 @@ anydesk-links.py turns a local list of your devices (label + AnyDesk ID) into an
 `integrations/anydesk/README.md` · Integrations · newest date stamp 2026-10-23  
 Sections: Setup (one time); Use; What AnyDesk can and cannot do (stated plainly); Install AnyDesk on every computer (2026-10-22); Setting an unattended-access password (Steven does this himself); Dashboard use; Freshness check  
 Linked from: `docs/CLOUD-WRITE-ARCHITECTURE.md`, `wiki/ai-team/computer-hub.md`  
-See also: `integrations/alienware/README.md`
+See also: `integrations/mac-fix-isa-kpi-2026-10-08.md`
 
 ### apex-trade-journal
 Apex · Apex's one seat tool: a Notion-backed paper-trade journal — log an NQ/ES idea, its thesis, levels, outcome and the lesson, and read back the stats — never an order, never a   
@@ -264,7 +272,7 @@ See also: `wiki/ai-team/toolkit.md`
 Steven, 2026-10-08: "Install https://github.com/goodnight000/api-anything.git".  
 `integrations/api-anything/README.md` · Integrations · newest date stamp 2026-10-08  
 Sections: Steven: one command on the Mac; Rules for every agent that uses it; Freshness check  
-Linked from: `projects/nonprofit.md`  
+Linked from: `projects/nonprofit.md`, `wiki/ai-team/offer-letters-and-ops-manual.md`  
 See also: `integrations/MCP-SERVERS.md`, `integrations/browser-use/README.md`
 
 ### API Platform Engineer
@@ -330,8 +338,8 @@ See also: `integrations/CONNECTIONS.md`
 Arive's REST API gateway (release v4.6): POST /api/auth/access-token with Client ID + Secret Key + API Key, then GET…  
 `integrations/arive/README.md` · Integrations · newest date stamp 2026-10-23  
 Sections: Freshness check  
-Linked from: `wiki/ai-team/agency-teams.md`, `wiki/dashboard-ops/briefing-2026-11-29.md`  
-See also: `integrations/ticor/README.md`
+Linked from: `wiki/ai-team/agency-teams.md`  
+See also: `integrations/ticor/README.md`, `wiki/dashboard-ops/briefing-2026-11-29.md`
 
 ### Arive LOS (API gateway v4.6)
 Marcus · [pending] read loans, status, leads; loan writes are HALT · pending — Pro-plan credentials (integrations/arive/README.md)  
@@ -352,14 +360,14 @@ Linked from: `squad:AI Strategy`
 Steven, 2026-10-20: "AI, automation workflows, systems, tools, resources, AI twin Steve, Vanessa and the human ISA/EA…  
 `docs/AUTOMATION-MAP-2026-10-20.md` · Loop & findings · newest date stamp 2026-11-11  
 Sections: What changed today; The one thing blocking most of the 80%; Panel by panel; Vanessa as Chief of Staff — how the parallel teams work now; Pabbly Connect; What stays Steven's (the 20%) — the standing list  
-Linked from: `docs/inventory/daily-updates.md`, `docs/inventory/process-coverage.md`, `wiki/ai-team/push-button-system.md`, `wiki/dashboard-ops/db-docs.md`, `wiki/dashboard-ops/freshness-routines.md`  
+Linked from: `integrations/spiral/README.md`, `wiki/ai-team/push-button-system.md`, `wiki/dashboard-ops/db-docs.md`, `wiki/dashboard-ops/freshness-routines.md`  
 See also: `docs/AUTOMATION-MAP-2026-10-26.md`
 
 ### Automation map — who does what on the Command Deck (2026-10-26)
 Carried forward from docs/AUTOMATION-MAP-2026-10-20.md (same columns, so bin/brain owner answers from this file) with…  
 `docs/AUTOMATION-MAP-2026-10-26.md` · Loop & findings · newest date stamp 2026-10-27  
 Sections: What changed on 2026-10-26  
-Linked from: `docs/AUTOMATION-MAP-2026-10-20.md`, `docs/ROUTINE-SCHEDULE-FIX.md`, `integrations/trading-desk/README.md`, `wiki/dashboard-ops/process-coverage.md`  
+Linked from: `docs/AUTOMATION-MAP-2026-10-20.md`, `docs/ROUTINE-SCHEDULE-FIX.md`, `wiki/dashboard-ops/process-coverage.md`  
 See also: `docs/inventory/daily-updates.md`
 
 ### automation-audit-quarterly
@@ -412,7 +420,7 @@ See also: `docs/ROUTINE-SCHEDULE-FIX.md`, `routines/cloud-routine-repairs.md`
 Owner: Sofia (CMO) · read by the hook-writer agent.  
 `context/banned-words.md` · Who & why · newest date stamp 2026-12-24  
 Sections: Sounds AI-written; Advertising red flags (never, any topic); Steven's own (add below); Freshness check  
-See also: `docs/NEEDS-STEVEN.md`, `wiki/ai-team/five-agents.md`, `wiki/dashboard-ops/db-docs.md`
+See also: `docs/NEEDS-STEVEN.md`, `memory/fieldy-meetings.md`, `wiki/ai-team/five-agents.md`
 
 ### Behavioral Nudge Engine
 Opus 5.5 · Innovation squad · Behavioral psychology specialist that adapts software interaction cadences and styles to maximize user motivation and success.  
@@ -570,7 +578,7 @@ Linked from: `seat:Voicemail & Inbox Triage`
 Every seat reaches these through Vanessa's dispatch (bin/brain route), never by editing a live agent prompt (those…  
 `wiki/ai-team/capability-matrix.md` · AI team · newest date stamp 2026-12-24  
 Sections: Freshness check  
-Linked from: `integrations/browser-agents/README.md`, `wiki/real-estate-playbooks/ai-search-visibility.md`  
+Linked from: `integrations/browser-agents/README.md`, `wiki/ai-team/agent-os.md`, `wiki/real-estate-playbooks/ai-search-visibility.md`  
 See also: `integrations/loan-stack/README.md`, `wiki/ai-team/index.md`, `wiki/mortgage-programs/loan-task-agents.md`
 
 ### capability-engineer
@@ -623,9 +631,9 @@ Not ingested yet (2026-10-23). This file is written by bin/brain ingest claude-e
 `memory/claude-chats.md` · Memory · newest date stamp 2026-10-23  
 See also: `integrations/APIS.md`, `integrations/pivo/README.md`, `wiki/real-estate-playbooks/showing-operations.md`
 
-### Claude Code sessions — ledger (generated 2026-12-28; newest first)
+### Claude Code sessions — ledger (generated 2026-12-29; newest first)
 Every Claude Code session on Steven's account: title, when, status.  
-`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-12-28  
+`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-12-29  
 Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `memory.md`  
 See also: `docs/inventory/cloud-routines.md`
 
@@ -688,7 +696,7 @@ See also: `docs/AUTOMATION-MAP-2026-10-26.md`
 ### Cloud routines (claude.ai/code/routines) — live listing pulled 2026-09-22 08:09 UTC
 Cloud routines (claude.ai/code/routines) — live listing pulled 2026-09-22 08:09 UTC  
 `docs/inventory/cloud-routines.md` · Loop & findings · newest date stamp 2026-09-22  
-Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `docs/inventory/claude-sessions.md`, `docs/inventory/mac-runner-status.md`  
+Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `docs/inventory/claude-sessions.md`, `docs/inventory/mac-runner-status.md`, `wiki/ai-team/top-producer.md`  
 See also: `docs/inventory/cloud-routines-2026-10.md`
 
 ### Cloud routines added or rewritten in October 2026 (agent-created, meta_mcp; editable by ag
@@ -843,7 +851,7 @@ See also: `always-on/README.md`
 You are one engineer on a parallel team refreshing Steven Shearrill's "Command Deck" — a single-file (4 MB, ~25.6k…  
 `docs/ENGINEERING-BRIEF.md` · Loop & findings · newest date stamp 2026-10-05  
 Sections: 0. Paths; 1. Dates (use exactly these); 2. Ground truth (verified live this session unless noted); 3. Second Brain — the five-level mapping (canonical; every engineer uses the same words); 4. New / changed DB documents (code to these exact shapes); 5. Editing rules (all engineers); 6. Findings schema — SCRATCH/audit/findings-.json = array of; 7. Assignments (regions by panel id; base line numbers are a hint only)  
-Linked from: `docs/MASTER-FINDINGS.md`, `routines/fub-removal-2026-09-24.md`  
+Linked from: `docs/MASTER-FINDINGS.md`, `routines/fub-removal-2026-09-24.md`, `wiki/ai-team/live-tools.md`  
 See also: `docs/INTEGRATOR-TODO.md`, `integrations/ai-engineering-from-scratch/README.md`
 
 ### Command Deck — FERS engine + federal salary calculator annual refresh (GS/58 localities/VA
@@ -1016,7 +1024,7 @@ Linked from: `seat:Marcus`
 Company_Brain_Blueprint_AI_Horizon.docx in Steven's Google Drive (read through the Drive connector 2026-10-12; a…  
 `references/company-brain-blueprint.md` · Sources · newest date stamp 2026-11-15  
 Sections: Layer by layer — what the blueprint asks for and what this brain already has; The blueprint's agent loop, as it runs here; The "build challenge", answered for one department; What this brain does differently, on purpose; Freshness check  
-Linked from: `knowledge-graph/README.md`, `recall-cache.md`, `wiki/ai-team/agentic-loop-engineering.md`  
+Linked from: `knowledge-graph/README.md`, `recall-cache.md`  
 See also: `integrations/agency-agents/README.md`, `references/memory-projects.md`
 
 ### competitive-intelligence-analyst
@@ -1174,7 +1182,7 @@ Steven, 2026-10-23: "ensure command deck, isa portal and 6d brain are updated da
 `docs/inventory/daily-updates.md` · Loop & findings · newest date stamp 2026-11-09  
 Sections: Cloud routines not green on 2026-10-23 (read from the trigger list, all pages); Process coverage (2026-10-26); Freshness check  
 Linked from: `docs/AUTOMATION-MAP-2026-10-26.md`  
-See also: `docs/AUTOMATION-MAP-2026-10-20.md`, `docs/OPEN-FINDINGS.md`
+See also: `docs/OPEN-FINDINGS.md`, `docs/ROUTINE-BUDGET-2026-10-22.md`, `routines/weekly-loop.md`
 
 ### dart-build-resolver
 Opus 5.5 · tier 3 · Dart/Flutter build, analysis, and dependency error resolution specialist.  
@@ -1185,7 +1193,7 @@ Linked from: `seat:Derek`
 How the Command Deck, its documents and its automations actually behave.  
 `wiki/dashboard-ops/index.md` · Dashboard ops · newest date stamp 2026-10-26  
 Sections: The one rule; Where a status comes from; Standing facts (2026-09-22); Pages; Freshness check  
-Linked from: `MAC-INSTALL.md`, `docs/inventory/db-docs.md`  
+Linked from: `docs/inventory/db-docs.md`  
 See also: `docs/inventory/routine-health.md`, `wiki/dashboard-ops/routine-catalog.md`, `wiki/dashboard-ops/task-catalog.md`
 
 ### Data Engineer
@@ -1253,7 +1261,7 @@ See also: `agent:architect`, `agent:automation-engineer`, `agent:build-error-res
 Seven report-tier seats that prepare lists and drafts for Steven, the ISA and the executives.  
 `wiki/ai-team/desk-seats.md` · AI team · newest date stamp 2026-11-25  
 Sections: Refi Watch Analyst; Sphere Nurture Coordinator; Voicemail & Inbox Triage; Document Intake Clerk; Open House Captain; Travel Desk; Meeting Scribe; Booking Concierge  
-Linked from: `wiki/ai-team/agent-loop.md`, `wiki/ai-team/org-chart.md`, `wiki/real-estate-playbooks/post-close-care.md`  
+Linked from: `wiki/ai-team/agent-loop.md`, `wiki/real-estate-playbooks/post-close-care.md`  
 See also: `wiki/ai-team/index.md`, `wiki/real-estate-playbooks/buyer-process.md`
 
 ### Developer Tooling Engineer
@@ -1412,8 +1420,8 @@ Linked from: `squad:Technology`
 _As of 2026-11-22 (date of the last content change)._  
 `wiki/ai-team/engineering-core.md` · AI team · newest date stamp 2026-11-22  
 Sections: Harness; Graph; Loops  
-Linked from: `wiki/ai-team/agent-loop.md`  
-See also: `docs/inventory/routine-health.md`, `wiki/mortgage-programs/refi-review-prep.md`
+Linked from: `wiki/ai-team/agentic-loop-engineering.md`  
+See also: `docs/inventory/routine-health.md`, `wiki/ai-team/agent-loop.md`, `wiki/mortgage-programs/refi-review-prep.md`
 
 ### escalation-recovery-agent
 Opus 5.5 · tier 2 · Reports to Vanessa: handles the file that has gone wrong — a blown closing date, a denied loan, a failed appraisal, an angry client or partn  
@@ -1503,10 +1511,11 @@ Derek · [ok] connected; no recordings since 2026-10-30
 See also: `integrations/CONNECTIONS.md`
 
 ### Fieldy meetings — digest (written daily by the "Fieldy → brain" task)
-Last checked: 2026-12-28  
-`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-12-28  
+Last checked: 2026-12-29  
+`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-12-29  
 Sections: 2026-10-31  
-See also: `integrations/APIS.md`, `routines/fub-removal-2026-09-24.md`, `wiki/mortgage-programs/loan-task-agents.md`
+Linked from: `context/banned-words.md`, `wiki/ai-team/offer-letters-and-ops-manual.md`  
+See also: `integrations/APIS.md`, `routines/fub-removal-2026-09-24.md`
 
 ### Fieldy · Gmail · Google Calendar · Google Drive · Notion · Slack · Zoom · WhisperAI · Inkb
 Vanessa · [ok] the connector set every cloud routine and the Command Deck page can call · connected (see integrations/CONNECTIONS.md)  
@@ -1558,7 +1567,7 @@ Linked from: `seat:Derek`
 Steven: "remove FUB aka Follow Up Boss from all routines, and everything.  
 `routines/fub-removal-2026-09-24.md` · Always-on · newest date stamp 2026-09-24  
 Sections: Done from the cloud session, and verified; The three edits only Steven can make — routines created in the web UI; Still Steven's, on the Mac — runbook B4; Left on purpose — records, not configuration  
-Linked from: `integrations/mac-fix-isa-kpi-2026-10-08.md`, `memory/fieldy-meetings.md`, `routines/pipeline-sync-live.md`  
+Linked from: `memory/fieldy-meetings.md`, `routines/pipeline-sync-live.md`  
 See also: `docs/ENGINEERING-BRIEF.md`, `integrations/CONNECTIONS.md`
 
 ### Four http_api Sunday routines
@@ -1890,14 +1899,13 @@ Linked from: `seat:Victor`
 Is a connector, CRM or integration actually working right now, and what does Steven still need to do about it.  
 `wiki/dashboard-ops/connections.md` · Dashboard ops · newest date stamp 2026-12-24  
 Sections: Freshness check  
-See also: `integrations/CONNECTIONS.md`, `wiki/ai-team/index.md`, `wiki/dashboard-ops/routine-catalog.md`
+See also: `AGENTS.md`, `integrations/CONNECTIONS.md`, `wiki/dashboard-ops/routine-catalog.md`
 
 ### ISA line — reply check & escalation ladder (cloud)
 trig_01J9xuWgAuUCHATtpLivDkgp · cron CRON_TZ=America/Los_Angeles 30 7 * * 2-6 (Tue–Sat 7:30 AM PT, the morning after…  
 `routines/isa-escalation-ladder.md` · Always-on · newest date stamp 2026-12-24  
 Sections: Why; What it does; What it never does; What it cannot do; Related; Freshness check  
-Linked from: `wiki/ai-team/tech-stack.md`  
-See also: `docs/ISA-SEAT-DECISION.md`, `docs/NEEDS-STEVEN-R3.append.md`
+See also: `docs/ISA-SEAT-DECISION.md`, `docs/NEEDS-STEVEN-R3.append.md`, `wiki/ai-team/ai-workforce.md`
 
 ### ISA Portal
 A second published artifact, separate from the Command Deck: the working surface for the human ISA / EA and for the…  
@@ -1954,7 +1962,8 @@ See also: `integrations/CONNECTIONS.md`
 Jarvis (OpenJarvis memory.db), the real Laya model and Vanessa's recorded voice all live on the Mac.  
 `integrations/jarvis/README.md` · Integrations · newest date stamp 2026-10-23  
 Sections: Run on the Mac (from the Repo folder); Laya; Vanessa's voice; Vanessa's persona and the brain in Jarvis (2026-10-23); What this never does; Freshness check  
-Linked from: `docs/NEEDS-STEVEN-R4.append.md`, `integrations/vanessa-voice-everywhere.md`, `memory/ai-team.md`, `wiki/ai-team/agent-os.md`  
+Linked from: `docs/NEEDS-STEVEN-R4.append.md`, `memory/ai-team.md`  
+See also: `wiki/ai-team/agent-os.md`
 
 ### java-build-resolver
 Opus 5.5 · tier 3 · Java/Maven/Gradle build, compilation, and dependency error resolution specialist.  
@@ -2018,8 +2027,7 @@ Linked from: `squad:Technology`
 Small, closed vocabularies. A graph with an open vocabulary is a graph nobody can query.  
 `knowledge-graph/schema.md` · Knowledge graph · newest date stamp 2026-12-24  
 Sections: Entity types; Relationship vocabulary; Node shape; Rules; Freshness check  
-Linked from: `context/decisions.md`, `references/vibe-coding-learning.md`, `wiki/clients/index.md`  
-See also: `docs/inventory/process-coverage.md`
+Linked from: `context/decisions.md`, `docs/inventory/process-coverage.md`, `knowledge-graph/README.md`, `wiki/clients/index.md`  
 
 ### kotlin-build-resolver
 Opus 5.5 · tier 3 · Kotlin/Gradle build, compilation, and dependency error resolution specialist.  
@@ -2052,7 +2060,7 @@ The graph answers "how do these connect".
 `knowledge-graph/README.md` · Knowledge graph · newest date stamp 2026-12-24  
 Sections: What it holds; Where it actually runs; What populates it; The never-graph-a-secret rule; Review gate; Freshness check  
 Linked from: `recall-cache.md`, `references/memory-projects.md`  
-See also: `integrations/agency-agents/README.md`, `references/company-brain-blueprint.md`
+See also: `knowledge-graph/schema.md`, `references/company-brain-blueprint.md`
 
 ### L5 — Always-on
 What keeps the brain current while nobody is watching.  
@@ -2119,8 +2127,8 @@ See also: `wiki/ai-team/cross-functional.md`
 _As of 2026-09-27 (date of the last content change)._  
 `wiki/real-estate-playbooks/listing-process.md` · Real-estate wiki · newest date stamp 2026-09-27  
 Sections: Intake and consultation flow; What the pre-listing package and presentation cover; Launch; Offer management; Client experience commitments (seller side); Post-close; See also; Freshness check  
-Linked from: `wiki/ai-team/cross-functional.md`, `wiki/ai-team/top-producer.md`, `wiki/real-estate-playbooks/buyer-process.md`  
-See also: `wiki/real-estate-playbooks/open-house.md`
+Linked from: `wiki/ai-team/cross-functional.md`, `wiki/real-estate-playbooks/buyer-process.md`, `wiki/real-estate-playbooks/open-house.md`  
+See also: `wiki/real-estate-playbooks/index.md`
 
 ### listing-agent-elite
 Opus 5.5 · tier 2 · Report under Victor (CRO): the seller-side representation practitioner — preps Steven to win the listing appointment and then run the listin  
@@ -2138,6 +2146,12 @@ Live artifact DB — collection state (161 docs exported 2026-09-22 ~08:10 UTC t
 Linked from: `routines/mac-task-repairs.md`  
 See also: `docs/inventory/process-coverage.md`, `wiki/dashboard-ops/index.md`
 
+### Live Tools: seven working tools in the Broker Command Center (added 2026-12-29)
+A section of the Broker Command Center (#quickcmd).  
+`wiki/ai-team/live-tools.md` · AI team · newest date stamp 2026-12-29  
+Sections: Rules; Data Vault; Load My Data (added 2026-12-29)  
+See also: `docs/ENGINEERING-BRIEF.md`, `integrations/tidycal/README.md`, `integrations/trading-desk/README.md`
+
 ### Loan stack — how the new agents fit the org chart (written 2026-10-11)
 Three additions, all reached through Vanessa's dispatch and none changing a live agent prompt:  
 `integrations/loan-stack/README.md` · Integrations · newest date stamp 2026-12-24  
@@ -2149,7 +2163,7 @@ See also: `integrations/ticor/README.md`
 Written 2026-10-11. Three agent skills that prepare loan and real-estate work for Steven.  
 `wiki/mortgage-programs/loan-task-agents.md` · Mortgage wiki · newest date stamp 2026-10-11  
 Sections: Tax assessor agent; Loan pricing prep agent; The rules; See also  
-Linked from: `integrations/skill-packs/README.md`, `memory/fieldy-meetings.md`, `wiki/ai-team/capability-matrix.md`, `wiki/mortgage-programs/refi-review-prep.md`, `wiki/real-estate-playbooks/benefits-how-to-apply.md`  
+Linked from: `integrations/skill-packs/README.md`, `wiki/ai-team/capability-matrix.md`, `wiki/ai-team/tech-stack.md`, `wiki/mortgage-programs/refi-review-prep.md`, `wiki/real-estate-playbooks/benefits-how-to-apply.md`  
 See also: `integrations/loan-stack/README.md`, `wiki/mortgage-programs/va-eligibility.md`
 
 ### loan-pricing-agent
@@ -2236,7 +2250,7 @@ See also: `integrations/CONNECTIONS.md`
 
 ### Mac runner task specs — the five new integration tasks
 Baseline 2026-09-12 · verified 2026-09-22.  
-`integrations/mac-task-specs.md` · Integrations · newest date stamp 2026-11-10  
+`integrations/mac-task-specs.md` · Integrations · newest date stamp 2026-12-30  
 Sections: 1. lofty-crm-sync — NEW; 2. zoho-crm-sync — NEW; 3. health-notion-sync — NEW; 4. cli-anything-install — install is SCRIPTABLE, and the seven wrappers are pre-built; 5. vanessa-whatsapp-inbox — NEW (spec 2026-09-22 · registered on the runner but disabled · not live); 5b. kapso-inbox-sync — NEW (spec 2026-10-13 · not installed · supersedes §5/§5a, which were never live); 5c. vanessa-whatsapp-inbox — KAPSO MODE (spec 2026-10-13 · task registered but disabled, never run · replaces §5/§5a for the same task name); Registration checklist (whoever adds these to the runner)  
 Linked from: `docs/NEEDS-STEVEN-R4.append.md`, `docs/SETUP-RUNBOOK.md`, `integrations/openwa/README.md`, `routines/mac-task-repairs.md`  
 See also: `integrations/vanessa-voice-everywhere.md`
@@ -2265,7 +2279,7 @@ See also: `docs/SETUP-RUNBOOK.md`, `integrations/omniroute-failover/README.md`
 Goal: the same brain on the Mac, where the vault, Jarvis, Graphify, Ruflo and claude-runner live.  
 `MAC-INSTALL.md` · Other · newest date stamp 2026-12-18  
 Sections: 0. Decide the home; 1. Copy the tree; 2. Turn on auto-memory; 3. Duplicate AGENTS.md wherever a non-Claude agent starts; 4. Open the vault in Obsidian; 5. Fix the write that used to be refused; 6. Point the always-on tasks at it; 7. Verify  
-See also: `docs/INSTALL-COVERAGE.md`, `docs/SECOND-MAC-SETUP.md`, `wiki/dashboard-ops/index.md`
+See also: `docs/INSTALL-COVERAGE.md`, `docs/NEEDS-STEVEN-R3.append.md`, `docs/SECOND-MAC-SETUP.md`
 
 ### MAC-INSTALL-tooling — the tools Steven asked about, verified where the sandbox allowed
 Companion to MAC-INSTALL.md. Nothing here is required for the brain.  
@@ -2285,7 +2299,7 @@ See also: `docs/SECOND-MAC-SETUP.md`, `docs/STEVEN-STEPS.md`, `integrations/mac-
 Steven, 2026-10-09: "make the combined paste".  
 `integrations/mac-everything-2026-10-09.md` · Integrations · newest date stamp 2026-10-09  
 Sections: Before you paste (Terminal, Repo folder)  
-Linked from: `docs/STEVEN-STEPS.md`, `integrations/mac-brain-2026-10-08.md`, `integrations/mac-sync/README.md`  
+Linked from: `docs/STEVEN-STEPS.md`, `integrations/mac-brain-2026-10-08.md`, `integrations/mac-sync/README.md`, `integrations/sellbird/README.md`  
 See also: `integrations/mac-claude-only.md`, `integrations/mac-fix-all-2026-10-05.md`
 
 ### Mac: fix everything stale, broken or unconnected — one paste (2026-10-05)
@@ -2305,8 +2319,7 @@ See also: `integrations/mac-everything-2026-10-09.md`, `integrations/remote-cont
 Steven, 2026-10-08: "fix anything not working to include ISA kpi and content pipeline automations".  
 `integrations/mac-fix-isa-kpi-2026-10-08.md` · Integrations · newest date stamp 2026-10-08  
 Sections: After you paste the report back  
-Linked from: `integrations/mac-fix-all-2026-10-05.md`, `projects/isa-portal.md`  
-See also: `routines/fub-removal-2026-09-24.md`
+Linked from: `integrations/anydesk/README.md`, `integrations/mac-fix-all-2026-10-05.md`, `projects/isa-portal.md`  
 
 ### Mac: remove Perplexity, run everything on the Claude subscription (2026-10-05)
 The "Now" column below is the plan, not what the Mac shows.  
@@ -2322,23 +2335,24 @@ See also: `agent:bookkeeper`, `agent:cfo-marcus`, `agent:commission-tracker`, `a
 
 ### Market & Policy Briefing — Sunday, December 20, 2026
 Broker Command Center → Overview → Market & Policy Briefing (stored at state/briefing).  
-`wiki/dashboard-ops/briefing-2026-12-20.md` · Dashboard ops · newest date stamp 2026-12-24  
+`wiki/dashboard-ops/briefing-2026-12-20.md` · Dashboard ops · newest date stamp 2026-12-30  
 Sections: What changed since Dec 6; Rates and markets; Rates & Fed; Economy & jobs; Housing; Your markets; New construction; Loan limits & credit  
 Linked from: `wiki/dashboard-ops/briefing-2026-11-29.md`, `wiki/dashboard-ops/briefing-2026-12-06.md`  
 See also: `wiki/events-networking/index.md`
 
 ### Market & Policy Briefing — Sunday, December 6, 2026
 _As of 2026-12-06 (date of the last content change)._  
-`wiki/dashboard-ops/briefing-2026-12-06.md` · Dashboard ops · newest date stamp 2026-12-29  
+`wiki/dashboard-ops/briefing-2026-12-06.md` · Dashboard ops · newest date stamp 2026-12-30  
 Sections: What changed since Nov 29; Rates and markets; Rates & Fed; Economy & jobs; Housing; Your markets; New construction; Loan limits & credit  
-Linked from: `wiki/dashboard-ops/briefing-2026-11-29.md`  
+Linked from: `wiki/ai-team/va-law-2026-12.md`, `wiki/dashboard-ops/briefing-2026-11-29.md`  
 See also: `integrations/ticor/README.md`, `wiki/dashboard-ops/briefing-2026-12-20.md`
 
 ### Market & Policy Briefing — Sunday, November 29, 2026
 Broker Command Center → Overview → Market & Policy Briefing (also stored as state/briefing; a newer copy there…  
-`wiki/dashboard-ops/briefing-2026-11-29.md` · Dashboard ops · newest date stamp 2026-12-17  
+`wiki/dashboard-ops/briefing-2026-11-29.md` · Dashboard ops · newest date stamp 2026-12-30  
 Sections: Rates; Stocks (Nov 27); Fed and inflation; Housing — United States; Housing — California; Local markets; Loan limits and credit; California law and property tax  
-See also: `integrations/arive/README.md`, `wiki/dashboard-ops/briefing-2026-12-06.md`, `wiki/dashboard-ops/briefing-2026-12-20.md`
+Linked from: `integrations/arive/README.md`, `wiki/ai-team/va-law-2026-12.md`  
+See also: `wiki/dashboard-ops/briefing-2026-12-06.md`, `wiki/dashboard-ops/briefing-2026-12-20.md`
 
 ### market-scout
 Opus 5.5 · tier 2 · First stop on the AI Hedge Fund Team research committee.  
@@ -2360,8 +2374,8 @@ Linked from: `seat:Sofia`
 2026-09-12 04:47 UTC · Audited and remediated: 2026-09-22 · Findings: 285 (cycle 6) + 313 (2026-09-22 engineering…  
 `docs/MASTER-FINDINGS.md` · Loop & findings · newest date stamp 2026-10-02  
 Sections: Totals (cycle 6 rows); Halted — waiting on Steven (47); Every finding; Before and after, for every remediated row; By category; 2026-09-22 — "Fix everything" engineering pass (folded in by X2)  
-Linked from: `AGENTS.md`, `docs/STRESS-TEST-REPORT.md`, `projects/command-deck.md`  
-See also: `docs/ENGINEERING-BRIEF.md`
+Linked from: `docs/STRESS-TEST-REPORT.md`, `projects/command-deck.md`  
+See also: `AGENTS.md`, `docs/ENGINEERING-BRIEF.md`
 
 ### Master Plan Architect
 Opus 5.5 · Executive Office squad · Master planning architect, technical educator, and ruthless plan critic who specializes in deep architectural teaching, Red Teaming / risk criti  
@@ -2397,7 +2411,7 @@ Linked from: `squad:Technology`
 
 ### MCP servers — every Model Context Protocol server the brain reaches (as of 2026-10-23)
 One row per server. bin/brain toolkit reads this table (the last "## MCP servers" section) and the 6D Brain draws one…  
-`integrations/MCP-SERVERS.md` · Integrations · newest date stamp 2026-10-23  
+`integrations/MCP-SERVERS.md` · Integrations · newest date stamp 2026-12-30  
 Sections: MCP servers; Freshness check  
 Linked from: `context/decisions.md`, `integrations/APIS.md`, `integrations/api-anything/README.md`, `integrations/gondola/README.md`, `mcp:Composio (cloud)`, `mcp:Fieldy · Gmail · Google Calendar · Google Drive · Notion · Slack · Zoom · WhisperAI · Inkb`  
 See also: `integrations/browser-agents/README.md`, `integrations/browser-use/README.md`
@@ -2447,7 +2461,7 @@ See also: `always-on/README.md`
 PCS-driven transactions: the ownership-versus-rent question, base-area intelligence, and the dual-licensed referral…  
 `wiki/real-estate-playbooks/military-relocation.md` · Real-estate wiki · newest date stamp 2026-12-24  
 Sections: The seat that owns this; The VA house-hack mechanism (why PCS and VA eligibility connect); The dual-licensed referral opportunity; Known gap — flag rather than guess; See also; Freshness check  
-Linked from: `wiki/mortgage-programs/va-affordability.md`, `wiki/mortgage-programs/va-eligibility.md`  
+Linked from: `wiki/ai-team/offer-letters-and-ops-manual.md`, `wiki/mortgage-programs/va-affordability.md`, `wiki/mortgage-programs/va-eligibility.md`  
 See also: `context/about-me.md`
 
 ### military-licensing-partnerships
@@ -2556,8 +2570,8 @@ Linked from: `squad:AI Strategy`
 Which model each seat runs on, and the rules that bound how many run at once — Steven's decision, recorded 2026-09-22.  
 `wiki/ai-team/model-tiering-dispatch.md` · AI team · newest date stamp 2026-12-24  
 Sections: The tiering; Dispatch rules; Proposal-only seats; The engineering gate — ECC; Trust levels; See also; Freshness check  
-Linked from: `CLAUDE.md`, `OPTIMIZATION.md`, `integrations/openmausbot/README.md`, `routines/parallel-csuite-task-cycle.md`  
-See also: `wiki/ai-team/index.md`
+Linked from: `CLAUDE.md`, `OPTIMIZATION.md`, `routines/parallel-csuite-task-cycle.md`, `wiki/ai-team/org-chart.md`  
+See also: `integrations/openmausbot/README.md`
 
 ### modelmatch-partner-network
 Opus 5.5 · tier 2 · Report under Victor (CRO): works the Model Match database (modelmatch.com) to find, rank and network with producing real estate agents — usi  
@@ -2588,8 +2602,8 @@ See also: `wiki/ai-team/cross-functional.md`
 Loan programs, guidelines, VA mechanics, eligibility, disclosure timing.  
 `wiki/mortgage-programs/index.md` · Mortgage wiki · newest date stamp 2026-12-24  
 Sections: Pages; What belongs here; What does not; Full-context rule; Freshness check  
-Linked from: `vector-index/README.md`, `wiki/ai-team/five-agents.md`, `wiki/mortgage-programs/disclosure-timing.md`, `wiki/mortgage-programs/fha-usda.md`, `wiki/mortgage-programs/lender-directory-notes.md`, `wiki/mortgage-programs/va-affordability.md`  
-See also: `wiki/mortgage-programs/program-selection.md`
+Linked from: `vector-index/README.md`, `wiki/mortgage-programs/disclosure-timing.md`, `wiki/mortgage-programs/fha-usda.md`, `wiki/mortgage-programs/lender-directory-notes.md`  
+See also: `wiki/mortgage-programs/program-selection.md`, `wiki/mortgage-programs/va-affordability.md`
 
 ### mortgage-analytics-lead
 Opus 5.5 · tier 2 · Report under Marcus (CFO): the numbers behind the lending business — pipeline by stage with real pull-through, cycle time by milestone, lead  
@@ -2635,7 +2649,7 @@ See also: `wiki/dashboard-ops/task-catalog.md`
 Nothing here is installed globally. Libraries are added inside a web or video project when one needs them; lists and…  
 `references/motion-and-claude-repos.md` · Sources · newest date stamp 2026-12-24  
 Sections: Motion libraries (npm, add inside a project); Claude reading; API and data lists (cporter202); Freshness check  
-Linked from: `integrations/skill-packs/README.md`, `references/vlm-architectures.md`, `wiki/ai-team/third-party-packs.md`  
+Linked from: `integrations/skill-packs/README.md`, `references/vibe-coding-learning.md`, `references/vlm-architectures.md`, `wiki/ai-team/third-party-packs.md`  
 See also: `docs/INSTALL-COVERAGE.md`, `integrations/openmontage/README.md`
 
 ### Multi-Agent Systems Architect
@@ -2682,28 +2696,27 @@ See also: `always-on/README.md`, `docs/NEEDS-STEVEN-R2.append.md`
 Written by the Findings Closer after re-verifying every recorded-open finding against the repo as it stands, the live…  
 `docs/NEEDS-STEVEN-R2.append.md` · Loop & findings · newest date stamp 2026-09-23  
 Sections: 1. Corrections to items 0–48; 2. Hand-backs — exact replacements for files this seat may not edit; 3. What this pass did not touch  
-Linked from: `docs/NEEDS-STEVEN-R1.append.md`, `docs/NEEDS-STEVEN.md`, `routines/cloud-routine-repairs.md`  
-See also: `docs/OPEN-FINDINGS.md`
+Linked from: `docs/NEEDS-STEVEN-R1.append.md`, `routines/cloud-routine-repairs.md`  
+See also: `docs/NEEDS-STEVEN.md`, `docs/OPEN-FINDINGS.md`
 
 ### Needs Steven — the one list (2026-09-22)
 Written 2026-09-22 ~15:15 UTC by X2 from all 610 findings (cycle 6 plus today's engineering pass; the full table is…  
 `docs/NEEDS-STEVEN.md` · Loop & findings · newest date stamp 2026-10-13  
 Sections: Disclosure — DECIDED 2026-09-23, kept here as the record; Clocked — in deadline order; One click or one paste — highest value first; Decisions — one line each; Mac session work — only you have the Mac; Compliance — Alexandra drafts, you decide; Resolved today — nothing to do, so older messages that asked can be ignored; Vanessa's voice off the dashboard — added 2026-09-22 by P5 (append-only block)  
-Linked from: `context/banned-words.md`, `docs/NEEDS-STEVEN-R3.append.md`, `wiki/dashboard-ops/freshness-routines.md`  
-See also: `docs/NEEDS-STEVEN-R2.append.md`
+Linked from: `context/banned-words.md`, `docs/NEEDS-STEVEN-R2.append.md`, `docs/NEEDS-STEVEN-R3.append.md`, `wiki/dashboard-ops/freshness-routines.md`  
 
 ### NEEDS-STEVEN — R3 append (Mac Platform Engineer, 2026-09-23)
 Append to docs/NEEDS-STEVEN.md. Three items.  
 `docs/NEEDS-STEVEN-R3.append.md` · Loop & findings · newest date stamp 2026-10-02  
 Sections: R3-1 — ./MAC-SETUP.sh installs a Claude Code plugin into your live user scope, unasked; R3-2 — Phase A's fourth line is the whole install, and Phase A is expected to end in exit 1; R3-3 — The never-run Mac tasks: 15 of them already missed a slot. Do not wait for Sunday.; Not for you — two things fixed, recorded so nobody re-opens them  
-Linked from: `docs/INSTALL-COVERAGE.md`, `routines/isa-escalation-ladder.md`  
+Linked from: `MAC-INSTALL.md`, `docs/INSTALL-COVERAGE.md`, `routines/isa-escalation-ladder.md`  
 See also: `docs/NEEDS-STEVEN.md`
 
 ### NEEDS-STEVEN — R4 append (Voice Channel Engineer, 2026-09-23)
 Append to docs/NEEDS-STEVEN.md. Three items.  
 `docs/NEEDS-STEVEN-R4.append.md` · Loop & findings · newest date stamp 2026-09-23  
 Sections: R4-1 — Email can carry her actual voice, and it is one missing task away; R4-2 — The link workaround exists, is weaker than it sounds, and needs one decision; R4-3 — A correction: "voice on every platform" is two channels, not four  
-Linked from: `integrations/sellbird/README.md`, `references/drive-second-brain-notes.md`  
+Linked from: `integrations/spiral/README.md`, `references/drive-second-brain-notes.md`  
 See also: `integrations/jarvis/README.md`, `integrations/mac-task-specs.md`, `integrations/vanessa-voice-everywhere.md`
 
 ### network-architect
@@ -2720,6 +2733,12 @@ Linked from: `seat:Derek`
 Opus 5.5 · tier 3 · Diagnoses network connectivity, routing, DNS, interface, and policy symptoms with a read-only OSI-layer workflow and evidence-backed root ca  
 `agent:network-troubleshooter` · AI agents · newest date stamp undated  
 Linked from: `seat:Derek`  
+
+### New VA rules: Major Richard Star Take Care of America's Veterans Act (checked 2026-12-30)
+H.R. 9237 (119th Congress), reported signed December 28, 2026.  
+`wiki/ai-team/va-law-2026-12.md` · AI team · newest date stamp 2026-12-30  
+Sections: Home loans (section 104); Richard Star Act (section 101); Other; Where it lives  
+See also: `wiki/dashboard-ops/briefing-2026-11-29.md`, `wiki/dashboard-ops/briefing-2026-12-06.md`, `wiki/real-estate-playbooks/transaction-stages.md`
 
 ### new-construction-specialist
 Opus 5.5 · tier 2 · Report under Victor (CRO): owns new-construction representation in Temecula, Murrieta, Menifee and Southwest Riverside County — builder ince  
@@ -2765,8 +2784,7 @@ See also: `integrations/CONNECTIONS.md`
 Status 2026-10-23 06:10 UTC — connected and syncing (see the line above: the weekly rewrite has not run since…  
 `integrations/notebooklm/README.md` · Integrations · newest date stamp 2026-11-23  
 Sections: Steven's steps (5 minutes, once); Direct connector (opt-in taken 2026-10-23: "setup and connect everything for me"); Phone numbers in the Docs (Steven, 2026-11-02); Freshness check  
-Linked from: `integrations/google-drive-brain.md`, `references/google-drive.md`  
-See also: `wiki/ai-team/second-brain-layers.md`
+Linked from: `integrations/google-drive-brain.md`, `references/google-drive.md`, `wiki/ai-team/second-brain-layers.md`  
 
 ### Notion (Second Brain DB)
 Vanessa · [ok] rows + the layer directory page · connected  
@@ -2784,6 +2802,12 @@ See also: `integrations/CONNECTIONS.md`
 Opus 5.5 · Revenue squad · Top-of-funnel architect who designs irresistible offers and lead magnets that attract qualified buyers at scale. Specializes in value-equation offer cons  
 `agent:agency-offer-lead-gen-strategist` · AI agents · newest date stamp undated  
 Linked from: `squad:Revenue`  
+
+### Offer Letters and the Operations Manual (added 2026-12-29)
+Two pages in the Broker Command Center, both able to save real Word (.docx) and PDF files from the page.  
+`wiki/ai-team/offer-letters-and-ops-manual.md` · AI team · newest date stamp 2026-12-29  
+Sections: Offer Letters (#offerletter, Properties; seat: Gwen); Operations Manual (#opsmanual, under Vanessa; seat: Kai)  
+See also: `integrations/api-anything/README.md`, `memory/fieldy-meetings.md`, `wiki/real-estate-playbooks/military-relocation.md`
 
 ### OmniRoute as the brain's model router — local tier (Bonsai 27B); research left it 2026-10-
 Written 2026-09-28 · design + scripts, proved against stubs in this sandbox · not yet installed on the Mac.  
@@ -2809,8 +2833,8 @@ See also: `docs/STRESS-TEST-REPORT.md`
 How an open house is run on Steven's listing side and what happens to every visitor afterwards: the sign-in capture…  
 `wiki/real-estate-playbooks/open-house.md` · Real-estate wiki · newest date stamp 2026-12-24  
 Sections: Who owns what; Before; During; After — the Open House Captain's output (skill open-house-follow-up); Pabbly workflow 9 — the unattended version; ISA vs Steven; Fair-housing notes (reminders, not a ruling); HALT  
-Linked from: `wiki/real-estate-playbooks/index.md`, `wiki/real-estate-playbooks/listing-process.md`, `wiki/real-estate-playbooks/sphere-nurture.md`  
-See also: `wiki/real-estate-playbooks/showing-operations.md`
+Linked from: `wiki/real-estate-playbooks/index.md`, `wiki/real-estate-playbooks/sphere-nurture.md`  
+See also: `wiki/real-estate-playbooks/listing-process.md`, `wiki/real-estate-playbooks/showing-operations.md`
 
 ### open-house-captain
 Opus 5.5 · tier 2 · Report under Marguerite / Gwen (Victor's line): turns the open-house sign-in sheet into leads, thank-you drafts and an ISA call list. Drafts only — never sends   
@@ -2847,8 +2871,7 @@ See also: `integrations/CONNECTIONS.md`
 Steven, 2026-11-15: "install https://github.com/milind-soni/OpenMausBot.git and wire my AI org to be structured within…  
 `integrations/openmausbot/README.md` · Integrations · newest date stamp 2026-12-24  
 Sections: How the org maps; Guardrails (CLAUDE.md HALT list); Install (on the Mac); Verified here (cloud sandbox, 2026-11-15) / not verified; Freshness check  
-Linked from: `references/index.md`, `wiki/ai-team/bot-crew.md`, `wiki/ai-team/mentors-and-benches.md`  
-See also: `wiki/ai-team/model-tiering-dispatch.md`
+Linked from: `references/index.md`, `wiki/ai-team/bot-crew.md`, `wiki/ai-team/mentors-and-benches.md`, `wiki/ai-team/model-tiering-dispatch.md`  
 
 ### OpenMontage — the video studio (installed 2026-10-12)
 calesthio/OpenMontage, "the first open-source, agentic video production system." There is no orchestrator process: the…  
@@ -3127,15 +3150,15 @@ Linked from: `squad:Security`
 Generated by bin/brain coverage --write (plain code, no model call).  
 `docs/inventory/process-coverage.md` · Loop & findings · newest date stamp 2026-11-11  
 Sections: Gaps — automated documents that did not move, have no writer, or whose writer is retired (26); Every document, by tab  
-Linked from: `docs/ROUTINE-BUDGET-2026-10-09.md`, `docs/inventory/db-docs.md`, `knowledge-graph/schema.md`, `wiki/dashboard-ops/panel-map.md`  
-See also: `docs/AUTOMATION-MAP-2026-10-20.md`
+Linked from: `docs/ROUTINE-BUDGET-2026-10-09.md`, `docs/inventory/db-docs.md`, `wiki/dashboard-ops/panel-map.md`  
+See also: `knowledge-graph/schema.md`
 
 ### Process coverage — who keeps every Command Deck document alive, and whether it did
 As of 2026-10-26. Steven (2026-10-26): "ensure all data is live and synced and look for gaps in the process to…  
 `wiki/dashboard-ops/process-coverage.md` · Dashboard ops · newest date stamp 2026-10-26  
 Sections: The rule; Where it lives; Counts on 2026-10-26 (database export at 18:24 UTC); The gaps, by fix owner (2026-10-26); How to read the card; See also; Freshness check  
-Linked from: `context/decisions.md`, `wiki/ai-team/second-brain-layers.md`  
-See also: `docs/AUTOMATION-MAP-2026-10-26.md`
+Linked from: `context/decisions.md`  
+See also: `docs/AUTOMATION-MAP-2026-10-26.md`, `wiki/ai-team/second-brain-layers.md`
 
 ### Product Manager
 Opus 5.5 · Innovation squad · Holistic product leader who owns the full product lifecycle — from discovery and strategy through roadmap, stakeholder alignment, go-to-market, and ou  
@@ -3341,7 +3364,7 @@ Linked from: `seat:Derek`
 Listing, buyer, transaction and showing process.  
 `wiki/real-estate-playbooks/index.md` · Real-estate wiki · newest date stamp 2026-12-21  
 Sections: Pages; Standing facts worth keeping here; What does not belong here  
-Linked from: `wiki/real-estate-playbooks/buyer-process.md`, `wiki/real-estate-playbooks/drip-and-text-follow-up.md`, `wiki/real-estate-playbooks/post-close-care.md`, `wiki/real-estate-playbooks/sphere-nurture.md`  
+Linked from: `wiki/real-estate-playbooks/buyer-process.md`, `wiki/real-estate-playbooks/drip-and-text-follow-up.md`, `wiki/real-estate-playbooks/listing-process.md`, `wiki/real-estate-playbooks/post-close-care.md`, `wiki/real-estate-playbooks/sphere-nurture.md`  
 See also: `wiki/real-estate-playbooks/open-house.md`, `wiki/real-estate-playbooks/transaction-stages.md`
 
 ### Real Estate Weekly Brief
@@ -3489,7 +3512,7 @@ See also: `docs/inventory/process-coverage.md`
 Steven (2026-10-22): "streamline efficiencies… fix anything not working." The weekly Claude allowance is the binding…  
 `docs/ROUTINE-BUDGET-2026-10-22.md` · Loop & findings · newest date stamp 2026-10-25  
 Sections: Runs per week (scheduled cloud routines, enabled, as listed 2026-10-22 ~14:30 UTC); Changed (all routines created via meta_mcp; each reversible: set the old schedule back or enabled=true); Steven only (created via API — agents cannot change these); Recommendation only — model changes need Steven's own words  
-Linked from: `routines/weekly-loop.md`, `wiki/ai-team/toolkit.md`  
+Linked from: `docs/inventory/daily-updates.md`, `routines/weekly-loop.md`, `wiki/ai-team/toolkit.md`  
 See also: `docs/ROUTINE-SCHEDULE-FIX.md`, `docs/inventory/cloud-routines-2026-10.md`
 
 ### Routine catalog
@@ -3598,14 +3621,13 @@ Linked from: `seat:Elena`
 A small, dependency-free Python package plus seven agent prompts for researching trading ideas the disciplined way…  
 `integrations/trading-desk/README.md` · Integrations · newest date stamp undated  
 Sections: The team; Fixed rules; Common mistakes this desk is built to resist; Run it; Honest limits  
-Linked from: `docs/INTEGRATOR-TODO.md`, `routines/strava-wrap-guard.md`  
-See also: `docs/AUTOMATION-MAP-2026-10-26.md`
+Linked from: `docs/INTEGRATOR-TODO.md`, `routines/strava-wrap-guard.md`, `wiki/ai-team/live-tools.md`  
 
 ### Sellbird — partner prospecting for Steven
 Sellbird (open source, AGPL-3.0) finds local businesses, the person who decides, verifies their email, drafts a short…  
 `integrations/sellbird/README.md` · Integrations · newest date stamp 2026-12-24  
 Sections: Files; Install (on the Mac); Safety settings; Dashboard; Locked install and status check (install.sh); Before anything is sent (Steven decides; CLAUDE.md HALT list); Verified here (cloud sandbox, 2026-11-15) / not verified; Finish setup with Claude on the Mac  
-See also: `docs/NEEDS-STEVEN-R4.append.md`, `references/index.md`, `wiki/events-networking/index.md`
+See also: `integrations/mac-everything-2026-10-09.md`, `references/index.md`, `wiki/events-networking/index.md`
 
 ### sellbird-setup
 Derek · Finish installing Sellbird (github.com/ethanplusai/sellbird) on Steven's Mac for partner prospecting, using the configuration in integrations/sellbird/. Use when Steven say  
@@ -3735,6 +3757,17 @@ Opus 5.5 · tier 2 · Report under Sofia (CMO), with Wren: monthly past-client a
 `agent:sphere-nurture-coordinator` · AI agents · newest date stamp undated  
 Linked from: `seat:Sofia`  
 
+### spiral
+Sofia · [attention] image, video and speech models, paid per run; replaces Magica (shut down 2026-12-01) · connected — cloud sign-in works (2026-12-30), balance $0 so no run yet; t  
+`mcp:spiral` · MCP servers · newest date stamp undated  
+See also: `integrations/MCP-SERVERS.md`
+
+### Spiral — replaces Magica for image, video and speech (2026-12-30)
+Magica's API and MCP server shut down on 2026-12-01.  
+`integrations/spiral/README.md` · Integrations · newest date stamp 2026-12-30  
+Sections: Status (2026-12-30); What replaces what; Move a Mac; Rules  
+See also: `docs/AUTOMATION-MAP-2026-10-20.md`, `docs/NEEDS-STEVEN-R4.append.md`, `integrations/vanessa-voice-everywhere.md`
+
 ### Sprint Prioritizer
 Opus 5.5 · Innovation squad · Expert product manager specializing in agile sprint planning, feature prioritization, and resource allocation. Focused on maximizing team velocity and  
 `agent:agency-sprint-prioritizer` · AI agents · newest date stamp undated  
@@ -3835,7 +3868,7 @@ Linked from: `seat:Derek`
 _As of 2026-11-23 (date of the last content change)._  
 `wiki/ai-team/tech-stack.md` · AI team · newest date stamp 2026-11-23  
 Sections: The ten tools, as measured; Autopilots; Loops and routines; Freshness check  
-See also: `docs/ROUTINE-BUDGET-2026-10-09.md`, `integrations/pivo/README.md`, `routines/isa-escalation-ladder.md`
+See also: `docs/ROUTINE-BUDGET-2026-10-09.md`, `integrations/pivo/README.md`, `wiki/mortgage-programs/loan-task-agents.md`
 
 ### technical-analyst
 Opus 5.5 · tier 2 · Step 2 of the AI Hedge Fund Team research committee.  
@@ -3859,7 +3892,7 @@ See also: `docs/inventory/agent-roster.md`, `integrations/agency-agents/README.m
 Steven, 2026-11-18: "install https://github.com/msitarzewski/agency-agents.git ... add to ai org chart and put in…  
 `integrations/agency-agents/README.md` · Integrations · newest date stamp 2026-12-24  
 Sections: How it fits the org; Install (on the Mac); Verified here (cloud sandbox, 2026-11-18) / not verified; Freshness check  
-Linked from: `knowledge-graph/README.md`, `references/company-brain-blueprint.md`, `wiki/ai-team/agency-teams.md`, `wiki/ai-team/agent-os.md`  
+Linked from: `references/company-brain-blueprint.md`, `wiki/ai-team/agency-teams.md`, `wiki/ai-team/agent-os.md`  
 
 ### The Bot Crew — the 355-agent chat surface that mirrors the org chart
 The Bot Crew (https://claude.ai/artifact/B8BPDvyE55p8hT7PTyKbjG) is Steven's in-Claude agent page: every seat on…  
@@ -3872,15 +3905,14 @@ See also: `integrations/openmausbot/README.md`, `wiki/ai-team/index.md`, `wiki/a
 From Steven's "5 Claude Agents to Build First" image.  
 `wiki/ai-team/five-agents.md` · AI team · newest date stamp 2026-11-08  
 Sections: Freshness check  
-Linked from: `context/banned-words.md`, `context/competitors.md`  
-See also: `wiki/mortgage-programs/index.md`
+Linked from: `context/banned-words.md`, `context/competitors.md`, `wiki/ai-team/ai-workforce.md`  
 
 ### The second brain's layers — what lives where, how it syncs, how to tell it is even (2026-1
 Steven's rule (2026-10-23): "ensure all data syncs evenly across all layers — Notion, Google Drive, NotebookLM and…  
 `wiki/ai-team/second-brain-layers.md` · AI team · newest date stamp 2026-11-22  
 Sections: One job per layer; Capabilities (2026-10-23); Rules; What "the most powerful second brain" means here, and what is next (2026-10-23); Freshness check  
-Linked from: `docs/HANDOFF-2026-10-25.md`, `integrations/apple-health-dashboard.md`, `integrations/notebooklm/README.md`, `references/index.md`  
-See also: `references/google-drive.md`, `wiki/clients/index.md`, `wiki/dashboard-ops/process-coverage.md`
+Linked from: `docs/HANDOFF-2026-10-25.md`, `integrations/apple-health-dashboard.md`, `references/index.md`, `wiki/dashboard-ops/process-coverage.md`  
+See also: `integrations/notebooklm/README.md`, `references/google-drive.md`, `wiki/clients/index.md`
 
 ### The Trader skill pack (installed 2026-11-23)
 Source: https://github.com/Jakeschincariol/trader-skill (MIT, LICENSE here), pinned at commit 5189e79 (v1.0…  
@@ -3930,7 +3962,7 @@ See also: `integrations/APIS.md`
 TidyCal's official REST API (docs at tidycal.com/developer/docs), personal access token, Authorization: Bearer.  
 `integrations/tidycal/README.md` · Integrations · newest date stamp 2026-10-23  
 Sections: Freshness check  
-Linked from: `integrations/APIS.md`, `integrations/CONNECTIONS.md`  
+Linked from: `integrations/APIS.md`, `integrations/CONNECTIONS.md`, `wiki/ai-team/live-tools.md`  
 See also: `wiki/ai-team/bot-crew.md`
 
 ### TikTok Strategist
@@ -3970,7 +4002,7 @@ A section of the Broker Command Center with ten pages (#producer).
 `wiki/ai-team/top-producer.md` · AI team · newest date stamp 2026-12-24  
 Sections: The ten pages; Rules built in; Fixed in the same update; Agent Loop  
 Linked from: `wiki/ai-team/agent-loop.md`  
-See also: `wiki/real-estate-playbooks/listing-process.md`, `wiki/real-estate-playbooks/referral-reciprocity.md`
+See also: `docs/inventory/cloud-routines.md`, `wiki/real-estate-playbooks/referral-reciprocity.md`
 
 ### Tracking & Measurement Specialist
 Opus 5.5 · Marketing squad · Expert in conversion tracking architecture, tag management, and attribution modeling across Google Tag Manager, GA4, Google Ads, Meta CAPI, LinkedIn In  
@@ -4041,7 +4073,7 @@ See also: `always-on/README.md`
 Stage definitions on both sides of a deal — the real-estate closing checklist and the parallel mortgage-file stage…  
 `wiki/real-estate-playbooks/transaction-stages.md` · Real-estate wiki · newest date stamp 2026-12-24  
 Sections: The six-phase Transaction Coordinator checklist; Real-estate stage-by-stage ownership; The parallel mortgage-file stage table; Wire fraud protocol; See also; Freshness check  
-Linked from: `wiki/mortgage-programs/disclosure-timing.md`, `wiki/real-estate-playbooks/buyer-process.md`, `wiki/real-estate-playbooks/index.md`  
+Linked from: `wiki/ai-team/va-law-2026-12.md`, `wiki/mortgage-programs/disclosure-timing.md`, `wiki/real-estate-playbooks/buyer-process.md`, `wiki/real-estate-playbooks/index.md`  
 
 ### travel-desk
 Opus 5.5 · tier 2 · Report under Vanessa, with Marcus: Gondola MCP travel desk — points vs cash, trip options, price watches on flights and hotels. Booking is Steven's — never book  
@@ -4108,7 +4140,8 @@ Linked from: `seat:Derek`
 _As of 2026-09-27 (date of the last content change)._  
 `wiki/mortgage-programs/va-affordability.md` · Mortgage wiki · newest date stamp 2026-09-27  
 Sections: The Six-Step Pre-Approval Analysis; Residual income mechanics; Seller concessions and closing costs; Duty-station and BAH considerations; See also; Freshness check  
-See also: `wiki/mortgage-programs/fha-usda.md`, `wiki/mortgage-programs/index.md`, `wiki/real-estate-playbooks/military-relocation.md`
+Linked from: `wiki/mortgage-programs/index.md`  
+See also: `wiki/mortgage-programs/fha-usda.md`, `wiki/real-estate-playbooks/military-relocation.md`
 
 ### VA Command Center — weekly avatar content drafts
 Sofia · cron CRON_TZ=America/Los_Angeles 58 14 * * 0 · on · SUCCEEDED @ 2026-10-18T21:58  
@@ -4136,8 +4169,7 @@ See also: `always-on/README.md`
 Channel status below is history — integrations/CONNECTIONS.md is current. iMessage: linked and live since 2026-10-23…  
 `integrations/vanessa-voice-everywhere.md` · Integrations · newest date stamp 2026-10-23  
 Sections: Per-channel: what she does today, what she does after Steven's steps, what she cannot do; The gap, stated exactly; The chain, after this change; The three changes; Rules this must not break; Measured on 2026-09-22 — what the encoder produces and what Inkbox does with it; What is still unverified, and how you would know; Discord and WhatsApp — specified, and the answer is no send path  
-Linked from: `docs/NEEDS-STEVEN-R4.append.md`, `docs/inventory/mac-task-descriptions.md`, `integrations/mac-task-specs.md`  
-See also: `integrations/jarvis/README.md`
+Linked from: `docs/NEEDS-STEVEN-R4.append.md`, `docs/inventory/mac-task-descriptions.md`, `integrations/mac-task-specs.md`, `integrations/spiral/README.md`  
 
 ### Vanessa — Chief of Staff daily cycle (weekdays 6:25 AM PT, parallel squads)
 Vanessa · cron CRON_TZ=America/Los_Angeles 25 6 * * 1-5 · on · —  
@@ -4209,7 +4241,7 @@ Two reading resources Steven asked to install on 2026-10-12.
 `references/vibe-coding-learning.md` · Sources · newest date stamp 2026-10-12  
 Sections: awesome-vibe-coding (awesome-vibe-coding/awesome-vibe-coding, CC0, commit 46d0f0d, 2026-08-13); Easy-Vibe (datawhalechina/easy-vibe, CC BY-NC-SA 4.0, commit 130e9b7, 2026-08-25); How the team uses them  
 Linked from: `references/backend-folder-structure.md`  
-See also: `knowledge-graph/schema.md`, `references/vlm-architectures.md`
+See also: `references/motion-and-claude-repos.md`, `references/vlm-architectures.md`
 
 ### Victor
 Victor's seat: the agents that report to Victor  
@@ -4299,7 +4331,7 @@ See also: `integrations/gondola/README.md`
 Cloud loop routine moved 2026-10-09 (Steven): Sundays 1:05 PM Pacific (CRON_TZ=America/Los_Angeles 5 13 * * 0, trigger…  
 `routines/weekly-loop.md` · Always-on · newest date stamp 2026-12-24  
 Sections: Where it runs; Schedule; Models; Tools; Prompt text (paste verbatim into the task); Success condition; First run; Freshness check  
-Linked from: `wiki/ai-team/toolkit.md`  
+Linked from: `docs/inventory/daily-updates.md`, `wiki/ai-team/toolkit.md`  
 See also: `docs/ROUTINE-BUDGET-2026-10-22.md`, `docs/inventory/cloud-routines-2026-10.md`
 
 ### Weekly Review (retired — replaced by desktop task r20-weekly-review-local)
@@ -4316,7 +4348,7 @@ See also: `wiki/dashboard-ops/task-catalog.md`
 What each state doc means and who writes it.  
 `wiki/dashboard-ops/db-docs.md` · Dashboard ops · newest date stamp 2026-11-11  
 Sections: liveFeeds on both pages (2026-10-05); Docs this round's reading actually surfaced, with what each one is (2026-09-28); Push-button docs — the one queue, the desks and the ISA Portal lists (2026-10-22); Freshness check  
-Linked from: `context/banned-words.md`, `projects/command-deck.md`, `wiki/ai-team/push-button-system.md`  
+Linked from: `projects/command-deck.md`, `wiki/ai-team/push-button-system.md`  
 See also: `docs/AUTOMATION-MAP-2026-10-20.md`
 
 ### WhatsApp (Kapso)
