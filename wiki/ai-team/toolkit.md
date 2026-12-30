@@ -296,7 +296,7 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 55 connectors (5 ok, 50 need at
 - `Ticor Title property search` — *attention*: no API (integrations/ticor/README.md); county records already feed the deck
 - `OpenFlowKit MCP + skill · pr-lens skill · archify skill (the four repos, 2026-10-23)` — *pending*: installed in the repo (skills) / pending on the Macs (MCP by connect-all 6g, archify by install-mac.sh); integrations/skill-packs/REGISTRY-2026-10-23.md
 - `AI-search presence (AEO/GEO/SEO)` — *attention*: planned — playbook written (wiki/real-estate-playbooks/ai-search-visibility.md); monthly presence audit task live (1st, 7:10 AM PT)
-- `Mac runner` — *silent*: silent ~9 days: last report 2026-12-18 03:12 UTC. The errors and refusals listed on 2026-12-20 are still the latest known
+- `Mac runner` — *attention*: connected: reporting again (seen 2026-12-30 07:10 UTC) after a silence from 2026-12-18; 50 of 62 tasks last ran ok, 7 active ones were refused or errored
 - `AnyDesk (Mac 1)` — *attention*: installed; ID 1514099895; Screen Recording + Accessibility + unattended password are Steven's
 - `Pabbly ↔ Kapso webhooks, six workflows` — *attention*: Kapso login proven; webhook URLs and the six workflows are clicks at connect.pabbly.com
 - `Laya routes, Orca launches the AI team` — *attention*: how to run any agent: see wiki/ai-team/agent-os.md · installed on Mac 1 (connect report #3); connect-orca-laya.sh --apply + agent-os/install-mac.sh --apply re-run by the paste; brain os check is the p

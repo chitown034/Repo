@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29T14:06:36Z",
- "date": "2026-12-29",
+ "generated": "2026-12-30T14:07:03Z",
+ "date": "2026-12-30",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -108,33 +108,11 @@
    "rank": 5
   },
   {
-   "id": "bm_4c5284ac9c",
-   "category": "ops",
-   "topic": "",
-   "title": "Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)",
-   "why": "both are daily docs and are 11 days old",
-   "owner": "Derek",
-   "executor": "vanessa",
-   "impact": 3,
-   "effort": 1,
-   "confidence": 0.9,
-   "plan": [
-    "Wake the Mac runner",
-    "Confirm the next sync stamps both docs"
-   ],
-   "source": "deck stamps",
-   "coa": "risk",
-   "weight": 1.0,
-   "score": 2.7,
-   "value": "high",
-   "rank": 6
-  },
-  {
    "id": "bm_89dd8bb9b4",
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 36 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 37 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -148,14 +126,14 @@
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 7
+   "rank": 6
   },
   {
    "id": "bm_be63408b71",
    "category": "ops",
    "topic": "",
    "title": "Check the NMLS CE record and file the CA renewal by 12/31",
-   "why": "cosBrief needsSteven p1 (2026-12-28): the renewal window closes Thu 12/31 and nothing on the deck shows the CE posted or the renewal filed",
+   "why": "cosBrief needsSteven p1 (2026-12-29): Wed 12/30 is the last open working day before the 12/31 deadline, and nothing on the deck shows the CE posted or the renewal filed",
    "owner": "Alexandra",
    "executor": "steven",
    "impact": 3,
@@ -170,7 +148,7 @@
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 8
+   "rank": 7
   },
   {
    "id": "bm_6b1e5bf84e",
@@ -192,7 +170,7 @@
    "weight": 1.0,
    "score": 2.4,
    "value": "high",
-   "rank": 9
+   "rank": 8
   },
   {
    "id": "bm_da69253e89",
@@ -208,6 +186,28 @@
    "plan": [
     "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
     "nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread",
+    "Vanessa re-checks the status on the next connect report and closes the item"
+   ],
+   "source": "toolkit:connector",
+   "weight": 1.0,
+   "score": 2.4,
+   "value": "high",
+   "rank": 9
+  },
+  {
+   "id": "bm_96168aa081",
+   "category": "connect",
+   "topic": "",
+   "title": "Connect Night-time answer latency",
+   "why": "up to 60 minutes until the Mac window is widened, then 10 minutes",
+   "owner": "Derek",
+   "executor": "vanessa",
+   "impact": 3,
+   "effort": 1,
+   "confidence": 0.8,
+   "plan": [
+    "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
+    "\u2014",
     "Vanessa re-checks the status on the next connect report and closes the item"
    ],
    "source": "toolkit:connector",
@@ -350,7 +350,7 @@
      "category": "ops",
      "topic": "",
      "title": "Check the NMLS CE record and file the CA renewal by 12/31",
-     "why": "cosBrief needsSteven p1 (2026-12-28): the renewal window closes Thu 12/31 and nothing on the deck shows the CE posted or the renewal filed",
+     "why": "cosBrief needsSteven p1 (2026-12-29): Wed 12/30 is the last open working day before the 12/31 deadline, and nothing on the deck shows the CE posted or the renewal filed",
      "owner": "Alexandra",
      "executor": "steven",
      "impact": 3,
@@ -413,6 +413,29 @@
      "value": "high",
      "rank": 8,
      "coa": "big-move"
+    },
+    {
+     "id": "bm_96168aa081",
+     "category": "connect",
+     "topic": "",
+     "title": "Connect Night-time answer latency",
+     "why": "up to 60 minutes until the Mac window is widened, then 10 minutes",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.8,
+     "plan": [
+      "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
+      "\u2014",
+      "Vanessa re-checks the status on the next connect report and closes the item"
+     ],
+     "source": "toolkit:connector",
+     "weight": 1.0,
+     "score": 2.4,
+     "value": "high",
+     "rank": 9,
+     "coa": "big-move"
     }
    ]
   },
@@ -466,45 +489,45 @@
      "coa": "improve"
     },
     {
-     "id": "bm_f3e180a0bf",
+     "id": "bm_e9e3eadd44",
      "category": "brain",
      "topic": "",
-     "title": "Graph engineering: Put 159 idle agent(s) to work or park them",
-     "why": "no routine, Mac task, pod, skill or trace calls: a11y-architect, ad-compliance-reviewer, appraisal-manager, borrower-retention-agent, broker-coach-maxwell (weekly review 2026-12-27, lens score 91/100)",
+     "title": "Guard wiki/ai-team/ai-workforce.md with a gold question",
+     "why": "no gold question tests this page, so a regression would go unseen",
      "owner": "Vanessa",
      "executor": "vanessa",
-     "impact": 2,
-     "effort": 2,
-     "confidence": 0.8,
+     "impact": 1,
+     "effort": 1,
+     "confidence": 0.9,
      "plan": [
-      "give each a pod or a routine step, or mark it parked in its manifest",
-      "bin/brain weekly \u2192 idle falls"
+      "Add one question to brain/bench/questions.json with the expected phrase",
+      "bin/brain loop \u2192 count rises"
      ],
-     "source": "weekly:graph",
+     "source": "loop:untested",
      "weight": 1.0,
-     "score": 0.8,
+     "score": 0.9,
      "value": "low",
      "rank": 3,
      "coa": "improve"
     },
     {
-     "id": "bm_446c2994ee",
+     "id": "bm_6b26009288",
      "category": "brain",
      "topic": "",
-     "title": "Loop engineering: Monitor 75 automation loop(s) with no known last run",
-     "why": "a loop nobody can see is a loop that can fail silently (weekly review 2026-12-27, lens score 78/100)",
-     "owner": "Elon",
+     "title": "Guard wiki/ai-team/live-tools.md with a gold question",
+     "why": "no gold question tests this page, so a regression would go unseen",
+     "owner": "Vanessa",
      "executor": "vanessa",
-     "impact": 2,
-     "effort": 2,
-     "confidence": 0.8,
+     "impact": 1,
+     "effort": 1,
+     "confidence": 0.9,
      "plan": [
-      "add bin/brain harness trace <name> ok|fail as the loop's last step",
-      "or record its last run in docs/inventory"
+      "Add one question to brain/bench/questions.json with the expected phrase",
+      "bin/brain loop \u2192 count rises"
      ],
-     "source": "weekly:loop",
+     "source": "loop:untested",
      "weight": 1.0,
-     "score": 0.8,
+     "score": 0.9,
      "value": "low",
      "rank": 4,
      "coa": "improve"
@@ -517,33 +540,11 @@
    "about": "what is stale, failing or silent, and the action that heads it off",
    "items": [
     {
-     "id": "bm_4c5284ac9c",
-     "category": "ops",
-     "topic": "",
-     "title": "Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)",
-     "why": "both are daily docs and are 11 days old",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.9,
-     "plan": [
-      "Wake the Mac runner",
-      "Confirm the next sync stamps both docs"
-     ],
-     "source": "deck stamps",
-     "coa": "risk",
-     "weight": 1.0,
-     "score": 2.7,
-     "value": "high",
-     "rank": 1
-    },
-    {
      "id": "bm_89dd8bb9b4",
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 36 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 37 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -557,29 +558,7 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 2,
-     "coa": "risk"
-    },
-    {
-     "id": "bm_d3f5a66429",
-     "category": "ops",
-     "topic": "",
-     "title": "Wake the Mac runner and paste connect-all",
-     "why": "cosBrief needsSteven p1: runner silent since 2026-12-18",
-     "owner": "Derek",
-     "executor": "steven",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.9,
-     "plan": [
-      "Wake the Mac",
-      "Run connect-all and paste the REPORT"
-     ],
-     "source": "deck cosBrief",
-     "weight": 1.0,
-     "score": 2.7,
-     "value": "high",
-     "rank": 3,
+     "rank": 1,
      "coa": "risk"
     },
     {
@@ -602,8 +581,54 @@
      "weight": 1.0,
      "score": 1.2,
      "value": "medium",
-     "rank": 4,
+     "rank": 2,
      "coa": "risk"
+    },
+    {
+     "id": "bm_189c347dba",
+     "category": "ops",
+     "topic": "",
+     "title": "Repair Mac task brain-weekly-verify",
+     "why": "runnerStatus: last run refused on 2026-11-15 (synced 2026-12-30)",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 2,
+     "confidence": 0.8,
+     "plan": [
+      "Read the task's log from the next connect-all REPORT",
+      "Fix the spec in integrations/mac-task-specs.md",
+      "Steven pastes `runnerctl run brain-weekly-verify`"
+     ],
+     "source": "deck runnerStatus",
+     "coa": "risk",
+     "weight": 1.0,
+     "score": 1.2,
+     "value": "medium",
+     "rank": 3
+    },
+    {
+     "id": "bm_4e9f36310c",
+     "category": "ops",
+     "topic": "",
+     "title": "Repair Mac task command-center-calendar-sync",
+     "why": "runnerStatus: last run refused on 2026-12-29 (synced 2026-12-30)",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 2,
+     "confidence": 0.8,
+     "plan": [
+      "Read the task's log from the next connect-all REPORT",
+      "Fix the spec in integrations/mac-task-specs.md",
+      "Steven pastes `runnerctl run command-center-calendar-sync`"
+     ],
+     "source": "deck runnerStatus",
+     "coa": "risk",
+     "weight": 1.0,
+     "score": 1.2,
+     "value": "medium",
+     "rank": 4
     }
    ]
   },
@@ -721,11 +746,11 @@
    "ref": "bm_295bee4eb4"
   },
   {
-   "q": "What should I do about: Refresh runnerStatus and leadResponse (Mac-fed, last 2026-12-18)?",
-   "a": "both are daily docs and are 11 days old.",
-   "action": "Wake the Mac runner",
+   "q": "What should I do about: Resync the Notion Second Brain DB layer?",
+   "a": "last stamp 2026-11-23, 37 days old, cadence 7 d.",
+   "action": "Run the layer's own sync (brain-learn-daily rows; export mirrored to Drive; directory page refreshed by the weekly sync)",
    "coa": "risk",
-   "ref": "bm_4c5284ac9c"
+   "ref": "bm_89dd8bb9b4"
   },
   {
    "q": "What should I do about: Drips and texts?",
@@ -760,7 +785,7 @@
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-29: bench 72/72, routes 23/23, 77 stale pages, 0 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2026-12-30: bench 72/72, routes 23/23, 75 stale pages, 4 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
