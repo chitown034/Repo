@@ -924,6 +924,24 @@ not a fault — the link is private, and nobody but Steven can open it.
 
 ---
 
+### 6e. `voice-reply-render`: render through Spiral, not Magica (NEW 2026-12-30)
+
+Magica shut down on 2026-12-01, so the render step has nothing to call. Only that step changes; the queue, the parts, the
+status document and §6b delivery stay as they are. **First:** `integrations/spiral/migrate_from_magica.py --apply` on this
+Mac, sign in to Spiral (`/mcp`), and money on the Spiral balance. A background run may not be able to answer a permission
+prompt, so Steven decides whether to allow `mcp__spiral__run` and `mcp__spiral__get_run` for this task. **Not yet run on the Mac.**
+
+**Paste this in place of the Magica render step:**
+
+> Render each text chunk with the Spiral MCP server, once: `run` with provider `fal`, model `bytedance/seed-audio-1.0`,
+> input `{prompt: <chunk, at most 2048 characters>, voice: <the voice name this task already uses for that persona>,
+> output_format: "mp3", sample_rate: 24000}`. If it has not finished, wait with `get_run` on the same run id. Never start
+> a second run for the same chunk: each one costs money.
+> Download the audio link from the finished run to a local file with `curl`, then encode it into the parts as before.
+> If Spiral refuses the voice name, or answers `INSUFFICIENT_BALANCE`, stop: set
+> `voiceReplyStatus.items[<id>].status = "error"` with the reason in plain words. Never use a different voice and never
+> top up the balance. The text reply has already gone out, so nothing is lost.
+
 ## 7. `cli-anything-feeds` — NEW (R6, 2026-09-24)
 
 Steven's words: *"Use Anything CLI tool installed to assist in connecting the sites and feeds that

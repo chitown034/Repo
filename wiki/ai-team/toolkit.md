@@ -6,7 +6,7 @@ claims it; the status words come from `integrations/CONNECTIONS.md` (connectors)
 
 ## Counts
 
-toolkit: 60 skills · 7 Claude mods (plugins) · 55 connectors (5 ok, 50 need attention) · 11 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
+toolkit: 60 skills · 7 Claude mods (plugins) · 55 connectors (5 ok, 50 need attention) · 12 MCP servers · 14 APIs · 72 cloud routines · 60 Mac tasks
 
 ## Vanessa — Chief of Staff / orchestrator
 
@@ -163,6 +163,9 @@ toolkit: 60 skills · 7 Claude mods (plugins) · 55 connectors (5 ok, 50 need at
 - `Drip campaigns + text follow-ups` — *attention*: planned — playbook written (wiki/real-estate-playbooks/drip-and-text-follow-up.md); specs on request; 10DLC is Steven's
 - `TikTok · GoHighLevel · Discord bot · HeyGen` — *attention*: not connected (Composio links last 10 minutes)
 - `Composio (Zoho, Discord, TikTok, GHL, HeyGen)` — *attention*: claude.ai connector works from the cloud; optional key on the Mac (paste step 4)
+
+**MCP servers**
+- `spiral` — *attention*: image, video and speech models, paid per run; replaces Magica (shut down 2026-12-01) · connected — cloud sign-in works (2026-12-30), balance $0 so no run yet; the Macs are not m
 
 **APIs**
 - `Pivo · Ticor Title` — *none*: tour links / CSV exports · no API
