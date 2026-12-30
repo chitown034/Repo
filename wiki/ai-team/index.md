@@ -25,6 +25,7 @@ hold the actual detail once you know which seat or layer you need.
 | `ai-workforce.md` | AI Workforce (2026-12-29): 14 specialist bots and Vanessa as Chief of Staff in the Broker Command Center; draft, review, approve, hand off |
 | `offer-letters-and-ops-manual.md` | Offer Letters (28 letters, builder, fair-housing checker) and the Operations Manual (576 procedures in one repository) in the Broker Command Center; Word and PDF export (2026-12-29) |
 | `va-law-2026-12.md` | New VA rules (checked 2026-12-30): 14-day Guard/Reserve eligibility with a 1-point higher fee, fee table fixed to 2037, Richard Star Act, 2027 partial-entitlement limits |
+| `improvement-loop.md` | Improvement Loop (2026-12-30): operating score, ranked proposals, experiments and lessons in the Broker Command Center; 18 bots, 34 letters, 584 procedures |
 | `cross-functional.md` | Who leads, who joins, the parallel waves, the gates and the HALT words — the rules `bin/brain route` runs |
 | `bot-crew.md` | The Bot Crew: 355 chat agents mirroring this org chart — 13 executive/mentor cards, named and desk seats, 8 pods and 12 workflows runnable, org-chart panel, 20 connectors behind approval cards (2026-10-22) |
 | `desk-seats.md` | The seven desk seats (Opus 5.5 since 2026-11-08) added 2026-10-22 (refi watch, sphere nurture, voicemail/inbox triage, document intake, open house, travel desk, meeting scribe): role, owns, HALT, starting page |
