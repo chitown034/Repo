@@ -34,7 +34,7 @@
   ["nyfedsce","Inflation","NY Fed Survey of Consumer Expectations","Federal Reserve Bank of New York","https://www.newyorkfed.org/microeconomics/sce","11:00","Monthly, usually the second week",NOR,null,"inflother",[],"Household inflation expectations (1-yr, 3-yr, 5-yr) and job/credit expectations.",HI,CI]
  ].forEach(add);ECO.memo=null;
  /* ---- release-rule text, ET + PT ---- */
- const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ORD=["","first","second","third","fourth","fifth"],MN=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ORD=["","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth"],MN=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
  ECO.tz=t=>{const m=/^~?(\d{2}):(\d{2})(.*)$/.exec(t||"");if(!m)return t==="varies"?"time varies — see the agency site ⚑":String(t||"");const f=h=>{const ap=h>=12&&h<24?"pm":"am";const x=((h%12)||12);return x+":"+m[2]+" "+ap};let h=+m[1];const pt=(h-3+24)%24;const ap=/^~/.test(t)?"about ":"";const tail=m[3].trim().replace(/\s*ET\)?$/,")").replace(/^\(\)$/,"");return ap+f(h)+" ET / "+f(pt)+" PT"+(tail?" "+tail:"")};
  ECO.ruleTxt=r=>{const u=r.rule;if(!u)return"No fixed rule this build could verify — check the agency calendar ⚑";const mo=u.months?" in "+u.months.map(m=>MN[m]).join(", "):"";
   switch(u.k){
