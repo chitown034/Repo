@@ -741,7 +741,7 @@ Read from ListConnectors and the Command Deck documents (runnerStatus, whatsappK
 
 | Connection | Status today | Fix | Who |
 |---|---|---|---|
-| Mac runner | connected: reporting again (seen 2026-12-30 07:10 UTC) after a silence from 2026-12-18; 50 of 62 tasks last ran ok, 7 active ones were refused or errored | repair the 7 failing tasks (integrations/mac-task-specs.md) | Derek |
+| Mac runner | connected: reporting (last status 2026-12-31 07:44 UTC) after a silence from 2026-12-18; 15 tasks errored together on the evening of 2026-12-30 and later tasks ran ok; 3 older failures remain | confirm the 15 recovered, then repair brain-weekly-verify, revenue-scan-weekly and weekly-self-update | Derek |
 | Cloud stand-in | healthy: Apple Health (Drive export, current to 2026-12-25 after a one-day gap in the phone export), Strava, Fieldy check, 6D Brain, big moves and the sessions ledger run daily from the cloud | none | — |
 | claude.ai connectors | listed connected: Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Notion, Slack, Zoho CRM, Fieldy, TidyCal, Strava, Composio, Inkbox, Canva, Candid, Zoom, Pabbly, WhisperAI, You.com, Context7, Colaboratory, AccuWeather, Spiral, Hooked Avatar, Eromify, Vanguard Advisor Tools and the authless travel/shopping tools. Needs reconnect: Turo. Connect incomplete: Lofty, Microsoft 365, BlackRock, Health Data Avatar, Plaid, PlayMCP, Similarweb, Distribb. Not connected: Higgsfield | claude.ai Settings → Connectors → Turo → Reconnect; Lofty → finish Connect (sign-in) | Steven |
 | Zoho CRM API | connector listed connected; the Zoho API grant for the Lofty session (Developer Permissions → API access) was not re-tested today | grant in Zoho Setup if still open | Steven |

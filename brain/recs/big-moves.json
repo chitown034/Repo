@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T14:07:03Z",
- "date": "2026-12-30",
+ "generated": "2026-12-31T14:06:58Z",
+ "date": "2026-12-31",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -112,7 +112,7 @@
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 37 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 38 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -133,7 +133,7 @@
    "category": "ops",
    "topic": "",
    "title": "Check the NMLS CE record and file the CA renewal by 12/31",
-   "why": "cosBrief needsSteven p1 (2026-12-29): Wed 12/30 is the last open working day before the 12/31 deadline, and nothing on the deck shows the CE posted or the renewal filed",
+   "why": "cosBrief needsSteven p1 (2026-12-30): the renewal window closes today, 12/31, and nothing on the deck shows the CE posted or the renewal filed",
    "owner": "Alexandra",
    "executor": "steven",
    "impact": 3,
@@ -149,6 +149,29 @@
    "score": 2.7,
    "value": "high",
    "rank": 7
+  },
+  {
+   "id": "bm_e66cc4b6d2",
+   "category": "ops",
+   "topic": "",
+   "title": "Confirm the 15 Mac tasks that failed on Dec 30 have recovered",
+   "why": "they all errored between 19:18 and 21:17 Mac time; nearly every task after that ran ok, so one shared outage is likely, cause not recorded",
+   "owner": "Derek",
+   "executor": "vanessa",
+   "impact": 3,
+   "effort": 1,
+   "confidence": 0.8,
+   "plan": [
+    "Read the next runnerStatus: each of these should show ok",
+    "For any that still errors, read its log and fix the spec in integrations/mac-task-specs.md",
+    "If it happens again, look for the shared cause (network, sign-in or usage limit)"
+   ],
+   "source": "deck runnerStatus",
+   "coa": "risk",
+   "weight": 1.0,
+   "score": 2.4,
+   "value": "high",
+   "rank": 8
   },
   {
    "id": "bm_6b1e5bf84e",
@@ -170,7 +193,7 @@
    "weight": 1.0,
    "score": 2.4,
    "value": "high",
-   "rank": 8
+   "rank": 9
   },
   {
    "id": "bm_da69253e89",
@@ -186,28 +209,6 @@
    "plan": [
     "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
     "nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread",
-    "Vanessa re-checks the status on the next connect report and closes the item"
-   ],
-   "source": "toolkit:connector",
-   "weight": 1.0,
-   "score": 2.4,
-   "value": "high",
-   "rank": 9
-  },
-  {
-   "id": "bm_96168aa081",
-   "category": "connect",
-   "topic": "",
-   "title": "Connect Night-time answer latency",
-   "why": "up to 60 minutes until the Mac window is widened, then 10 minutes",
-   "owner": "Derek",
-   "executor": "vanessa",
-   "impact": 3,
-   "effort": 1,
-   "confidence": 0.8,
-   "plan": [
-    "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
-    "\u2014",
     "Vanessa re-checks the status on the next connect report and closes the item"
    ],
    "source": "toolkit:connector",
@@ -350,7 +351,7 @@
      "category": "ops",
      "topic": "",
      "title": "Check the NMLS CE record and file the CA renewal by 12/31",
-     "why": "cosBrief needsSteven p1 (2026-12-29): Wed 12/30 is the last open working day before the 12/31 deadline, and nothing on the deck shows the CE posted or the renewal filed",
+     "why": "cosBrief needsSteven p1 (2026-12-30): the renewal window closes today, 12/31, and nothing on the deck shows the CE posted or the renewal filed",
      "owner": "Alexandra",
      "executor": "steven",
      "impact": 3,
@@ -412,29 +413,6 @@
      "score": 2.4,
      "value": "high",
      "rank": 8,
-     "coa": "big-move"
-    },
-    {
-     "id": "bm_96168aa081",
-     "category": "connect",
-     "topic": "",
-     "title": "Connect Night-time answer latency",
-     "why": "up to 60 minutes until the Mac window is widened, then 10 minutes",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.8,
-     "plan": [
-      "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
-      "\u2014",
-      "Vanessa re-checks the status on the next connect report and closes the item"
-     ],
-     "source": "toolkit:connector",
-     "weight": 1.0,
-     "score": 2.4,
-     "value": "high",
-     "rank": 9,
      "coa": "big-move"
     }
    ]
@@ -511,10 +489,10 @@
      "coa": "improve"
     },
     {
-     "id": "bm_6b26009288",
+     "id": "bm_aee35dbc8f",
      "category": "brain",
      "topic": "",
-     "title": "Guard wiki/ai-team/live-tools.md with a gold question",
+     "title": "Guard wiki/ai-team/improvement-loop.md with a gold question",
      "why": "no gold question tests this page, so a regression would go unseen",
      "owner": "Vanessa",
      "executor": "vanessa",
@@ -544,7 +522,7 @@
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 37 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 38 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -560,6 +538,29 @@
      "value": "high",
      "rank": 1,
      "coa": "risk"
+    },
+    {
+     "id": "bm_e66cc4b6d2",
+     "category": "ops",
+     "topic": "",
+     "title": "Confirm the 15 Mac tasks that failed on Dec 30 have recovered",
+     "why": "they all errored between 19:18 and 21:17 Mac time; nearly every task after that ran ok, so one shared outage is likely, cause not recorded",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.8,
+     "plan": [
+      "Read the next runnerStatus: each of these should show ok",
+      "For any that still errors, read its log and fix the spec in integrations/mac-task-specs.md",
+      "If it happens again, look for the shared cause (network, sign-in or usage limit)"
+     ],
+     "source": "deck runnerStatus",
+     "coa": "risk",
+     "weight": 1.0,
+     "score": 2.4,
+     "value": "high",
+     "rank": 2
     },
     {
      "id": "bm_5f86c473c1",
@@ -581,7 +582,7 @@
      "weight": 1.0,
      "score": 1.2,
      "value": "medium",
-     "rank": 2,
+     "rank": 3,
      "coa": "risk"
     },
     {
@@ -589,7 +590,7 @@
      "category": "ops",
      "topic": "",
      "title": "Repair Mac task brain-weekly-verify",
-     "why": "runnerStatus: last run refused on 2026-11-15 (synced 2026-12-30)",
+     "why": "runnerStatus: last run refused on 2026-11-15 (synced 2026-12-31)",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -599,29 +600,6 @@
       "Read the task's log from the next connect-all REPORT",
       "Fix the spec in integrations/mac-task-specs.md",
       "Steven pastes `runnerctl run brain-weekly-verify`"
-     ],
-     "source": "deck runnerStatus",
-     "coa": "risk",
-     "weight": 1.0,
-     "score": 1.2,
-     "value": "medium",
-     "rank": 3
-    },
-    {
-     "id": "bm_4e9f36310c",
-     "category": "ops",
-     "topic": "",
-     "title": "Repair Mac task command-center-calendar-sync",
-     "why": "runnerStatus: last run refused on 2026-12-29 (synced 2026-12-30)",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 2,
-     "confidence": 0.8,
-     "plan": [
-      "Read the task's log from the next connect-all REPORT",
-      "Fix the spec in integrations/mac-task-specs.md",
-      "Steven pastes `runnerctl run command-center-calendar-sync`"
      ],
      "source": "deck runnerStatus",
      "coa": "risk",
@@ -747,7 +725,7 @@
   },
   {
    "q": "What should I do about: Resync the Notion Second Brain DB layer?",
-   "a": "last stamp 2026-11-23, 37 days old, cadence 7 d.",
+   "a": "last stamp 2026-11-23, 38 days old, cadence 7 d.",
    "action": "Run the layer's own sync (brain-learn-daily rows; export mirrored to Drive; directory page refreshed by the weekly sync)",
    "coa": "risk",
    "ref": "bm_89dd8bb9b4"
@@ -785,7 +763,7 @@
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-30: bench 72/72, routes 23/23, 75 stale pages, 4 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2026-12-31: bench 72/72, routes 23/23, 75 stale pages, 5 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
