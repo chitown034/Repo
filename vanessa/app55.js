@@ -18,7 +18,7 @@ const lmRules=()=>window.LEND_RULES||{};
 const lmUW=n=>(window.LENDER_UW||{})[String(n)]||{};
 const lmOvFor=(U,key)=>(U.overlays||[]).filter(o=>{const m=String(o).match(/^([A-Za-z/ -]+):/);if(!m)return true;const t=m[1].toLowerCase();return t.includes(key)||(key==="conv"&&/conventional|agency|all/.test(t))||(key==="nonqm"&&/non-?qm|bank|p&l|1099|asset|itin|foreign/.test(t))||/all|general/.test(t)});
 const lm$=v=>v==null||isNaN(v)?"—":"$"+Math.round(v).toLocaleString();
-const lmNum=v=>{const m=String(v==null?"":v).replace(/,/g,"").match(/-?\d+(?:\.\d+)?/);return m?+m[0]:null};
+const lmNum=v=>{const m=String(v==null?"":v).replace(/,/g,"").match(/-?\d+(?:\.\d+)?/);return m?+m[0]:null};/* DTI text: "29/41" means front/back, and only 25 to 65 is a DTI */const lmDti=v=>{const t=String(v==null?"":v),q=t.match(/\b(?:2\d|3[0-6])\s*\/\s*(\d\d(?:\.\d+)?)/),n=q?+q[1]:lmNum(t);return n!=null&&n>=25&&n<=65?n:null},LM_OLDMAX=[766550,806500,832750];
 const lmMonths=s=>{s=String(s||"").toLowerCase();if(!s)return null;if(/day ?1|1 day|no seasoning|none/.test(s))return 0;const y=s.match(/(\d+(?:\.\d+)?)\s*(?:yr|year)/),m=s.match(/(\d+)\s*(?:mo|month)/);return y?+y[1]*12:m?+m[1]:null};
 const lmLtv=p=>p.value?Math.round(+p.loan/ +p.value*10000)/100:null;
 const lmPmt=(P,r,n)=>{const i=r/1200;return i?P*i/(1-Math.pow(1+i,-n)):P/n};
@@ -44,13 +44,13 @@ function lmEval(x,p,quotes){const T=LM_TYPES.find(y=>y[0]===p.type)||LM_TYPES[0]
  if(!offers)return null;
  const st=x.states[p.state];if(st==="No")return null;if(st==="Yes")why.push(`Licensed in ${p.state}`);else{warn.push(`${p.state} license not confirmed — check NMLS`);cond++}
  const ltv=lmLtv(p);const progs=(x.programs||[]).filter(g=>lt?lt.re.test(g.p):true);
- const minF=lmNum(ov.fico)??(progs.length?Math.min(...progs.map(g=>g._f).filter(v=>v!=null).concat([999])):null),maxL=lmNum(ov.ltv)??(progs.length?Math.max(...progs.map(g=>g._l).filter(v=>v!=null).concat([0])):null),maxA=lmNum(ov.max)??(progs.length?Math.max(...progs.map(g=>g._a).filter(v=>v!=null).concat([0])):null),maxD=lmNum(ov.dti);
- const F=minF&&minF<999?minF:null,Lx=maxL||null,Ax=maxA||null;
+ const minF=lmNum(ov.fico)??(progs.length?Math.min(...progs.map(g=>g._f).filter(v=>v!=null).concat([999])):null),maxL=lmNum(ov.ltv)??(progs.length?Math.max(...progs.map(g=>g._l).filter(v=>v!=null).concat([0])):null),maxA=lmNum(ov.max)??(progs.length?Math.max(...progs.map(g=>g._a).filter(v=>v!=null).concat([0])):null),maxD=lmDti(ov.dti);
+ const F=minF&&minF<999?minF:null,Lx=maxL||null,Ax=!maxA||LM_OLDMAX.includes(maxA)||(maxA<1e5&&key!=="heloc")?null:maxA;if(LM_OLDMAX.includes(maxA))warn.push("Published maximum loan is from an older year. Confirm the 2027 amount");
  let head=0;
  if(F){if(+p.fico<F){if(F-p.fico<=20&&p.cf.length>=2){cond++;warn.push(`FICO ${p.fico} under overlay ${F} — exception possible with compensating factors (ask AE)`)}else stop.push(`FICO ${p.fico} below this lender's ${key.toUpperCase()} minimum ${F}`)}else{head+=Math.min(10,(p.fico-F)/8);why.push(`FICO overlay ${F} (you have ${p.fico})`)}}
  if(Lx&&ltv){if(ltv>Lx)stop.push(`LTV ${ltv}% over max ${Lx}%`);else head+=Math.min(8,(Lx-ltv)/2)}
  if(Ax&&+p.loan>Ax)stop.push(`Loan ${lm$(+p.loan)} over max ${lm$(Ax)}`);
- const U=lmUW(x.n),DU=(U.dti||{})[key]||{},MU=(U.manual||{})[key]||{};const capU=lmNum(DU.cap)??lmNum(DU.aus);const maxD2=maxD??capU;
+ const U=lmUW(x.n),DU=(U.dti||{})[key]||{},MU=(U.manual||{})[key]||{};const capU=lmDti(DU.cap)??lmDti(DU.aus);const maxD2=maxD??capU;
  if(!maxD&&capU){if(+p.dti>capU){if(MU.offered&&["fha","va","usda","conv"].includes(key)){cond++;warn.push(`DTI ${p.dti}% over AUS/overlay ${capU}% — manual UW possible: ${String(MU.reqs||DU.manual||"see guide").slice(0,120)}`)}else if(+p.dti-capU<=3&&p.cf.length>=2){cond++;warn.push(`DTI ${p.dti}% over ${capU}% — exception with compensating factors (ask AE)`)}else stop.push(`DTI ${p.dti}% over this lender's ${capU}% (${key.toUpperCase()})`)}else{head+=Math.min(7,(capU-p.dti)/2);why.push(`DTI cap ${capU}%${DU.manual?` · manual ${DU.manual}`:""}`)}}
  if(MU.offered&&MU.minFico&&+p.fico<lmNum(MU.minFico)&&/manual/.test(warn.join(" ")))warn.push(`Manual UW needs FICO ${MU.minFico}`);
  if(MU.offered)why.push(`Manual underwriting offered (${key.toUpperCase()})`);
