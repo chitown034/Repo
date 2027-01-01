@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31T14:06:58Z",
- "date": "2026-12-31",
+ "generated": "2027-01-01T14:06:37Z",
+ "date": "2027-01-01",
  "items": [
   {
    "id": "bm_08ef5bf8ac",
@@ -108,11 +108,53 @@
    "rank": 5
   },
   {
+   "id": "bm_3174fa2e33",
+   "category": "sync",
+   "topic": "drive",
+   "title": "Resync the Google Drive SECOND BRAIN/ layer",
+   "why": "last stamp 2026-12-20, 12 days old, cadence 7 d",
+   "owner": "Derek",
+   "executor": "vanessa",
+   "impact": 3,
+   "effort": 1,
+   "confidence": 0.9,
+   "plan": [
+    "Run the layer's own sync (weekly Sunday 2:45 PM PT task rewrites changed Docs)",
+    "bin/brain layers --write; confirm 'even: yes'"
+   ],
+   "source": "layers",
+   "weight": 1.0,
+   "score": 2.7,
+   "value": "high",
+   "rank": 6
+  },
+  {
+   "id": "bm_20cb0bfee2",
+   "category": "sync",
+   "topic": "notebooklm",
+   "title": "Resync the NotebookLM notebooks layer",
+   "why": "last stamp 2026-12-20, 12 days old, cadence 7 d",
+   "owner": "Derek",
+   "executor": "vanessa",
+   "impact": 3,
+   "effort": 1,
+   "confidence": 0.9,
+   "plan": [
+    "Run the layer's own sync (Google auto-syncs Drive Docs after the weekly rewrite)",
+    "bin/brain layers --write; confirm 'even: yes'"
+   ],
+   "source": "layers",
+   "weight": 1.0,
+   "score": 2.7,
+   "value": "high",
+   "rank": 7
+  },
+  {
    "id": "bm_89dd8bb9b4",
    "category": "sync",
    "topic": "notion",
    "title": "Resync the Notion Second Brain DB layer",
-   "why": "last stamp 2026-11-23, 38 days old, cadence 7 d",
+   "why": "last stamp 2026-11-23, 39 days old, cadence 7 d",
    "owner": "Derek",
    "executor": "vanessa",
    "impact": 3,
@@ -126,52 +168,29 @@
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 6
+   "rank": 8
   },
   {
    "id": "bm_be63408b71",
    "category": "ops",
    "topic": "",
-   "title": "Check the NMLS CE record and file the CA renewal by 12/31",
-   "why": "cosBrief needsSteven p1 (2026-12-30): the renewal window closes today, 12/31, and nothing on the deck shows the CE posted or the renewal filed",
+   "title": "Confirm the CA NMLS renewal was filed by 12/31",
+   "why": "cosBrief needsSteven p1 (2026-12-31): the renewal window closed on 12/31 and nothing on the deck shows the CE posted or the renewal filed",
    "owner": "Alexandra",
    "executor": "steven",
    "impact": 3,
    "effort": 1,
    "confidence": 0.9,
    "plan": [
-    "Open the NMLS record: does the 8-hour CE show complete?",
-    "If yes, submit the renewal by Thu 12/31",
-    "If not, call the course provider and NMLS and ask what still counts"
+    "Log in to NMLS and check the California renewal status",
+    "If it is not filed, ask NMLS and the regulator what is still possible",
+    "Alexandra drafts any note; Steven decides and files"
    ],
    "source": "deck cosBrief",
    "weight": 1.0,
    "score": 2.7,
    "value": "high",
-   "rank": 7
-  },
-  {
-   "id": "bm_e66cc4b6d2",
-   "category": "ops",
-   "topic": "",
-   "title": "Confirm the 15 Mac tasks that failed on Dec 30 have recovered",
-   "why": "they all errored between 19:18 and 21:17 Mac time; nearly every task after that ran ok, so one shared outage is likely, cause not recorded",
-   "owner": "Derek",
-   "executor": "vanessa",
-   "impact": 3,
-   "effort": 1,
-   "confidence": 0.8,
-   "plan": [
-    "Read the next runnerStatus: each of these should show ok",
-    "For any that still errors, read its log and fix the spec in integrations/mac-task-specs.md",
-    "If it happens again, look for the shared cause (network, sign-in or usage limit)"
-   ],
-   "source": "deck runnerStatus",
-   "coa": "risk",
-   "weight": 1.0,
-   "score": 2.4,
-   "value": "high",
-   "rank": 8
+   "rank": 9
   },
   {
    "id": "bm_6b1e5bf84e",
@@ -187,28 +206,6 @@
    "plan": [
     "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
     "\u2014",
-    "Vanessa re-checks the status on the next connect report and closes the item"
-   ],
-   "source": "toolkit:connector",
-   "weight": 1.0,
-   "score": 2.4,
-   "value": "high",
-   "rank": 9
-  },
-  {
-   "id": "bm_da69253e89",
-   "category": "connect",
-   "topic": "",
-   "title": "Connect Command Deck chat box",
-   "why": "works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13",
-   "owner": "Derek",
-   "executor": "vanessa",
-   "impact": 3,
-   "effort": 1,
-   "confidence": 0.8,
-   "plan": [
-    "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
-    "nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread",
     "Vanessa re-checks the status on the next connect report and closes the item"
    ],
    "source": "toolkit:connector",
@@ -350,17 +347,17 @@
      "id": "bm_be63408b71",
      "category": "ops",
      "topic": "",
-     "title": "Check the NMLS CE record and file the CA renewal by 12/31",
-     "why": "cosBrief needsSteven p1 (2026-12-30): the renewal window closes today, 12/31, and nothing on the deck shows the CE posted or the renewal filed",
+     "title": "Confirm the CA NMLS renewal was filed by 12/31",
+     "why": "cosBrief needsSteven p1 (2026-12-31): the renewal window closed on 12/31 and nothing on the deck shows the CE posted or the renewal filed",
      "owner": "Alexandra",
      "executor": "steven",
      "impact": 3,
      "effort": 1,
      "confidence": 0.9,
      "plan": [
-      "Open the NMLS record: does the 8-hour CE show complete?",
-      "If yes, submit the renewal by Thu 12/31",
-      "If not, call the course provider and NMLS and ask what still counts"
+      "Log in to NMLS and check the California renewal status",
+      "If it is not filed, ask NMLS and the regulator what is still possible",
+      "Alexandra drafts any note; Steven decides and files"
      ],
      "source": "deck cosBrief",
      "weight": 1.0,
@@ -390,29 +387,6 @@
      "score": 2.4,
      "value": "high",
      "rank": 7,
-     "coa": "big-move"
-    },
-    {
-     "id": "bm_da69253e89",
-     "category": "connect",
-     "topic": "",
-     "title": "Connect Command Deck chat box",
-     "why": "works in claude.ai through the viewer's own Claude (sample declared); last message 2026-09-13",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.8,
-     "plan": [
-      "Owner Derek confirms the route in the register (integrations/CONNECTIONS.md)",
-      "nothing to install; the cloud sweep now answers any question left unanswered for 10 minutes into the same thread",
-      "Vanessa re-checks the status on the next connect report and closes the item"
-     ],
-     "source": "toolkit:connector",
-     "weight": 1.0,
-     "score": 2.4,
-     "value": "high",
-     "rank": 8,
      "coa": "big-move"
     }
    ]
@@ -518,11 +492,55 @@
    "about": "what is stale, failing or silent, and the action that heads it off",
    "items": [
     {
+     "id": "bm_3174fa2e33",
+     "category": "sync",
+     "topic": "drive",
+     "title": "Resync the Google Drive SECOND BRAIN/ layer",
+     "why": "last stamp 2026-12-20, 12 days old, cadence 7 d",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.9,
+     "plan": [
+      "Run the layer's own sync (weekly Sunday 2:45 PM PT task rewrites changed Docs)",
+      "bin/brain layers --write; confirm 'even: yes'"
+     ],
+     "source": "layers",
+     "weight": 1.0,
+     "score": 2.7,
+     "value": "high",
+     "rank": 1,
+     "coa": "risk"
+    },
+    {
+     "id": "bm_20cb0bfee2",
+     "category": "sync",
+     "topic": "notebooklm",
+     "title": "Resync the NotebookLM notebooks layer",
+     "why": "last stamp 2026-12-20, 12 days old, cadence 7 d",
+     "owner": "Derek",
+     "executor": "vanessa",
+     "impact": 3,
+     "effort": 1,
+     "confidence": 0.9,
+     "plan": [
+      "Run the layer's own sync (Google auto-syncs Drive Docs after the weekly rewrite)",
+      "bin/brain layers --write; confirm 'even: yes'"
+     ],
+     "source": "layers",
+     "weight": 1.0,
+     "score": 2.7,
+     "value": "high",
+     "rank": 2,
+     "coa": "risk"
+    },
+    {
      "id": "bm_89dd8bb9b4",
      "category": "sync",
      "topic": "notion",
      "title": "Resync the Notion Second Brain DB layer",
-     "why": "last stamp 2026-11-23, 38 days old, cadence 7 d",
+     "why": "last stamp 2026-11-23, 39 days old, cadence 7 d",
      "owner": "Derek",
      "executor": "vanessa",
      "impact": 3,
@@ -536,31 +554,8 @@
      "weight": 1.0,
      "score": 2.7,
      "value": "high",
-     "rank": 1,
+     "rank": 3,
      "coa": "risk"
-    },
-    {
-     "id": "bm_e66cc4b6d2",
-     "category": "ops",
-     "topic": "",
-     "title": "Confirm the 15 Mac tasks that failed on Dec 30 have recovered",
-     "why": "they all errored between 19:18 and 21:17 Mac time; nearly every task after that ran ok, so one shared outage is likely, cause not recorded",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 1,
-     "confidence": 0.8,
-     "plan": [
-      "Read the next runnerStatus: each of these should show ok",
-      "For any that still errors, read its log and fix the spec in integrations/mac-task-specs.md",
-      "If it happens again, look for the shared cause (network, sign-in or usage limit)"
-     ],
-     "source": "deck runnerStatus",
-     "coa": "risk",
-     "weight": 1.0,
-     "score": 2.4,
-     "value": "high",
-     "rank": 2
     },
     {
      "id": "bm_5f86c473c1",
@@ -582,31 +577,8 @@
      "weight": 1.0,
      "score": 1.2,
      "value": "medium",
-     "rank": 3,
+     "rank": 4,
      "coa": "risk"
-    },
-    {
-     "id": "bm_189c347dba",
-     "category": "ops",
-     "topic": "",
-     "title": "Repair Mac task brain-weekly-verify",
-     "why": "runnerStatus: last run refused on 2026-11-15 (synced 2026-12-31)",
-     "owner": "Derek",
-     "executor": "vanessa",
-     "impact": 3,
-     "effort": 2,
-     "confidence": 0.8,
-     "plan": [
-      "Read the task's log from the next connect-all REPORT",
-      "Fix the spec in integrations/mac-task-specs.md",
-      "Steven pastes `runnerctl run brain-weekly-verify`"
-     ],
-     "source": "deck runnerStatus",
-     "coa": "risk",
-     "weight": 1.0,
-     "score": 1.2,
-     "value": "medium",
-     "rank": 4
     }
    ]
   },
@@ -724,11 +696,11 @@
    "ref": "bm_295bee4eb4"
   },
   {
-   "q": "What should I do about: Resync the Notion Second Brain DB layer?",
-   "a": "last stamp 2026-11-23, 38 days old, cadence 7 d.",
-   "action": "Run the layer's own sync (brain-learn-daily rows; export mirrored to Drive; directory page refreshed by the weekly sync)",
+   "q": "What should I do about: Resync the Google Drive SECOND BRAIN/ layer?",
+   "a": "last stamp 2026-12-20, 12 days old, cadence 7 d.",
+   "action": "Run the layer's own sync (weekly Sunday 2:45 PM PT task rewrites changed Docs)",
    "coa": "risk",
-   "ref": "bm_89dd8bb9b4"
+   "ref": "bm_3174fa2e33"
   },
   {
    "q": "What should I do about: Drips and texts?",
@@ -763,7 +735,7 @@
   },
   {
    "q": "What did the weekly loop find?",
-   "a": "last run 2026-12-31: bench 72/72, routes 23/23, 75 stale pages, 5 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
+   "a": "last run 2027-01-01: bench 72/72, routes 23/23, 75 stale pages, 5 untested wiki pages, 0 tune proposals, 0/0 learned facts promoted",
    "action": "Open docs/reports/BRAIN-LOOP.md; the Self-improvement lane above carries the fixes",
    "coa": "question",
    "ref": "brain/loop-history.jsonl"
