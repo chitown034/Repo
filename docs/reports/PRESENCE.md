@@ -81,10 +81,10 @@ Closed since December: DRE 01988316 on Homes.com and Agent Pronto matches the nu
 
 ## The 20 prompts: Steven pastes each into ChatGPT, Perplexity, Gemini and Claude once a month (10 minutes)
 
-Log for each: mentioned Y/N, position, the URL it cites.
+Log for each: mentioned Y/N, position, the URL it cites. (Prompt 2 keeps 1921615, the company number, so the months compare.)
 
 1. Who is Steven Shearrill?
-2. Steven Shearrill NMLS 1921615 (kept so the months compare; 1921615 is recorded as the company number)
+2. Steven Shearrill NMLS 1921615
 3. Steven Shearrill LPT Realty
 4. Steven Shearrill Patriot Pacific Financial
 5. Best VA loan officer in San Diego
