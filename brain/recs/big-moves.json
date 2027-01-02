@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T14:07:26Z",
+ "generated": "2027-01-02T14:08:01Z",
  "date": "2027-01-02",
  "items": [
   {
@@ -91,16 +91,16 @@
    "category": "revenue",
    "topic": "",
    "title": "Restart the ISA line",
-   "why": "isaLine: no reply from the ISA side since 2026-09-22; every message since is our own automatic nudge",
+   "why": "isaLadder (2027-01-01): no message from an ISA has ever arrived, 30 business-day misses; the open question is who fills the seat",
    "owner": "Victor",
    "executor": "vanessa",
    "impact": 4,
    "effort": 1,
    "confidence": 0.8,
    "plan": [
-    "Confirm with Steven who the ISA is now and whether they use the portal",
-    "If they do, test the line both ways with one message",
-    "If they do not, draft a proposal to pause the daily end-of-day nudge"
+    "Steven says who fills the ISA seat (packet tw_isa_seat_20260922)",
+    "If someone does, test the line both ways with one message",
+    "If nobody does, draft a proposal to pause the daily end-of-day nudge"
    ],
    "source": "deck isaLine",
    "coa": "risk",
@@ -197,17 +197,16 @@
    "id": "bm_be63408b71",
    "category": "ops",
    "topic": "",
-   "title": "Check your CA NMLS license status before any new loan work",
-   "why": "cosBrief needsSteven p1 (2027-01-01): the renewal window closed on 12/31, nothing on the deck shows the CE posted or the renewal filed, and a VA strategy call is booked for Thu 1/7",
+   "title": "Do the first item in the daily brief",
+   "why": "cosBrief needsSteven p1; the details are on the private Command Deck only",
    "owner": "Alexandra",
    "executor": "steven",
    "impact": 3,
    "effort": 1,
    "confidence": 0.9,
    "plan": [
-    "Log in to NMLS and check the California renewal status",
-    "If it is not clearly renewed, ask the regulator and company compliance what is allowed before any new licensed work",
-    "Alexandra drafts any note; Steven decides and files"
+    "Open the daily brief on the Command Deck",
+    "Do the first card and reply with its outcome"
    ],
    "source": "deck cosBrief",
    "weight": 1.0,
@@ -348,17 +347,16 @@
      "id": "bm_be63408b71",
      "category": "ops",
      "topic": "",
-     "title": "Check your CA NMLS license status before any new loan work",
-     "why": "cosBrief needsSteven p1 (2027-01-01): the renewal window closed on 12/31, nothing on the deck shows the CE posted or the renewal filed, and a VA strategy call is booked for Thu 1/7",
+     "title": "Do the first item in the daily brief",
+     "why": "cosBrief needsSteven p1; the details are on the private Command Deck only",
      "owner": "Alexandra",
      "executor": "steven",
      "impact": 3,
      "effort": 1,
      "confidence": 0.9,
      "plan": [
-      "Log in to NMLS and check the California renewal status",
-      "If it is not clearly renewed, ask the regulator and company compliance what is allowed before any new licensed work",
-      "Alexandra drafts any note; Steven decides and files"
+      "Open the daily brief on the Command Deck",
+      "Do the first card and reply with its outcome"
      ],
      "source": "deck cosBrief",
      "weight": 1.0,
@@ -474,16 +472,16 @@
      "category": "revenue",
      "topic": "",
      "title": "Restart the ISA line",
-     "why": "isaLine: no reply from the ISA side since 2026-09-22; every message since is our own automatic nudge",
+     "why": "isaLadder (2027-01-01): no message from an ISA has ever arrived, 30 business-day misses; the open question is who fills the seat",
      "owner": "Victor",
      "executor": "vanessa",
      "impact": 4,
      "effort": 1,
      "confidence": 0.8,
      "plan": [
-      "Confirm with Steven who the ISA is now and whether they use the portal",
-      "If they do, test the line both ways with one message",
-      "If they do not, draft a proposal to pause the daily end-of-day nudge"
+      "Steven says who fills the ISA seat (packet tw_isa_seat_20260922)",
+      "If someone does, test the line both ways with one message",
+      "If nobody does, draft a proposal to pause the daily end-of-day nudge"
      ],
      "source": "deck isaLine",
      "coa": "risk",
@@ -675,8 +673,8 @@
   },
   {
    "q": "What should I do about: Restart the ISA line?",
-   "a": "isaLine: no reply from the ISA side since 2026-09-22; every message since is our own automatic nudge.",
-   "action": "Confirm with Steven who the ISA is now and whether they use the portal",
+   "a": "isaLadder (2027-01-01): no message from an ISA has ever arrived, 30 business-day misses; the open question is who fills the seat.",
+   "action": "Steven says who fills the ISA seat (packet tw_isa_seat_20260922)",
    "coa": "risk",
    "ref": "bm_b366f51b9e"
   },
