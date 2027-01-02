@@ -1,6 +1,6 @@
 # Encyclopedia of the second brain
 
-Generated 2027-01-01 by `bin/brain encyclopedia` from `brain/index.json` — 809 pages, 976 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
+Generated 2027-01-02 by `bin/brain encyclopedia` from `brain/index.json` — 809 pages, 976 links. A living page: the weekly `bin/brain loop` rewrites it, so edit the source pages, never this file. Open a page with `bin/brain recall "<title>"`.
 
 Jump: [#](#other) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Z](#z)
 
@@ -630,9 +630,9 @@ Not ingested yet (2026-10-23). This file is written by bin/brain ingest claude-e
 `memory/claude-chats.md` · Memory · newest date stamp 2026-10-23  
 See also: `integrations/APIS.md`, `integrations/pivo/README.md`, `wiki/real-estate-playbooks/showing-operations.md`
 
-### Claude Code sessions — ledger (generated 2026-12-31; newest first)
+### Claude Code sessions — ledger (generated 2027-01-01; newest first)
 Every Claude Code session on Steven's account: title, when, status.  
-`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2026-12-31  
+`docs/inventory/claude-sessions.md` · Loop & findings · newest date stamp 2027-01-01  
 Linked from: `docs/CAIO-DISRUPTION-BRIEF.md`, `memory.md`  
 See also: `docs/inventory/cloud-routines.md`
 
@@ -1507,8 +1507,8 @@ Derek · [ok] connected; no recordings since 2026-10-30
 See also: `integrations/CONNECTIONS.md`
 
 ### Fieldy meetings — digest (written daily by the "Fieldy → brain" task)
-Last checked: 2026-12-31  
-`memory/fieldy-meetings.md` · Memory · newest date stamp 2026-12-31  
+Last checked: 2027-01-01  
+`memory/fieldy-meetings.md` · Memory · newest date stamp 2027-01-01  
 Sections: 2026-10-31  
 Linked from: `context/banned-words.md`  
 See also: `integrations/APIS.md`, `routines/fub-removal-2026-09-24.md`
